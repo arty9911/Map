@@ -5,7 +5,7 @@
 // 제 이름의 것만 지운다 — 종전 'vfr-…' 이름은 두 앱이 같이 써서 서로의 캐시를 지웠다.
 // 개발판(Map)은 앱 캐시 이름을 'navaid-app-' 으로 둔다 — 같은 주소의 배포판(sky-compass, 'skycompass-app-')과
 // 서로의 앱 캐시를 지우지 않게. 지도 타일 캐시(navaid-tiles 등)는 함께 써도 된다.
-const CACHE = 'navaid-app-v556';
+const CACHE = 'navaid-app-v557';
 const APP_PREFIX = 'navaid-app-';
 const TILE_CACHE = { osm: 'navaid-tiles', sat: 'navaid-sat-tiles', dem: 'navaid-dem-tiles' };
 const CORE  = [
@@ -62,10 +62,17 @@ const STATIC = [
 // 종전에는 실패를 삼키고 skipWaiting 까지 해, 새 워커가 반쪽짜리 캐시로 자리를 잡고 activate 가
 // 온전한 옛 캐시를 지웠다(배포 중 잠깐의 404 · 약한 회선 한 번에 오프라인 앱이 깨졌다).
 // 모두 받은 뒤에야 캐시를 연다 — 실패한 설치가 빈/반쪽 캐시(새 번호)를 남겨 버전 표시를 속이지 않게.
+// 돌려보낸(리디렉트) 끝에 받은 응답은 깨끗한 새 응답으로 바꿔 둔다.
+//   Cloudflare(workers.dev)는 /index.html 을 / 로 돌려보낸다(307). 따라가 받은 응답(redirected)을 화면 열기(navigate)에
+//   내놓으면 크롬이 거절해(ERR_FAILED · '사이트에 연결할 수 없음') 설치한 앱(start_url ./index.html)이 켜지지 않았다.
+function _plain(res) {
+  if (!res || !res.redirected) return res;
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers: res.headers });
+}
 function _coreGet(u, tries) {
   return fetch(new Request(u, { cache: 'reload' })).then(res => {
     if (!res || !res.ok) throw new Error(`${u} HTTP ${res ? res.status : '?'}`);
-    return res;
+    return _plain(res);
   }).catch(err => (tries > 1 ? _coreGet(u, tries - 1) : Promise.reject(err)));
 }
 // 바뀌지 않는 파일(STATIC)은 이미 같은 이름의 캐시에 있으면 받지 않는다 — 없는 것만 받는다.
@@ -259,7 +266,7 @@ function _appCached(key) {
 // 올려 새 워커가 한 벌을 통째로 받아 들인다.
 function _appPut(e, key, isNav, res) {
   if (isNav || CORE_KEYS.has(key) || !res || !res.ok || res.type !== 'basic') return;
-  const copy = res.clone();
+  const copy = _plain(res.clone());
   _keep(e, caches.open(CACHE).then(c => c.put(key, copy)).catch(() => null));
 }
 
@@ -326,7 +333,8 @@ self.addEventListener('fetch', e => {
         const fb = () => (cached ? Promise.resolve(cached) : caches.match('./index.html').catch(() => undefined));
         const net = netGet();
         const viaNet = net.then(res => {
-          if (res && res.ok) return ['net', res];
+          // 서버가 돌려보냈다(/index.html → /) — 그대로 내주면 브라우저가 새 주소로 다시 연다
+          if (res && (res.ok || res.type === 'opaqueredirect')) return ['net', res];
           if (cached) return ['cache', cached];
           return fb().then(r => (r ? ['cache', r] : ['net', res]));
         }, () => fb().then(r => (r ? ['cache', r] : ['net', Response.error()])));
@@ -336,7 +344,7 @@ self.addEventListener('fetch', e => {
         return race.then(([src, res]) => {
           _navMark(cid, src);
           if (src === 'cache') _keep(e, net.catch(() => null));     // 늦게 온 응답은 쓰지 않는다(캐시에도 넣지 않는다)
-          return res;
+          return _plain(res);                                        // 예전 판이 넣어 둔 돌려보낸 응답도 깨끗하게
         });
       })
     );
