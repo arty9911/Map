@@ -87,10 +87,12 @@ export async function run(page, t) {
     kb('go'); await w(50);
     const r = { on: VF.on, kt: VF.kt, god: document.getElementById('v3-god').classList.contains('active'),
                 txt: document.getElementById('v3-god').innerText.replace(/\s+/g, ' ') };
-    // 빠르기는 가상 항공기 위치로 잰다 — 느린 CI(2코어)에서는 카메라가 따라오느라 조금 늦어 카메라로 재면 흔들렸다
+    // 빠르기는 한 걸음(vfStep 0.5초 — 한 걸음 상한)으로 정확히 잰다 — 느린 CI(2코어 · 소프트웨어 3D)는 그림 한 장이 0.5초를 넘겨
+    //   앱이 한 걸음을 0.5초로 자르므로(튀지 않게) 벽시계로 재면 절반쯤으로 흔들렸다. 화면 고리에서는 나아가며 카메라가 따라오는지만 본다
     const c0 = camLon(), v0 = VF.lon, t0 = performance.now(); await w(1200); const c1 = camLon(), v1 = VF.lon, dt = (performance.now() - t0) / 1000;
-    r.moved = (v1 - v0) * 88000 / dt;                            // m/초(동쪽으로)
+    r.live = (v1 - v0) * 88000 / dt;                             // m/초(동쪽으로)
     r.camMoved = (c1 - c0) * 88000 / dt;                         // 카메라도 따라 나아간다
+    const a = [VF.lat, VF.lon]; vfStep(0.5); r.moved = distance(a[0], a[1], VF.lat, VF.lon) * 1852 * 2;   // 0.5초 걸음 → m/초
     window.requestAnimationFrame = raf0; r.maxPend = maxPend;
     kb('up'); kb('up'); r.alt = VF.alt;
     kb('down'); r.alt2 = VF.alt;
@@ -102,8 +104,8 @@ export async function run(page, t) {
   });
   t.ok(fl.on && fl.god && fl.kt === 120 && /GOD/.test(fl.txt) && /실제 위치 아님/.test(fl.txt),
     `시작하면 'GOD 모드 — 실제 위치 아님' 표시와 함께 날기 시작(서 있으면 120kt) (${fl.txt})`);
-  t.ok(fl.moved > 120 * 1852 / 3600 * 0.5 && fl.moved < 120 * 1852 / 3600 * 1.6 && fl.camMoved > 120 * 1852 / 3600 * 0.2,
-    `가상 속도로 나아가고 카메라가 따라간다 (${fl.moved.toFixed(0)}m/초 · 카메라 ${fl.camMoved.toFixed(0)}m/초 · 120kt = 62m/초)`);
+  t.ok(Math.abs(fl.moved - 120 * 1852 / 3600) < 2 && fl.live > 120 * 1852 / 3600 * 0.2 && fl.live < 120 * 1852 / 3600 * 1.6 && fl.camMoved > 120 * 1852 / 3600 * 0.2,
+    `가상 속도로 나아가고 카메라가 따라간다 (한 걸음 ${fl.moved.toFixed(1)}m/초 · 화면 ${fl.live.toFixed(0)}m/초 · 카메라 ${fl.camMoved.toFixed(0)}m/초 · 120kt = 61.7m/초)`);
   t.ok(fl.maxPend === 1, `3D 화면 고리는 하나만 돈다 (겹친 고리 ${fl.maxPend}개)`);
   t.ok(fl.alt === 2200 && fl.alt2 === 2100, `▲▼ 고도 100ft 씩 (${fl.alt} → ${fl.alt2})`);
   t.ok(fl.hdg === 95 && fl.hdg2 === 85, `◀▶ 방향 5° 씩 (${fl.hdg} → ${fl.hdg2})`);
