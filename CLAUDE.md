@@ -58,6 +58,7 @@
   - 이 이름은 `sw.js`(`CACHE` · `APP_PREFIX`), `js/00-app.js`, `js/28-check.js`, `tests/cases/flight.mjs`에서 쓴다.
 - **라이브러리 · 아이콘 캐시**는 따로 `navaid-static-<지문>`이다(배포판은 `skycompass-static-`). 앱 판이 바뀌어도 그대로라 다시 받지 않는다.
   - `sw.js`의 `STATIC_VER`(vendor · 아이콘 파일 지문)는 `node scripts/verify.mjs`가 새로 써 둔다. 손으로 고치지 않는다.
+- **남이 지운 캐시 다시 채우기**: 같은 주소의 시뮬레이터(shinesong) 워커는 새 판으로 올릴 때 제 것이 아닌 캐시를 모두 지운다(앱 · 라이브러리 · 지도 타일). `sw.js`의 `_heal`이 화면을 열 때와 앱이 알릴 때(`js/20-ops2.js`) 한 벌이 온전한지 보고 다시 받는다 — 없애지 않는다.
 - **자료 수집은 배포판이 주인이다.** 이 저장소의 예약 수집(atis · wx · notam)은 매 차례 먼저 배포판 자료가 신선한지 보고(`scripts/partner_mirror.sh`, 워크플로의 `PARTNER_REPO`), 신선하면 바깥 서버를 두드리지 않고 그대로 옮긴다. 배포판 수집이 멈추면 스스로 수집한다. 손 실행 · 푸시 실행은 늘 스스로 수집한다.
 - 앱 파일을 바꾸면 `sw.js`의 `CACHE` 번호를 올린다. 번호는 저장소마다 따로 센다(늘 올리기만 한다).
 - **자료 중계 순서**: `js/00-app.js`의 `DATA_RELAY_REPOS`는 Map → sky-compass 차례다(배포판은 반대).

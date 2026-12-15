@@ -26,7 +26,12 @@ function appUpdateLater() { const b = document.getElementById('upd-bar'); if (b)
   if (!('serviceWorker' in navigator)) return;
   const had = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) appUpdateReady(); });
-  navigator.serviceWorker.ready.then(reg => { window._swReg = reg; }).catch(_swallow);
+  // 받아 둔 앱 파일이 온전한지 워커에게 보게 한다 — 같은 주소의 다른 앱(시뮬레이터)이 새 판으로 올리며
+  // 이 앱 캐시를 지우는 일이 있다. 켤 때 · 앞으로 돌아올 때 · 인터넷이 다시 될 때 알린다(워커가 30초에 한 번만 본다).
+  const heal = () => { try { const a = window._swReg && window._swReg.active; if (a && navigator.onLine !== false) a.postMessage({ type: 'heal' }); } catch (e) { _swallow(e); } };
+  navigator.serviceWorker.ready.then(reg => { window._swReg = reg; heal(); }).catch(_swallow);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') heal(); });
+  window.addEventListener('online', heal);
   // 오래 켜 둔 화면도 새 버전을 알아채게 — 30분마다 한 번 묻는다
   appEvery('swUpdate', 30 * 60e3, () => { if (navigator.onLine !== false && window._swReg) window._swReg.update().catch(() => {}); });
 })();
