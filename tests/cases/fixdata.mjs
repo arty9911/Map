@@ -206,6 +206,35 @@ async function runSw(t) {
     t.ok(k1 && coreOnly.every(u => k1.includes(new URL(u, BASE).href)), `화면을 열면 빈 캐시를 알아채고 다시 채운다 (${k1 && k1.length}개)`);
   }
 
+  // ── 돌려보내는 서버(Cloudflare workers.dev 는 /index.html 을 / 로 307) ──
+  // 따라가 받은 응답(redirected)을 화면 열기에 내놓으면 크롬이 거절해(ERR_FAILED) 설치한 앱(start_url ./index.html)이 켜지지 않았다.
+  {
+    const redir = () => { const r = { status: 0, ok: false, type: 'opaqueredirect', body: '' }; r.clone = () => redir(); return r; };
+    const followed = () => { const r = mkRes(200, 'app'); r.redirected = true; r.clone = () => followed(); return r; };
+    let net = 'ok';
+    const sw = makeSw(srcFull, async req => {
+      if (net === 'off') throw new TypeError('Failed to fetch');
+      if (/\/index\.html$/.test(req.url)) return req.mode === 'navigate' ? redir() : followed();
+      return mkRes(200, 'x');
+    });
+    const ins = { waitUntil(p) { this.p = p; } };
+    await sw.fire('install', ins); await ins.p;
+    const kept = await (await sw.caches.open(CACHE)).match(BASE + 'index.html');
+    t.ok(kept && kept.body === 'app' && !kept.redirected, '돌려보낸 끝에 받은 index.html 은 깨끗한 응답으로 캐시에 넣는다');
+    let ev = sw.fetchEv('index.html', 'navigate', { resultingClientId: 'r1' });
+    let r = await ev.resp; await Promise.all(ev.waits);
+    t.ok(r && r.type === 'opaqueredirect', `온라인 — 서버가 돌려보내면 그대로 내줘 브라우저가 새 주소로 연다 (${r && r.type})`);
+    net = 'off';
+    ev = sw.fetchEv('index.html', 'navigate', { resultingClientId: 'r2' });
+    r = await ev.resp; await Promise.all(ev.waits);
+    t.ok(r && r.body === 'app' && !r.redirected, '오프라인 — 설치한 앱(./index.html)이 받아 둔 화면으로 켜진다');
+    // 예전 판이 넣어 둔 돌려보낸 응답도 깨끗하게 내준다
+    await (await sw.caches.open(CACHE)).put(BASE + 'index.html', followed());
+    ev = sw.fetchEv('index.html', 'navigate', { resultingClientId: 'r3' });
+    r = await ev.resp; await Promise.all(ev.waits);
+    t.ok(r && r.body === 'app' && !r.redirected, '예전에 넣어 둔 돌려보낸 응답도 화면 열기에는 깨끗하게 내준다');
+  }
+
   // ── 앱 파일 ──
   {
     let mode = 'ok';
