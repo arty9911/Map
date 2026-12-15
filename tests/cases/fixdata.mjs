@@ -444,10 +444,11 @@ export async function run(page, t) {
       out.s2 = snap(); out.st2 = _notamState && { expired: _notamState.expired, upcoming: _notamState.upcoming };
       out.panelQuiet = document.getElementById('notam-panel').classList.contains('open');
       // 31분 뒤 — 다시 받는다(알림 없이)
-      window.__toasts2 = []; const ot = uiToast; uiToast = (m, ...a) => { window.__toasts2.push(String(m)); return ot(m, ...a); };
+      // NOTAM 알림만 센다 — 시계를 31분 당기면 그 시각의 다른 알림(예: 오후 5시쯤 '시민박명 종료 10분 전')이 끼어 시각에 따라 흔들렸다
+      window.__toasts2 = []; const ot = uiToast; uiToast = (m, ...a) => { if (/NOTAM/.test(String(m))) window.__toasts2.push(String(m)); return ot(m, ...a); };
       off = 31 * 60e3; _notamTick(Date.now()); await new Promise(r => setTimeout(r, 300));
       uiToast = ot;
-      out.hits1 = hits; out.toasts = window.__toasts2.length;
+      out.hits1 = hits; out.toasts = window.__toasts2.length; out.toastMsg = window.__toasts2.join(' / ');
       // 끄면 멈춘다
       toggleNotamLayer();
       out.jobOff = !_notamJob || !isFinite(_notamJob.next);
@@ -460,7 +461,7 @@ export async function run(page, t) {
   t.ok(/예정 · 1분 뒤 시작/.test(nt.s1.pop) && nt.s1.dashed === 'E0101/26', `시간이 흐르면 팝업의 'N분 뒤 시작'을 다시 센다 (${nt.s1.pop.split('\n').find(x => /예정|발효/.test(x))})`);
   t.ok(nt.s2.nos === 'E0101/26' && nt.s2.dashed === '' && /발효 중/.test(nt.s2.pop) && nt.st2.expired === 1 && nt.st2.upcoming === 0,
     `예정이던 것은 발효로, 끝난 것은 걷어 다시 그린다 (${nt.s2.nos} · 점선 '${nt.s2.dashed}')`);
-  t.ok(nt.hits0 === 1 && nt.hits1 === 2 && nt.toasts === 0, `30분이 지나면 알림 없이 다시 받는다 (받기 ${nt.hits0} → ${nt.hits1} · 알림 ${nt.toasts})`);
+  t.ok(nt.hits0 === 1 && nt.hits1 === 2 && nt.toasts === 0, `30분이 지나면 알림 없이 다시 받는다 (받기 ${nt.hits0} → ${nt.hits1} · 알림 ${nt.toasts}${nt.toastMsg ? ' — ' + nt.toastMsg : ''})`);
   t.ok(nt.jobOff && nt.hits2 === nt.hits1 && nt.layersOff === 0, '끄면 새로 하기 작업이 멈춘다');
 
   // ── ⑤ SIGMET · 낙뢰 — 자료 나이 ──
