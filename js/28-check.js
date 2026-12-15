@@ -20,8 +20,16 @@ async function devCheck() {
   let swv = '';
   try {
     const ctl = navigator.serviceWorker && navigator.serviceWorker.controller;
-    if (ctl && window.caches) { const v = await appCacheVer(); if (v) swv = `${v} · 파일 ${(await (await caches.open(APP_CACHE_PREFIX + v)).keys()).length}개`; }
-    R.push(_ckRow('앱', '오프라인 사용(서비스 워커)', ctl ? 'ok' : 'warn', ctl ? `준비됨 ${swv}` : '아직 준비 전 — 인터넷이 될 때 한 번 다시 여세요'));
+    // 워커가 있어도 받아 둔 화면(index.html)이 없으면 오프라인으로 켤 수 없다 — 같은 주소의 다른 앱(시뮬레이터)이
+    // 새 판으로 올리며 이 앱 캐시를 지우는 일이 있다. 워커가 다시 받지만(sw.js _heal) 인터넷이 될 때만이다.
+    let whole = false;
+    if (ctl && window.caches) {
+      const v = await appCacheVer();
+      if (v) { const c = await caches.open(APP_CACHE_PREFIX + v); whole = !!(await c.match('./index.html')); swv = `${v} · 파일 ${(await c.keys()).length}개`; }
+    }
+    R.push(_ckRow('앱', '오프라인 사용(서비스 워커)', ctl && whole ? 'ok' : ctl ? 'bad' : 'warn',
+      !ctl ? '아직 준비 전 — 인터넷이 될 때 한 번 다시 여세요'
+        : whole ? `준비됨 ${swv}` : '받아 둔 앱 파일이 지워졌습니다 — 인터넷이 될 때 앱을 한 번 열어 두면 다시 받습니다(이대로는 오프라인으로 켜지지 않습니다)'));
   } catch (e) { R.push(_ckRow('앱', '오프라인 사용(서비스 워커)', 'bad', e.message)); }
   // 저장
   try {

@@ -5,7 +5,7 @@
 // 제 이름의 것만 지운다 — 종전 'vfr-…' 이름은 두 앱이 같이 써서 서로의 캐시를 지웠다.
 // 개발판(Map)은 앱 캐시 이름을 'navaid-app-' 으로 둔다 — 같은 주소의 배포판(sky-compass, 'skycompass-app-')과
 // 서로의 앱 캐시를 지우지 않게. 지도 타일 캐시(navaid-tiles 등)는 함께 써도 된다.
-const CACHE = 'navaid-app-v555';
+const CACHE = 'navaid-app-v556';
 const APP_PREFIX = 'navaid-app-';
 const TILE_CACHE = { osm: 'navaid-tiles', sat: 'navaid-sat-tiles', dem: 'navaid-dem-tiles' };
 const CORE  = [
@@ -70,18 +70,47 @@ function _coreGet(u, tries) {
 }
 // 바뀌지 않는 파일(STATIC)은 이미 같은 이름의 캐시에 있으면 받지 않는다 — 없는 것만 받는다.
 // 그 캐시는 내용이 같을 때만 이름이 같으므로, 옛 워커가 쓰는 중에 채워도 옛 워커가 보는 것과 다르지 않다.
+function _fill() {
+  return caches.open(STATIC_CACHE).then(sc => Promise.all([
+    Promise.all(CORE.map(u => _coreGet(u, 2).then(res => [u, res]))),
+    Promise.all(STATIC.map(u => sc.match(u).then(hit => (hit ? null : _coreGet(u, 2).then(res => [u, res]))))),
+  ]).then(([core, stat]) => Promise.all([
+    caches.open(CACHE).then(c => Promise.all(core.map(([u, res]) => c.put(u, res)))),
+    Promise.all(stat.filter(Boolean).map(([u, res]) => sc.put(u, res))),
+  ])));
+}
 self.addEventListener('install', e => {
-  e.waitUntil(
-    caches.open(STATIC_CACHE).then(sc => Promise.all([
-      Promise.all(CORE.map(u => _coreGet(u, 2).then(res => [u, res]))),
-      Promise.all(STATIC.map(u => sc.match(u).then(hit => (hit ? null : _coreGet(u, 2).then(res => [u, res]))))),
-    ]).then(([core, stat]) => Promise.all([
-      caches.open(CACHE).then(c => Promise.all(core.map(([u, res]) => c.put(u, res)))),
-      Promise.all(stat.filter(Boolean).map(([u, res]) => sc.put(u, res))),
-    ])))
-      .then(() => self.skipWaiting())
-  );
+  e.waitUntil(_fill().then(() => self.skipWaiting()));
 });
+
+// ── 남이 지운 캐시 다시 채우기 ────────────────────────────────────────
+// 같은 주소(thdenfl-source.github.io)의 다른 앱 — 시뮬레이터(shinesong)의 워커는 새 판으로 올릴 때
+// 제 것이 아닌 캐시를 모두 지운다(이 앱의 앱 파일 · 라이브러리 캐시까지). 이 워커는 그대로 남아 화면을
+// 맡지만 받아 둔 것이 없어, 다음에 오프라인으로 켜면 브라우저의 '인터넷 없음' 화면이 뜬다
+// (안드로이드 홈 화면 앱에서 실제로 그랬다 — 온라인에서는 멀쩡해 보여 알아채기 어렵다).
+// 그래서 화면을 열 때와 앱이 알릴 때(앞으로 돌아올 때 — 20-ops2) 한 벌이 온전한지 보고, 하나라도 비었으면
+// 설치 때처럼 통째로 다시 받는다(_fill — 하나라도 못 받으면 넣지 않고 다음 차례에 다시).
+// 보기는 매번 한다(파일 34개를 캐시에서 찾아보는 일이라 가볍다 — 지워지는 때를 알 수 없다).
+// 다시 받기가 실패했으면(오프라인 · 약한 회선) HEAL_EVERY_MS 동안은 다시 받지 않는다(앱이 force 로 부르면 곧장).
+// 답이 오지 않는 회선(신호 약한 비행 중)에서 끝없이 붙들지 않게 — 이만큼 지나면 이번 차례는 접는다
+// (받던 것은 넣지 않는다 — _fill 은 모두 받은 뒤에야 넣는다). 다음 차례에 다시 본다.
+const HEAL_EVERY_MS = 30 * 1000, HEAL_LIMIT_MS = 90 * 1000;
+let _healP = null, _healFailAt = 0;
+function _whole() {
+  return Promise.all([caches.open(CACHE), caches.open(STATIC_CACHE)]).then(([c, sc]) => Promise.all(
+    CORE.map(u => c.match(u)).concat(STATIC.map(u => sc.match(u)))
+  )).then(rs => rs.every(Boolean));
+}
+function _heal(force) {
+  if (_healP) return _healP;
+  const retry = force || Date.now() - _healFailAt >= HEAL_EVERY_MS;
+  let tm = null;
+  const limit = new Promise(r => { tm = setTimeout(() => { _healFailAt = Date.now(); r(false); }, HEAL_LIMIT_MS); });
+  const fill = () => _fill().then(() => true, () => { _healFailAt = Date.now(); return false; });
+  _healP = Promise.race([_whole().then(ok => (ok || !retry ? false : fill())).catch(() => false), limit])
+    .then(r => { clearTimeout(tm); _healP = null; return r; });
+  return _healP;
+}
 
 // 오래된 캐시 정리
 self.addEventListener('activate', e => {
@@ -105,6 +134,7 @@ function _tileHostKind(url) {
 }
 self.addEventListener('message', e => {
   const d = e.data;
+  if (d && d.type === 'heal') { const p = _heal(!!d.force); try { e.waitUntil(p); } catch (err) { /* 끝난 이벤트 */ } return; }
   if (!d || d.type !== 'tileHosts' || !Array.isArray(d.hosts)) return;
   _tileHosts = d.hosts.filter(x => x && typeof x.p === 'string' && /^https:\/\/[^/]+\//.test(x.p)).slice(0, 4);
   caches.open(META_CACHE).then(c => c.put(HOSTS_REQ, new Response(JSON.stringify(_tileHosts), { headers: { 'Content-Type': 'application/json' } }))).catch(() => null);
@@ -285,6 +315,7 @@ self.addEventListener('fetch', e => {
   const isNav = e.request.mode === 'navigate';
   const netGet = () => fetch(e.request, { cache: 'no-cache' }).then(res => { _appPut(e, key, isNav, res); return res; });
   if (isNav) {
+    _keep(e, _heal());   // 다른 앱이 지웠으면 다시 받아 둔다(위 '남이 지운 캐시 다시 채우기')
     const cid = e.resultingClientId || '';
     const navKey = key.endsWith('/') ? key + 'index.html' : key;      // './' 로 열면 index.html
     e.respondWith(

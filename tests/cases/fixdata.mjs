@@ -152,6 +152,60 @@ async function runSw(t) {
       '활성화: 이 앱의 옛 앱 캐시 · 옛 바뀌지 않는 파일 캐시만 지운다(다른 앱 것 · 지도 타일은 둔다)');
   }
 
+  // ── 남이 지운 캐시 다시 채우기(sw.js _heal) ──
+  // 같은 주소의 시뮬레이터(shinesong) 워커는 새 판으로 올릴 때 제 것이 아닌 캐시를 모두 지운다.
+  // 이 워커는 남아 화면을 맡지만 받아 둔 것이 없어 오프라인으로 켜면 '인터넷 없음' 화면이 떴다.
+  {
+    let net = 'ok', got = 0;
+    const sw = makeSw(srcFull, async () => { if (net === 'off') throw new TypeError('Failed to fetch'); got++; return mkRes(200, 'x'); });
+    const ins = { waitUntil(p) { this.p = p; } };
+    await sw.fire('install', ins); await ins.p;
+    // 시뮬레이터 activate 와 같은 일 — 제 것(vfr-flight-…) · 타일 말고 모두 지운다
+    for (const k of await sw.caches.keys()) if (!/^vfr-/.test(k)) await sw.caches.delete(k);
+    // 오프라인이면 다시 받지 못한다 — 반쪽 캐시를 남기지 않는다
+    net = 'off';
+    let ev = sw.fetchEv('index.html', 'navigate', { resultingClientId: 'h1' });
+    let r = await ev.resp; await Promise.all(ev.waits);
+    const half = ((await sw.dump(CACHE)) || []).length;
+    t.ok(r && r.type === 'error' && half === 0, `지워진 뒤 오프라인 — 다시 받지 못하면 반쪽 캐시를 남기지 않는다 (앱 캐시 ${half}개)`);
+    // 인터넷이 될 때 화면을 열면(30초 안이어도 앱이 알리면) 한 벌을 통째로 다시 받는다
+    net = 'ok'; got = 0;
+    const msg = { data: { type: 'heal', force: true }, waitUntil(p) { this.p = p; } };
+    await sw.fire('message', msg); const healed = await msg.p;
+    const k1 = await sw.dump(CACHE), k2 = await sw.dump(SCACHE);
+    t.ok(healed === true && k1 && k1.length === coreOnly.length && k2 && k2.length === stat.length && got === core.length,
+      `다른 앱이 지운 캐시를 다시 채운다 — 앱 파일 ${k1 && k1.length}/${coreOnly.length} · 라이브러리 ${k2 && k2.length}/${stat.length} (받은 것 ${got})`);
+    net = 'off';
+    ev = sw.fetchEv('index.html', 'navigate', { resultingClientId: 'h2' });
+    r = await ev.resp; await Promise.all(ev.waits);
+    t.ok(r && r.body === 'x', '다시 채운 뒤에는 오프라인으로 켜진다');
+    // 온전하면 다시 받지 않는다 — 30초에 한 번만 보고, 볼 때도 캐시만 찾아본다
+    net = 'ok'; got = 0;
+    const m2 = { data: { type: 'heal', force: true }, waitUntil(p) { this.p = p; } };
+    await sw.fire('message', m2); const again = await m2.p;
+    ev = sw.fetchEv('index.html', 'navigate', { resultingClientId: 'h3' }); await ev.resp; await Promise.all(ev.waits);
+    t.ok(again === false && got === 1, `온전하면 다시 받지 않는다(화면 열기 한 번만 네트워크 — 받은 것 ${got})`);
+  }
+  {
+    // 방금 본 뒤(30초 안)에 지워져도 다음 화면 열기에서 알아챈다 — 보기는 매번 한다(실제 브라우저에서 놓쳤던 경우)
+    const sw = makeSw(srcFull, async () => mkRes(200, 'z'));
+    const ins = { waitUntil(p) { this.p = p; } };
+    await sw.fire('install', ins); await ins.p;
+    let ev = sw.fetchEv('index.html', 'navigate', { resultingClientId: 'h5' }); await ev.resp; await Promise.all(ev.waits);
+    for (const k of await sw.caches.keys()) await sw.caches.delete(k);
+    ev = sw.fetchEv('index.html', 'navigate', { resultingClientId: 'h6' }); await ev.resp; await Promise.all(ev.waits);
+    const k1 = await sw.dump(CACHE);
+    t.ok(k1 && k1.length === coreOnly.length, `방금 본 뒤에 지워져도 다음 화면 열기에서 다시 채운다 (${k1 && k1.length}/${coreOnly.length})`);
+  }
+  {
+    // 화면 열기만으로도 다시 채운다(앱 쪽 알림이 없어도)
+    const sw = makeSw(srcFull, async () => mkRes(200, 'y'));
+    const ev = sw.fetchEv('index.html', 'navigate', { resultingClientId: 'h4' });
+    await ev.resp; await Promise.all(ev.waits);
+    const k1 = await sw.dump(CACHE);
+    t.ok(k1 && coreOnly.every(u => k1.includes(new URL(u, BASE).href)), `화면을 열면 빈 캐시를 알아채고 다시 채운다 (${k1 && k1.length}개)`);
+  }
+
   // ── 앱 파일 ──
   {
     let mode = 'ok';
