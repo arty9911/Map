@@ -70,12 +70,13 @@ function _coreGet(u, tries) {
 }
 // 바뀌지 않는 파일(STATIC)은 이미 같은 이름의 캐시에 있으면 받지 않는다 — 없는 것만 받는다.
 // 그 캐시는 내용이 같을 때만 이름이 같으므로, 옛 워커가 쓰는 중에 채워도 옛 워커가 보는 것과 다르지 않다.
-function _fill() {
+// withCore=false — 바뀌지 않는 파일(STATIC) 가운데 없는 것만 받는다(앱 판 한 벌은 그대로 둔다)
+function _fill(withCore = true) {
   return caches.open(STATIC_CACHE).then(sc => Promise.all([
-    Promise.all(CORE.map(u => _coreGet(u, 2).then(res => [u, res]))),
+    Promise.all((withCore ? CORE : []).map(u => _coreGet(u, 2).then(res => [u, res]))),
     Promise.all(STATIC.map(u => sc.match(u).then(hit => (hit ? null : _coreGet(u, 2).then(res => [u, res]))))),
   ]).then(([core, stat]) => Promise.all([
-    caches.open(CACHE).then(c => Promise.all(core.map(([u, res]) => c.put(u, res)))),
+    core.length ? caches.open(CACHE).then(c => Promise.all(core.map(([u, res]) => c.put(u, res)))) : null,
     Promise.all(stat.filter(Boolean).map(([u, res]) => sc.put(u, res))),
   ])));
 }
@@ -88,26 +89,28 @@ self.addEventListener('install', e => {
 // 제 것이 아닌 캐시를 모두 지운다(이 앱의 앱 파일 · 라이브러리 캐시까지). 이 워커는 그대로 남아 화면을
 // 맡지만 받아 둔 것이 없어, 다음에 오프라인으로 켜면 브라우저의 '인터넷 없음' 화면이 뜬다
 // (안드로이드 홈 화면 앱에서 실제로 그랬다 — 온라인에서는 멀쩡해 보여 알아채기 어렵다).
-// 그래서 화면을 열 때와 앱이 알릴 때(앞으로 돌아올 때 — 20-ops2) 한 벌이 온전한지 보고, 하나라도 비었으면
-// 설치 때처럼 통째로 다시 받는다(_fill — 하나라도 못 받으면 넣지 않고 다음 차례에 다시).
+// 그래서 화면을 열 때와 앱이 알릴 때(앞으로 돌아올 때 — 20-ops2) 한 벌이 온전한지 보고(_need), 비었으면
+// 설치 때처럼 다시 받는다(_fill — 하나라도 못 받으면 넣지 않고 다음 차례에 다시).
 // 보기는 매번 한다(파일 34개를 캐시에서 찾아보는 일이라 가볍다 — 지워지는 때를 알 수 없다).
 // 다시 받기가 실패했으면(오프라인 · 약한 회선) HEAL_EVERY_MS 동안은 다시 받지 않는다(앱이 force 로 부르면 곧장).
 // 답이 오지 않는 회선(신호 약한 비행 중)에서 끝없이 붙들지 않게 — 이만큼 지나면 이번 차례는 접는다
 // (받던 것은 넣지 않는다 — _fill 은 모두 받은 뒤에야 넣는다). 다음 차례에 다시 본다.
 const HEAL_EVERY_MS = 30 * 1000, HEAL_LIMIT_MS = 90 * 1000;
 let _healP = null, _healFailAt = 0;
-function _whole() {
-  return Promise.all([caches.open(CACHE), caches.open(STATIC_CACHE)]).then(([c, sc]) => Promise.all(
-    CORE.map(u => c.match(u)).concat(STATIC.map(u => sc.match(u)))
-  )).then(rs => rs.every(Boolean));
+// 무엇이 비었나 — 앱 판 한 벌은 index.html 이 없으면(캐시째 지워졌으면) 통째로, 바뀌지 않는 파일은 없는 것만.
+// (앱 판 한 벌은 설치가 통째로 넣고 돌면서는 고쳐 쓰지 않는다 — 몇 개만 빈 채로 섞어 채우지 않는다)
+function _need() {
+  return Promise.all([caches.open(CACHE), caches.open(STATIC_CACHE)]).then(([c, sc]) => Promise.all([
+    c.match('./index.html'), Promise.all(STATIC.map(u => sc.match(u))),
+  ])).then(([idx, st]) => ({ core: !idx, stat: !st.every(Boolean) }));
 }
 function _heal(force) {
   if (_healP) return _healP;
   const retry = force || Date.now() - _healFailAt >= HEAL_EVERY_MS;
   let tm = null;
   const limit = new Promise(r => { tm = setTimeout(() => { _healFailAt = Date.now(); r(false); }, HEAL_LIMIT_MS); });
-  const fill = () => _fill().then(() => true, () => { _healFailAt = Date.now(); return false; });
-  _healP = Promise.race([_whole().then(ok => (ok || !retry ? false : fill())).catch(() => false), limit])
+  const fill = n => _fill(n.core).then(() => true, () => { _healFailAt = Date.now(); return false; });
+  _healP = Promise.race([_need().then(n => (!(n.core || n.stat) || !retry ? false : fill(n))).catch(() => false), limit])
     .then(r => { clearTimeout(tm); _healP = null; return r; });
   return _healP;
 }
