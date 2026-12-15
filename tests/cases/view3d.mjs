@@ -142,13 +142,15 @@ export async function run(page, t) {
   // 비행 중 — 기수가 바뀌면 시점도 따라 돈다(툭 꺾지 않고 0.35초 남짓에 걸쳐)
   const turn = await page.evaluate(async () => {
     const w = ms => new Promise(r => setTimeout(r, ms));
-    S.hdg = 180; updateAcOnMap();
-    await w(120);
-    const mid = Math.round(normA(_ml3d.getBearing()));
-    await w(1800);
-    return { mid, end: Math.round(normA(_ml3d.getBearing())) };
+    // 그림 박자마다 방위를 적어 사이 값이 있었는지 본다 — 0.12초 뒤 한 번만 보면 느린 CI(2코어)에서 타이머가 늦게 깨어 이미 다 돈 뒤였다
+    const seen = []; let stop = false;
+    const tick = () => { seen.push(Math.round(normA(_ml3d.getBearing()))); if (!stop) requestAnimationFrame(tick); };
+    S.hdg = 180; updateAcOnMap(); requestAnimationFrame(tick);
+    await w(1800); stop = true;
+    const mid = seen.find(b => b > 90 && b < 180);
+    return { mid, n: seen.length, first: seen[0], end: Math.round(normA(_ml3d.getBearing())) };
   });
-  t.ok(turn.mid > 90 && turn.mid < 180, `기수가 바뀌면 시점이 매끄럽게 돌기 시작한다 (0.12초 뒤 ${turn.mid}°)`);
+  t.ok(turn.mid != null, `기수가 바뀌면 시점이 매끄럽게 돈다 — 사이 값 ${turn.mid}° (그림 ${turn.n}번 · 처음 ${turn.first}°)`);
   t.eq(turn.end, 180, `기수를 따라 시점이 돈다 (${turn.end}°)`);
 
   // ── GPS 측정 사이도 매끄럽게 — 속도 · 항적으로 이어 그린다 ─────────────
