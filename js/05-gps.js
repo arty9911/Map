@@ -30,8 +30,14 @@ function altValid(now) {
   } catch (e) { return false; }
 }
 
-function toggleGPS() {
-  gpsMode ? stopGPS() : startGPS();
+// 비행 중(GPS 살아 있고 30kt 이상)에 끄면 한 번 묻는다 — 위 탭줄 단추 한 번에 GPS · 나침반이 같이 꺼졌다
+async function toggleGPS() {
+  if (!gpsMode) return startGPS();
+  if (gpsFresh(GPS_LIVE_MS) && (S.spd || 0) >= 30) {
+    const ok = await uiConfirm('비행 중입니다. GPS 를 끌까요?\n지도 · 계기의 내 위치가 더 바뀌지 않습니다.', { okText: 'GPS 끄기', cancelText: '그대로 두기' });
+    if (!ok || !gpsMode) return;
+  }
+  stopGPS();
 }
 
 function startGPS() {
@@ -78,9 +84,14 @@ function startGPS() {
     { enableHighAccuracy: true, maximumAge: 3000, timeout: 15000 }
   );
 
-  // ② 이후 연속 갱신은 watch로(3초 스로틀)
-  //    watch에는 timeout을 주지 않는다 — 신호가 잠깐 끊겨도 spurious TIMEOUT으로
-  //    GPS가 꺼지지 않도록(신호가 돌아오면 자동 재개)
+  _gpsStartAt = Date.now(); _gpsRearmAt = 0;
+  _gpsArm();
+}
+
+// ② 이후 연속 갱신은 watch로(3초 스로틀)
+//    watch에는 timeout을 주지 않는다 — 신호가 잠깐 끊겨도 spurious TIMEOUT으로
+//    GPS가 꺼지지 않도록(신호가 돌아오면 자동 재개)
+function _gpsArm() {
   gpsWatchId = navigator.geolocation.watchPosition(
     pos => {
       if (!gpsMode) return;
@@ -91,6 +102,28 @@ function startGPS() {
     { enableHighAccuracy: true, maximumAge: 3000 }
   );
 }
+
+// 조용히 멈춘 GPS 다시 걸기 — 안드로이드는 앱이 뒤로 갔다 오거나 화면이 꺼졌다 켜지면 watch 가
+// 오류 없이 위치를 그만 보내기도 한다. 종전에는 추측항법이 다 닳도록 조종사가 GPS 를 껐다 켜야 했다.
+// 화면이 보이는 동안 GPS_REARM_MS 넘게 위치가 없으면 watch 를 새로 건다(상태 · 보정은 그대로).
+const GPS_REARM_MS = 20000;
+let _gpsStartAt = 0, _gpsRearmAt = 0, gpsRearms = 0;
+function gpsRearm(now) {
+  if (!gpsMode || !('geolocation' in navigator)) return false;
+  if (gpsWatchId !== null) { try { navigator.geolocation.clearWatch(gpsWatchId); } catch (e) { _swallow(e); } gpsWatchId = null; }
+  _gpsRearmAt = now || Date.now(); gpsRearms++;
+  _gpsArm();
+  return true;
+}
+function gpsRearmCheck(now, quietMs) {
+  now = now || Date.now();
+  if (!gpsMode || appHidden()) return false;
+  const since = Math.max(lastGpsMs || 0, _gpsStartAt, _gpsRearmAt);
+  return now - since > (quietMs || GPS_REARM_MS) ? gpsRearm(now) : false;
+}
+appEvery('gpsRearm', 5000, gpsRearmCheck);
+// 앱이 다시 보이면 곧장 본다(5초 넘게 비었으면 다시 건다)
+document.addEventListener('visibilitychange', () => { if (!document.hidden) gpsRearmCheck(Date.now(), 5000); });
 
 function stopGPS() {
   if (gpsWatchId !== null) { navigator.geolocation.clearWatch(gpsWatchId); gpsWatchId = null; }
@@ -447,7 +480,9 @@ function gpsError(err) {
     // 거부한 사실을 적어 둔다. 켤 때마다 자동으로 다시 물으면 성가시기 때문이다
     // (GPS 버튼을 직접 누르면 그 기록은 지워지고 다시 요청한다).
     appStore.setStr('gpsDenied', '1');
-    showGpsError('위치 권한이 거부되었습니다<br>설정 → Safari(브라우저) → 위치 → 허용');
+    // 기기에 맞는 길로 안내한다(쓰는 기기는 대개 안드로이드다 — 예전 글은 아이폰 Safari 기준이었다)
+    showGpsError(uiIsIOS() ? '위치 권한이 거부되었습니다<br>설정 → Safari(브라우저) → 위치 → 허용 → GPS 단추를 다시 누르세요'
+      : '위치 권한이 거부되었습니다<br>주소창 🔒(설치한 앱은 앱 정보) → 권한 → 위치 → 허용 → GPS 단추를 다시 누르세요');
     stopGPS();
     return;
   }
@@ -465,6 +500,7 @@ function gpsError(err) {
 }
 
 function updateGpsBtn() {
+  acDragSync();
   const status = document.getElementById('gps-status');
   // 같은 스위치가 두 자리에 있다 — 지도 툴바(#gps-btn)와 맨 위 탭바
   // (#phone-gps-btn). 어느 쪽을 눌러도 둘 다 같은 모습이어야 한다.
@@ -620,6 +656,7 @@ function demTileGet(key) {
       const bmp = await createImageBitmap(await r.blob());
       const c = document.createElement('canvas'); c.width = c.height = 256;
       const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(bmp, 0, 0);
+      try { bmp.close(); } catch (e) { _swallow(e); }   // 그린 뒤 곧바로 놓는다(비트맵 메모리)
       const d = g.getImageData(0, 0, 256, 256).data, arr = new Int16Array(256 * 256);
       for (let i = 0, j = 0; i < arr.length; i++, j += 4) arr[i] = Math.max(-500, Math.min(9000, Math.round(d[j] * 256 + d[j + 1] + d[j + 2] / 256 - 32768)));
       if (!(key in _TC.tiles)) _TC.n++;

@@ -294,34 +294,33 @@ setTimeout(() => {
 function renderXtraScreen(container, footer, title) {
   title.innerText = '비행 도우미';
   const row = (attrs, ic, name, sub) => `<div class="xt-row" ${attrs}>${icon(ic)}<span><b>${name}</b><small>${sub}</small></span></div>`;
-  const tog = (fn, on, name, sub) => `<div class="xt-row tog" ${act(fn)}><span class="rm-chk${on ? ' on' : ''}"></span><span><b>${name}</b><small>${sub}</small></span></div>`;
   const st = rmState();
+  // 겹쳐 보기는 레이어 창(INFO · 10-mapinfo) 한 곳에서 켜고 끈다 — 여기서는 켜진 것만 알리고 그 창을 연다
+  // (종전에는 같은 여섯 스위치가 여기에도 있어 두 곳을 맞추느라 APP_ACT 를 감싸 다시 그렸다)
+  const lyOn = [[radarOn, '레이더'], [lgtOn, '낙뢰'], [sigmetOn, 'SIGMET'], [adsbOn, 'ADS-B'], [droneOn, '드론'], [elcLayerOn, '비상 착륙']].filter(x => x[0]).map(x => x[1]);
   container.innerHTML =
     `<div class="xt-h">비행 중</div>` +
     row(act('switchMode', 'REMIND'), 'clock', '주기 점검 알림', st ? `돌고 있음 · ${hhmm(st.start)} 부터` : '연료 · 엔진 점검, 탱크 전환, 위치 보고 …') +
     row(act('posReportOpen'), 'phone', '위치 보고 보내기', '기준 공항 방위 · 거리 · 고도 · 예정 시각을 카톡 · 문자로') +
     row(act('switchMode', 'EMERG'), 'shield', '비상 — 가까운 착륙 후보', '공항 · 헬기장 · 공터, D→ 한 번에') +
     `<div class="xt-h">지도에 겹쳐 보기</div>` +
-    tog('radarToggle', radarOn, '기상 레이더', 'RainViewer · 5분마다') +
-    tog('lightningToggle', lgtOn, '낙뢰', '최근 1시간 · 가까우면 알림') +
-    tog('sigmetToggle', sigmetOn, 'SIGMET', '뇌우 · 난류 · 착빙 구역') +
-    tog('adsbToggle', adsbOn, '주변 항공기 (ADS-B)', '공개 수신망 · 참고용 · 2NM 안이면 알림') +
-    tog('droneToggle', droneOn, '드론 · 초경량 비행구역', '가까워지면 알림') +
-    tog('elcLayerToggle', elcLayerOn, '경로 비상 착륙 후보', '헬기장 · 골프장 · 운동장 (OSM)') +
+    row(act('xtraLayers'), 'layers', '지도 레이어 열기', lyOn.length ? `켜짐 — ${lyOn.join(' · ')}` : '기상 레이더 · 낙뢰 · SIGMET · ADS-B · 드론 · 비상 착륙 후보') +
     `<div class="xt-h">출발 전</div>` +
     row(act('elcPrefetch'), 'download', '비상 착륙 후보 받기', '경로 양옆 5NM — 인터넷 될 때 한 번') +
-    row(act('fly3dStart'), 'cube', '3D 경로 미리 날기', '지형 위로 계획 경로를 따라 날아 봅니다') +
+    row(act('routePreview3d'), 'cube', '3D 경로 미리 날기', '지형 위로 계획 경로를 따라 날아 봅니다(가상 비행 · 경로 따라)') +
     row(act('switchMode', 'MAPS'), 'folder', '받아 둔 지도', '지역 · 용량 · 지우기 · 경로에서 빠진 곳') +
     row(act('switchMode', 'FTIMES'), 'logbook', '이·착륙 기록 · 최근 경험', '야간 시간 · 최근 90일 이·착륙');
   footer.innerHTML = cduFooter("switchMode('HOME')");
 }
 CDU_SCREENS.XTRA = renderXtraScreen;
 function xtraOpen() { try { setSolo('cdu'); } catch (e) { _swallow(e); } switchMode('XTRA'); try { mapMoreToggle(false); } catch (e) { _swallow(e); } }
-// 레이어를 켜고 끄면 도우미 화면을 다시 그린다
-['radarToggle', 'lightningToggle', 'sigmetToggle', 'adsbToggle', 'droneToggle', 'elcLayerToggle'].forEach(n => {
-  const f = APP_ACT[n];
-  if (f) APP_ACT[n] = (...a) => { const r = f(...a); if (window.currentMode === 'XTRA') switchMode('XTRA'); return r; };
-});
+// 지도로 가서 레이어 창(INFO)을 연다
+function xtraLayers() {
+  try { setSolo('map'); } catch (e) { _swallow(e); }
+  try { navGo('map'); } catch (e) { _swallow(e); }
+  const p = document.getElementById('awy-panel');
+  if (p && !p.classList.contains('open')) toggleAwyLayer();
+}
 // 들어가는 곳 — 홈 아래 줄(Help · 09-cdu.js) · 지도 '더 보기' 서랍 · 설정
 (function () {
   const more = document.getElementById('map-more');
@@ -333,5 +332,5 @@ function xtraOpen() { try { setSolo('cdu'); } catch (e) { _swallow(e); } switchM
 })();
 _SETTINGS_EXTRA.push({ grp: 'log', fn: (TOG, ACT) => ACT(act('xtraOpen'), '비행 도우미', '주기 점검 알림 · 위치 보고 · 기상 · 교통 · 받아 둔 지도 · 3D 미리 날기') });
 
-appRegister({ appUpdateReload, appUpdateLater, rmToggleRun, rmSet, rmAdd, rmDelete, rmAutoToggle,
+appRegister({ xtraLayers, appUpdateReload, appUpdateLater, rmToggleRun, rmSet, rmAdd, rmDelete, rmAutoToggle,
   posReportOpen, posReportShare, posReportCopy, nightRuleToggle, ftLdgAdd, xtraOpen });

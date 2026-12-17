@@ -186,7 +186,7 @@ async function _vwSearch(query, type, category) {
 // ── Nominatim(OpenStreetMap) ─────────────────────────────────────
 async function _nomFetch(params) {
   const qs = new URLSearchParams(Object.assign({ format: 'jsonv2', limit: '8', 'accept-language': 'ko' }, params));
-  const res = await fetch(`${GEO_URL}?${qs.toString()}`, { headers: { 'Accept': 'application/json' } });
+  const res = await fetchTo(`${GEO_URL}?${qs.toString()}`, { headers: { 'Accept': 'application/json' } }, GEO_TIMEOUT_MS);
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const raw = await res.json();
   return (Array.isArray(raw) ? raw : []).map(r => {

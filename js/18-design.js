@@ -397,7 +397,7 @@ if (typeof SET_TOGGLES !== 'undefined') {
 }
 if (typeof _SETTINGS_EXTRA !== 'undefined') {
   _SETTINGS_EXTRA.push({ grp: 'display', fn: (TOG, ACT) =>
-    ACT(act('dsDisplayOpen'), '☀ 화면 — 일반 · 야간 · 햇빛', `밝기 ${Math.round((1 - dsDim) * 100)}% · 글자 크기 · 햇빛(고대비)은 낮 조종석용`) +
+    ACT(act('dsDisplayOpen'), `☀ 화면 — ${nightMode ? '야간' : dsSunMode ? '햇빛' : '일반'} · 글자 ${Math.round(uiScaleGet() * 100)}%`, `글자 · 대비 묶음 · 일반/야간/햇빛 · 밝기 ${Math.round((1 - dsDim) * 100)}% · 글자 크기 · 굵게`) +
     `<div class="ds-set-ac">내 비행기 기호 ${['s', 'm', 'l'].map(k => `<span class="set-qk${dsAcSize === k ? ' on' : ''}" ${act('dsAcSizeSet', k)}>${{ s: '작게', m: '보통', l: '크게' }[k]}</span>`).join('')}</div>` +
     TOG('tabsbottom', '탭 줄을 아래로', '큰 폰을 한 손으로 쥘 때 엄지가 닿는 자리에', dsTabsBottom) +
     TOG('swipe', '비행계획 · CDU 옆으로 밀기', '오른쪽으로 밀면 MAP → PFD 쪽으로, 왼쪽으로 밀면 CDU 쪽으로', dsSwipeOn) });

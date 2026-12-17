@@ -561,11 +561,6 @@ function uiScaleSet(v, quiet) {
   try { databarRender(true); } catch (e) { _swallow(e); }
   if (!quiet) uiToast(`글자 크기 ${Math.round(v * 100)}%`);
 }
-function uiScaleCycle() {
-  const i = UI_SCALES.indexOf(uiScaleGet());
-  uiScaleSet(UI_SCALES[(i + 1) % UI_SCALES.length]);
-  try { settingsRedraw(); } catch (e) { _swallow(e); }
-}
 
 // ══════════════════════════════════════════════════════════════════
 //  마지막 화면 되살리기 · 지도 자리 표시
@@ -688,7 +683,7 @@ function ringsToggle() { toggleRangeRings(); try { _lyPanelSync(); } catch (e) {
 appOn('layers:rows', () => `<label class="aspc-item"><input type="checkbox" ${rangeRingsOn ? 'checked' : ''} data-onchange="ringsToggle()">` +
   `<span style="color:#00e5ff;">◎</span> 거리 링 <span class="aspc-sub">축척에 맞춰 저절로</span></label>`);
 if (typeof _SETTINGS_EXTRA !== 'undefined') {
-  _SETTINGS_EXTRA.push({ grp: 'display', fn: (TOG, ACT) => ACT(act('uiScaleCycle'), `🔠 글자 크기 ${Math.round(uiScaleGet() * 100)}%`, '지도 화면의 버튼 · 칩 · 정보 줄 · 좌표 · 시트 — 누를 때마다 90 → 100 → 115 → 130%') });
+  // 글자 크기는 설정의 '☀ 화면'(18-design) 창에서 — 따로 줄을 두지 않는다
   _SETTINGS_EXTRA.push({ grp: 'nav', fn: (TOG, ACT) => ACT(act('phaseAutoToggle'), `✈ 비행 단계 자동 전환 ${phaseAutoOn() ? '켜짐' : '꺼짐'}`, '이륙하면 지도 · 1인칭으로, 접근(목적지 8NM)에서 지도를 키운다 (GPS 비행일 때)') });
   _SETTINGS_EXTRA.push({ grp: 'alert', fn: (TOG, ACT) => ACT(act('alertLogOpen'), '📋 경보 기록 보기', '언제 어떤 경보가 떴는지 — 최근 100개') });
 }
@@ -703,5 +698,5 @@ if (typeof TIPS !== 'undefined') TIPS.push(
 
 appRegister({
   dbPhaseInfo, databarSet, databarReset, uiSheetClose, mapMoreToggle, dtoOpen, dtoPick, dtoCoordPick,
-  alertLogOpen, alertLogClear, uiScaleCycle, phaseAutoToggle, ringsToggle,
+  alertLogOpen, alertLogClear, phaseAutoToggle, ringsToggle,
 });

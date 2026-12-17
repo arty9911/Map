@@ -78,7 +78,7 @@ export async function run(page, t) {
   t.eq(spec.checklist, false, '체크리스트 칸은 없앴다(기종마다 달라서)');
   t.ok(spec.stroke.length === 1 && spec.stroke[0] === '2', `선 굵기는 하나 (${spec.stroke})`);
   t.ok(spec.sizes.join() === '14,18,24', `크기 세 단계 14 · 18 · 24px (${spec.sizes})`);
-  t.ok(spec.ext >= 4, `바깥 링크 칸은 정식 아이콘으로 표시 (${spec.ext}곳)`);
+  t.ok(spec.ext >= 2, `바깥 링크 칸은 정식 아이콘으로 표시 (${spec.ext}곳 — METAR · NOTAM 은 앱 안 브리핑을 먼저 연다)`);
 
   // ── 7 · 9  뜻의 색 · 상태 ─────────────────────────────────────────
   const cat = await page.evaluate(async () => {

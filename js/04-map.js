@@ -433,7 +433,7 @@ function _bindAcPointerDown() {
   const el = acMarker.getElement();
   if (!el || el === _acEl) return;
   _acEl = el;
-  const onDown = () => { acDragging = true; };
+  const onDown = () => { if (!acMarker.dragging || acMarker.dragging.enabled()) acDragging = true; };
   el.addEventListener('mousedown',  onDown);
   el.addEventListener('touchstart', onDown, {passive: true});
 }
@@ -442,6 +442,11 @@ setTimeout(_bindAcPointerDown, 0);
 // dragstart is too late (after Leaflet detects movement threshold), so we use DOM events above
 acMarker.on('drag',    e => { const p=e.target.getLatLng(); S.lat=p.lat; S.lon=p.lng; updateNav(); });
 acMarker.on('dragend', () => { acDragging=false; S.trail=[]; updateTrail(); updateNav(); });
+// GPS 를 쓰는 동안에는 내 항공기 아이콘을 끌 수 없다 — 장갑 · 진동으로 아이콘에서 지도를 끌기 시작하면
+// 자리가 옮겨지고 지나온 항적(S.trail)이 지워졌다. 끌어 옮기기는 GPS 를 끈 연습(시뮬레이터)에서만.
+function acDragSync() {
+  try { if (acMarker.dragging) (typeof gpsMode !== 'undefined' && gpsMode) ? acMarker.dragging.disable() : acMarker.dragging.enable(); } catch (e) { _swallow(e); }
+}
 
 // Fallback reset in case dragend doesn't fire
 document.addEventListener('mouseup',  () => { acDragging = false; });

@@ -172,7 +172,7 @@ async function errFlush() {
   for (const e of q) {
     if (!_errDayOk()) break;
     try {
-      await fetch(errEndpoint(), { method: 'POST', body: `SkyCompass ${ver || '?'} · ${plat} · ${e.kind}\n${e.msg}${e.at ? '\n@ ' + e.at : ''}`, cache: 'no-store' });
+      await fetchTo(errEndpoint(), { method: 'POST', body: `SkyCompass ${ver || '?'} · ${plat} · ${e.kind}\n${e.msg}${e.at ? '\n@ ' + e.at : ''}`, cache: 'no-store' }, 10000);
       n++;
     } catch (err) { /* 못 보내도 앱은 그대로 — 다시 시도하지 않는다 */ }
   }

@@ -5,7 +5,7 @@
 // 제 이름의 것만 지운다 — 종전 'vfr-…' 이름은 두 앱이 같이 써서 서로의 캐시를 지웠다.
 // 개발판(Map)은 앱 캐시 이름을 'navaid-app-' 으로 둔다 — 같은 주소의 배포판(sky-compass, 'skycompass-app-')과
 // 서로의 앱 캐시를 지우지 않게. 지도 타일 캐시(navaid-tiles 등)는 함께 써도 된다.
-const CACHE = 'navaid-app-v557';
+const CACHE = 'navaid-app-v558';
 const APP_PREFIX = 'navaid-app-';
 const TILE_CACHE = { osm: 'navaid-tiles', sat: 'navaid-sat-tiles', dem: 'navaid-dem-tiles' };
 const CORE  = [
@@ -202,7 +202,8 @@ const TILE_FRESH_MS = { osm: 7 * 864e5, sat: 30 * 864e5, dem: Infinity };
 // 타일마다 마지막으로 받은 날(1970-01-01 부터 센 날수) — 워커가 다시 떠도 잊지 않게 META_CACHE 에 묶어 적는다.
 // 적힌 것이 없는 타일(이 기능 전에 받은 것 · 적기 전에 워커가 멈춘 것)은 한 번 새로 받고 적는다.
 // 같은 주소의 개발판(Map)과 타일 캐시는 함께 쓰지만 이 목록은 앱마다 따로 둔다(주소가 './' 기준이다).
-const TILE_AGE_REQ = './__tile_age', TILE_AGE_MAX = 12000, TILE_AGE_SAVE_MS = 5000;
+// 쓰기는 1분에 한 번까지 — 목록이 커지면(최대 12,000개 · 약 0.8MB) 비행 중 타일이 들어오는 동안 5초마다 통째로 쓰던 것을 줄였다.
+const TILE_AGE_REQ = './__tile_age', TILE_AGE_MAX = 12000, TILE_AGE_SAVE_MS = 60000;
 const _tileAt = new Map();
 let _tileAtSaveT = 0;
 const _tileAtReady = caches.open(META_CACHE).then(c => c.match(TILE_AGE_REQ)).then(r => r && r.json()).then(j => {
@@ -216,9 +217,11 @@ function _tileStale(kind, url) {
   return d == null || (_tileDay() - d) * 864e5 >= ms;
 }
 // 받은 날을 적는다 — 적을 때마다 쓰지 않고 TILE_AGE_SAVE_MS 동안 모아 한 번 쓴다(지도를 끄는 사이 워커가
-// 멈춰 못 쓰면 그 타일은 다음에 한 번 더 받을 뿐이다).
+// 멈춰 못 쓰면 그 타일은 다음에 한 번 더 받을 뿐이다). 날이 그대로인 타일은 다시 적지 않는다.
 function _tileMark(url) {
-  _tileAt.delete(url); _tileAt.set(url, _tileDay());
+  const day = _tileDay();
+  if (_tileAt.get(url) === day) return;                 // 오늘 이미 적었다 — 쓸 것이 없다
+  _tileAt.delete(url); _tileAt.set(url, day);
   while (_tileAt.size > TILE_AGE_MAX) _tileAt.delete(_tileAt.keys().next().value);
   if (_tileAtSaveT) return;
   _tileAtSaveT = setTimeout(() => {
@@ -237,6 +240,7 @@ function _tileCacheable(res) { return !!res && (res.type === 'opaque' ? true : r
 function _appKey(u) { const x = new URL(u); x.search = ''; x.hash = ''; return x.href; }
 // 핵심 파일(설치 때 한 벌로 받는 것) 열쇠 — 이것들은 돌면서 캐시에 다시 쓰지 않는다(아래 _appPut).
 const CORE_KEYS = new Set(CORE.concat(STATIC).map(u => _appKey(new URL(u, self.location.href).href)));
+const STATIC_KEYS = new Set(STATIC.map(u => _appKey(new URL(u, self.location.href).href)));
 // 약한 회선에서 앱이 켜지다 멈추지 않게 — 화면 열기(index.html)만 이만큼 기다리고, 답이 없으면 받아 둔 것을 내놓는다.
 const APP_NET_TIMEOUT_MS = 3000;
 // 응답을 내준 뒤에도 캐시 쓰기를 마칠 때까지 워커를 붙잡아 둔다(이미 끝난 이벤트면 조용히 넘어간다)
@@ -351,12 +355,23 @@ self.addEventListener('fetch', e => {
     return;
   }
   const src = _navSrc.get(e.clientId || '');
+  // 라이브러리 · 아이콘(STATIC)은 내용이 같을 때만 캐시 이름이 같다 — 받아 둔 것이 곧 지금 판이라 늘 캐시 먼저.
+  // 종전에는 워커가 다시 떠 '이 화면이 어디서 왔나'(_navSrc · 메모리)를 잊으면 받아 둔 PDF · 3D 라이브러리도
+  // 네트워크를 한없이 기다려, 약한 회선에서 차트 · 3D 가 열리지 않았다.
+  if (STATIC_KEYS.has(key)) {
+    e.respondWith(caches.open(STATIC_CACHE).then(c => c.match(key, { ignoreSearch: true })).catch(() => undefined)
+      .then(hit => hit || _appCached(key).then(cached => netGet().then(res => (res && (res.ok || !cached)) ? res : (cached || res), () => cached || Response.error()))));
+    return;
+  }
   e.respondWith(
     _appCached(key).then(cached => {
       // 캐시에서 연 화면 — 받아 둔 것을 그대로(없는 것만 네트워크)
       if (src === 'cache' && cached) return cached;
       const fallback = () => cached || Response.error();
-      return netGet().then(res => (res && (res.ok || !cached)) ? res : fallback(), fallback);
+      const net = netGet().then(res => (res && (res.ok || !cached)) ? res : fallback(), fallback);
+      // 화면이 어디서 왔는지 모르면(워커가 다시 떴다) — 받아 둔 것이 있을 때 화면 열기와 같은 시간만 기다린다
+      if (!cached || src === 'net') return net;
+      return Promise.race([net, new Promise(r => setTimeout(() => r(cached), APP_NET_TIMEOUT_MS))]);
     })
   );
 });

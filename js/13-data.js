@@ -129,7 +129,7 @@ async function tileJobRun(tiles, sat, label) {
   const worker = async () => {
     while (!job.cancel && idx < tiles.length) {
       const t = tiles[idx++];
-      try { await fetch(_rtUrl(t, sat), { mode: 'no-cors' }); job.done++; } catch (e) { job.fail++; }
+      try { await fetchTo(_rtUrl(t, sat), { mode: 'no-cors' }, 20000); job.done++; } catch (e) { job.fail++; }   // 한 장이 멈추면 그 갈래 전체가 서므로 20초에 끊는다
       if (span && (job.done + job.fail) % 10 === 0) span.textContent = `🗺 ${label} 받는 중 ${job.done + job.fail}/${tiles.length}`;
     }
   };
@@ -301,28 +301,6 @@ function qrReady() {
 function qrInto(el, text, cell) {
   return qrReady().then(ok => { if (ok && el) { try { el.innerHTML = qrSvg(text, cell); } catch (e) { _swallow(e); } } return ok; });
 }
-async function fplShowQr(plan) {
-  if (!plan || !plan.wps || !plan.wps.length) { uiToast('보낼 비행계획이 없습니다', 'warn'); return; }
-  if (!await qrReady()) return;
-  const url = fplShareUrl(plan);
-  let svg = '';
-  try { svg = qrSvg(url, 4); } catch (e) { uiAlert('QR 로 만들기에는 계획이 너무 깁니다. JSON 으로 내보내 주세요.'); return; }
-  const back = document.createElement('div');
-  back.className = 'ui-dlg-back qr-back';
-  back.innerHTML = `<div class="ui-dlg qr-dlg"><div class="qr-t">📱 ${escHtml(plan.name)}</div>` +
-    `<div class="qr-img">${svg}</div>` +
-    `<div class="qr-d">받는 휴대폰의 카메라로 비추면 이 앱이 열리며 계획을 받습니다.<br>${plan.wps.length} WPT · ${escHtml(plan.wps.map(w => w.ident).join(' → '))}</div>` +
-    `<div class="ui-dlg-btns"><button type="button" class="qr-copy">🔗 링크 복사</button><button type="button" class="ui-dlg-ok">닫기</button></div></div>`;
-  back.addEventListener('click', e => { if (e.target === back || e.target.classList.contains('ui-dlg-ok')) back.remove(); });
-  back.querySelector('.qr-copy').onclick = async (e) => {
-    let ok = false; try { ok = await copyText(url); } catch (er) { _swallow(er); }
-    e.target.textContent = ok ? '✓ 복사됨' : '복사 실패';
-  };
-  document.body.appendChild(back);
-  return { url, back };
-}
-function fplLibQr(id) { const p = fplLib().find(x => x.id === id); fplShowQr(p); }
-function fpShareCurrentQr() { fplShowQr({ name: _fplDefaultName(S.wps), wps: S.wps }); }
 // 열 때 주소에 #fpl= 이 있으면 받을지 묻는다
 async function fplCheckSharedHash() {
   const m = /[#&]fpl=([^&]+)/.exec(location.hash || '');
@@ -354,4 +332,4 @@ async function fplReceive(plan, how) {
 setTimeout(() => { try { fplCheckSharedHash(); } catch (e) { _swallow(e); } }, 1200);
 window.addEventListener('hashchange', () => { try { fplCheckSharedHash(); } catch (e) { _swallow(e); } });
 
-appRegister({ routePrefetch, flogExportCsv, backupExport, backupImport, fplLibQr, fpShareCurrentQr });
+appRegister({ routePrefetch, flogExportCsv, backupExport, backupImport });

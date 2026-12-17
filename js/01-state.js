@@ -596,33 +596,42 @@ let rnp     = 1.0;     // RNP — CDI 최대편위(두 눈금 끝까지)가 이 
 // ══════════════════════════════════════════════════════
 // STOPWATCH
 // ══════════════════════════════════════════════════════
-// 경과시간을 매 프레임 더해 쌓는다(swAddMs — 화면 루프 frameStep 이 실제 시간을 흘려 넣는다).
-const SW = { running: false, accMs: 0 };
+// 시작한 때(startAt)를 적어 두고 지금 시각과의 차로 셈한다 — 화면을 끄거나 앱을 닫았다 다시 열어도
+// 흐른 시간이 그대로 이어진다(종전에는 화면 루프가 프레임마다 더해, 꺼져 있던 동안은 멈췄고 다시 열면 0 이었다).
+// accMs — 멈춘 때까지 쌓인 시간 · 기기에 'swState' 로 둔다.
+const SW = { running: false, accMs: 0, startAt: 0 };
 
-function swElapsedMs() {
-  return SW.accMs;
+function swElapsedMs(now) {
+  return SW.accMs + (SW.running ? Math.max(0, (now || Date.now()) - SW.startAt) : 0);
 }
-// 프레임마다 흘려 넣는 시간(ms). 흐름의 기준은 부르는 쪽(frameStep)이 정한다.
-function swAddMs(ms) {
-  if (SW.running && ms > 0) SW.accMs += ms;
+function _swSave() {
+  try { if (SW.running || SW.accMs) appStore.set('swState', { r: SW.running, a: SW.accMs, s: SW.startAt }); else appStore.del('swState'); } catch (e) { _swallow(e); }
+}
+function _swBtn() {
+  const b = document.getElementById('sw-toggle'); if (!b) return;
+  b.textContent = SW.running ? 'STP' : 'GO';
+  b.classList.toggle('run', SW.running);
 }
 function swToggle() {
-  if (SW.running) {
-    SW.running = false;
-    document.getElementById('sw-toggle').textContent = 'GO';
-    document.getElementById('sw-toggle').classList.remove('run');
-  } else {
-    SW.running = true;
-    document.getElementById('sw-toggle').textContent = 'STP';
-    document.getElementById('sw-toggle').classList.add('run');
-  }
+  const now = Date.now();
+  if (SW.running) { SW.accMs = swElapsedMs(now); SW.running = false; }
+  else { SW.running = true; SW.startAt = now; }
+  _swBtn(); _swSave();
 }
 function swReset() {
-  SW.running = false; SW.accMs = 0;
-  document.getElementById('sw-toggle').textContent = 'GO';
-  document.getElementById('sw-toggle').classList.remove('run');
-  document.getElementById('sw-display').textContent = '00:00.0';
+  SW.running = false; SW.accMs = 0; SW.startAt = 0;
+  _swBtn(); _swSave();
+  const d = document.getElementById('sw-display'); if (d) d.textContent = '00:00.0';
 }
+// 다시 열 때 — 재던 것을 이어 간다(하루 넘게 지난 것은 버린다)
+(function swRestore() {
+  let o = null;
+  try { o = appStore.get('swState', null); } catch (e) { _swallow(e); }
+  if (!o || !Number.isFinite(o.a)) return;
+  if (o.r && !(Number.isFinite(o.s) && Date.now() - o.s < 864e5)) return;
+  SW.accMs = Math.max(0, o.a); SW.running = !!o.r; SW.startAt = o.s || 0;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _swBtn, { once: true }); else _swBtn();
+})();
 
 // ── NAV source / ICAO / RNP ──
 function setNavSrc(src) {

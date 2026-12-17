@@ -22,6 +22,15 @@ const APP_IS_DEV = (() => { try { return String(location.pathname || '').startsW
 const APP_LS_PREFIX = APP_IS_DEV ? 'navaid-dev:' : 'navaid:';
 // IndexedDB 이름 — indexedDB.open 은 모두 이 이름을 거친다
 function appDbName(base) { return APP_IS_DEV ? `${base}-dev` : String(base); }
+// 열어 둔 연결을 브라우저가 닫거나(저장 공간 정리 · 기기 메모리) 새 판이 열려고 하면 — 붙들고 있던 연결을
+// 버리게 알린다(gone). 종전에는 닫힌 연결을 끝까지 붙들어, 그 뒤 비행 기록 · 차트 · 사본 쓰기가 다시 켤 때까지 모두 실패했다.
+function idbWatch(db, gone) {
+  try {
+    db.onclose = () => { try { gone(); } catch (e) { _swallow(e); } };
+    db.onversionchange = () => { try { db.close(); } catch (e) { _swallow(e); } try { gone(); } catch (e) { _swallow(e); } };
+  } catch (e) { _swallow(e); }
+  return db;
+}
 // localStorage 쓰기를 지켜보는 곳(아래 '기기 자료 지키기') — 대리인이 적고 · 지우고 · 비울 때 부른다
 let _lsHook = null;
 (function navaidStorage() {
@@ -163,8 +172,8 @@ function _storeErr(e) { if (typeof appErr === 'function') appErr('저장', e); e
 // (위의 옮기기 목록 KEYS 는 예전 이름을 한 번 옮겨 오는 것 — 새 키를 넣지 않는다)
 const STORE_DEVICE = ['trkRecBackup', 'flightSession', 'gpsDenied', 'consentV', 'consentAt', 'teamCfg', 'teamMsgs', 'teamGroups',
   'errRepDay', 'debug', 'vwKeyCheck', 'fbMine', 'fbAdmin', 'fbName',
-  'hzIndex', 'dataUpd', 'aipUpd', 'appErrLog',   // 기기 안 캐시 목록(자료는 다시 받는다)
-  'keepStamp', 'keepBackupAt',                  // 기기 자료 지키기 — 이 기기의 사본 · 백업 파일 기록
+  'hzIndex', 'dataUpd', 'aipUpd', 'aipUpdChk', 'appErrLog',   // 기기 안 캐시 목록(자료는 다시 받는다)
+  'keepStamp', 'keepBackupAt', 'swState',                  // 기기 자료 지키기 — 이 기기의 사본 · 백업 파일 기록
   'migStep'];                                    // 한 번만 하는 정리(이사표)를 어디까지 했나
 const STORE_NO_SYNC = ['tpFolders', 'tpTrkFolders', 'tpPoints', 'tpTracks', 'fplLib', 'fplSave', 'ftLog', 'ftCur', 'flightLogLS',
   'savedCharts', 'chartCalib', 'chartFavs', 'mapAreas', 'rmRun', 'uxFlightOn', 'chgSeen', 'curNoticed',
@@ -216,7 +225,7 @@ function _keepDb() {
       if (!window.indexedDB) { rej(new Error('IndexedDB 없음')); return; }
       const q = indexedDB.open(appDbName('navaid-keep'), 1);
       q.onupgradeneeded = () => { q.result.createObjectStore('kv'); };
-      q.onsuccess = () => res(q.result);
+      q.onsuccess = () => res(idbWatch(q.result, () => { KEEP.db = null; }));
       q.onerror = () => rej(q.error);
       q.onblocked = () => rej(new Error('사본 저장소가 막혔습니다'));
     });

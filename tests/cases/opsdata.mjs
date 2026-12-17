@@ -70,7 +70,8 @@ export async function run(page, t) {
   // ── 수집 상태 ─────────────────────────────────────────────────────
   const c = await page.evaluate(() => {
     const H = 3600e3, now = Date.now();
-    const keep = { aip: aipUpd, err: window._aipUpdErr, rec: localStorage.getItem('aipUpd'), nd: _notamData, mg: _metarRelay.gen, tg: _tafRelay.gen, at: _atisRelayCache };
+    const keep = { aip: aipUpd, err: window._aipUpdErr, rec: localStorage.getItem('aipUpd'), chk: localStorage.getItem('aipUpdChk'), nd: _notamData, mg: _metarRelay.gen, tg: _tafRelay.gen, at: _atisRelayCache };
+    localStorage.removeItem('aipUpdChk');   // 확인한 때가 따로 있으면 그쪽이 늦은 때가 된다
     try {
       // eAIP — 새 AIRAC(2026-11-25)이 11일째 안 들어옴 · ENR 5.1 실패 · AD 2 한 곳 못 읽음 · 이 기기가 5일째 못 받음
       aipUpd = { format: 1, published: '2026-10-28', generated: new Date(now - 12 * 24 * H).toISOString(),
@@ -93,6 +94,7 @@ export async function run(page, t) {
       return { row, rows: V.collect.map(r => ({ name: r.name, warn: r.warn, when: r.when, note: r.note })), warnN: V.warnN, scr, ok, ok2: V2.collect.filter(r => r.warn).map(r => r.name) };
     } finally {
       aipUpd = keep.aip; window._aipUpdErr = keep.err; if (keep.rec) localStorage.setItem('aipUpd', keep.rec); else localStorage.removeItem('aipUpd');
+      if (keep.chk) localStorage.setItem('aipUpdChk', keep.chk);
       _notamData = keep.nd; _metarRelay.gen = keep.mg; _tafRelay.gen = keep.tg; _atisRelayCache = keep.at; switchMode('HOME');
     }
   });
@@ -123,12 +125,14 @@ export async function run(page, t) {
       window.fetch = async () => new Response('<html>', { status: 200 });
       let bad = ''; await relayJson('wx-data', 'y-test.json').catch(e => { bad = e.name; });
       // 받은 때만 읽기 — 앞머리 "at"
-      const keepRec = localStorage.getItem('aipUpd');
+      const keepRec = localStorage.getItem('aipUpd'), keepChk = localStorage.getItem('aipUpdChk');
+      localStorage.removeItem('aipUpdChk');
       localStorage.setItem('aipUpd', JSON.stringify({ at: 1234567, u: { big: 'x'.repeat(1000) } }));
       const at1 = updRecAt('aipUpd');
       localStorage.setItem('aipUpd', JSON.stringify({ u: 1, at: 7654321 }));
       const at2 = updRecAt('aipUpd');
       if (keepRec) localStorage.setItem('aipUpd', keepRec); else localStorage.removeItem('aipUpd');
+      if (keepChk) localStorage.setItem('aipUpdChk', keepChk);
       return { n: hits.length, same: ra === rb && Array.isArray(ra.j.list), cErr, bad, at1, at2, gone: !_relayInflight.size };
     } finally { window.fetch = keepF; }
   });

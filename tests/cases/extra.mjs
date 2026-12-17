@@ -254,13 +254,17 @@ export async function run(page, t) {
     switchMode('XTRA');
     const rows = document.querySelectorAll('.xt-row').length;
     const more = !!document.querySelector('#map-more #xtra-btn');
-    document.querySelector('.xt-row.tog[data-act="radarToggle"]').click();
-    const on = radarOn, redrawn = document.querySelector('.xt-row.tog[data-act="radarToggle"] .rm-chk.on') != null;
-    radarToggle(false);
-    return { foot, rows, more, on, redrawn };
+    const dupTog = document.querySelectorAll('.xt-row.tog').length;
+    radarToggle(true); switchMode('XTRA');
+    const shown = /켜짐 — 레이더/.test(document.querySelector('.xt-row[data-act="xtraLayers"]').textContent);
+    document.querySelector('.xt-row[data-act="xtraLayers"]').click();
+    const panel = document.getElementById('awy-panel').classList.contains('open');
+    radarToggle(false); toggleAwyLayer(); navGo('cdu');
+    return { foot, rows, more, dupTog, shown, panel };
   });
   t.ok(xt.foot && xt.more, '홈 아래 줄 · 지도 더 보기 서랍에 도우미');
-  t.ok(xt.rows >= 13 && xt.on && xt.redrawn, `도우미 화면 — ${xt.rows}줄 · 켜고 끄면 바로 다시 그린다`);
+  t.ok(xt.rows >= 8 && xt.dupTog === 0, `도우미 화면 — ${xt.rows}줄 · 레이어 창과 겹치는 스위치는 두지 않는다`);
+  t.ok(xt.shown && xt.panel, '켜진 레이어를 알리고, 누르면 지도의 레이어 창을 연다');
 
   // ── 18. 받아 둔 지도 ─────────────────────────────────────────────
   const mp = await page.evaluate(async () => {
@@ -312,23 +316,24 @@ export async function run(page, t) {
   t.ok(/즐겨찾는 차트/.test(ch.fav || '') && /기기에 없음/.test(ch.fav || '') && /PDF 넣기/.test(ch.fav || ''), `★ 차트 — 맨 위에 모이고 기기 보관 여부 (${ch.err || ''})`);
   t.ok(ch.star === '★' && ch.after === 0, '목록 줄의 ★ 를 누르면 즐겨찾기에서 뺀다(차트는 열지 않는다)');
 
-  // ── 20. 3D 경로 미리 날기 ────────────────────────────────────────
+  // ── 20. 3D 경로 미리 날기 — 가상 비행(33-vflight)을 '경로 따라' 로 시작한다 ──
   const f3 = await page.evaluate(async () => {
-    const L = fly3dLegs([{ ident: 'A', lat: 37, lon: 127 }, { ident: 'B', lat: 37.5, lon: 127 }, { ident: 'C', lat: 37.5, lon: 127.6 }]);
-    const p0 = fly3dPos(L, 0), pm = fly3dPos(L, 10), pend = fly3dPos(L, L.total);
-    const pc = fly3dPos(L, L.legs[0].d - 0.01);
-    const ok = await fly3dStart();
-    await new Promise(r => setTimeout(r, 400));
-    const bar = document.getElementById('fly3d-bar');
-    const r = { total: +L.total.toFixed(1), p0: [+p0.lat.toFixed(3), p0.leg.b.ident], pm: Math.round(pm.brg), pend: [+pend.lat.toFixed(3), +pend.lon.toFixed(3)], turn: Math.round(pc.brg),
-                ok, on: FLY3D.on, bar: bar && bar.textContent, is3d: _view3dOn };
-    fly3dSpeed(); r.sp = FLY3D.speed;
-    fly3dStop();
-    r.off = !FLY3D.on && !document.getElementById('fly3d-bar') && !_view3dOn;
-    return r;
+    const keep = JSON.parse(JSON.stringify(S.wps)), keepA = S.awp, was3d = _view3dOn;
+    S.wps = [{ ident: 'RKSS', lat: 37.558, lon: 126.79 }, { ident: 'RKTU', lat: 36.717, lon: 127.499 }]; S.awp = 1;
+    try {
+      const ok = await routePreview3d();
+      const r = { ok, is3d: _view3dOn, vf: VF.on, route: !!VF.route, at: [+VF.lat.toFixed(3), +VF.lon.toFixed(3)], old: typeof fly3dStart };
+      vfStep(0.5); vfStep(0.5);
+      r.moved = VF.lat < 37.558;
+      vfEnd();
+      r.off = !VF.on;
+      return r;
+    } finally {
+      if (_view3dOn && !was3d) toggle3dMap();
+      S.wps = keep; S.awp = keepA;
+    }
   });
-  t.ok(f3.p0[0] === 37 && f3.p0[1] === 'B' && f3.pm === 0 && f3.pend[0] === 37.5 && f3.pend[1] === 127.6, `경로를 거리로 따라간다 (${f3.total}NM)`);
-  t.ok(f3.turn > 0 && f3.turn < 90, `다리 끝에서 다음 방향으로 부드럽게 돈다 (${f3.turn}°)`);
-  t.ok(f3.ok && f3.on && f3.is3d && /RKSS → RKTU/.test(f3.bar || ''), '3D 로 바꿔 날기 시작 · 아래 띠에 구간 · 거리');
-  t.ok(f3.sp === 2 && f3.off, '빠르기 · 끝내면 2D 로 돌아온다');
+  t.ok(f3.ok && f3.is3d && f3.vf && f3.route && f3.at[0] === 37.558, `3D 로 바꾸고 첫 지점에서 경로 따라 가상 비행 (${f3.at})`);
+  t.ok(f3.moved && f3.off, '경로를 따라 날고 ✕ 로 끝낸다');
+  t.eq(f3.old, 'undefined', '겹치던 옛 3D 미리 날기(fly3d)는 없앴다');
 }

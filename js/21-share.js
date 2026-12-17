@@ -173,7 +173,7 @@ setTimeout(() => { folderCheckSharedHash().catch(_swallow); }, 1200);
 
 // 파일 하나를 폴더째로 — GPX 의 wpt 는 포인트 폴더, rte/trk 는 트랙 폴더(트랙마다 하나)로
 function gpxFolderParse(text, fname) {
-  const doc = new DOMParser().parseFromString(text, 'application/xml');
+  const g = gpxRead(text), doc = g.doc;   // 10-notam
   const meta = doc.getElementsByTagNameNS('*', 'metadata')[0];
   const mName = meta && meta.getElementsByTagNameNS('*', 'name')[0];
   const mDesc = meta && meta.getElementsByTagNameNS('*', 'desc')[0];
@@ -183,23 +183,19 @@ function gpxFolderParse(text, fname) {
     String(fname || '가져온 폴더').replace(/\.(gpx|kml|xml)$/i, '');
   let pts = []; try { pts = _parsePointsFile(text); } catch (e) { _swallow(e); }
   // 포인트마다 실어 보낸 제 기호
-  Array.from(doc.getElementsByTagNameNS('*', 'wpt')).forEach((w, i) => {
-    const ds = w.getElementsByTagNameNS('*', 'desc')[0];
-    if (ds && ds.textContent.startsWith(SH_STYLE_TAG) && pts[i]) { try { const o = JSON.parse(ds.textContent.slice(SH_STYLE_TAG.length)); if (o.icon) pts[i].icon = o.icon; } catch (e) { _swallow(e); } }
+  g.wpts.forEach((w, i) => {
+    const ds = w && w.desc;
+    if (ds && ds.startsWith(SH_STYLE_TAG) && pts[i]) { try { const o = JSON.parse(ds.slice(SH_STYLE_TAG.length)); if (o.icon) pts[i].icon = o.icon; } catch (e) { _swallow(e); } }
   });
   const trks = [];
-  ['rte', 'trk'].forEach(tag => Array.from(doc.getElementsByTagNameNS('*', tag)).forEach((r, k) => {
-    const nm = Array.from(r.children).find(c => c.localName === 'name');
-    const P = Array.from(r.getElementsByTagNameNS('*', tag === 'rte' ? 'rtept' : 'trkpt')).map(p => {
-      const lat = parseFloat(p.getAttribute('lat')), lon = parseFloat(p.getAttribute('lon'));
-      if (isNaN(lat) || isNaN(lon)) return null;
-      const n = p.getElementsByTagNameNS('*', 'name')[0], el = p.getElementsByTagNameNS('*', 'ele')[0], tm = p.getElementsByTagNameNS('*', 'time')[0];
-      const o = { ident: n ? n.textContent.trim() : '', lat, lon };
-      if (el && !isNaN(parseFloat(el.textContent))) o.altM = parseFloat(el.textContent);
-      if (tm) { const ms = Date.parse(tm.textContent); if (!isNaN(ms)) o.t = ms; }
+  [g.rtes, g.trks].forEach(list => list.forEach((r, k) => {
+    const P = r.pts.map(p => {
+      const o = { ident: p.name, lat: p.lat, lon: p.lon };
+      if (p.altM != null) o.altM = p.altM;
+      if (p.t != null) o.t = p.t;
       return o;
-    }).filter(Boolean);
-    if (P.length >= 2) trks.push({ name: (nm && nm.textContent.trim()) || `${docName} ${k + 1}`, pts: P, timed: P.some(p => p.t) });
+    });
+    if (P.length >= 2) trks.push({ name: r.name || `${docName} ${k + 1}`, pts: P, timed: P.some(p => p.t) });
   }));
   if (!trks.length) {           // KML 선 · gx:Track
     let P = []; try { P = _parseTrackFile(text); } catch (e) { _swallow(e); }
@@ -314,11 +310,9 @@ async function trackApplyToPlan(g, opts) {
 }
 
 // ── 들어가는 곳 ─────────────────────────────────────────────────
-// PLAN 목록 — 'QR 로 보내기' 를 '공유' 로, 아래에 '트랙 파일 → 비행계획'
+// PLAN 목록 — 아래에 '트랙 파일 → 비행계획'('공유' 단추는 06-nav 가 곧바로 그린다)
 appOn('fp:screen', (mode, area) => {
   if (mode !== 'LIST' || !area) return;
-  const qr = area.querySelector('[data-act="fpShareCurrentQr"]');
-  if (qr) { qr.setAttribute('data-act', 'fplShareOpen'); qr.innerHTML = `${icon('link', 'cat-' + iconCat('link'))} 공유`; }
   if (!area.querySelector('[data-act="trackFileToPlan"]')) {
     const d = document.createElement('div');
     d.className = 'ui-btns'; d.style.marginTop = '5px';

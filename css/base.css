@@ -10,16 +10,26 @@
      alert   경고(진입·지형)·지우기
    글자는 조종석에서 읽히는 크기 이상만 쓴다: 본문 11px, 숫자·제목은 더 크게. */
 :root {
-  --c-bg: #000; --c-surface: #0a1116; --c-surface-2: #111a22; --c-surface-3: #18232d;
-  --c-border: #2a3440; --c-border-strong: #3a4653;
-  --c-text: #e6edf3; --c-text-2: #9fb0bf; --c-text-3: #6b7a88;
   --c-accent: #00e5ff; --c-accent-bg: #00303c;
   --c-info: #8ac6ff;
   --c-ok: #00e07a; --c-ok-bg: #062a18;
   --c-warn: #ffab40; --c-warn-fg: #ffcc44; --c-warn-bg: rgba(60,45,0,0.94);
   --c-alert: #ff5252; --c-alert-fg: #ff8a80; --c-alert-bg: rgba(70,0,0,0.95);
   --fs-xs: 10px; --fs-s: 11px; --fs-m: 12px; --fs-l: 14px; --fs-xl: 16px;
-  --r-s: 4px; --r-m: 6px; --r-l: 8px;
+  /* 바탕 · 글자 · 모서리 · 카드(모던 항공 다크 — theme.css 가 쓰는 값. 종전에는 theme.css 가 다시 적어 덮었다) */
+  --c-bg: #05080c; --c-surface: #0c131a; --c-surface-2: #111a23; --c-surface-3: #17222d;
+  --c-border: rgba(150, 175, 200, .14); --c-border-strong: rgba(150, 175, 200, .26);
+  --c-text: #eef3f8; --c-text-2: #a6b3c1; --c-text-3: #6c7b8b;
+  --r-s: 8px; --r-m: 10px; --r-l: 14px; --r-xl: 20px;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --card: linear-gradient(180deg, #141e29 0%, #0e161f 100%);
+  --card-border: rgba(150, 175, 200, .15);
+  --float: rgba(9, 14, 20, .88);          /* 지도 위 버튼 — 흐림 없이 짙게 */
+  --float-border: rgba(150, 175, 200, .2);
+  --glass: rgba(15, 23, 32, .86);         /* 시트 · 알림 — 흐림과 함께 */
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 4px 12px rgba(0, 0, 0, .32);
+  --shadow-2: 0 14px 40px rgba(0, 0, 0, .55);
+  --ease: cubic-bezier(.2, .8, .2, 1);
 }
 /* 바뀌는 숫자는 자릿수 폭을 고정한다 — 값이 바뀔 때 글자가 좌우로 흔들리지 않게 */
 body { font-variant-numeric: tabular-nums; }

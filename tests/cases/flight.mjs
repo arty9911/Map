@@ -209,26 +209,36 @@ async function runOn(page, t) {
     const f = eval(fly);
     if (_trkRec) toggleTrackRec();
     if (!autoRecOn) autoRecToggle();
-    const t0 = Date.now();
-    f(37.5, 127.0, 60, 1000); autoRecTick(t0); autoRecTick(t0 + 20000);
+    // 이륙 · 착륙은 이착륙 기록(ftTick)이 가른다 — 자동 녹화는 그것을 따른다
+    const keepCur = localStorage.getItem('ftCur'), keepLog = localStorage.getItem('ftLog');
+    localStorage.removeItem('ftCur');
+    const t0 = Date.now(), tick = ms => { lastGpsMs = Date.now(); ftTick(t0 + ms); autoRecTick(); };
+    f(37.5, 127.0, 60, 1000); tick(0); tick(10000);
     const r1 = _trkRec;
-    autoRecTick(t0 + 31000);
+    tick(16000);                                                        // 이륙(30kt 15초)
     const r2 = _trkRec;
     for (let i = 1; i <= 3; i++) { f(37.5 + i * 0.01, 127.0, 60, 1000); _trkCapture(); }   // 날며 점을 모은다
-    f(37.5, 127.0, 2, 0); autoRecTick(t0 + 40000); autoRecTick(t0 + 100000);
+    const keepAgl = ftAglFt;
+    f(37.5, 127.0, 0, 1000); ftAglFt = () => 900; tick(40000); tick(40000 + 300000);        // 900ft 에서 5분 호버링 — 비행 중
+    const hover = _trkRec;
+    ftAglFt = keepAgl;
+    f(37.5, 127.0, 2, 0); tick(400000); tick(400000 + 120000);
     const r3 = _trkRec;
-    autoRecTick(t0 + 161000);
+    tick(400000 + 601000);                                              // 땅 높이를 모르면 10분 머물러야 착륙
     const r4 = _trkRec;
     gpsMode = false;
-    return { r1, r2, r3, r4 };
+    if (keepCur) localStorage.setItem('ftCur', keepCur); else localStorage.removeItem('ftCur');
+    if (keepLog) localStorage.setItem('ftLog', keepLog); else localStorage.removeItem('ftLog');
+    return { r1, r2, r3, r4, hover };
   }, FLY);
   // 끝나면 '비행 기록에 저장했습니다' 창이 뜬다(기록 저장 뒤) — 닫아 둔다
   await page.waitForSelector('.ui-dlg-back', { timeout: 5000 }).catch(() => null);
   const endDlg = await page.evaluate(() => document.querySelector('.ui-dlg-back')?.innerText || '');
   t.ok(/비행 기록에 저장/.test(endDlg), '저절로 끈 녹화도 비행 기록에 남는다');
   await page.evaluate(() => document.querySelectorAll('.ui-dlg-back').forEach(d => (d.querySelector('button:not(.ui-dlg-ok)') || d.querySelector('.ui-dlg-ok')).click()));
-  t.ok(!ar.r1 && ar.r2, '30kt 넘게 30초 날면 저절로 녹화를 켠다');
-  t.ok(ar.r3 && !ar.r4, '2분 멈춰 서면 저절로 끈다(비행 기록에 저장)');
+  t.ok(!ar.r1 && ar.r2, '이륙하면(이착륙 기록과 같은 판단) 저절로 녹화를 켠다');
+  t.ok(ar.hover, '공중에서 오래 호버링해도 녹화는 그대로');
+  t.ok(ar.r3 && !ar.r4, '착륙하면 저절로 끈다(비행 기록에 저장)');
 
   // ── 12. 지도에서 경로 고치기 ──────────────────────────────────────
   await page.evaluate(() => {
@@ -311,9 +321,10 @@ async function runOn(page, t) {
     const plan = { name: '제주 정기', wps: [{ ident: 'RKSS', lat: 37.55831, lon: 126.79061 }, { ident: 'RKPC', lat: 33.51047, lon: 126.49139 }] };
     const enc = fplShareEncode(plan), dec = fplShareDecode(enc);
     const url = fplShareUrl(plan);
-    const o = await fplShowQr(plan);                  // QR 라이브러리는 처음 쓸 때 붙는다
-    const svg = document.querySelector('.qr-img svg'); const ok = !!svg && svg.querySelectorAll('rect,path').length > 0;
-    o.back.remove();
+    const box = document.createElement('div'); document.body.appendChild(box);
+    await qrInto(box, url, 4);                        // QR 라이브러리는 처음 쓸 때 붙는다(공유 시트의 QR 과 같은 길)
+    const svg = box.querySelector('svg'); const ok = !!svg && svg.querySelectorAll('rect,path').length > 0;
+    box.remove();
     return { same: JSON.stringify(dec) === JSON.stringify(plan), url, ok, bad: fplShareDecode('x|A,999,1') };
   });
   t.ok(qr.same && /#fpl=/.test(qr.url), `계획을 링크에 담고 되읽는다 (${qr.url.length}자)`);

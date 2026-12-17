@@ -35,6 +35,7 @@ function _trkSaveBackup() {
     }));
   } catch(e) { _swallow(e); }
 }
+function trkBackupGapMs(n) { return n > 1500 ? 30000 : 10000; }
 function _trkClearBackup() { appStore.del(TRK_BAK_KEY); }
 function _trkLoadBackup() {
   let raw = null;
@@ -116,9 +117,10 @@ function _trkCapture() {
   if (last && distance(last.lat, last.lon, S.lat, S.lon) < 0.0027 && Date.now() - last.t < 60000) return;
   _trkPts.push({ lat: S.lat, lon: S.lon, altM: (S.alt || 0) * 0.3048, t: Date.now() });
   // 백업 — 화면을 떠나는 순간 브라우저가 언제 멈출지 알 수 없다. 처음 30점은 찍을 때마다,
-  // 그 뒤에는 10초마다(항적이 길어지면 통째로 적는 일이 배터리를 먹는다). 화면을 떠날 때는
-  // 곧바로 적는다(아래 pagehide · visibilitychange) — 잃어도 많아야 10초.
-  if (_trkPts.length <= 30 || Date.now() - (_trkSaveBackup._t || 0) >= 10000) _trkSaveBackup();
+  // 그 뒤에는 10초마다, 1500점(약 1시간)을 넘으면 30초마다 — 항적 전체를 통째로 적고
+  // 기기 저장소(IDB)에도 옮겨 적으므로 길어질수록 드물게 적는다. 화면을 떠날 때는
+  // 곧바로 적는다(아래 pagehide · visibilitychange) — 잃어도 많아야 10~30초.
+  if (_trkPts.length <= 30 || Date.now() - (_trkSaveBackup._t || 0) >= trkBackupGapMs(_trkPts.length)) _trkSaveBackup();
   _trkRedraw();
 }
 // 화면 이탈/새로고침 직전 마지막 상태 백업
@@ -249,6 +251,8 @@ async function shareFile(name, data, mime, title, saved) {
 }
 // 글 파일 하나 고르기(GPX · KML · JSON) — cb(글, 파일 이름)
 // iOS 파일앱은 accept 의 UTI 가 안 맞으면 GPX/KML 을 고를 수 없게 막는다 — 제한 없이 받고 읽는 쪽이 가린다
+// 너무 큰 파일은 읽지 않는다(글로 다 읽으면 화면이 멈추거나 앱이 닫힌다) · 못 읽으면 알린다
+const PICK_TEXT_MAXB = 20 * 1024 * 1024;
 function pickTextFile(cb) {
   const inp = document.createElement('input');
   inp.type = 'file';
@@ -256,8 +260,13 @@ function pickTextFile(cb) {
   document.body.appendChild(inp);
   inp.onchange = () => {
     const f = inp.files[0];
-    if (f) { const r = new FileReader(); r.onload = e => cb(String(e.target.result), f.name); r.readAsText(f); }
     inp.remove();
+    if (!f) return;
+    if (f.size > PICK_TEXT_MAXB) { uiToast(`파일이 너무 큽니다(${(f.size / 1048576).toFixed(0)}MB) — 20MB 까지 읽습니다`, 'warn'); return; }
+    const r = new FileReader();
+    r.onload = e => cb(String(e.target.result), f.name);
+    r.onerror = () => uiToast('파일을 읽지 못했습니다 — 다시 골라 보세요', 'warn');
+    r.readAsText(f);
   };
   inp.click();
 }
@@ -265,17 +274,21 @@ function pickTextFile(cb) {
 // ═══════════════════════════════════════════════════════════════
 //  화면 꺼짐 방지 (Wake Lock) — GPS/비행/녹화 중 자동 유지
 // ═══════════════════════════════════════════════════════════════
-let _wakeLock = null;
+// 청하는 중(_wakeAsk)이면 또 청하지 않는다 — 5초 점검과 화면 복귀가 겹치면 잠금이 둘 생겨 하나가 풀리지 않았다.
+// 풀림 알림은 그 잠금이 지금 것일 때만 비운다(새로 받은 것을 옛 알림이 지우지 않게).
+let _wakeLock = null, _wakeAsk = null;
 async function _wakeAcquire() {
+  if (_wakeLock || _wakeAsk || !('wakeLock' in navigator)) return;
   try {
-    if (!_wakeLock && 'wakeLock' in navigator) {
-      _wakeLock = await navigator.wakeLock.request('screen');
-      _wakeLock.addEventListener('release', () => { _wakeLock = null; });
-    }
+    _wakeAsk = navigator.wakeLock.request('screen');
+    const lk = await _wakeAsk;
+    lk.addEventListener('release', () => { if (_wakeLock === lk) _wakeLock = null; });
+    if (_wakeWanted()) _wakeLock = lk; else lk.release().catch(_swallow);   // 청하는 사이 필요 없어졌다
   } catch(e) { _swallow(e); }
+  finally { _wakeAsk = null; }
 }
 function _wakeRelease() {
-  try { if (_wakeLock) { _wakeLock.release(); _wakeLock = null; } } catch(e) { _swallow(e); }
+  try { if (_wakeLock) { const lk = _wakeLock; _wakeLock = null; lk.release().catch(_swallow); } } catch(e) { _swallow(e); }
 }
 function _wakeWanted() { return flyLive() || _trkRec || (typeof appDark === 'function' && appDark()); }
 appEvery('wakeLock', 5000, () => { _wakeWanted() ? _wakeAcquire() : _wakeRelease(); });

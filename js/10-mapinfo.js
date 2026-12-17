@@ -67,6 +67,10 @@ function mapLongPressAt(lat, lon) {
     (fromAc ? `<div style="color:#555;font-size:11px;">${fromAc}</div>` : '') +
     extra.join('') +
     `<div style="display:flex;gap:5px;margin-top:7px;">` +
+      `<span class="map-lp-dto" style="${btn}background:#fce4ec;color:#ad1457;border:1px solid #ad145755;">➜ D→ 여기로</span>` +
+      `<span class="map-lp-save" style="${btn}background:#ede7f6;color:#4527a0;border:1px solid #4527a055;">📍 포인트 저장</span>` +
+    `</div>` +
+    `<div style="display:flex;gap:5px;margin-top:5px;">` +
       `<span class="map-lp-copy" style="${btn}background:#eef3f7;color:#3b5a70;border:1px solid #3b5a7055;">📋 좌표 복사</span>` +
       `<span class="map-lp-add" style="${btn}background:#e3f2ee;color:#00796b;border:1px solid #00796b55;">✈ PLAN 추가</span>` +
     `</div>` +
@@ -75,6 +79,8 @@ function mapLongPressAt(lat, lon) {
     `</div>` +
     (xbtn.length ? `<div style="display:flex;gap:5px;margin-top:5px;">` +
       xbtn.map(b => `<span class="${b.cls}" style="${btn}${b.style || 'background:#eef3f7;color:#3b5a70;border:1px solid #3b5a7055;'}">${b.label}</span>`).join('') + `</div>` : '');
+  div.querySelector('.map-lp-dto').onclick = () => mapLpDirect(lat, lon);
+  div.querySelector('.map-lp-save').onclick = () => mapLpSavePoint(lat, lon);
   div.querySelector('.map-lp-copy').onclick = ev => fixCopyCoord(ev.currentTarget, '지도 지점', lat, lon);
   div.querySelector('.map-lp-add').onclick = () => mapLpAddToPlan(lat, lon);
   div.querySelector('.map-lp-sar').onclick = () => sarOpen(lat, lon);        // 32-mission
@@ -100,6 +106,23 @@ function mapLongPressAt(lat, lon) {
   return _mapLpPopup;
 }
 // PLAN 에 넣는다 — 이름은 십자위치(＋)와 같은 WP 번호를 이어 쓴다
+// 길게 누른 자리로 곧장 D→ — 비행계획에 WPn 으로 넣고 그리로 간다(12-layers mapDirectToPoint)
+function mapLpDirect(lat, lon) {
+  const cnt = S.wps.filter(w => /^WP\d*$/.test(w.ident)).length;
+  mapDirectToPoint('WP' + (cnt + 1), lat, lon);
+}
+// 길게 누른 자리를 포인트로 — 이름을 묻고 '표시' 폴더(13-trackpoint MARK_FOLDER)에 지도에 보이게 둔다
+async function mapLpSavePoint(lat, lon) {
+  let fi = tpFolders().findIndex(f => f && f.name === MARK_FOLDER);
+  const n = fi < 0 ? 1 : tpFolders()[fi].pts.length + 1;
+  const name = ((await uiPrompt('포인트 이름', 'PT' + n)) || '').trim();
+  if (!name) return null;
+  if (fi < 0) fi = tpFolderCreate(MARK_FOLDER);
+  const r = tpSavePointTo(fi, { name, lat, lon });
+  try { leafMap.closePopup(); } catch (e) { _swallow(e); }
+  if (r) uiToast(r.dup ? `${r.name} 은(는) 이미 '${r.folder}' 폴더에 있습니다` : `📍 ${r.name} 을(를) '${r.folder}' 폴더에 저장했습니다`);
+  return r;
+}
 function mapLpAddToPlan(lat, lon) {
   const cnt = S.wps.filter(w => /^WP\d*$/.test(w.ident)).length;
   const ident = 'WP' + (cnt + 1);

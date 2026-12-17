@@ -216,19 +216,14 @@ function fplParseImport(text, fname) {
     return out;
   }
   if (/<gpx[\s>]/i.test(t)) {
-    const doc = new DOMParser().parseFromString(t, 'application/xml');
-    const grab = (nodes) => extWps(nodes.map(n => {
-      const nm = n.getElementsByTagNameNS('*', 'name')[0];
-      return { ident: nm ? nm.textContent : '', lat: parseFloat(n.getAttribute('lat')), lon: parseFloat(n.getAttribute('lon')) };
-    }));
-    const rtes = Array.from(doc.getElementsByTagNameNS('*', 'rte'));
-    rtes.forEach(r => {
-      const wps = grab(Array.from(r.getElementsByTagNameNS('*', 'rtept')));
-      const nm = Array.from(r.children).find(c => c.localName === 'name');
-      if (wps.length) out.push({ name: extName(nm && nm.textContent, _fplDefaultName(wps)), wps });
+    const g = gpxRead(t);   // 10-notam
+    const grab = pts => extWps(pts.filter(Boolean).map(p => ({ ident: p.name, lat: p.lat, lon: p.lon })));
+    g.rtes.forEach(r => {
+      const wps = grab(r.pts);
+      if (wps.length) out.push({ name: extName(r.name, _fplDefaultName(wps)), wps });
     });
     if (!out.length) {
-      const wps = grab(Array.from(doc.getElementsByTagNameNS('*', 'wpt')));
+      const wps = grab(g.wpts);
       if (wps.length) out.push({ name: extName(String(fname || '').replace(/\.[^.]+$/, ''), _fplDefaultName(wps)), wps });
     }
   }
@@ -301,7 +296,7 @@ function _flogOpen() {
     try {
       const req = indexedDB.open(appDbName(FLOG_DB), 1);
       req.onupgradeneeded = e => { const db = e.target.result; if (!db.objectStoreNames.contains(FLOG_STORE)) db.createObjectStore(FLOG_STORE, { keyPath: 'id' }); };
-      req.onsuccess = e => { _flogDb = e.target.result; res(_flogDb); };
+      req.onsuccess = e => { _flogDb = idbWatch(e.target.result, () => { _flogDb = null; }); res(_flogDb); };
       req.onerror = e => rej(e.target.error);
     } catch (e) { rej(e); }
   });
@@ -462,15 +457,10 @@ async function flogDeleteAsk(id) {
 }
 // 다른 기기·앱의 GPX 항적 — 시각(time)이 있어야 다시 볼 수 있다
 function flogParseGpx(text) {
-  const doc = new DOMParser().parseFromString(String(text || ''), 'application/xml');
   const pts = [];
-  Array.from(doc.getElementsByTagNameNS('*', 'trkpt')).forEach(p => {
-    const lat = parseFloat(p.getAttribute('lat')), lon = parseFloat(p.getAttribute('lon'));
-    const el = p.getElementsByTagNameNS('*', 'ele')[0], tm = p.getElementsByTagNameNS('*', 'time')[0];
-    const t = tm ? Date.parse(tm.textContent) : NaN;
-    if (!Number.isFinite(lat) || !Number.isFinite(lon) || !Number.isFinite(t)) return;
-    pts.push({ lat, lon, altM: el ? parseFloat(el.textContent) : 0, t });
-  });
+  gpxRead(String(text || '')).trks.forEach(k => k.pts.forEach(p => {   // 10-notam
+    if (p.t != null) pts.push({ lat: p.lat, lon: p.lon, altM: p.altM != null ? p.altM : 0, t: p.t });
+  }));
   return pts;
 }
 function flogImport() {

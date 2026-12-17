@@ -291,7 +291,7 @@ export async function run(page, t) {
   t.ok(home.line, '아이콘은 모두 같은 선 그림(묶음 색 하나)');
   t.ok(['비행계획', 'NAV무선', '지도', '차트', '도구'].every(l => home.labels.includes(l)) && !home.labels.includes('성능') &&
        !home.labels.some(l => /Flight|Tide|Wildfire|Checklist|Utilities/.test(l)), '이름은 한국어(항공 약어만 영어)');
-  t.ok(home.ext === home.a && home.a === 4, '바깥 사이트로 나가는 4개(Windy · 저고도 날씨 · METAR · NOTAM)는 ↗ 로 표시');
+  t.ok(home.ext === home.a && home.a === 2, '바깥 사이트로 나가는 2개(Windy · 저고도 날씨)는 ↗ 로 표시 — METAR · NOTAM 은 앱 안 브리핑을 먼저 연다');
   // CDU 키 — 폭은 같고 세로는 남는 높이만큼(정사각형~폭의 1.8배) · 도톰한 입체(윗면 그러데이션 · 아랫단 그림자) · 한 줄 네 칸 · 이름이 넘치지 않는다
   const card = await page.evaluate(() => {
     const ws = [...document.querySelectorAll('#mainContentArea .home-icon-wrapper')];

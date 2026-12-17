@@ -164,7 +164,7 @@ function openIDB() {
     return new Promise((res, rej) => {
         const req = indexedDB.open(appDbName('CduCharts'), 1);
         req.onupgradeneeded = e => e.target.result.createObjectStore('pdfs');
-        req.onsuccess = e => { _idb = e.target.result; res(_idb); };
+        req.onsuccess = e => { _idb = idbWatch(e.target.result, () => { _idb = null; }); res(_idb); };
         req.onerror = e => rej(e.target.error);
     });
 }
@@ -173,7 +173,7 @@ async function idbPut(key, blob) {
     return new Promise((res, rej) => {
         const tx = db.transaction('pdfs', 'readwrite');
         tx.objectStore('pdfs').put(blob, key);
-        tx.oncomplete = res; tx.onerror = e => rej(e.target.error);
+        tx.oncomplete = res; tx.onerror = e => rej(e.target.error); tx.onabort = () => rej(tx.error || new Error('저장 중단(저장 공간)'));
     });
 }
 // 연결을 닫아 iOS WebKit이 버퍼링한 blob 쓰기를 디스크로 flush하고 메모리를
@@ -198,7 +198,7 @@ async function idbDeleteByPrefix(prefix) {
         store.getAllKeys().onsuccess = e => {
             e.target.result.filter(k => k.startsWith(prefix)).forEach(k => store.delete(k));
         };
-        tx.oncomplete = res; tx.onerror = e => rej(e.target.error);
+        tx.oncomplete = res; tx.onerror = e => rej(e.target.error); tx.onabort = () => rej(tx.error || new Error('저장 중단(저장 공간)'));
     });
 }
 async function idbGetAllKeys() {

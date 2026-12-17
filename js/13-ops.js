@@ -713,6 +713,21 @@ function briefOpen() {
   // 기상 · 경로 NOTAM(10-notam)을 받아 오면 다시 그린다
   try { Promise.all([fpWxRefresh(), notamPrefetch()]).then(() => { if (window.currentMode === 'BRIEF') switchMode('BRIEF'); }).catch(_swallow); } catch (e) { _swallow(e); }
 }
+// 홈 METAR · NOTAM 키 — 앱 안 브리핑(받아 둔 METAR · TAF · 경로 NOTAM)을 먼저, 바깥 사이트는 고를 때만
+const HOME_WX_EXT = {
+  metar: { url: 'https://global.amo.go.kr/observation/metar.do', name: '항공기상청 METAR' },
+  notam: { url: 'https://aim.koca.go.kr/xNotam/index.do?type=search2&language=ko_KR', name: '항공정보 NOTAM' },
+};
+function homeWxOpen(kind) {
+  const x = HOME_WX_EXT[kind] || HOME_WX_EXT.metar;
+  uiSheetOpen('homewx', kind === 'notam' ? 'NOTAM' : 'METAR · TAF',
+    `<div class="ui-btns" style="flex-direction:column;gap:8px;">` +
+    `<div ${act('homeWxBrief')} class="ui-btn primary block">📝 앱 안 브리핑 — ${kind === 'notam' ? '경로 NOTAM · 기상' : '출발 · 도착 METAR · TAF'}</div>` +
+    `<div ${act('homeWxExt', kind)} class="ui-btn block">↗ ${escHtml(x.name)} 사이트 열기</div></div>` +
+    `<div class="sh-note">앱 안 브리핑은 받아 둔 자료를 먼저 보여 주고, 인터넷이 되면 새로 받습니다.</div>`);
+}
+function homeWxBrief() { try { uiSheetClose(); } catch (e) { _swallow(e); } briefOpen(); }
+function homeWxExt(kind) { try { uiSheetClose(); } catch (e) { _swallow(e); } uiOpenExternal((HOME_WX_EXT[kind] || HOME_WX_EXT.metar).url); }
 function briefRefresh() { fpWxRefresh(true).then(() => { if (window.currentMode === 'BRIEF') switchMode('BRIEF'); }).catch(_swallow); }
 async function briefCopy() {
   const t = briefText(briefData());
@@ -816,4 +831,4 @@ _SETTINGS_EXTRA.push({ grp: 'alert', fn: (TOG) =>
   TOG('obstwarn', '장애물 · 송전선 경고', `진행 방향 ${uDistC(1)}~${uDistC(3)} · 고도 여유 ${uAltC(300)} 미만이면 경고(OSM 자료, 참고용)`, obstWarnOn) });
 
 appRegister({ wxMinsStep, wxMinsReset, apprClose, apprPutCom, divertTo, rulerFromAc, freqChipTap,
-              ftDelete, ftExportCsv, ftToggle, ftToggleHere, briefOpen, briefRefresh, briefCopy, briefShare, briefJump, apprMini, apprExpand });
+              ftDelete, ftExportCsv, ftToggle, ftToggleHere, briefOpen, homeWxOpen, homeWxBrief, homeWxExt, briefRefresh, briefCopy, briefShare, briefJump, apprMini, apprExpand });

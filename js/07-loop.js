@@ -66,6 +66,17 @@ document.addEventListener('keydown', e => {
 });
 
 const btnMap = { 'crs-dn': ['crs', -1], 'crs-up': ['crs', 1] };
+// CRS 숫자로 넣기 — ◄ ► 를 길게 누르면. 지금 값에서 목표까지 applyDelta 로 한 번에 옮긴다(OBS · VOR 래디얼 모두 같은 길)
+async function crsAsk() {
+  const cur = Math.round(toMag(activeCrs())) % 360;   // PFD 에 보이는 값(°M) — 차이만큼 돌리므로 참 · 자북은 같다
+  const v = await uiPrompt('CRS — 넣을 코스(°M, 0~360)', String(cur || 360).padStart(3, '0'), { numeric: true });
+  if (v == null) return null;
+  const n = Math.round(+String(v).trim());
+  if (!Number.isFinite(n) || n < 0 || n > 360 || !/^\s*\d{1,3}\s*$/.test(v)) { uiToast('0~360 사이 숫자로 넣어 주세요', 'warn'); return null; }
+  let d = ((n % 360) - cur) % 360; if (d > 180) d -= 360; if (d < -180) d += 360;
+  if (d) applyDelta('crs', d);
+  return n % 360 || 360;
+}
 // Per-button independent hold state using PointerEvent.
 // ── 홀드(연속 조작) 안전 장치 ──
 // DeX·데스크톱처럼 창 포커스가 바뀌는 환경에서는 pointerup 을 놓칠 수 있고,
@@ -104,6 +115,9 @@ Object.entries(btnMap).forEach(([id,[f,d]])=>{
     _holdStops.delete(stop);
   }
   el.addEventListener('pointerdown',start);
+  // 길게(0.7초) 누르고 있으면 숫자로 넣는 창 — 1°씩 돌리면 반 바퀴에 15초가 걸린다
+  el.addEventListener('pointerdown', () => { clearTimeout(el._crsAskT); if (!el.classList.contains('dis')) el._crsAskT = setTimeout(() => { stop(); crsAsk(); }, 700); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => el.addEventListener(n, () => clearTimeout(el._crsAskT)));
   el.addEventListener('pointerup',stop);
   el.addEventListener('pointercancel',stop);
   el.addEventListener('pointerleave',stop);
@@ -115,7 +129,6 @@ updateCrsButtons();
 // ══════════════════════════════════════════════════════
 // 화면 루프 — PFD 그리기 · 스톱워치 · SUSP 단추
 // ══════════════════════════════════════════════════════
-let _swPrevTs = null;   // 스톱워치에 시간을 흘려 넣기 위한 직전 프레임 시각
 let _frameLastTick = 0;   // 렌더 루프 생존 감시용
 let _pfdDrawLast = 0;   // PFD 10fps 제한용
 const PFD_FRAME_MS = 100;
@@ -168,13 +181,7 @@ function frameStep(ts){
   let _slow = false;
   try {
   try { updateSuspBtn(); } catch(e) { _swallow(e); }
-  // 스톱워치 — 실제 시간으로 흐른다
-  if (_swPrevTs !== null) {
-    const _swReal = ts - _swPrevTs;
-    if (_swReal > 0 && _swReal < 2000) swAddMs(_swReal);
-  }
-  _swPrevTs = ts;
-  swRender();
+  swRender();   // 스톱워치 — 시작한 때로 셈한다(01-state)
   // 발열 저감: PFD 는 10fps 로 그린다(위치는 3초, 나침반·자세는 센서 주기로 들어온다).
   // 지도만 보고 있으면 PFD 는 그리지 않는다 — 보이지 않는 그림에 전지를 쓰지 않는다.
   // 다시 보이면 바로 다음 프레임에 그린다.

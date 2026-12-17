@@ -245,7 +245,7 @@ async function _chartRelayDelete(keys) {
   await new Promise((res, rej) => {
     const tx = db.transaction('pdfs', 'readwrite'), s = tx.objectStore('pdfs');
     keys.forEach(k => s.delete(k));
-    tx.oncomplete = res; tx.onerror = e => rej(e.target.error);
+    tx.oncomplete = res; tx.onerror = e => rej(e.target.error); tx.onabort = () => rej(tx.error || new Error('저장 중단(저장 공간)'));
   });
   const drop = new Set(keys);
   const saved = loadSavedCharts().filter(c => !drop.has(`${c.icao}|${c.chartNum}`));

@@ -316,7 +316,7 @@ async function runSw(t) {
     await get(A); const r1 = await get(A); await get(D); const r2 = await get(D);
     t.ok(n === 2 && r1.body === 'v1' && r2.body === 'v2', `받아 둔 지 오래지 않은 타일 · 높이 타일은 캐시만 쓴다 (네트워크 ${n}번)`);
     // 받은 날은 META 캐시에 묶어 적는다 — 워커가 다시 떠도 기억한다
-    await new Promise(r => setTimeout(r, 120));
+    await new Promise(r => setTimeout(r, 700));   // 모아 적기(TILE_AGE_SAVE_MS 60초 · 여기서는 1/100)
     const sw2 = makeSw(srcFull, async () => { n++; return mkRes(200, 'v' + n, 'cors'); }, { store });
     const ev = sw2.fetchEv(A); const r3 = await ev.resp; await Promise.all(ev.waits);
     t.ok(n === 2 && r3.body === 'v1', `다시 뜬 워커도 받은 날을 기억해 캐시만 쓴다 (네트워크 ${n}번)`);

@@ -135,7 +135,7 @@ function _rhDraw() {
 }
 function routeHazToggle() { routeHazOn = !routeHazOn; appStore.set('routeHazOn', routeHazOn); _rhDraw(); _lyPanelSync(); }
 async function planAltSet() {
-  const v = await uiPrompt('계획 고도(ft, MSL) — 지점에 VNAV 고도가 없는 다리에 씁니다', String(planAltFt));
+  const v = await uiPrompt('계획 고도(ft, MSL) — 지점에 VNAV 고도가 없는 다리에 씁니다', String(planAltFt), { numeric: true });
   if (v == null) return;
   const n = Math.round(+String(v).replace(/[^\d.]/g, ''));
   if (!(n >= 0 && n <= 20000)) { uiAlert('0~20,000ft 로 넣어 주세요.'); return; }
