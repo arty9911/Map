@@ -5,19 +5,18 @@
 # 읽는다(CORS 허용) — 브라우저가 공개 CORS 프록시를 거쳐 남의 페이지를
 # 긁을 때처럼 막히거나 느려지지 않는다. 자세한 사정은 scripts/atis_scrape.py.
 #
-# · 한 번 깨면 그 작업 안에서 10분 간격으로 약 5시간 35분 동안 계속 받는다
-#   (scripts/atis_loop.sh). GitHub 예약은 '10분마다' 로 걸어도 실제로는 몇 시간에
-#   한 번만 깨웠다. 예약은 깨우는 몫만 맡고, 수집 간격은 작업 안에서 지킨다.
-# · 돌고 있는 동안 들어온 다음 예약은 대기열에서 기다렸다가 이어받는다(concurrency).
+# · 개발판(Map)은 3시간마다 한 차례만 돈다(RUN_SEC=0 — 반복하지 않는다). 비공개 저장소라 Actions 사용
+#   시간이 한 달 한도로 계산되는데, 예전처럼 5시간 35분씩 이어 돌면(세 수집기가 하루 내내) 한도를 며칠 만에 다 썼다.
+#   자료의 주인은 배포판(sky-compass — 10분 간격 · 공개 저장소라 무료)이고, 여기서는 그것을 옮겨 오거나
+#   배포판이 멈췄을 때만 스스로 받는다(scripts/partner_mirror.sh). 반복 스크립트(scripts/atis_loop.sh)는 두 저장소가 같다.
 # · 'atis-data' 가지는 늘 커밋 하나만 둔다(매번 새로 만들어 덮어쓴다) —
 #   10분마다 쌓이면 저장소 이력이 금세 불어난다. main 과 Pages 배포는 건드리지 않는다.
 name: ATIS 수집
 
 on:
   schedule:
-    # 깨우기만 한다 — 매시 17분(정각 무렵 몰리는 자리를 비킨다). 몇 번 건너뛰어도
-    # 앞 작업이 5시간 넘게 돌고 있으므로 끊기지 않는다.
-    - cron: '17 * * * *'
+    # 3시간마다 17분(정각 무렵 몰리는 자리를 비킨다)
+    - cron: '17 */3 * * *'
   workflow_dispatch:
   # 수집기를 고쳐 올리면 곧바로 돈다(예약을 기다리지 않는다)
   push:
@@ -37,8 +36,8 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    # 작업 한도는 6시간이다. 반복은 335분에 스스로 끝내고, 여유를 둔다.
-    timeout-minutes: 350
+    # 한 차례(옮기기 몇 초 · 스스로 받기 4분 안쪽)만 하므로 짧게 — 멈춰도 사용 시간을 오래 먹지 않게
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,10 +46,13 @@ jobs:
             js/04-map.js
           sparse-checkout-cone-mode: false
 
-      - name: 10분 간격으로 받아 atis-data 가지에 올리기
+      - name: 한 차례 받아(또는 배포판 자료를 옮겨) atis-data 가지에 올리기
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # 예약 실행이면 배포판(sky-compass)에 갓 받은 자료가 있을 때 그것을 옮겨 온다 — 같은 바깥 서버를
           # 두 번 두드리지 않게. 배포판 수집이 멈췄으면 스스로 수집한다(예비). 손 실행 · 푸시는 늘 스스로(scripts/partner_mirror.sh)
           PARTNER_REPO: ${{ github.event_name == 'schedule' && 'thdenfl-source/sky-compass' || '' }}
+          # 개발판(비공개 저장소)은 Actions 사용 시간이 한 달 한도로 계산된다 — 반복하지 않고 한 차례만 하고 끝낸다
+          # (자료의 주인은 배포판이고, 앱도 배포판 가지를 먼저 본다 — js/00-app.js DATA_RELAY_REPOS)
+          RUN_SEC: '0'
         run: bash scripts/atis_loop.sh
