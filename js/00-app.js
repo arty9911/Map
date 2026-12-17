@@ -8,9 +8,10 @@
 // 한쪽에서 고친 것을 다른 쪽에 옮길 때(git apply) 이 덩어리는 건드리지 않는다.
 //   · APP_CACHE_PREFIX — 서비스 워커 앱 캐시 이름 앞부분. sw.js 의 APP_PREFIX 와 같아야 한다
 //     (같은 주소에 두 앱이 있어, 이름이 같으면 서로의 오프라인 캐시를 지운다).
-//   · DATA_RELAY_REPOS — 자료 중계(아래 relayFetch)가 차례로 볼 저장소. 이 저장소가 먼저다.
+//   · DATA_RELAY_REPOS — 자료 중계(아래 relayFetch)가 차례로 볼 저장소. 두 저장소 모두 자료의 주인인 배포판(sky-compass)이
+//     먼저다 — 개발판(Map)의 수집은 Actions 사용 시간을 아끼려고 몇 시간에 한 번만 돌아, 그 가지는 예비로 둔다.
 const APP_CACHE_PREFIX = 'navaid-app-';
-const DATA_RELAY_REPOS = ['thdenfl-source/Map', 'thdenfl-source/sky-compass'];
+const DATA_RELAY_REPOS = ['thdenfl-source/sky-compass', 'thdenfl-source/Map'];
 
 // ── 앱 버전 ──────────────────────────────────────────────────────────
 // 스토어 버전(사람이 읽는 번호). 출시할 때마다 올린다.
@@ -38,12 +39,12 @@ async function appVersionLabel() {
 // ── 자료 중계(ATIS · NOTAM · AIP · 기상) ───────────────────────────────
 // 수집 작업(.github/workflows/aip · atis · notam · wx)이 저장소의 '…-data' 가지에 올린
 // JSON 을 raw.githubusercontent.com 에서 읽는다(CORS 허용).
-// 이 저장소의 가지를 먼저 보고(DATA_RELAY_REPOS — 맨 위), 없거나 안 받아지면 다른 저장소의 것을 본다 —
+// DATA_RELAY_REPOS(맨 위)의 첫 저장소 가지를 먼저 보고, 없거나 안 받아지면 다른 저장소의 것을 본다 —
 // 한쪽 수집 작업이 처음 돌기 전이나, 잠시 멈췄을 때도 자료가 끊기지 않게.
 // 가지/파일 → { i: 마지막으로 받아진 저장소 번호, at: 그때 } — 다음엔 그것부터 본다. 다만 RELAY_GOOD_MS 가
-// 지나면 잊고 다시 이 저장소부터 본다(종전에는 가지마다 한 번 404 가 나면 그 뒤 내내 다른 저장소만 봤다).
+// 지나면 잊고 다시 첫 저장소부터 본다(종전에는 가지마다 한 번 404 가 나면 그 뒤 내내 다른 저장소만 봤다).
 // 가지(branch)마다도 함께 적는다 — 한 파일이 다른 저장소에서 받아졌으면 같은 가지의 다른 파일도 그곳부터 본다
-// (차트 PDF 수백 개가 파일마다 이 저장소 404 를 한 번씩 먼저 내지 않게). 파일 기억이 가지 기억보다 앞선다.
+// (차트 PDF 수백 개가 파일마다 첫 저장소 404 를 한 번씩 먼저 내지 않게). 파일 기억이 가지 기억보다 앞선다.
 const _relayGood = {};
 const RELAY_GOOD_MS = 10 * 60e3;
 

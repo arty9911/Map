@@ -60,8 +60,11 @@
   - `sw.js`의 `STATIC_VER`(vendor · 아이콘 파일 지문)는 `node scripts/verify.mjs`가 새로 써 둔다. 손으로 고치지 않는다.
 - **남이 지운 캐시 다시 채우기**: 같은 주소의 시뮬레이터(shinesong) 워커는 새 판으로 올릴 때 제 것이 아닌 캐시를 모두 지운다(앱 · 라이브러리 · 지도 타일). `sw.js`의 `_heal`이 화면을 열 때와 앱이 알릴 때(`js/20-ops2.js`) 한 벌이 온전한지 보고 다시 받는다 — 없애지 않는다.
 - **자료 수집은 배포판이 주인이다.** 이 저장소의 예약 수집(atis · wx · notam)은 매 차례 먼저 배포판 자료가 신선한지 보고(`scripts/partner_mirror.sh`, 워크플로의 `PARTNER_REPO`), 신선하면 바깥 서버를 두드리지 않고 그대로 옮긴다. 배포판 수집이 멈추면 스스로 수집한다. 손 실행 · 푸시 실행은 늘 스스로 수집한다.
+- **Actions 사용 시간을 아낀다.** 이 저장소는 비공개라 Actions 사용 시간이 한 달 무료 한도로 계산된다(공개인 배포판은 무료). 한도를 다 쓰면 GitHub 가 작업을 멈춘다(결제 수단이 없으면 청구하지 않고 멈춘다).
+  - 예약 수집은 반복하지 않고 한 차례만 돈다(워크플로의 `RUN_SEC: '0'` · 짧은 `timeout-minutes`). 간격: ATIS 3시간 · NOTAM · 기상 6시간 · eAIP · 차트 하루 한 번(차트는 이 저장소만 모은다).
+  - 반복 스크립트(`scripts/*_loop.sh`)는 두 저장소가 같다 — 배포판은 5시간 35분씩 이어 돈다. 이 저장소에서 반복을 다시 켜지 않는다.
 - 앱 파일을 바꾸면 `sw.js`의 `CACHE` 번호를 올린다. 번호는 저장소마다 따로 센다(늘 올리기만 한다).
-- **자료 중계 순서**: `js/00-app.js`의 `DATA_RELAY_REPOS`는 Map → sky-compass 차례다(배포판은 반대).
+- **자료 중계 순서**: `js/00-app.js`의 `DATA_RELAY_REPOS`는 두 저장소 모두 sky-compass → Map 차례다(자료의 주인인 배포판이 먼저 · 이 저장소 가지는 예비). 이 줄은 지문에서 빼고 견주므로 저장소마다 달라도 된다.
 - **설치 ID**: `manifest.json`의 `"id"`는 `/Map/`이다(배포판은 `/index.html`). 스크린샷 항목은 두지 않는다.
 - **저장 공간**: 주소가 `/Map/`이면 `js/00-storage.js`가 `navaid-dev:` · IndexedDB 이름 `-dev`를 쓴다(코드는 같음).
 - 배포판의 `native/`(안드로이드), `docs/store`, `tests/cases/native.mjs`는 두지 않는다.
@@ -70,7 +73,7 @@
 ### 보안 정책(CSP)
 - `index.html`에 Content-Security-Policy가 있다. **HTML 글에 `onclick="…"` · `onchange="…"` 같은 인라인 스크립트를 쓰지 않는다**(막혀서 버튼이 죽는다).
   - 버튼은 `act('함수', 인자…)`(`data-act` 위임) 또는 `data-onclick="함수(인자)"` · `data-onchange="…"`로 잇는다.
-  - `data-onclick`으로 부르는 새 전역 함수는 `js/00-app.js`의 허용 목록(`INLINE_FNS`)에 넣는다.
+  - `data-onclick` · `data-onchange`로 부르는 함수도 `appRegister`로 등록한다(따로 둔 허용 목록은 없다 — `docs/js-structure.md` 7).
 - 새 외부 스크립트를 붙이지 않는다(`vendor/`에 사본을 둔다).
 
 ### 테스트

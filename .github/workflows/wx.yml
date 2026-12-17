@@ -5,11 +5,13 @@
 # 낙뢰는 저장소 Settings → Secrets → Actions 에 KMA_AUTHKEY(기상청 API 허브 인증키)를
 # 넣어야 모인다. 없으면 SIGMET 만 올린다.
 # 'wx-data' 가지는 늘 커밋 하나만 둔다. main 과 Pages 배포는 건드리지 않는다.
+# 개발판(Map)은 6시간마다 한 차례만 돈다(RUN_SEC=0 — 반복하지 않는다). 비공개 저장소라 Actions 사용 시간이
+# 한 달 한도로 계산된다. 자료의 주인은 배포판(sky-compass)이고, 여기서는 그것을 옮겨 오거나 배포판이 멈췄을 때만 받는다.
 name: 기상 중계
 
 on:
   schedule:
-    - cron: '29 */3 * * *'
+    - cron: '29 */6 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -28,7 +30,8 @@ concurrency:
 jobs:
   relay:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    # 한 차례(옮기기 몇 초 · 스스로 받기 4분 안쪽)만 하므로 짧게
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,11 +43,14 @@ jobs:
       - name: 중계기 단위 검사(사이트를 부르지 않는다)
         run: python3 -m unittest scripts/test_wx_relay.py
 
-      - name: 10분 간격으로 받아 wx-data 가지에 올리기
+      - name: 한 차례 받아(또는 배포판 자료를 옮겨) wx-data 가지에 올리기
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # 예약 실행이면 배포판(sky-compass)에 갓 받은 자료가 있을 때 그것을 옮겨 온다 — 같은 바깥 서버를
           # 두 번 두드리지 않게. 배포판 수집이 멈췄으면 스스로 수집한다(예비). 손 실행 · 푸시는 늘 스스로(scripts/partner_mirror.sh)
           PARTNER_REPO: ${{ github.event_name == 'schedule' && 'thdenfl-source/sky-compass' || '' }}
           KMA_AUTHKEY: ${{ secrets.KMA_AUTHKEY }}
+          # 개발판(비공개 저장소)은 Actions 사용 시간이 한 달 한도로 계산된다 — 반복하지 않고 한 차례만 하고 끝낸다
+          # (자료의 주인은 배포판이고, 앱도 배포판 가지를 먼저 본다 — js/00-app.js DATA_RELAY_REPOS)
+          RUN_SEC: '0'
         run: bash scripts/wx_loop.sh
