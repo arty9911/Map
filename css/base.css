@@ -34,25 +34,21 @@
 /* 바뀌는 숫자는 자릿수 폭을 고정한다 — 값이 바뀔 때 글자가 좌우로 흔들리지 않게 */
 body { font-variant-numeric: tabular-nums; }
 /* ── 버튼 — 기본 · 강조(primary) · 켜짐(ok) · 주의(warn) · 위험(danger) 다섯 가지뿐 ── */
+/* 바탕 · 모서리 · 눌림 · 색 단추(primary · ok · warn · danger)의 테 · 바탕은 theme.css 가 정한다(같은 선택자 — 뒤에 읽힌다) */
 .ui-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   min-height: 40px; padding: 6px 10px; box-sizing: border-box;   /* 손가락 — 40px 아래로는 내리지 않는다 */
-  border: 1px solid var(--c-border-strong); border-radius: var(--r-s);
-  background: var(--c-surface-2); color: var(--c-text);
+  border: 1px solid var(--c-border-strong);
   font: 700 var(--fs-s)/1.2 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   cursor: pointer; touch-action: manipulation; white-space: nowrap; text-align: center;
-  transition: transform .06s, filter .1s;
 }
-.ui-btn:active { transform: scale(.96); filter: brightness(1.25); }
-.ui-btn.primary { border-color: var(--c-accent); color: var(--c-accent); background: var(--c-accent-bg); }
-.ui-btn.ok      { border-color: var(--c-ok); color: var(--c-ok); background: var(--c-ok-bg); }
-.ui-btn.warn    { border-color: var(--c-warn); color: var(--c-warn-fg); background: #2a1e05; }
-.ui-btn.danger  { border-color: #6a2a2a; color: var(--c-alert-fg); background: #1c0d0d; }
+.ui-btn.warn    { color: var(--c-warn-fg); }
+.ui-btn.danger  { color: var(--c-alert-fg); }
 
 .ui-btn.block   { flex: 1 1 0; min-width: 0; }
 .ui-btn.sm      { min-height: 34px; padding: 4px 8px; }
 .ui-btn[disabled], .ui-btn.off { opacity: .45; pointer-events: none; }
-.ui-btns { display: flex; gap: 5px; margin-bottom: 6px; }
+.ui-btns { display: flex; margin-bottom: 6px; }
 .ui-btns.mt6 { margin-top: 6px; }
 .ui-btns.mt8 { margin-top: 8px; }
 /* 단추가 많아 한 줄에 다 안 들어가는 줄 — 두 칸 격자로, 긴 글은 접어 넣는다 */
@@ -148,7 +144,7 @@ html, body {
 /* ── Stopwatch ── */
 .sw-group {
   display: flex; flex-direction: column; align-items: center; gap: 2px;
-  border: 1px solid #2a3a2a; border-radius: 4px; padding: 3px 6px;
+  border: 1px solid #2a3a2a; padding: 3px 6px;
 }
 .sw-display {
   color: #00ff88; font-size: 15px; letter-spacing: 2px;

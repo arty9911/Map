@@ -57,6 +57,8 @@
    - 같은지는 지문으로 본다 — `node scripts/fingerprint.mjs --compare <다른 저장소>`(두 줄 · 배포판 전용 시험은 빼고 견준다).
 7. **화면 글의 단추는 `data-act` / `data-onclick` / `data-onchange`로 잇는다.**
    - 보안 정책(CSP) 때문에 `onclick="…"`은 막힌다.
+   - 셋 다 `appRegister`(또는 CDU 의 `CDU_ACT`)에 등록한 함수만 부른다 — 따로 둔 허용 목록은 없다(바깥 글이 끼워 넣은 호출이 아무 전역 함수나 부르지 못하게).
+   - `appRegister`는 09-cdu 에 있어, 그보다 먼저 읽히는 파일(00-ui · 06-nav · 08-ifrdb · 09-session)의 함수는 11-chartview 의 등록 목록에 더한다.
 8. **자료 받기 · 저장에서 난 오류는 `appErr('어디', e)`로 모은다(01-state).**
    - `_swallow`는 기록만 하고 넘어가지만, `appErr`는 '어디'를 붙여 기기에 최근 30가지를 남긴다(진단 화면 · 켰으면 오류 보고).
    - 연결이 끊긴 것(비행 중 흔한 일)은 표시만 하고 보내지 않는다. `relayFetch` · 저장(`appStore`)은 이미 거친다.
@@ -92,6 +94,7 @@
   - T-CUT을 끄면(`.tcut-off`) 0이 된다.
 - 되풀이되는 모양은 클래스로 쓴다(인라인 `style="…"`을 늘리지 않는다).
   - `ui-btns.mt6/mt8` · `cdu-sec` · `cdu-rule` · `aspc-sub` · `ui-empty.tight` · `tp-opts`
+- 같은 선택자 · 같은 조건(@media)으로 뒤 파일(대개 theme.css)이 다시 정한 속성은 앞 파일에 남기지 않는다 — 어떤 화면에서도 쓰이지 않는다(시험 '남은 정리'가 찾는다).
 - CSS를 옮기거나 다듬을 때는 화면 여러 상태의 계산된 스타일을 견줘 본다.
   - 바뀌는 것이 없어야 한다.
 

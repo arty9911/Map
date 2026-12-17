@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/data/maritime.js"],[3958,"js/00-app.js"],[4291,"js/00-splash.js"],[4366,"js/00-storage.js"],[4783,"js/00-ui.js"],[5082,"js/00-consent.js"],[5167,"js/00-icons.js"],[5400,"js/01-state.js"],[6091,"js/01-events.js"],[6232,"js/02-math.js"],[6891,"js/03-pfd.js"],[7856,"js/04-map.js"],[8312,"js/05-gps.js"],[9133,"js/05-gps-map.js"],[10035,"js/06-nav.js"],[10848,"js/06-nav-wpt.js"],[11690,"js/07-loop.js"],[12213,"js/08-ifrdb.js"],[12852,"js/09-session.js"],[14060,"js/09-cdu.js"],[15271,"js/10-tools.js"],[15880,"js/10-mapinfo.js"],[16508,"js/10-notam.js"],[17261,"js/10-geo.js"],[17663,"js/10-mappanel.js"],[17843,"js/11-charts.js"],[18493,"js/11-chartcal.js"],[19382,"js/11-chartgeo.js"],[19811,"js/11-chartview.js"],[20595,"js/11c-charts-relay.js"],[21022,"js/12-assist.js"],[21353,"js/12-layers.js"],[21573,"js/12-design.js"],[22037,"js/12-flight.js"],[22455,"js/13-logbook.js"],[23197,"js/13-trackpoint.js"],[24236,"js/13-route.js"],[24523,"js/13-data.js"],[24861,"js/13-turn.js"],[25188,"js/13-hazard.js"],[25938,"js/13-ops.js"],[26775,"js/13-vsd.js"],[26963,"js/13-wind.js"],[27052,"js/13-gpsalt.js"],[27157,"js/13-search.js"],[27250,"js/13-dataupd.js"],[27510,"js/13-vfr.js"],[27949,"js/13-tips.js"],[28020,"js/13-polish.js"],[28100,"js/14-navaid.js"],[28442,"js/15-mapui.js"],[29147,"js/16-iconui.js"],[29289,"js/16-navauto.js"],[29402,"js/16-radio.js"],[29529,"js/17-ux.js"],[29858,"js/18-design.js"],[30271,"js/19-ptsym.js"],[30723,"js/20-wx.js"],[31170,"js/20-traffic.js"],[31666,"js/20-ops2.js"],[32005,"js/20-offline.js"],[32237,"js/21-power.js"],[32335,"js/21-share.js"],[32691,"js/22-qr.js"],[33000,"js/23-terrain.js"],[33337,"js/23-logpdf.js"],[33540,"js/23-help.js"],[33730,"js/24-route.js"],[34119,"js/24-sync.js"],[34400,"js/26-rx.js"],[34831,"js/26-dark.js"],[34941,"js/26-credit.js"],[35002,"js/27-tiles.js"],[35196,"js/28-check.js"],[35410,"js/29-fcst.js"],[35561,"js/29-team.js"],[36291,"js/29-team-ui.js"],[37114,"js/29-native.js"],[37222,"js/30-mapkind.js"],[37361,"js/31-view3d.js"],[37974,"js/32-mission.js"],[38303,"js/32-sea.js"],[38477,"js/32-maritime.js"],[38751,"js/32-drift.js"],[39029,"js/32-smooth.js"],[39126,"js/33-vflight.js"],[39349,"js/33-feedback.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/data/maritime.js"],[3958,"js/00-app.js"],[4265,"js/00-splash.js"],[4340,"js/00-storage.js"],[4757,"js/00-ui.js"],[5109,"js/00-consent.js"],[5194,"js/00-icons.js"],[5427,"js/01-state.js"],[6118,"js/01-events.js"],[6259,"js/02-math.js"],[6918,"js/03-pfd.js"],[7883,"js/04-map.js"],[8339,"js/05-gps.js"],[9160,"js/05-gps-map.js"],[10062,"js/06-nav.js"],[10875,"js/06-nav-wpt.js"],[11717,"js/07-loop.js"],[12240,"js/08-ifrdb.js"],[12870,"js/09-session.js"],[14078,"js/09-cdu.js"],[15296,"js/10-tools.js"],[15905,"js/10-mapinfo.js"],[16533,"js/10-notam.js"],[17286,"js/10-geo.js"],[17683,"js/10-mappanel.js"],[17863,"js/11-charts.js"],[18513,"js/11-chartcal.js"],[19402,"js/11-chartgeo.js"],[19831,"js/11-chartview.js"],[20625,"js/11c-charts-relay.js"],[21013,"js/12-assist.js"],[21344,"js/12-layers.js"],[21565,"js/12-design.js"],[22029,"js/12-flight.js"],[22447,"js/13-logbook.js"],[23189,"js/13-trackpoint.js"],[24229,"js/13-route.js"],[24516,"js/13-data.js"],[24854,"js/13-turn.js"],[25181,"js/13-hazard.js"],[25931,"js/13-ops.js"],[26768,"js/13-vsd.js"],[26956,"js/13-wind.js"],[27045,"js/13-gpsalt.js"],[27150,"js/13-search.js"],[27243,"js/13-dataupd.js"],[27503,"js/13-vfr.js"],[27942,"js/13-tips.js"],[28013,"js/13-polish.js"],[28105,"js/14-navaid.js"],[28447,"js/15-mapui.js"],[29151,"js/16-iconui.js"],[29271,"js/16-navauto.js"],[29384,"js/16-radio.js"],[29511,"js/17-ux.js"],[29840,"js/18-design.js"],[30253,"js/19-ptsym.js"],[30705,"js/20-wx.js"],[31152,"js/20-traffic.js"],[31648,"js/20-ops2.js"],[31987,"js/20-offline.js"],[32219,"js/21-power.js"],[32317,"js/21-share.js"],[32673,"js/22-qr.js"],[32982,"js/23-terrain.js"],[33319,"js/23-logpdf.js"],[33522,"js/23-help.js"],[33712,"js/24-route.js"],[34101,"js/24-sync.js"],[34382,"js/26-rx.js"],[34813,"js/26-dark.js"],[34923,"js/26-credit.js"],[34984,"js/27-tiles.js"],[35178,"js/28-check.js"],[35392,"js/29-fcst.js"],[35543,"js/29-team.js"],[36273,"js/29-team-ui.js"],[37096,"js/29-native.js"],[37204,"js/30-mapkind.js"],[37343,"js/31-view3d.js"],[37956,"js/32-mission.js"],[38285,"js/32-sea.js"],[38459,"js/32-maritime.js"],[38733,"js/32-drift.js"],[39011,"js/32-smooth.js"],[39108,"js/33-vflight.js"],[39331,"js/33-feedback.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -4221,40 +4221,14 @@ return prog;
 
 
 
-var INLINE_FNS=new Set([
-
-'ppAddWaypoint','chAddWaypoint','openGeoSearch','togglePpMenu','loadNotamFile','handleZipFile',
-
-'fpGo','fpType','fpConfirmCoord','fpSetIfrPhase','fpHoldOpen','fpRefPick','fpRefChoose','fpRefSetCat','fpRefType',
-'loadSids','loadStars','loadApproaches','loadAirwayFixes','onSidSelect','sidNewDelFix',
-
-'switchMode','utilOpen',
-
-'mapDirectToPoint','fixCopyCoord','fixAddToPlan','mapTuneNav','mapAptWx','mapAptAtis','divertTo',
-'_mapOpenAirfield','_mapOpenWpt','_mapSaveWptPt','tpMapHide','tpMapAddFpl','tpMapDirect',
-
-'toggleFixLayer','toggleAwyCat','_awySetAll','_aspcToggleGrp','_aspcGroupSet','_aspcTmaSet','toggleAspcItem',
-'ndbToggle','rwyToggle','heliToggle','vfrToggle','ringsToggle','adsbToggle','droneToggle','elcLayerToggle',
-'radarToggle','lightningToggle','sigmetToggle','lmToggle','routeHazToggle','aisToggle',
-
-'_notamShowFlat','loadNotamRelay','openNotamFile','toggleNotamLayer','closeNotamPanel',
-
-'triggerZipImport','triggerFolderImport','toggleExpand','deleteAirportCharts','deleteSavedChart','openChart','uiOpenExternal',
-]);
 var _ihWarned=null;
 
 function inlineResolve$$b(name){
 const reg=[typeof APP_ACT==='object'?APP_ACT:null,typeof CDU_ACT==='object'?CDU_ACT:null];
 for(const r of reg)if(r&&Object.prototype.hasOwnProperty.call(r,name)&&typeof r[name]==='function')return r[name];
-if(!INLINE_FNS.has(name)){
 if(!_ihWarned)_ihWarned=new Set();
-if(!_ihWarned.has(name)){_ihWarned.add(name);console.warn('[inline] 허용 목록에 없는 함수:',name);}
+if(!_ihWarned.has(name)){_ihWarned.add(name);console.warn('[inline] 등록되지 않은 함수:',name);}
 return null;
-}
-const f=window[name];
-if(typeof f!=='function')return null;
-try{if(/\{\s*\[native code\]\s*\}\s*$/.test(Function.prototype.toString.call(f)))return null;}catch(e){return null;}
-return f;
 }
 
 function inlineRun$$b(code,el,ev){
@@ -4779,7 +4753,7 @@ appStore.setStr('migStep',String(APP_MIGRATIONS.length));
 })();
 } catch (e) { __bundleErr(e); }
 // ── js/00-ui.js
-try { __g({ escHtml: escHtml$$b, copyText: copyText$$b, escArg: escArg$$b, _uiDialog: _uiDialog$$b, uiAlert: uiAlert$$b, uiConfirm: uiConfirm$$b, uiPrompt: uiPrompt$$b, uiOpenExternal: uiOpenExternal$$b, uiIsMobile: uiIsMobile$$b, uiIsIOS: uiIsIOS$$b, _uiToastBelow: _uiToastBelow$$b, _uiToastPlace: _uiToastPlace$$b, uiToast: uiToast$$b, uiUndoToast: uiUndoToast$$b });
+try { __g({ escHtml: escHtml$$b, copyText: copyText$$b, escArg: escArg$$b, _uiDialog: _uiDialog$$b, uiAlert: uiAlert$$b, uiConfirm: uiConfirm$$b, uiPrompt: uiPrompt$$b, uiChecklist: uiChecklist$$b, uiOpenExternal: uiOpenExternal$$b, uiIsMobile: uiIsMobile$$b, uiIsIOS: uiIsIOS$$b, _uiToastBelow: _uiToastBelow$$b, _uiToastPlace: _uiToastPlace$$b, uiToast: uiToast$$b, uiUndoToast: uiUndoToast$$b });
 
 
 
@@ -4853,6 +4827,13 @@ const CSS=`
   .ui-dlg-btns a.ui-dlg-ok{min-width:76px;padding:9px 14px;border-radius:6px;cursor:pointer;
     font-size:14px;font-family:inherit;border:1px solid #2f6fd0;text-align:center}
   .ui-dlg-btns button:active,.ui-dlg-btns a:active{filter:brightness(1.25)}
+  .ui-dlg-list{max-height:46vh;overflow-y:auto;margin:0 0 8px;border-top:1px solid #333;border-bottom:1px solid #333}
+  .ui-dlg-row{display:flex;align-items:center;gap:8px;min-height:36px;padding:6px 18px;font-size:12px;cursor:pointer;border-bottom:1px solid #222}
+  .ui-dlg-row input{width:18px;height:18px;flex-shrink:0}
+  .ui-dlg-row .nm{flex:1;min-width:0}
+  .ui-dlg-row .sz{color:#999;font-size:11px;white-space:nowrap}
+  .ui-dlg-sum{font-size:12px;color:#ccc;padding:0 18px 10px}
+  .ui-dlg-btns .ui-dlg-extra{margin-right:auto}
   .ui-toast-wrap{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 60px);transform:translateX(-50%);
     z-index:100001;display:flex;flex-direction:column;gap:8px;align-items:center;
     pointer-events:none;max-width:92vw}
@@ -4880,6 +4861,7 @@ function _uiDialog$$b(opts){
 const run=()=>new Promise((resolve)=>{
 const back=document.createElement('div');
 back.className='ui-dlg-back';
+if(opts.id)back.id=opts.id;
 const dlg=document.createElement('div');
 dlg.className='ui-dlg';
 dlg.setAttribute('role','dialog');
@@ -4903,6 +4885,35 @@ input.value=opts.def==null?'':String(opts.def);
 dlg.appendChild(input);
 }
 
+let checks=null;
+if(opts.kind==='check'){
+const list=document.createElement('div');
+list.className='ui-dlg-list';
+const sum=document.createElement('div');
+sum.className='ui-dlg-sum';
+if(opts.sumId)sum.id=opts.sumId;
+const upd=()=>{if(opts.summary)sum.textContent=String(opts.summary(checks.map(c=>c.checked))||'');};
+checks=(opts.items||[]).map(it=>{
+const row=document.createElement('label');
+row.className='ui-dlg-row';
+const cb=document.createElement('input');
+cb.type='checkbox';
+cb.checked=!!it.checked;
+if(it.key!=null)cb.dataset.key=it.key;
+const nm=document.createElement('span');
+nm.className='nm';
+nm.textContent=String(it.label==null?'':it.label);
+row.append(cb,nm);
+if(it.note){const sz=document.createElement('span');sz.className='sz';sz.textContent=String(it.note);row.appendChild(sz);}
+cb.addEventListener('change',upd);
+list.appendChild(row);
+return cb;
+});
+dlg.appendChild(list);
+if(opts.summary){dlg.appendChild(sum);upd();}
+checks.upd=upd;
+}
+
 const btns=document.createElement('div');
 btns.className='ui-dlg-btns';
 let done=false;
@@ -4914,11 +4925,21 @@ try{back.remove();}catch(e){_swallow(e);}
 resolve(val);
 };
 
+
+const nope=()=>opts.kind==='confirm'?false:opts.kind==='alert'?undefined:null;
+if(checks&&opts.allText){
+const all=document.createElement('button');
+all.type='button';
+all.className='ui-dlg-extra';
+all.textContent=opts.allText;
+all.onclick=()=>{const v=!checks.every(c=>c.checked);checks.forEach(c=>{c.checked=v;});checks.upd();};
+btns.appendChild(all);
+}
 if(opts.kind!=='alert'){
 const cancel=document.createElement('button');
 cancel.type='button';
 cancel.textContent=opts.cancelText||'취소';
-cancel.onclick=()=>close(opts.kind==='confirm'?false:null);
+cancel.onclick=()=>close(nope());
 btns.appendChild(cancel);
 }
 
@@ -4937,19 +4958,20 @@ ok.type='button';
 ok.className='ui-dlg-ok';
 ok.textContent=opts.okText||'확인';
 ok.onclick=()=>close(opts.kind==='confirm'?true
-:opts.kind==='prompt'?input.value:undefined);
+:opts.kind==='prompt'?input.value
+:checks?checks.map(c=>c.checked):undefined);
 btns.appendChild(ok);
 dlg.appendChild(btns);
 
 
 back.onclick=(ev)=>{
 if(ev.target!==back)return;
-close(opts.kind==='confirm'?false:opts.kind==='prompt'?null:undefined);
+close(nope());
 };
 function onKey(ev){
 if(ev.key==='Escape'){
 ev.preventDefault();ev.stopPropagation();
-close(opts.kind==='confirm'?false:opts.kind==='prompt'?null:undefined);
+close(nope());
 }else if(ev.key==='Enter'&&(opts.kind!=='prompt'||ev.target===input)){
 ev.preventDefault();ev.stopPropagation();
 ok.onclick();
@@ -4974,6 +4996,11 @@ return _uiDialog(Object.assign({kind:'confirm',msg},opts||{}));
 }
 function uiPrompt$$b(msg,def,opts){
 return _uiDialog(Object.assign({kind:'prompt',msg,def},opts||{}));
+}
+
+
+function uiChecklist$$b(msg,items,opts){
+return _uiDialog(Object.assign({kind:'check',msg,items},opts||{}));
 }
 
 
@@ -12209,7 +12236,7 @@ try{fpRender();}catch(e){_swallow(e);}
 }
 } catch (e) { __bundleErr(e); }
 // ── js/08-ifrdb.js
-try { __g({ _getAptInfo: _getAptInfo$$b, _aptInfoHtml: _aptInfoHtml$$b, showAptWx: showAptWx$$b, _atisAgeTxt: _atisAgeTxt$$b, _atisBlock: _atisBlock$$b, showAptAtis: showAptAtis$$b, initAirportLayer: initAirportLayer$$b, customSids: customSids$$b, saveCustomSids: saveCustomSids$$b, allSids: allSids$$b, aipAirportList: aipAirportList$$b, procUnresolved: procUnresolved$$b, _resolveWp: _resolveWp$$b, loadSids: loadSids$$b, onSidSelect: onSidSelect$$b, clearProcPreview: clearProcPreview$$b, procPreview: procPreview$$b, sidShowOnMap: sidShowOnMap$$b, addSidWps: addSidWps$$b, deleteUserSid: deleteUserSid$$b, loadAirwayFixes: loadAirwayFixes$$b, addAirwaySegment: addAirwaySegment$$b, addSingleFix: addSingleFix$$b, loadStars: loadStars$$b, addStarWps: addStarWps$$b, loadApproaches: loadApproaches$$b, addAppWps: addAppWps$$b, appTuneTargets: appTuneTargets$$b, appAutoTune: appAutoTune$$b, closeHelp: closeHelp$$b });
+try { __g({ _getAptInfo: _getAptInfo$$b, _aptInfoHtml: _aptInfoHtml$$b, showAptWx: showAptWx$$b, _atisAgeTxt: _atisAgeTxt$$b, _atisBlock: _atisBlock$$b, showAptAtis: showAptAtis$$b, initAirportLayer: initAirportLayer$$b, customSids: customSids$$b, saveCustomSids: saveCustomSids$$b, allSids: allSids$$b, aipAirportList: aipAirportList$$b, procUnresolved: procUnresolved$$b, _resolveWp: _resolveWp$$b, loadSids: loadSids$$b, onSidSelect: onSidSelect$$b, clearProcPreview: clearProcPreview$$b, procPreview: procPreview$$b, sidShowOnMap: sidShowOnMap$$b, addSidWps: addSidWps$$b, deleteUserSid: deleteUserSid$$b, loadAirwayFixes: loadAirwayFixes$$b, addAirwaySegment: addAirwaySegment$$b, addSingleFix: addSingleFix$$b, loadStars: loadStars$$b, addStarWps: addStarWps$$b, loadApproaches: loadApproaches$$b, addAppWps: addAppWps$$b, appTuneTargets: appTuneTargets$$b, appAutoTune: appAutoTune$$b });
 
 
 
@@ -12836,15 +12863,6 @@ const msg=[vor?`NAV1 ${vor.id} ${vor.freq}`:'',loc?`NAV2 ${loc.id} ${loc.freq}(R
 .filter(Boolean).join(' · ');
 if(msg){try{uiToast(`${msg} — 자동 튜닝`);}catch(e){_swallow(e);}}
 return{vor,loc};
-}
-
-
-
-
-
-
-function closeHelp$$b(){
-document.getElementById('help-overlay').style.display='none';
 }
 } catch (e) { __bundleErr(e); }
 // ── js/09-session.js
@@ -14056,7 +14074,7 @@ navigator.serviceWorker.register('./sw.js')
 }
 } catch (e) { __bundleErr(e); }
 // ── js/09-cdu.js
-try { __g({ appRegister: appRegister$$b, _actLookup: _actLookup$$b, cduRegister: cduRegister$$b, act: act$$b });
+try { __g({ appRegister: appRegister$$b, _actLookup: _actLookup$$b, cduRegister: cduRegister$$b, act: act$$b, closeHelp: closeHelp$$b });
 
 
 
@@ -15265,6 +15283,13 @@ utilTab:{get:()=>utilTab,configurable:true},
 _afldUnlocked:{get:()=>_afldUnlocked,configurable:true},
 });
 })();
+
+
+
+
+function closeHelp$$b(){
+document.getElementById('help-overlay').style.display='none';
+}
 } catch (e) { __bundleErr(e); }
 // ── js/10-tools.js
 try { __g({ _trkSaveBackup: _trkSaveBackup$$b, trkBackupGapMs: trkBackupGapMs$$b, _trkClearBackup: _trkClearBackup$$b, _trkLoadBackup: _trkLoadBackup$$b, _trkSegments: _trkSegments$$b, _trkRedraw: _trkRedraw$$b, _trkStartTimer: _trkStartTimer$$b, toggleTrackRec: toggleTrackRec$$b, _trkPosLive: _trkPosLive$$b, _trkCapture: _trkCapture$$b, _trkStop: _trkStop$$b, gpxDoc: gpxDoc$$b, gpxPt: gpxPt$$b, gpxRte: gpxRte$$b, gpxWpt: gpxWpt$$b, kmlDoc: kmlDoc$$b, _trkToGpx: _trkToGpx$$b, _trkRestoreOnStart: _trkRestoreOnStart$$b, _trkDownload: _trkDownload$$b, shareFile: shareFile$$b, pickTextFile: pickTextFile$$b, _wakeAcquire: _wakeAcquire$$b, _wakeRelease: _wakeRelease$$b, _wakeWanted: _wakeWanted$$b, toggleInhibMenu: toggleInhibMenu$$b, toggleInhib: toggleInhib$$b, _inhibRender: _inhibRender$$b, _aspcDistNM: _aspcDistNM$$b, _aspcAltVal: _aspcAltVal$$b, aspcAltRange: aspcAltRange$$b, aspcVertical: aspcVertical$$b, _aspcFmtFt: _aspcFmtFt$$b, _aspcAlertCheck: _aspcAlertCheck$$b, _enrFixList: _enrFixList$$b, _mapSymPopup: _mapSymPopup$$b, _fixPopupHtml: _fixPopupHtml$$b, _afldIndexOf: _afldIndexOf$$b, _mapOpenWpt: _mapOpenWpt$$b, _mapSaveWptPt: _mapSaveWptPt$$b, _mapOpenAirfield: _mapOpenAirfield$$b, _aptInfoAvailable: _aptInfoAvailable$$b, mapAptWx: mapAptWx$$b, mapAptAtis: mapAptAtis$$b, mapTuneNav: mapTuneNav$$b, fixCopyCoord: fixCopyCoord$$b, fixAddToPlan: fixAddToPlan$$b });
@@ -17328,13 +17353,8 @@ return _vwIsNative()?'?domain='+encodeURIComponent(vworldDomain()):'';
 
 
 
+
 function geoParseLatLon$$b(q){
-const m=String(q||'').trim()
-.match(/^(-?\d{1,2}(?:\.\d+)?)\s*[,\s]\s*(-?\d{1,3}(?:\.\d+)?)$/);
-if(m){
-const lat=parseFloat(m[1]),lon=parseFloat(m[2]);
-if(Math.abs(lat)<=90&&Math.abs(lon)<=180)return{name:`${lat.toFixed(4)}, ${lon.toFixed(4)}`,detail:'좌표 입력',lat,lon};
-}
 const c=coordParse(q);
 return c?{name:c.label,detail:c.via?`${c.via} · 좌표 입력`:'좌표 입력',lat:c.lat,lon:c.lon}:null;
 }
@@ -20588,6 +20608,16 @@ toggleHoldEntry,
 toggleTcut,
 toggleTrackRec,
 toggleWind,
+
+
+uiOpenExternal,ppAddWaypoint,chAddWaypoint,
+fpConfirmCoord,fpSetIfrPhase,sidNewDelFix,fpRefPick,fpRefChoose,fpRefSetCat,fpRefType,
+loadSids,loadStars,loadApproaches,loadAirwayFixes,onSidSelect,
+fixCopyCoord,fixAddToPlan,mapTuneNav,mapAptWx,mapAptAtis,_mapOpenAirfield,_mapOpenWpt,_mapSaveWptPt,
+toggleFixLayer,toggleAwyCat,_awySetAll,_aspcToggleGrp,_aspcGroupSet,_aspcTmaSet,toggleAspcItem,
+loadNotamFile,_notamShowFlat,loadNotamRelay,openNotamFile,closeNotamPanel,
+handleZipFile,triggerZipImport,triggerFolderImport,
+toggleExpand,deleteAirportCharts,deleteSavedChart,openChart,
 });
 } catch (e) { __bundleErr(e); }
 // ── js/11c-charts-relay.js
@@ -20953,66 +20983,27 @@ await chartRelayUpdate({yes:true,only:true,index:d,pick:res.pick,drop:res.drop})
 }
 
 
-function _chartObstDialog$$b(opt){
-return new Promise((resolve)=>{
-const back=document.createElement('div');back.className='ui-dlg-back';back.id='chart-obst-dlg';
-const dlg=document.createElement('div');dlg.className='ui-dlg';
-dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');
-dlg.style.maxWidth='440px';dlg.style.width='calc(100vw - 32px)';
-const head=document.createElement('div');head.className='ui-dlg-msg';
-head.textContent='⛰ 장애물 차트 고르기\n\n장애물 차트(TYPE A · B)는 한 장에 수십 MB 라 기본으로 받지 않습니다. '+
-'필요한 것만 고르세요. 고른 차트는 다음 AIRAC 에도 함께 갱신되고, 체크를 풀면 기기에서 지웁니다.';
-dlg.appendChild(head);
-const list=document.createElement('div');
-list.style.cssText='max-height:46vh;overflow-y:auto;margin:8px 0;border-top:1px solid #333;border-bottom:1px solid #333;text-align:left;';
+async function _chartObstDialog$$b(opt){
 const rows=opt.slice().sort((a,b)=>a.m.key.localeCompare(b.m.key,undefined,{numeric:true}));
-const boxes=rows.map(o=>{
-const row=document.createElement('label');
-row.style.cssText='display:flex;align-items:center;gap:8px;padding:6px 4px;font-size:12px;cursor:pointer;border-bottom:1px solid #222;';
-const cb=document.createElement('input');cb.type='checkbox';cb.checked=o.chosen||o.have;cb.dataset.key=o.m.key;
-cb.style.cssText='width:18px;height:18px;flex-shrink:0;';
-const nm=document.createElement('span');nm.style.cssText='flex:1;min-width:0;';
+const items=rows.map(o=>{
 const short=String(o.c.name||o.m.chartName||'').replace(/^AD OBSTACLE CHART\s*/i,'').replace(/_\d{6,}$/,'')||'장애물';
-nm.textContent=`${o.m.icao} (${o.m.num}) ${short}`;
-const sz=document.createElement('span');sz.style.cssText='color:#999;font-size:11px;white-space:nowrap;';
-sz.textContent=`${_chartRelayMb(+o.c.size||0)} MB`+(o.have?' · 받음':'');
-row.append(cb,nm,sz);list.appendChild(row);
-cb.addEventListener('change',sumUp);
-return{o,cb};
+return{key:o.m.key,checked:o.chosen||o.have,label:`${o.m.icao} (${o.m.num}) ${short}`,
+note:`${_chartRelayMb(+o.c.size||0)} MB`+(o.have?' · 받음':'')};
 });
-dlg.appendChild(list);
-const foot=document.createElement('div');foot.id='chart-obst-sum';foot.style.cssText='font-size:12px;color:#ccc;margin-bottom:8px;';
-dlg.appendChild(foot);
-function sumUp(){
-const on=boxes.filter(b=>b.cb.checked);
-const get=on.filter(b=>!b.o.fresh),del=boxes.filter(b=>!b.cb.checked&&b.o.have);
-foot.textContent=`고른 것 ${on.length}/${boxes.length}개 · 새로 받을 양 약 ${_chartRelayMb(get.reduce((s,b)=>s+(+b.o.c.size||0),0))} MB`+
+const on=await uiChecklist('⛰ 장애물 차트 고르기\n\n장애물 차트(TYPE A · B)는 한 장에 수십 MB 라 기본으로 받지 않습니다. '+
+'필요한 것만 고르세요. 고른 차트는 다음 AIRAC 에도 함께 갱신되고, 체크를 풀면 기기에서 지웁니다.',items,{
+id:'chart-obst-dlg',sumId:'chart-obst-sum',okText:'적용',allText:'모두 고르기 / 풀기',
+summary:(ck)=>{
+const get=rows.filter((o,i)=>ck[i]&&!o.fresh),del=rows.filter((o,i)=>!ck[i]&&o.have);
+return`고른 것 ${ck.filter(Boolean).length}/${rows.length}개 · 새로 받을 양 약 ${_chartRelayMb(get.reduce((s,o)=>s+(+o.c.size||0),0))} MB`+
 (del.length?` · 지울 것 ${del.length}개`:'');
-}
-sumUp();
-const btns=document.createElement('div');btns.className='ui-dlg-btns';
-const all=document.createElement('button');all.type='button';all.className='ui-dlg-extra';all.textContent='모두 고르기 / 풀기';
-all.onclick=()=>{const v=!boxes.every(b=>b.cb.checked);boxes.forEach(b=>{b.cb.checked=v;});sumUp();};
-const cancel=document.createElement('button');cancel.type='button';cancel.textContent='취소';
-const ok=document.createElement('button');ok.type='button';ok.className='ui-dlg-ok';ok.textContent='적용';
-btns.append(all,cancel,ok);dlg.appendChild(btns);
-let done=false;
-const close=(v)=>{
-if(done)return;done=true;
-document.removeEventListener('keydown',onKey,true);
-try{back.remove();}catch(e){_swallow(e);}
-resolve(v);
+},
+});
+if(!on)return null;
+return{
+pick:rows.filter((o,i)=>on[i]).map(o=>o.m.key),
+drop:rows.filter((o,i)=>!on[i]&&(o.have||o.chosen)).map(o=>o.m.key),
 };
-cancel.onclick=()=>close(null);
-ok.onclick=()=>close({
-pick:boxes.filter(b=>b.cb.checked).map(b=>b.o.m.key),
-drop:boxes.filter(b=>!b.cb.checked&&(b.o.have||b.o.chosen)).map(b=>b.o.m.key),
-});
-back.onclick=(ev)=>{if(ev.target===back)close(null);};
-function onKey(ev){if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();close(null);}}
-document.addEventListener('keydown',onKey,true);
-back.appendChild(dlg);document.body.appendChild(back);
-});
 }
 
 appRegister({chartRelayUpdate,chartObstPick});
@@ -21567,6 +21558,7 @@ try{const p=document.getElementById('awy-panel');if(p&&p.classList.contains('ope
 }
 
 try{_ndbDraw();_rwyDraw();}catch(e){_swallow(e);}
+appRegister({ndbToggle,rwyToggle});
 } catch (e) { __bundleErr(e); }
 // ── js/12-design.js
 try { __g({ gpsFixState: gpsFixState$$b, gpsState: gpsState$$b, _drAlertTick: _drAlertTick$$b, _stPriority: _stPriority$$b, mapStatusCompact: mapStatusCompact$$b, mapStatusMore: mapStatusMore$$b, _alSeverity: _alSeverity$$b, alertAcked: alertAcked$$b, alertStackTick: alertStackTick$$b, alertTap: alertTap$$b, alertMoreToggle: alertMoreToggle$$b, _stChip: _stChip$$b, mapStatusHtml: mapStatusHtml$$b, _mapStatusTick: _mapStatusTick$$b, alertStackPlace: alertStackPlace$$b, _alertStackWatchSize: _alertStackWatchSize$$b, mapShown: mapShown$$b, mapTick: mapTick$$b, mapScaleBar: mapScaleBar$$b, _mapScaleRender: _mapScaleRender$$b, mapRotationDeg: mapRotationDeg$$b, _popupUpright: _popupUpright$$b, _mapNorthRender: _mapNorthRender$$b, mapDeclutter: mapDeclutter$$b, mapDeclutterSoon: mapDeclutterSoon$$b, _lyrRender: _lyrRender$$b, toggleLayerGroup: toggleLayerGroup$$b });
@@ -24211,6 +24203,7 @@ tpTrkFolderAdd,tpTrkFolderOpen,tpTrkFolderBack,tpTrkFolderRename,tpTrkFolderDel,
 tpSaveTrackFromFP,tpImportTrack,tpTrkToggle,tpTrkShowAll,tpTrkHideAll,tpShowTrack,
 tpDelTrack,tpLoadTrack,tpMoveTrack,tpExportTrack,
 tpStyleOpen,tpStyleClose,tpStyleSet,tpStyleResetPoints,
+tpMapHide,tpMapAddFpl,tpMapDirect,
 });
 
 
@@ -28016,7 +28009,7 @@ _tipsArm();
 appRegister({tipHide,tipsReset});
 } catch (e) { __bundleErr(e); }
 // ── js/13-polish.js
-try { __g({ legendHtml: legendHtml$$b, legendOpen: legendOpen$$b, legendClose: legendClose$$b, _tcutSegSync: _tcutSegSync$$b, vsdSetMode: vsdSetMode$$b });
+try { __g({ _lgAircraft: _lgAircraft$$b, legendHtml: legendHtml$$b, legendOpen: legendOpen$$b, legendClose: legendClose$$b, _tcutSegSync: _tcutSegSync$$b, vsdSetMode: vsdSetMode$$b });
 
 
 
@@ -28024,7 +28017,19 @@ try { __g({ legendHtml: legendHtml$$b, legendOpen: legendOpen$$b, legendClose: l
 
 
 var _lgSvg=(w,h,body)=>`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block">${body}</svg>`;
+
+function _lgAircraft$$b(){
+try{const h=makeAircraftIcon(0).options.html;const m=h.match(/<svg[\s\S]*<\/svg>/);return m?m[0].replace(/width="\d+" height="\d+"/,'width="30" height="30"'):'';}
+catch(e){return'';}
+}
+
 var LEGEND=[
+['내 위치 · 지도 가운데',[
+[_lgAircraft,'내 항공기 — 흰 헬기 · 청록 점이 기수'],
+[_lgSvg(46,22,'<circle cx="23" cy="11" r="5" fill="none" stroke="#00e5ff" stroke-dasharray="2 2.5"/><circle cx="23" cy="11" r="10" fill="none" stroke="#00e5ff" stroke-dasharray="2 2.5"/><circle cx="33" cy="11" r="1.5" fill="#00e5ff"/>'),'거리 링 — 축척에 맞춰 반지름을 저절로 고른다(이름표가 반지름)'],
+[_lgSvg(46,22,'<path d="M23 3v16M15 11h16" stroke="#000" stroke-width="4"/><path d="M23 3v16M15 11h16" stroke="#fff" stroke-width="2"/>'),'지도 가운데(십자) — 지도를 손으로 옮겼을 때만 보인다'],
+[_lgSvg(46,14,'<line x1="4" y1="7" x2="42" y2="7" stroke="#ff1744" stroke-width="2.5"/><path d="M42 7l-6-4v8z" fill="#ff1744"/>'),'속도 벡터 — 1분 뒤 자리'],
+]],
 ['경로 · 항법',[
 [_lgSvg(46,14,'<line x1="2" y1="7" x2="44" y2="7" stroke="#000" stroke-opacity=".35" stroke-width="4.5"/><line x1="2" y1="7" x2="44" y2="7" stroke="#ffee00" stroke-width="2.5" stroke-dasharray="8 5"/>'),'비행계획 경로(노랑 점선)'],
 [_lgSvg(46,22,'<path d="M2 20 L18 20 Q30 20 30 8 L30 2" fill="none" stroke="#ffee00" stroke-width="2.5" stroke-dasharray="8 5"/>'),'선회 호 — 지금 속도의 선회 반경'],
@@ -28043,16 +28048,16 @@ var LEGEND=[
 ['<div class="heli-sym hosp lg">H</div>','병원 헬리패드'],
 [_lgSvg(46,16,'<circle cx="23" cy="8" r="6" fill="none" stroke="#c77dff" stroke-dasharray="1.5 2"/><circle cx="23" cy="8" r="2.5" fill="#c77dff"/>'),'NDB'],
 ]],
-['경보 색',[
-['<span class="lg-al red">빨강</span>','경고 — 지금 바로: 지형 · 장애물 · 공역 진입 · 위치 상실'],
-['<span class="lg-al amber">주황</span>','주의 — 곧 문제: 공역 접근 · 여유 부족 · DR · GPS 정확도'],
-['<span class="lg-al cyan">청록</span>','안내 — VNAV · 선회 예고 · 공역 위/아래 통과'],
+['경보 세 단계 — 색 · 모양 · 이름표',[
+[()=>`<span class="lg-al red">${icon('warn','s')} 경고</span>`,'지금 바로: 지형 · 장애물 · 공역 진입 · 위치 상실 (깜빡임)'],
+[()=>`<span class="lg-al amber">${icon('caution','s')} 주의</span>`,'곧 문제: 공역 접근 · 여유 부족 · DR · GPS 정확도'],
+[()=>`<span class="lg-al cyan">${icon('info','s')} 안내</span>`,'VNAV · 선회 예고 · 공역 위/아래 통과 — 누르면 확인(작게)'],
 ]],
 ];
 function legendHtml$$b(){
 return`<div class="lg-head">지도 기호<span data-act="legendClose">✕</span></div>`+
 LEGEND.map(([h,rows])=>`<div class="lg-sec"><div class="lg-h">${h}</div>`+
-rows.map(([sym,txt])=>`<div class="lg-row"><div class="lg-sym">${sym}</div><div class="lg-t">${txt}</div></div>`).join('')+`</div>`).join('')+
+rows.map(([sym,txt])=>`<div class="lg-row"><div class="lg-sym">${typeof sym==='function'?sym():sym}</div><div class="lg-t">${txt}</div></div>`).join('')+`</div>`).join('')+
 `<div class="lg-note">장애물 · 헬기장은 OpenStreetMap 자료(참고용)입니다.</div>`;
 }
 function legendOpen$$b(){
@@ -28918,7 +28923,6 @@ const c=coordParse(v);
 if(!c){uiToast(`좌표를 읽지 못했습니다 — ${String(v).slice(0,30)}`,'warn');return null;}
 return c;
 }
-
 function dtoListHtml$$b(q){
 q=String(q||'').trim();
 if(q){
@@ -29153,7 +29157,6 @@ try { __g({ tabLabel: tabLabel$$b, _ariaText: _ariaText$$b, ariaLabelPass: ariaL
 
 
 
-
 var TAB_ICONS={pfd:'gauge',map:'map',plan:'route',cdu:'keypad'};
 
 function tabLabel$$b(btn,ic,txt){
@@ -29177,27 +29180,6 @@ const sp=document.getElementById('phone-split-btn');
 if(sp){sp.innerHTML=icon('split');sp.setAttribute('aria-label','나눠 보기');}
 })();
 
-
-
-(function legendMore(){
-const ac=(()=>{try{const h=makeAircraftIcon(0).options.html;const m=h.match(/<svg[\s\S]*<\/svg>/);return m?m[0].replace(/width="\d+" height="\d+"/,'width="30" height="30"'):'';}catch(e){return'';}})();
-const sv=(w,h,body)=>`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block">${body}</svg>`;
-LEGEND.unshift(['내 위치 · 지도 가운데',[
-[ac,'내 항공기 — 흰 헬기 · 청록 점이 기수'],
-[sv(46,22,'<circle cx="23" cy="11" r="5" fill="none" stroke="#00e5ff" stroke-dasharray="2 2.5"/><circle cx="23" cy="11" r="10" fill="none" stroke="#00e5ff" stroke-dasharray="2 2.5"/><circle cx="33" cy="11" r="1.5" fill="#00e5ff"/>'),'거리 링 — 축척에 맞춰 반지름을 저절로 고른다(이름표가 반지름)'],
-[sv(46,22,'<path d="M23 3v16M15 11h16" stroke="#000" stroke-width="4"/><path d="M23 3v16M15 11h16" stroke="#fff" stroke-width="2"/>'),'지도 가운데(십자) — 지도를 손으로 옮겼을 때만 보인다'],
-[sv(46,14,'<line x1="4" y1="7" x2="42" y2="7" stroke="#ff1744" stroke-width="2.5"/><path d="M42 7l-6-4v8z" fill="#ff1744"/>'),'속도 벡터 — 1분 뒤 자리'],
-]]);
-const sec=LEGEND.find(s=>s[0]==='경보 색');
-if(sec){
-sec[0]='경보 세 단계 — 색 · 모양 · 이름표';
-sec[1]=[
-[`<span class="lg-al red">${icon('warn','s')} 경고</span>`,'지금 바로: 지형 · 장애물 · 공역 진입 · 위치 상실 (깜빡임)'],
-[`<span class="lg-al amber">${icon('caution','s')} 주의</span>`,'곧 문제: 공역 접근 · 여유 부족 · DR · GPS 정확도'],
-[`<span class="lg-al cyan">${icon('info','s')} 안내</span>`,'VNAV · 선회 예고 · 공역 위/아래 통과 — 누르면 확인(작게)'],
-];
-}
-})();
 
 
 

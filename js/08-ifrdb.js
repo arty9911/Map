@@ -625,13 +625,3 @@ function appAutoTune(icao, app) {
   if (msg) { try { uiToast(`${msg} — 자동 튜닝`); } catch (e) { _swallow(e); } }
   return { vor, loc };
 }
-
-// ── 사용 안내 ──
-// 켤 때 저절로 뜨지는 않는다. 보조 항법장치는 열자마자 위치가 보여야 하는 물건이라,
-// 첫 화면을 설명 창으로 가리지 않는다. 안내가 필요하면 설정 → 앱 → '도움말 — 사용 안내'.
-// (종전에는 여기서 helpDismissed / HELP_VERSION 으로 '다시 보지 않기'를 관리했다.
-//  저절로 뜨지 않게 된 뒤로는 기억해 둘 것이 없어 함께 걷어냈다.)
-function closeHelp() {
-  document.getElementById('help-overlay').style.display = 'none';
-}
-

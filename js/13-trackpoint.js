@@ -1015,6 +1015,7 @@ appRegister({
   tpSaveTrackFromFP, tpImportTrack, tpTrkToggle, tpTrkShowAll, tpTrkHideAll, tpShowTrack,
   tpDelTrack, tpLoadTrack, tpMoveTrack, tpExportTrack,
   tpStyleOpen, tpStyleClose, tpStyleSet, tpStyleResetPoints,
+  tpMapHide, tpMapAddFpl, tpMapDirect,   // 지도 포인트 설명창 단추(data-onclick)
 });
 
 // 줌·이동 — '확대 시' 이름표와 방향 화살표를 다시 놓는다

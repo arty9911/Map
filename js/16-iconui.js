@@ -1,9 +1,8 @@
 // ══════════════════════════════════════════════════════════════════
-//  16-iconui — 아이콘 마무리: 위쪽 탭 · 지도 기호 보기 · 이름표 · 홈 화면 바로가기
+//  16-iconui — 아이콘 마무리: 위쪽 탭 · 이름표 · 홈 화면 바로가기
 // ══════════════════════════════════════════════════════════════════
 //   · 위쪽 탭 — 창(PFD · MAP · CDU)과 AHRS · GPS 는 글자만(검은 바탕 · 흰 글자, 켜진 것은 밑줄 ·
 //     AHRS · GPS 는 점등 점), 나눠 보기 · ⟳ 는 아이콘
-//   · 지도 기호 보기에 새 기호(내 항공기 · 거리 링 · 십자 · 경보 세 단계 모양)
 //   · 아이콘만 있는 단추에 이름(aria-label) — 길게 누르면 그 이름을 잠깐 띄운다
 //   · 홈 화면 바로가기(지도 · NRST · PLAN) — manifest shortcuts 의 ?go= 를 받는다
 
@@ -31,27 +30,6 @@ function tabLabel(btn, ic, txt) {
   if (sp) { sp.innerHTML = icon('split'); sp.setAttribute('aria-label', '나눠 보기'); }
 })();
 // (AHRS 단추의 'active' 점등은 05-gps updateAhrsBtn 이 'on' 과 함께 단다)
-
-// ── 지도 기호 보기 — 새로 생긴 기호 ───────────────────────────────────
-(function legendMore() {
-  const ac = (() => { try { const h = makeAircraftIcon(0).options.html; const m = h.match(/<svg[\s\S]*<\/svg>/); return m ? m[0].replace(/width="\d+" height="\d+"/, 'width="30" height="30"') : ''; } catch (e) { return ''; } })();
-  const sv = (w, h, body) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block">${body}</svg>`;
-  LEGEND.unshift(['내 위치 · 지도 가운데', [
-    [ac, '내 항공기 — 흰 헬기 · 청록 점이 기수'],
-    [sv(46, 22, '<circle cx="23" cy="11" r="5" fill="none" stroke="#00e5ff" stroke-dasharray="2 2.5"/><circle cx="23" cy="11" r="10" fill="none" stroke="#00e5ff" stroke-dasharray="2 2.5"/><circle cx="33" cy="11" r="1.5" fill="#00e5ff"/>'), '거리 링 — 축척에 맞춰 반지름을 저절로 고른다(이름표가 반지름)'],
-    [sv(46, 22, '<path d="M23 3v16M15 11h16" stroke="#000" stroke-width="4"/><path d="M23 3v16M15 11h16" stroke="#fff" stroke-width="2"/>'), '지도 가운데(십자) — 지도를 손으로 옮겼을 때만 보인다'],
-    [sv(46, 14, '<line x1="4" y1="7" x2="42" y2="7" stroke="#ff1744" stroke-width="2.5"/><path d="M42 7l-6-4v8z" fill="#ff1744"/>'), '속도 벡터 — 1분 뒤 자리'],
-  ]]);
-  const sec = LEGEND.find(s => s[0] === '경보 색');
-  if (sec) {
-    sec[0] = '경보 세 단계 — 색 · 모양 · 이름표';
-    sec[1] = [
-      [`<span class="lg-al red">${icon('warn', 's')} 경고</span>`, '지금 바로: 지형 · 장애물 · 공역 진입 · 위치 상실 (깜빡임)'],
-      [`<span class="lg-al amber">${icon('caution', 's')} 주의</span>`, '곧 문제: 공역 접근 · 여유 부족 · DR · GPS 정확도'],
-      [`<span class="lg-al cyan">${icon('info', 's')} 안내</span>`, 'VNAV · 선회 예고 · 공역 위/아래 통과 — 누르면 확인(작게)'],
-    ];
-  }
-})();
 
 // ── 아이콘만 있는 단추에 이름 ───────────────────────────────────────
 // 화면 낭독기(VoiceOver · TalkBack)는 그림만 있는 단추를 '단추' 라고만 읽는다.

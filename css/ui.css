@@ -18,7 +18,6 @@ svg.ic.cat-wx { color: var(--cat-wx); } svg.ic.cat-tool { color: var(--cat-tool)
 /* 아래 단추 줄 — 아이콘 16px 한 칸 */
 .nav-btn span svg.ic, .fp-nav-btn span svg.ic { width: 16px; height: 16px; vertical-align: top; }
 /* CDU 홈 — 칸 그림은 같은 모음, 바깥 링크는 정식 아이콘 */
-.home-ext svg.ic { width: 11px; height: 11px; }
 .home-ext { color: #8fa3b5; top: 4px; right: 5px; }
 /* 글 속에 들어간 아이콘 — 글 높이에 맞춘다 */
 .ui-btn svg.ic, .br-li svg.ic, .ui-toast svg.ic { margin-right: 3px; }
@@ -201,8 +200,7 @@ body.sun-mode #phone-bar button { color: #cfd8e0; }
 .ds-set-ac { display: flex; align-items: center; gap: 6px; padding: 8px 10px; margin-bottom: 5px; border: 1px solid #1e2630; border-radius: 5px; background: #0a1116; color: #cdd6df; font-size: 12px; font-weight: bold; }
 /* 10. ＋/− 확대 단추 — 오른쪽 가운데(장갑 · 흔들림에도) */
 #ds-zoom { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); z-index: 1250; display: flex; flex-direction: column; gap: 6px; }
-#ds-zoom button { width: 44px; height: 44px; border-radius: 8px; border: 1px solid #3a4653; background: rgba(10,16,22,.88); color: #e6edf3; font-size: 22px; font-weight: 800; cursor: pointer; touch-action: manipulation; }
-#ds-zoom button:active { background: #1e3040; }
+#ds-zoom button { width: 44px; height: 44px; border: 1px solid #3a4653; color: #e6edf3; font-size: 22px; cursor: pointer; touch-action: manipulation; }
 /* 13. 내 비행기 기호 — 검은 테두리 · 크기 */
 .ac-marker { filter: drop-shadow(0 0 1.5px #000) drop-shadow(0 0 1.5px #000); scale: var(--ac-scale, 1); }
 /* 15. 즐겨찾기 · 최근 */
@@ -246,7 +244,7 @@ body.phone-mode.tabs-bottom #phone-bar button.active { box-shadow: inset 0 3px 0
 #phone-bar button[data-nav], #phone-bar #phone-ahrs-btn, #phone-bar #phone-gps-btn,
 body.sun-mode #phone-bar button[data-nav], body.sun-mode #phone-bar #phone-ahrs-btn, body.sun-mode #phone-bar #phone-gps-btn {
   background: #000 !important; color: #fff !important; font-weight: 700; }
-#phone-bar button[data-nav] .tab-t, #phone-ahrs-btn .tab-t, #phone-gps-btn .tab-t { font-size: 13px; letter-spacing: .5px; }
+#phone-bar button[data-nav] .tab-t, #phone-ahrs-btn .tab-t, #phone-gps-btn .tab-t { font-size: 13px; }
 #phone-ahrs-btn.active .tab-t::before, #phone-gps-btn.active .tab-t::before { background: #00e07a; box-shadow: 0 0 6px #00e07a; }
 /* ── CDU 도구(Utilities) — 글씨는 흰색 ── */
 #mainContentArea.util-white, #mainContentArea.util-white *:not(svg):not(path) { color: #fff !important; }

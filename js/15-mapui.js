@@ -477,7 +477,6 @@ async function coordAsk(msg, lat, lon) {
   if (!c) { uiToast(`좌표를 읽지 못했습니다 — ${String(v).slice(0, 30)}`, 'warn'); return null; }
   return c;
 }
-// 주소 검색(10-geo.js geoParseLatLon · #geo-q)도 같은 좌표 해석(coordParse)을 쓴다.
 function dtoListHtml(q) {
   q = String(q || '').trim();
   if (q) {

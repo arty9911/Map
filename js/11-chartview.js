@@ -778,4 +778,14 @@ appRegister({
   toggleTcut,
   toggleTrackRec,
   toggleWind,
+  // data-onclick · data-onchange 로 부르는 것(예전에는 00-app.js 의 허용 목록 INLINE_FNS 에 따로 적었다)
+  // 09-cdu(appRegister) 보다 먼저 읽히는 파일(00-ui · 06-nav · 08-ifrdb · 09-session)의 함수도 여기서 등록한다.
+  uiOpenExternal, ppAddWaypoint, chAddWaypoint,
+  fpConfirmCoord, fpSetIfrPhase, sidNewDelFix, fpRefPick, fpRefChoose, fpRefSetCat, fpRefType,
+  loadSids, loadStars, loadApproaches, loadAirwayFixes, onSidSelect,
+  fixCopyCoord, fixAddToPlan, mapTuneNav, mapAptWx, mapAptAtis, _mapOpenAirfield, _mapOpenWpt, _mapSaveWptPt,
+  toggleFixLayer, toggleAwyCat, _awySetAll, _aspcToggleGrp, _aspcGroupSet, _aspcTmaSet, toggleAspcItem,
+  loadNotamFile, _notamShowFlat, loadNotamRelay, openNotamFile, closeNotamPanel,
+  handleZipFile, triggerZipImport, triggerFolderImport,
+  toggleExpand, deleteAirportCharts, deleteSavedChart, openChart,
 });
