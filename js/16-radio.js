@@ -41,7 +41,7 @@ async function comMemoPrompt() {
   comMemoAdd(m[1], m[2]);
 }
 async function squawkSet() {
-  const v = await uiPrompt('스쿼크 코드 — 관제가 준 트랜스폰더 코드(0~7 네 자리)', squawkMemo || '');
+  const v = await uiPrompt('스쿼크 코드 — 관제가 준 트랜스폰더 코드(0~7 네 자리)', squawkMemo || '', { numeric: true });
   if (v == null) return;
   const c = String(v).trim();
   if (c && !/^[0-7]{4}$/.test(c)) { uiAlert('0~7 숫자 네 자리로 넣어 주세요.'); return; }

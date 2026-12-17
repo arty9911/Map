@@ -451,8 +451,9 @@ function loadNotamFile(input) {
         }
       });
       if (_notamLayers.length === 0) {
-        const hasPm = isKml ? _xmlAll(new DOMParser().parseFromString(text, 'application/xml'), 'Placemark').length : 0;
-        const hasWpt = !isKml ? _xmlAll(new DOMParser().parseFromString(text, 'application/xml'), 'wpt').length + _xmlAll(new DOMParser().parseFromString(text, 'application/xml'), 'trkpt').length : 0;
+        const xdoc = new DOMParser().parseFromString(text, 'application/xml');   // 한 번만 푼다
+        const hasPm = isKml ? _xmlAll(xdoc, 'Placemark').length : 0;
+        const hasWpt = !isKml ? _xmlAll(xdoc, 'wpt').length + _xmlAll(xdoc, 'trkpt').length : 0;
         _notamSetActive(false);
         if (isKml && hasPm === 0)
           uiAlert('표시할 지형지물이 없습니다.\n\n이 KML 파일에 Placemark(위치/도형) 데이터가 없습니다.\nNOTAM 좌표 정보가 포함된 KML 파일을 사용해 주세요.');
@@ -637,39 +638,49 @@ function _fmtNotamDt(s) {
 }
 
 // ── 공통 GPX 헬퍼 ──────────────────────────────────────
-// getElementsByTagName은 네임스페이스를 무시 → xmlns 선언된 KML/GPX에서도 동작
-function _gpxLatLon(el) {
-  return [parseFloat(el.getAttribute('lat')), parseFloat(el.getAttribute('lon'))];
-}
 // XML 조회는 네임스페이스 접두사(gpx:trkpt 등)와 무관하게 로컬명으로 찾는다.
 // getElementsByTagName은 XML 문서에서 접두사까지 일치해야 하므로 기기·도구별
 // 내보내기 형식에 따라 조회가 통째로 실패한다.
 function _xmlAll(parent, tag) { return Array.from(parent.getElementsByTagNameNS('*', tag)); }
 function _xml1(parent, tag)   { return parent.getElementsByTagNameNS('*', tag)[0] ?? null; }
 
+// ── GPX 한 번 읽기 — 지점(wpt) · 경로(rte) · 항적(trk)을 평범한 값으로 ───────────────
+// NOTAM 겹쳐 보기 · 비행계획 가져오기 · 비행 기록 · 포인트 · 트랙 · 폴더 가져오기가 함께 쓴다
+// (종전에는 여섯 곳이 저마다 XML 을 풀었다). 좌표가 수가 아닌 점은 null(wpts) · 버림(rte/trk).
+// 점: { name, lat, lon, altM?, t?(ms), desc?, sym? } · 경로: { name, desc, pts } · 항적: { name, desc, segs: [pts], pts(이어 붙인 것) }
+function _gpxPt(p) {
+  const lat = parseFloat(p.getAttribute('lat')), lon = parseFloat(p.getAttribute('lon'));
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+  const nm = _xml1(p, 'name'), el = _xml1(p, 'ele'), tm = _xml1(p, 'time'), ds = _xml1(p, 'desc'), sy = _xml1(p, 'sym');
+  const o = { name: nm ? nm.textContent.trim() : '', lat, lon };
+  if (el && Number.isFinite(parseFloat(el.textContent))) o.altM = parseFloat(el.textContent);
+  if (tm) { const ms = Date.parse(tm.textContent); if (Number.isFinite(ms)) o.t = ms; }
+  if (ds) o.desc = ds.textContent;
+  if (sy) o.sym = sy.textContent;
+  return o;
+}
+function gpxRead(text) {
+  const doc = typeof text === 'string' ? new DOMParser().parseFromString(text, 'application/xml') : text;
+  // 경로 · 항적 자신의 이름(안쪽 점의 이름이 아니라)
+  const own = (el, tag) => { const c = Array.from(el.children).find(x => x.localName === tag); return c ? c.textContent.trim() : ''; };
+  return {
+    doc,
+    wpts: _xmlAll(doc, 'wpt').map(_gpxPt),
+    rtes: _xmlAll(doc, 'rte').map(r => ({ name: own(r, 'name'), desc: own(r, 'desc'), pts: _xmlAll(r, 'rtept').map(_gpxPt).filter(Boolean) })),
+    trks: _xmlAll(doc, 'trk').map(r => {
+      const sg = _xmlAll(r, 'trkseg');
+      const segs = (sg.length ? sg : [r]).map(s => _xmlAll(s, 'trkpt').map(_gpxPt).filter(Boolean));
+      return { name: own(r, 'name'), desc: own(r, 'desc'), segs, pts: [].concat(...segs) };
+    }),
+  };
+}
+
 function _parseGpx2(text) {
-  const doc = new DOMParser().parseFromString(text, 'application/xml');
-  const features = [];
-  _xmlAll(doc, 'wpt').forEach(w => {
-    const [lat, lon] = _gpxLatLon(w);
-    features.push({ type: 'point', lat, lon,
-      name: _xml1(w, 'name')?.textContent || '',
-      desc: _xml1(w, 'desc')?.textContent || '' });
-  });
-  _xmlAll(doc, 'trk').forEach(trk => {
-    const name = _xml1(trk, 'name')?.textContent || '';
-    const desc = _xml1(trk, 'desc')?.textContent  || '';
-    _xmlAll(trk, 'trkseg').forEach(seg => {
-      const coords = _xmlAll(seg, 'trkpt').map(_gpxLatLon);
-      if (coords.length > 1) features.push({ type: 'line', coords, name, desc });
-    });
-  });
-  _xmlAll(doc, 'rte').forEach(rte => {
-    const name = _xml1(rte, 'name')?.textContent || '';
-    const desc = _xml1(rte, 'desc')?.textContent  || '';
-    const coords = _xmlAll(rte, 'rtept').map(_gpxLatLon);
-    if (coords.length > 1) features.push({ type: 'line', coords, name, desc });
-  });
+  const g = gpxRead(text), features = [];
+  const ll = pts => pts.map(p => [p.lat, p.lon]);
+  g.wpts.filter(Boolean).forEach(w => features.push({ type: 'point', lat: w.lat, lon: w.lon, name: w.name, desc: w.desc || '' }));
+  g.trks.forEach(t => t.segs.forEach(seg => { if (seg.length > 1) features.push({ type: 'line', coords: ll(seg), name: t.name, desc: t.desc }); }));
+  g.rtes.forEach(r => { if (r.pts.length > 1) features.push({ type: 'line', coords: ll(r.pts), name: r.name, desc: r.desc }); });
   return features;
 }
 

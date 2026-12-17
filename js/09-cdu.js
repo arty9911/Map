@@ -243,8 +243,6 @@ function act(name, ...args) {
         title.innerText = "홈";
         const links = {
             'weather': "https://www.windy.com",
-            'notam': "https://aim.koca.go.kr/xNotam/index.do?type=search2&language=ko_KR",
-            'metar': "https://global.amo.go.kr/observation/metar.do",
             'directTo': "https://global.amo.go.kr/aami/lamis/main",
         };
         const actions = {
@@ -254,6 +252,8 @@ function act(name, ...args) {
             cctv: `data-act="switchMode" data-arg='["CCTV"]'`, vnav: `data-act="utilOpen" data-arg='["VNAV"]'`,
             charts: `data-act="switchMode" data-arg='["CHARTS"]'`,
             nrst: `data-act="switchMode" data-arg='["NRST"]'`, emerg: `data-act="switchMode" data-arg='["EMERG"]'`,
+            // METAR · NOTAM — 앱 안 브리핑을 먼저(인터넷이 약해도 받아 둔 것을 본다) · 바깥 사이트는 그 아래(13-ops homeWxOpen)
+            metar: `data-act="homeWxOpen" data-arg='["metar"]'`, notam: `data-act="homeWxOpen" data-arg='["notam"]'`,
         };
         const homeIcon = id => icon(id, 'ic-home');
         let keys = '';
@@ -857,7 +857,6 @@ function act(name, ...args) {
             `PFD 계기(속도·고도·VSI·BRG)와 지도·T-CUT·VNAV·INFO·경보에 모두 적용됩니다.<br>` +
             `좌표는 지도 · 경로점 · 팝업 · 비상 화면 · 복사 글에 그 꼴로 보이고, 경로점 좌표도 그 꼴로 넣습니다(도 · 도분 · 도분초 · MGRS).<br>` +
             `고도를 m로 두면 수직속도(VSI)는 m/s로 표시됩니다.</div>` +
-          TOG('night', '야간 모드', '지도·화면 저휘도 + 붉은 딤', nightMode) +
           TOG('rings', '거리 링', `항공기 중심 거리·방위 링 — 축척에 맞춰 반지름을 저절로 고른다 (지금 ${ringRadii.map(r => _ringLbl(r)).join(' · ')})`, rangeRingsOn) +
           TOG('ndb', 'NDB 표시', '지도에 국내 NDB(무지향표지) 표시', typeof ndbLayerOn !== 'undefined' && ndbLayerOn) +
           TOG('rwy', '활주로 · 연장선', '확대하면 활주로 모양과 진입 연장선(3NM)을 그림', typeof rwyLayerOn !== 'undefined' && rwyLayerOn) +
@@ -871,13 +870,12 @@ function act(name, ...args) {
           TOG('metar', '자동 METAR', '근처 공항 METAR로 OAT 자동 반영', autoMetarOn) +
           xr('nav')) +
         GRP('log', '기록',
-          TOG('autorec', '자동 녹화', '지상속도 30kt 를 30초 넘으면 항적 녹화 시작 · 2분 멈추면 끝(GPS)', typeof autoRecOn !== 'undefined' && autoRecOn) +
+          TOG('autorec', '자동 녹화', '이륙하면 항적 녹화 시작 · 착륙하면 끝 — 이·착륙 기록과 같은 판단(호버링은 비행 중)', typeof autoRecOn !== 'undefined' && autoRecOn) +
           xr('log') +
           ACT(act('switchMode', 'DIAG'), '🩺 진단 기록 · 기기 점검', `버전 ${APP_VERSION} · 오류 · 저장 공간 · GPS · 성능 진단 · 기기 점검 — 문제가 생기면 복사해서 보내기`)) +
         GRP('app', '앱 · 오프라인',
           ACT(act('pwaInstall'), '홈 화면에 추가', 'PWA 설치(앱처럼 실행)') +
-          ACT(act('prefetchTiles'), '주변 지도 캐시', '현재 화면 주변 타일 미리 저장') +
-          ACT(act('routePrefetch'), '🗺 경로 지도 미리 받기', '비행계획 경로 양옆 5NM · 줌 8~12 (오프라인 대비)') +
+          ACT(act('switchMode', 'MAPS'), '🗺 받아 둔 지도 · 미리 받기', '경로 양옆 5NM · 지금 화면 주변 — 받은 지역 · 용량 · 지우기를 한 곳에') +
           ACT(act('backupExport'), '💾 전체 백업 내보내기', '설정 · 포인트·트랙 · 계획 보관함 · 비행 기록을 파일 하나로') +
           ACT(act('backupImport'), '♻ 백업에서 복원', '새 기기에서 백업 파일로 한 번에 되살리기') +
           ACT(act('showHelpOverlay'), '❓ 도움말 — 사용 안내',

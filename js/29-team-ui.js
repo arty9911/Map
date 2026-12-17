@@ -396,7 +396,7 @@ function _teamImgDb() {
     if (typeof indexedDB === 'undefined') { rej(new Error('no idb')); return; }
     const rq = indexedDB.open(appDbName('navaid-teamimg'), 1);
     rq.onupgradeneeded = e => { const db = e.target.result; if (!db.objectStoreNames.contains('img')) db.createObjectStore('img', { keyPath: 'id' }); };
-    rq.onsuccess = () => res(rq.result);
+    rq.onsuccess = () => res(idbWatch(rq.result, () => { _teamImgDbP = null; }));
     rq.onerror = () => rej(rq.error);
   });
   _teamImgDbP.catch(() => { _teamImgDbP = null; });
@@ -594,9 +594,11 @@ async function _teamImgFetch(id) {
   if (navigator.onLine === false) { set('fail'); return; }
   set('load');
   try {
-    const r = await fetch(it.url, { cache: 'no-store' });
+    const r = await fetchTo(it.url, { cache: 'no-store' }, 45000);
     if (r.status === 404 || r.status === 410) { set('exp'); return; }
     if (!r.ok) throw new Error('HTTP ' + r.status);
+    // 크기를 먼저 본다 — 너무 큰 것은 받지 않는다(다 받은 뒤 버리면 데이터만 쓴다)
+    if (+r.headers.get('Content-Length') > TEAM_IMG_MAXB) { const e = new Error('bad'); e.bad = true; throw e; }
     const buf = new Uint8Array(await r.arrayBuffer());
     if (buf.length > TEAM_IMG_MAXB) { const e = new Error('bad'); e.bad = true; throw e; }
     const jpg = await _teamImgOpen(buf, id);

@@ -125,7 +125,7 @@ function _hzOpen() {
     try {
       const rq = indexedDB.open(appDbName('navaid-hazard'), 1);
       rq.onupgradeneeded = e => { const db = e.target.result; if (!db.objectStoreNames.contains('cells')) db.createObjectStore('cells', { keyPath: 'key' }); };
-      rq.onsuccess = e => { _hzDb = e.target.result; res(_hzDb); };
+      rq.onsuccess = e => { _hzDb = idbWatch(e.target.result, () => { _hzDb = null; }); res(_hzDb); };
       rq.onerror = e => rej(e.target.error);
     } catch (e) { rej(e); }
   });
@@ -363,11 +363,19 @@ function hzPopupHtml(o, isLine) {
     note: 'OpenStreetMap 자료(참고용) — 빠진 장애물이 있을 수 있습니다', noAdd: true,
   });
 }
-function hzDraw() {
+// 따라가기 중에는 지도가 0.5초마다 움직여(map:view) 선 · 눈금 · 표식 수백 개를 통째로 지우고 새로 만들었다 —
+// 배터리를 먹고, 열어 둔 장애물 팝업이 곧바로 닫혔다. 이제 자료 · 줌 · 켠 층이 같고 화면이 지난번에 그린 넓이
+// (보이는 곳의 두 배) 안에 있으면 그대로 둔다. 자료가 들어오거나 켜고 끄면 서명이 바뀌어 다시 그린다.
+let _hzDrawn = null;
+function hzDraw(force) {
   if (typeof leafMap === 'undefined') return;
+  const z = leafMap.getZoom(), view = leafMap.getBounds();
+  const sig = [z, obstLayerOn, heliLayerOn, HZ.cells.size, _hzVer, hzAipObst().length].join();
+  if (!force && _hzDrawn && _hzDrawn.sig === sig && _hzDrawn.b.contains(view)) return;
   if (_hzGroup) { leafMap.removeLayer(_hzGroup); _hzGroup = null; }
   if (_heliGroup) { leafMap.removeLayer(_heliGroup); _heliGroup = null; }
-  const z = leafMap.getZoom(), vb = leafMap.getBounds().pad(0.2);
+  const vb = view.pad(0.5);
+  _hzDrawn = { sig, b: vb };
   if (obstLayerOn && z >= Math.min(HZ_OBST_Z, HZ_AIP_Z)) {
     _hzGroup = L.layerGroup();
     const { lines: allLines, obs } = hzObstacles();
@@ -588,6 +596,24 @@ function _msaTileKeys(s, w, n, e) {
   return { x0: a.x, x1: b.x, y0: a.y, y1: b.y };
 }
 // 칸 하나의 최고 지형(ft). 타일이 아직 없으면 받기를 걸고 null
+// 타일 한 장의 한 조각 최고 높이 — 타일(배열)마다 기억한다. 칸에 모자란 타일이 있으면 칸 값은 두지 않아(null)
+// 다시 셈하게 되는데, 그때 이미 훑은 타일을 또 훑지 않는다(오프라인에서 1.2초마다 다시 훑던 것).
+const _msaPart = new WeakMap();
+function _msaTileMax(t, px0, px1, py0, py1) {
+  let m = _msaPart.get(t); if (!m) { m = new Map(); _msaPart.set(t, m); }
+  const k = px0 + ',' + px1 + ',' + py0 + ',' + py1;
+  let max = m.get(k);
+  if (max === undefined) {
+    max = -Infinity;
+    // 화소를 하나도 건너뛰지 않는다(종전 두 칸마다 — 좁은 봉우리를 놓쳤다)
+    for (let py = py0; py <= py1; py++) for (let px = px0; px <= px1; px++) {
+      const v = t[py * 256 + px];
+      if (v > max) max = v;
+    }
+    m.set(k, max);
+  }
+  return max;
+}
 function msaTerrainFt(i, j) {
   const s = i * MSA_CELL, w = j * MSA_CELL, n = s + MSA_CELL, e = w + MSA_CELL;
   const r = _msaTileKeys(s, w, n, e);
@@ -599,11 +625,7 @@ function msaTerrainFt(i, j) {
       if (!t) { missing = true; continue; }
       const px0 = Math.max(0, Math.floor((r.x0 - tx) * 256)), px1 = Math.min(255, Math.ceil((r.x1 - tx) * 256));
       const py0 = Math.max(0, Math.floor((r.y0 - ty) * 256)), py1 = Math.min(255, Math.ceil((r.y1 - ty) * 256));
-      // 화소를 하나도 건너뛰지 않는다(종전 두 칸마다 — 좁은 봉우리를 놓쳤다). 칸마다 한 번만 셈해 둔다(_msa)
-      for (let py = py0; py <= py1; py++) for (let px = px0; px <= px1; px++) {
-        const m = t[py * 256 + px];
-        if (m > max) max = m;
-      }
+      max = Math.max(max, _msaTileMax(t, px0, px1, py0, py1));
     }
   }
   if (missing) return null;
@@ -639,19 +661,30 @@ function msaLabelHtml(v, cls) {
   const c = cls === true ? 'low' : (cls || '');
   return `<div class="msa-lbl${c ? ' ' + c : ''}"><b>${th}</b><small>${hu}</small></div>`;
 }
-function msaDraw() {
+// 그린 것과 같은 그림이면(칸 범위 · 줌 · 내 칸 · 고도 100ft 단 · 기체 자리 0.01° · 경로 · 자료) 다시 만들지 않는다 —
+// 따라가기 중 0.5초마다 사각형 · 이름표 수백 개를 새로 만들던 것.
+let _msaSig = '';
+function msaDraw(force) {
   if (typeof leafMap === 'undefined') return;
-  if (_msaGroup) { leafMap.removeLayer(_msaGroup); _msaGroup = null; }
   const z = leafMap.getZoom();
-  if (!msaGridOn || z < MSA_MIN_Z || z > MSA_MAX_Z) return;
+  if (!msaGridOn || z < MSA_MIN_Z || z > MSA_MAX_Z) {
+    if (_msaGroup) { leafMap.removeLayer(_msaGroup); _msaGroup = null; }
+    _msaSig = ''; return;
+  }
   const b = leafMap.getBounds();
   const i0 = Math.floor(b.getSouth() / MSA_CELL), i1 = Math.floor(b.getNorth() / MSA_CELL);
   const j0 = Math.floor(b.getWest() / MSA_CELL), j1 = Math.floor(b.getEast() / MSA_CELL);
-  if ((i1 - i0 + 1) * (j1 - j0 + 1) > 400) return;
   const cur = Number.isFinite(S.lat) ? Math.floor(S.lat / MSA_CELL) + ':' + Math.floor(S.lon / MSA_CELL) : '';
   // 고도를 모르면(ALT N/A) 낮다 · 높다를 셈하지 않는다(남은 옛 고도로 칠하지 않는다)
   const flying = flyLive() && altValid();
   const alt = S.alt || 0;
+  const sig = [z, i0, i1, j0, j1, cur, flying, Math.floor(alt / 100), unitAlt, _msaObstVersion, _TC.seq,
+    Number.isFinite(S.lat) ? S.lat.toFixed(2) + S.lon.toFixed(2) : '',
+    (S.wps || []).map(w => (+w.lat).toFixed(3) + (+w.lon).toFixed(3)).join()].join('|');
+  if (!force && _msaGroup && sig === _msaSig) return;
+  if (_msaGroup) { leafMap.removeLayer(_msaGroup); _msaGroup = null; }
+  _msaSig = sig;
+  if ((i1 - i0 + 1) * (j1 - j0 + 1) > 400) return;
   // 덜 시끄럽게 — 기체 둘레(MSA_NEAR_NM) · 경로 곁(MSA_ROUTE_NM) 칸만 진하게, 나머지는 옅게.
   // 날고 있으면 지금 고도보다 높은 칸을 따로 강조한다(그 칸으로 가면 낮다는 뜻)
   const rpts = S.wps && S.wps.length > 1 ? routeSamples(2) : [];
@@ -673,7 +706,17 @@ function msaDraw() {
       icon: L.divIcon({ className: '', iconSize: [0, 0], html: msaLabelHtml(c.v, cls) }) }));
   }
   _msaGroup.addTo(leafMap);
-  if (pending) { clearTimeout(msaDraw._t); msaDraw._t = setTimeout(() => { try { msaDraw(); } catch (e) { _swallow(e); } }, 1200); }
+  // 모자란 표고 타일이 있으면 — 받기가 끝나 무엇이 들어왔을 때(_TC.seq)만 다시 그린다. 오프라인이라 받기가 없으면
+  // 기다리지 않고 멈춘다(10초 일 · 지도 움직임이 다시 받기를 건다). 종전에는 1.2초마다 끝없이 다시 셈했다.
+  clearTimeout(msaDraw._t);
+  if (pending) {
+    const seq = _TC.seq;
+    const wait = () => {
+      if (_TC.seq !== seq) { try { msaDraw(); } catch (e) { _swallow(e); } }
+      else if (Object.keys(_TC.pend).length) msaDraw._t = setTimeout(wait, 1200);
+    };
+    msaDraw._t = setTimeout(wait, 1200);
+  }
 }
 // 지금 칸의 MSA — 상태 칩
 function msaHere() {

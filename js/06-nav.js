@@ -666,7 +666,11 @@ async function fpSetWind() {
   const v = await uiPrompt('계획 바람 — 부는 방향(°M)/속도(kt)\n예: 270/15 · 지우려면 0', cur ? `${Math.round(toMag(cur.dir))}/${Math.round(cur.kt)}` : '', { numeric: false });
   if (v === null) return;
   const m = String(v).trim().match(/^(\d{1,3})\s*[\/ ,]\s*(\d{1,3})$/);
-  if (!m) { appStore.del('fplWind'); fpRender(); return; }
+  if (!m) {
+    // 비우거나 0 일 때만 지운다 — 잘못 친 것은 알리고 있던 값을 그대로 둔다
+    if (/^0?$/.test(String(v).trim())) { appStore.del('fplWind'); fpRender(); return; }
+    uiToast('읽지 못했습니다 — 예: 270/15 (있던 값은 그대로 둡니다)', 'warn'); return;
+  }
   appStore.set('fplWind', { dir: toTrue(+m[1] % 360), kt: +m[2] });
   fpRender();
 }
@@ -681,7 +685,10 @@ async function fpSetFuel() {
   if (v === null) return;
   const p = String(v).split(/[\/ ,]+/).map(x => x.trim()).filter(Boolean);
   let fob = parseFloat(p[0]), burn = parseFloat(p[1]);
-  if (!(fob > 0) || !(burn > 0)) { appStore.del('fplFuel'); fpRender(); return; }
+  if (!(fob > 0) || !(burn > 0)) {
+    if (/^0?$/.test(String(v).trim())) { appStore.del('fplFuel'); fpRender(); return; }   // 비우거나 0 — 지운다
+    uiToast('읽지 못했습니다 — 예: 400/180/30/L (있던 값은 그대로 둡니다)', 'warn'); return;
+  }
   const U = _fuelUnitIn(p[3] || (ac && ac.unit));
   if (U.k !== 1) {
     fob *= U.k; burn *= U.k;
@@ -789,7 +796,7 @@ function fpRenderList(area, title, footer) {
     `</div>` +
     `<div id="fp-wx" class="fp-wx">${typeof fpWxHtml === 'function' ? fpWxHtml() : ''}</div>` +
     `<div class="ui-btns" style="margin-top:5px;"><button class="ui-btn block sm" data-act="routePrefetch">🗺 경로 지도 받기</button>` +
-      `<button class="ui-btn block sm" data-act="fpShareCurrentQr">📱 QR 로 보내기</button>` +
+      `<button class="ui-btn block sm" data-act="fplShareOpen">${icon('link', 'cat-' + iconCat('link'))} 공유</button>` +   // 링크 · GPX · 글 · QR(21-share)
       `<button class="ui-btn block sm" data-act="briefOpen">📝 브리핑</button></div>`;
     area.innerHTML = html;
     appEmit('plan:list', area);        // 경로 기상(13-route) 이 덧붙인다

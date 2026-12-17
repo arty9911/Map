@@ -146,8 +146,11 @@ async function aipUpdFetch(manual) {
     if (!aipUpdValid(u)) throw new Error('format');
     // 기기에 있는 것보다 옛 판이면 받지 않는다(올리는 쪽이 잘못 돌아도 새 자료를 지킨다)
     if (aipUpd && aipUpd.published && u.published < aipUpd.published) throw new Error('older');
-    appStore.set('aipUpd', { at: Date.now(), u });
+    // 바뀌었을 때만 큰 자료를 다시 적는다 — 같으면 '확인한 때'(aipUpdChk)만 적는다.
+    // (같은 것을 통째로 다시 적다가 저장 공간이 모자라면 다른 캐시까지 비우게 된다)
     const changed = JSON.stringify(u) !== JSON.stringify(aipUpd);
+    if (changed || !appStore.str('aipUpd')) appStore.set('aipUpd', { at: Date.now(), u });
+    appStore.setStr('aipUpdChk', String(Date.now()));
     aipUpd = u;
     if (changed) aipUpdApply(u);
     if (manual) uiToast(`eAIP AIRAC ${u.published} 판을 받았습니다 · ${aipUpdApplied}건 적용`);
@@ -171,11 +174,19 @@ function dataUpdRefresh() {
   if (arec && aipUpdValid(arec.u)) { aipUpd = arec.u; aipUpdApplied = dataUpdApply(arec.u); }   // eAIP 먼저
   if (rec && rec.u) { dataUpd = rec.u; dataUpdApplied = dataUpdApply(rec.u); }                    // 손으로 고친 것을 위에
   if (!rec || Date.now() - rec.at > DATA_UPD_EVERY_MS) setTimeout(() => dataUpdFetch(false), 5000);
-  if (!arec || Date.now() - arec.at > DATA_UPD_EVERY_MS) setTimeout(() => aipUpdFetch(false), 7000);
+  if (!arec || Date.now() - (updRecAt('aipUpd') || 0) > DATA_UPD_EVERY_MS) setTimeout(() => aipUpdFetch(false), 7000);
 })();
 // 기기에 둔 갱신 기록의 받은 때 — 큰 자료(aip.json)를 통째로 풀지 않고 앞머리의 "at" 만 읽는다
 // (appStore.set 이 { at, u } 차례로 적는다). 꼴이 다르면 통째로 푼다.
+// aipUpd 는 바뀌지 않으면 다시 적지 않으므로, 마지막으로 확인한 때(aipUpdChk)와 견주어 늦은 쪽.
 function updRecAt(key) {
+  if (key === 'aipUpd') {
+    const a = _updRecAt(key), c = +(appStore.str('aipUpdChk') || 0) || 0;
+    return a || c ? Math.max(a || 0, c) : null;
+  }
+  return _updRecAt(key);
+}
+function _updRecAt(key) {
   let s = null;
   try { s = appStore.str(key); } catch (e) { _swallow(e); }
   if (!s) return null;

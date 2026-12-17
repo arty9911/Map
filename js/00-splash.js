@@ -6,6 +6,15 @@
 // 건너뛰는 때: 설정에서 끈 경우 · 받은 링크(#nx= · #fpl= · #tpf=)나 홈 화면 바로가기(?go=)로 연 경우 ·
 // 자동 검사(navigator.webdriver).
 let splashOn = false;
+// 비행 중에 앱이 다시 열렸으면(비행 시작을 켜 둔 채 · 30분 안에 GPS 로 날던 세션) 시작 화면 없이 곧장 —
+// 공중에서 START 를 한 번 더 누르게 하지 않는다
+function splashInFlight() {
+  try {
+    if (localStorage.getItem('uxFlightOn') === '1') return true;
+    const s = JSON.parse(localStorage.getItem('flightSession') || 'null');
+    return !!(s && s.gps && Date.now() - s.ts < 30 * 60000);
+  } catch (e) { return false; }
+}
 function splashOffSet() { try { return localStorage.getItem('splashOff') === '1'; } catch (e) { return false; } }
 function _splashReady() {
   const b = document.getElementById('splash-start');
@@ -47,7 +56,7 @@ function splashToggle() {
   if (b) b.addEventListener('click', splashStart);
   // 엔터 · 스페이스로도
   document.addEventListener('keydown', e => { if (splashOn && (e.key === 'Enter' || e.key === ' ') && !document.getElementById('splash-start').disabled) { e.preventDefault(); splashStart(); } });
-  const skip = splashOffSet() || navigator.webdriver ||
+  const skip = splashOffSet() || navigator.webdriver || splashInFlight() ||
     /[#&](nx|fpl|tpf|sync)=/.test(location.hash || '') || /[?&]go=/.test(location.search || '');
   if (skip) { el.classList.add('off'); return; }
   splashShow();

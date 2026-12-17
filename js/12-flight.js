@@ -91,6 +91,21 @@ function nrstList(n) {
              rwys: rw && rw.rwys ? rw.rwys.map(r => r.id).join(' ') : '', longestFt: Math.round(longest), twr };
   }).sort((x, y) => x.d - y.d).slice(0, n || 10);
 }
+// 가까운 헬기장 — 헬기 비상 착륙지(D→ 시트와 같은 자료: identIndex 의 heli)
+function nrstHeliList(n) {
+  try {
+    return identIndex().filter(x => x.kind === 'heli' && Number.isFinite(x.lat) && Number.isFinite(x.lon))
+      .map(x => ({ id: x.ident, name: x.name || '', lat: x.lat, lon: x.lon, d: distance(S.lat, S.lon, x.lat, x.lon),
+                   brg: toMag(bearing(S.lat, S.lon, x.lat, x.lon)) }))
+      .sort((a, b) => a.d - b.d).slice(0, n || 5);
+  } catch (e) { _swallow(e); return []; }
+}
+function nrstHeliDirect(id, lat, lon) {
+  mapDirectToPoint(id, +lat, +lon);
+  try { setSolo('map'); } catch (e) { _swallow(e); }
+}
+// TWR 주파수를 누르면 주파수 메모에 남긴다(16-radio) — 나중에 NAV/COM 화면에서 다시 본다
+function nrstTwrMemo(f, icao) { comMemoAdd(f, `${icao} TWR`); }
 function nrstDirect(icao) {
   const a = AIRPORTS_KR.find(x => x.icao === icao); if (!a) return;
   mapDirectToPoint(a.icao, a.lat, a.lon);
@@ -106,11 +121,21 @@ function renderNrstScreen(container, footer, title) {
       `<div class="nrst-row${k === 0 ? ' first' : ''}">` +
         `<div class="nrst-main"><div class="nrst-id">${a.icao} <span>${escHtml(a.name)}</span></div>` +
         `<div class="nrst-sub">${a.rwys ? 'RWY ' + escHtml(a.rwys) : '활주로 자료 없음'}${a.longestFt ? ` · 최장 ${a.longestFt.toLocaleString()}ft` : ''}` +
-        `${a.elev != null ? ` · 표고 ${a.elev}ft` : ''}${a.twr ? ` · TWR ${escHtml(a.twr)}` : ''}</div></div>` +
+        `${a.elev != null ? ` · 표고 ${a.elev}ft` : ''}${a.twr ? ` · <span class="nrst-twr" ${act('nrstTwrMemo', a.twr, a.icao)} title="누르면 주파수 메모에 남깁니다">TWR ${escHtml(a.twr)}</span>` : ''}</div></div>` +
         `<div class="nrst-nav"><b>${brg3(a.brg)}°</b><span>${a.d < 10 ? a.d.toFixed(1) : Math.round(a.d)}NM${a.eteMin != null ? ' · ' + Math.round(a.eteMin) + '분' : ''}</span></div>` +
         `<div class="nrst-acts"><div ${act('nrstDirect', a.icao)} class="ui-btn primary sm">D→</div></div>` +
-      `</div>`).join('') + `</div>`;
+      `</div>`).join('') + `</div>` + _nrstHeliHtml();
   footer.innerHTML = cduFooter("switchMode('HOME')");
+}
+function _nrstHeliHtml() {
+  const h = nrstHeliList(5);
+  if (!h.length) return '';
+  return `<div class="br-h" style="margin-top:8px;">가까운 헬기장</div><div class="nrst-list nrst-heli-list">` + h.map(x =>
+    `<div class="nrst-row nrst-heli">` +
+      `<div class="nrst-main"><div class="nrst-id">${escHtml(x.id)} <span>${escHtml(x.name)}</span></div><div class="nrst-sub">헬기장</div></div>` +
+      `<div class="nrst-nav"><b>${brg3(x.brg)}°</b><span>${x.d < 10 ? x.d.toFixed(1) : Math.round(x.d)}NM</span></div>` +
+      `<div class="nrst-acts"><div ${act('nrstHeliDirect', x.id, x.lat, x.lon)} class="ui-btn primary sm">D→</div></div>` +
+    `</div>`).join('') + `</div>`;
 }
 CDU_SCREENS.NRST = renderNrstScreen;
 function nrstOpen() { try { setSolo('cdu'); } catch (e) { _swallow(e); } switchMode('NRST'); }
@@ -352,45 +377,39 @@ function sunAlertTick() {
 appEvery('sunAlert', 30000, sunAlertTick);
 
 // ──────────────────────────────────────────────────────────────────
-//  자동 녹화 — 지상속도 30kt 를 30초 넘으면 켜고, 2분 멈춰 서면 끈다
+//  자동 녹화 — 이륙하면 켜고, 착륙하면 끈다
 // ──────────────────────────────────────────────────────────────────
 // 녹화를 잊어 기록이 없는 일을 막는다. 손으로 켠 녹화는 손으로 끈다(자동으로 끄지 않는다).
-const AUTOREC_ON_KT = 30, AUTOREC_ON_S = 30, AUTOREC_OFF_KT = 5, AUTOREC_OFF_S = 120;
+// 이륙 · 착륙은 이착륙 기록(13-ops ftTick)이 가른 것을 그대로 따른다 — 종전에는 여기서 따로
+// 속도만 보고 갈라(30kt 30초 · 5kt 2분), 2분 넘게 호버링하면 비행 중인데 녹화가 꺼졌다.
+// 저마다 세던 두 감지기가 엇갈리지 않게 하나로 둔다.
 let autoRecOn = true;
 try { autoRecOn = appStore.str('autoRec') !== '0'; } catch (e) { _swallow(e); }
-let _arFastSince = 0, _arSlowSince = 0, _arStartedByMe = false;
+let _arStartedByMe = false, _arOff = 0;   // _arOff — 이미 다룬 비행(이륙 때). 비행 중 손으로 끄면 다시 켜지 않는다
 function autoRecToggle() {
   autoRecOn = !autoRecOn;
   appStore.setFlag('autoRec', autoRecOn);
   uiToast(autoRecOn ? '● 자동 녹화 켬' : '자동 녹화 끔');
 }
-function autoRecTick(nowMs) {
-  const now = nowMs || Date.now();
-  if (!autoRecOn || typeof gpsMode === 'undefined' || !gpsMode) { _arFastSince = _arSlowSince = 0; return; }
-  const gs = _flGsKt();
+function autoRecTick() {
+  if (!autoRecOn || typeof gpsMode === 'undefined' || !gpsMode) return;
+  const cur = ftCurrent();
   if (!_trkRec) {
     _arStartedByMe = false;
-    if (gs >= AUTOREC_ON_KT) {
-      if (!_arFastSince) _arFastSince = now;
-      if (now - _arFastSince >= AUTOREC_ON_S * 1000) {
-        _arFastSince = 0;
-        toggleTrackRec();
-        _arStartedByMe = true;
-        uiToast('● 이륙 — 자동으로 녹화를 시작합니다');
-      }
-    } else _arFastSince = 0;
+    if (cur && cur.off !== _arOff) {
+      _arOff = cur.off;
+      toggleTrackRec();
+      _arStartedByMe = true;
+      uiToast('● 이륙 — 자동으로 녹화를 시작합니다');
+    }
     return;
   }
+  if (cur) { _arOff = cur.off; return; }
   if (!_arStartedByMe) return;
-  if (gs < AUTOREC_OFF_KT) {
-    if (!_arSlowSince) _arSlowSince = now;
-    if (now - _arSlowSince >= AUTOREC_OFF_S * 1000) {
-      _arSlowSince = 0; _arStartedByMe = false;
-      // 끝 — 비행 기록에 저장된다. 저절로 켰다가 점이 모이지 않았으면 말없이 접는다
-      if (_trkPts.length < 2) _trkStop({ quiet: true }); else toggleTrackRec();
-    }
-  } else _arSlowSince = 0;
+  _arStartedByMe = false;
+  // 끝 — 비행 기록에 저장된다. 저절로 켰다가 점이 모이지 않았으면 말없이 접는다
+  if (_trkPts.length < 2) _trkStop({ quiet: true }); else toggleTrackRec();
 }
 appEvery('autoRec', 1000, () => autoRecTick(), { flying: true });
 
-appRegister({ nrstDirect, nrstOpen, emergencyCopy, autoRecToggle, emergRefSet, emergRefPick, emergRefClear });
+appRegister({ nrstDirect, nrstHeliDirect, nrstTwrMemo, nrstOpen, emergencyCopy, autoRecToggle, emergRefSet, emergRefPick, emergRefClear });

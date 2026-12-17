@@ -445,10 +445,13 @@ function _teamPart(pid, i, n, chunk) {
   TEAM.parts.delete(pid);
   return e.got.join('');
 }
+// 묻는 중이면 또 묻지 않는다 — 중계가 느릴 때 같은 소식을 겹쳐 받아 쌓이지 않게
+let _teamPolling = false;
 async function teamPoll() {
-  if (!TEAM.id || navigator.onLine === false) return 0;
+  if (!TEAM.id || navigator.onLine === false || _teamPolling) return 0;
   let n = 0, kinds = new Set();
   const topic = teamTopic();
+  _teamPolling = true;
   try {
     const msgs = await ntfyPoll(topic, TEAM.since || Date.now() - TEAM_BACK_MS);
     if (teamTopic() !== topic) return 0;               // 받는 사이 그룹을 바꿨다 — 지난 그룹 것은 버린다
@@ -457,7 +460,8 @@ async function teamPoll() {
       try { const k = await _teamIngest(m); if (k) { n++; kinds.add(k); } } catch (e) { _swallow(e); }
     }
     TEAM.err = '';
-  } catch (e) { TEAM.err = '중계에 닿지 못함'; }
+  } catch (e) { TEAM.err = e && e.name === 'AbortError' ? '중계가 대답하지 않음(시간 초과)' : '중계에 닿지 못함'; }
+  finally { _teamPolling = false; }
   _teamDraw();
   if (kinds.size) _teamChanged([...kinds].join(','));
   return n;

@@ -79,7 +79,7 @@ function gpsIdleTick(nowMs) {
   if (now - BAT.idleSince < GPS_IDLE_MIN * 60e3 || now - BAT.idleAsked < 60 * 60e3) return;
   BAT.idleAsked = now;
   uiToast(`GPS 가 ${GPS_IDLE_MIN}분째 켜진 채 서 있습니다 — 배터리를 아끼려면 끄세요`, 'warn', 20000,
-    { action: { label: 'GPS 끄기', fn: () => { try { if (gpsMode) toggleGPS(); } catch (e) { _swallow(e); } } } });
+    { action: { label: 'GPS 끄기', fn: () => { try { if (gpsMode) stopGPS(); } catch (e) { _swallow(e); } } } });
 }
 appEvery('gpsIdle', 30000, gpsIdleTick);
 

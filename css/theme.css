@@ -7,21 +7,7 @@
    지도 위에 늘 떠 있는 것(버튼 줄 · 정보 줄)에는 흐림(backdrop-filter)을 쓰지 않는다:
    지도가 움직일 때마다 GPU 가 다시 그려 배터리를 먹는다. 잠깐 뜨는 시트 · 알림에만 쓴다.
    ══════════════════════════════════════════════════════════════════ */
-:root {
-  --c-bg: #05080c; --c-surface: #0c131a; --c-surface-2: #111a23; --c-surface-3: #17222d;
-  --c-border: rgba(150, 175, 200, .14); --c-border-strong: rgba(150, 175, 200, .26);
-  --c-text: #eef3f8; --c-text-2: #a6b3c1; --c-text-3: #6c7b8b;
-  --r-s: 8px; --r-m: 10px; --r-l: 14px; --r-xl: 20px;
-  --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --card: linear-gradient(180deg, #141e29 0%, #0e161f 100%);
-  --card-border: rgba(150, 175, 200, .15);
-  --float: rgba(9, 14, 20, .88);          /* 지도 위 버튼 — 흐림 없이 짙게 */
-  --float-border: rgba(150, 175, 200, .2);
-  --glass: rgba(15, 23, 32, .86);         /* 시트 · 알림 — 흐림과 함께 */
-  --shadow-1: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 4px 12px rgba(0, 0, 0, .32);
-  --shadow-2: 0 14px 40px rgba(0, 0, 0, .55);
-  --ease: cubic-bezier(.2, .8, .2, 1);
-}
+/* 색 · 모서리 · 글꼴 낱말(:root)은 base.css 한 곳에 둔다 — 여기서 다시 적어 덮어쓰지 않는다 */
 html, body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 body { background: var(--c-bg); }
 

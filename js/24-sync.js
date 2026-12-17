@@ -32,13 +32,15 @@ function _syKey(keyB64) {
 }
 // ── 중계(ntfy) 묻기 · 올리기 — 동기화 · 팀 공유(29-team)가 함께 쓴다 ──
 // ntfyPoll — sinceMs 뒤의 소식(줄마다 JSON — 못 푼 줄은 건너뛴다) · ntfyPost — 글 하나를 올린다. 못 하면 던진다.
+// 중계가 대답하지 않으면 12초에 끊는다 — 묻기가 멈춘 채 쌓이지 않게(팀 공유는 몇 초마다 묻는다)
+const NTFY_TIMEOUT_MS = 12000;
 async function ntfyPoll(topic, sinceMs) {
-  const r = await fetch(`${SYNC_RELAY}${topic}/json?poll=1&since=${Math.floor(sinceMs / 1000)}`, { cache: 'no-store' });
+  const r = await fetchTo(`${SYNC_RELAY}${topic}/json?poll=1&since=${Math.floor(sinceMs / 1000)}`, { cache: 'no-store' }, NTFY_TIMEOUT_MS);
   if (!r.ok) throw new Error('HTTP ' + r.status);
   return (await r.text()).split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch (e) { return null; } }).filter(Boolean);
 }
 async function ntfyPost(topic, body) {
-  const r = await fetch(SYNC_RELAY + topic, { method: 'POST', body, cache: 'no-store' });
+  const r = await fetchTo(SYNC_RELAY + topic, { method: 'POST', body, cache: 'no-store' }, NTFY_TIMEOUT_MS);
   if (!r.ok) throw new Error('HTTP ' + r.status);
   return true;
 }

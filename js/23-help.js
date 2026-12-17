@@ -127,7 +127,7 @@ appOn('ds:display:top', () => `<div class="ds-h">한 번에 바꾸기</div><div 
 appOn('ds:display:bottom', () =>
   `<div class="ds-h">글자 굵게</div><div class="ds-row"><div class="ds-seg sm${txtBold ? ' on' : ''}" ${act('txtBoldToggle')}><b>${txtBold ? '굵게 켬' : '굵게 끔'}</b><span>CDU · PLAN · 시트 · 값 줄</span></div></div>`);
 _txtBoldApply();
-_SETTINGS_EXTRA.push({ grp: 'display', fn: (TOG, ACT) => ACT(act('dsDisplayOpen'), `글자 · 대비 — ${(TXT_PRESETS[txtPresetCur()] || { t: '내 설정' }).t}`, '기본 · 크게(노안) · 햇빛 · 야간을 한 번에, 글자 굵게') });
+// 설정 줄은 '☀ 화면'(18-design) 하나 — 글자 · 대비 묶음은 그 창 맨 위에 있다(ds:display:top)
 
 // ══════════════════════════════════════════════════════════════════
 //  30. 새 기능 둘러보기

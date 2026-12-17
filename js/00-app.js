@@ -54,6 +54,14 @@ function _relayRecall(k, n) {
   const g = _relayGood[k];
   return g && Date.now() - g.at < RELAY_GOOD_MS && g.i < n ? g.i : -1;
 }
+// 시간 한도가 있는 fetch — 응답이 ms 안에 다 오지 않으면 AbortError 로 멈춘다(몸통을 읽는 동안에도 같은 한도).
+// 부른 쪽 신호(init.signal)도 함께 따른다. 다 받은 뒤 한도에 닿아도 아무 일 없다.
+function fetchTo(url, init, ms) {
+  const ctl = new AbortController(), outer = init && init.signal;
+  if (outer) { if (outer.aborted) ctl.abort(); else outer.addEventListener('abort', () => ctl.abort(), { once: true }); }
+  setTimeout(() => ctl.abort(), ms || 10000);
+  return fetch(url, Object.assign({}, init, { signal: ctl.signal }));
+}
 // 차례로 받아 보고 처음으로 성공(2xx)한 응답을 돌려준다. 모두 실패면 마지막 오류를 던진다.
 // 중단 신호(AbortSignal)로 멈추면 다음 저장소로 넘어가지 않고 곧바로 던진다.
 // 돌려주는 응답에는 받아진 저장소 번호(relayRepo)를 붙인다.

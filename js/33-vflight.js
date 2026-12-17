@@ -200,4 +200,21 @@ function _vfRead(force) {
   document.head.appendChild(st);
   vfUiSync();
 })();
-appRegister({ vfEnd, vfCtl });
+// 3D 로 경로 미리 날기(도구 메뉴 · 20-ops2) — 3D 지도로 바꾸고 가상 비행을 '경로 따라' 로 시작한다.
+// 종전의 따로 된 '3D 미리 날기'(20-offline fly3d — 카메라만 경로를 따라 도는 것)는 이것과 겹쳐 없앴다:
+// 여기서는 다리마다 계획 고도로 날고, 손잡이로 멈추기 · 빠르기 · 손으로 돌리기를 할 수 있다.
+async function routePreview3d() {
+  if (!S.wps || S.wps.length < 2) { uiAlert('비행계획이 없습니다 — 출발 · 도착을 넣으면 3D 로 미리 날아 봅니다.'); return false; }
+  try { await appVendor('maplibre'); } catch (e) { uiAlert('3D 지도를 불러오지 못했습니다.'); return false; }
+  try { setSolo('map'); } catch (e) { _swallow(e); }
+  try { navGo('map'); } catch (e) { _swallow(e); }
+  try { mapMoreToggle(false); } catch (e) { _swallow(e); }
+  if (!_view3dOn) toggle3dMap();
+  if (!_view3dOn) return false;
+  if (!followMode) { try { toggleFollow(); } catch (e) { _swallow(e); } }
+  if (VF.on) vfEnd();
+  const ok = _vfRouteStart();
+  vfUiSync();
+  return ok;
+}
+appRegister({ vfEnd, vfCtl, routePreview3d });

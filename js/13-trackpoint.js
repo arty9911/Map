@@ -190,7 +190,7 @@ function _tpRenderMapPoints() {
     if (!p.show) return;
     const m = L.marker([p.lat, p.lon], { icon: _tpPointIcon(fd, p), keyboard: false });
     m._tp = { fi, pi };
-    const btn = 'cursor:pointer;border-radius:4px;padding:4px 6px;font-size:10px;font-weight:bold;text-align:center;flex:1;';
+    const btn = 'cursor:pointer;border-radius:4px;padding:8px 6px;font-size:12px;font-weight:bold;text-align:center;flex:1;';
     const mk = tpFolderMk(fd);
     const sym = p.icon ? (tpSafeIcon(p.icon) || '📍') : (mk.shape === 'emoji' ? (tpSafeIcon(fd.icon) || '📍') : '');
     // 지도(#map-wrap) 위 팝업이라 CDU 위임이 닿지 않는다 → 인라인 onclick
@@ -224,9 +224,8 @@ function tpMapAddFpl(fi, pi) {
 }
 function tpMapDirect(fi, pi) {
   const r = _tpMapPt(fi, pi); if (!r || !r.p) return;
-  pushWP({ ident: _tpFplIdent(r.p.name), lat: r.p.lat, lon: r.p.lon });
-  selectWP(S.wps.length - 1);   // 현재 위치 → 이 포인트로 Direct-To
-  try { leafMap.closePopup(); } catch (e) { _swallow(e); }
+  // 현재 위치 → 이 포인트로 참 Direct-To(12-layers) — 같은 점이 계획에 있으면 그것으로, 코스도 그쪽으로
+  mapDirectToPoint(_tpFplIdent(r.p.name), r.p.lat, r.p.lon);
 }
 
 // ── 포인트 폴더 ──
@@ -275,6 +274,31 @@ function tpFolderDel(i) {
 }
 function _curFolder() { const f = tpFolders(); return f[tpFolderIdx] ? { f, folder: f[tpFolderIdx] } : null; }
 
+// ── 원터치 MARK — 지금 자리를 바로 표시(MOB · 목격 지점) ──
+// 종전에는 CDU → 포인트 → 폴더 → 현재위치 → 이름 입력을 거쳐야 했고, 넣어도 지도에 보이지 않았다.
+// 누르면 이름을 묻지 않고 '표시' 폴더에 'MOB-시분Z' 로 넣어 지도에 바로 보인다(되돌리기 알림).
+const MARK_FOLDER = '표시';
+function markHere() {
+  if (!Number.isFinite(S.lat) || !Number.isFinite(S.lon)) { uiToast('지금 자리를 모릅니다 — GPS 를 켜 주세요', 'warn'); return null; }
+  let fi = tpFolders().findIndex(f => f && f.name === MARK_FOLDER);
+  if (fi < 0) fi = tpFolderCreate(MARK_FOLDER);
+  const d = new Date(), hm = String(d.getUTCHours()).padStart(2, '0') + String(d.getUTCMinutes()).padStart(2, '0');
+  const fd = tpFolders()[fi];
+  let name = `MOB-${hm}Z`;
+  for (let k = 2; fd && fd.pts.some(p => p.name === name); k++) name = `MOB-${hm}Z-${k}`;
+  const r = tpSavePointTo(fi, { name, lat: S.lat, lon: S.lon });
+  if (!r) return null;
+  try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) { _swallow(e); }
+  uiUndoToast(`📍 ${r.name} 표시 — ${coordFmt(S.lat, S.lon)}`, () => {
+    const f = tpFolders(), x = f[fi]; if (!x) return;
+    const i = x.pts.findIndex(p => p.name === r.name); if (i < 0) return;
+    x.pts.splice(i, 1); _tpSave('tpFolders', f);
+    try { _tpRenderMapPoints(); } catch (e) { _swallow(e); }
+    _tpRefresh();
+  });
+  return r;
+}
+
 // ── 폴더 안 포인트 ──
 async function tpAddPoint(src) {
   const cf = _curFolder(); if (!cf) return;
@@ -282,16 +306,17 @@ async function tpAddPoint(src) {
   if (src === 'pos') { lat = S.lat; lon = S.lon; }
   else if (src === 'cross') { const c = leafMap.getCenter(); lat = c.lat; lon = c.lng; }
   else {
-    const v = await uiPrompt('좌표 입력 (위도,경도) 십진수\n예: 37.3895, 126.6550', '');
-    if (!v) return;
-    const m = v.split(',').map(x => parseFloat(x.trim()));
-    if (m.length < 2 || isNaN(m[0]) || isNaN(m[1])) { uiAlert('좌표 형식이 올바르지 않습니다.'); return; }
-    lat = m[0]; lon = m[1];
+    // 앱의 다른 좌표 칸과 같게 어느 꼴이든(십진 · 도분 · 도분초 · MGRS · VOR 래디얼 거리) 읽는다
+    const c = await coordAsk('포인트 좌표');
+    if (!c) return;
+    lat = c.lat; lon = c.lon;
   }
   const def = 'PT' + (cf.folder.pts.length + 1);
   const name = ((await uiPrompt('포인트 이름', def)) || '').trim() || def;
-  cf.folder.pts.push({ name, lat: +lat.toFixed(6), lon: +lon.toFixed(6) });
+  // 넣은 포인트는 지도에 바로 보인다(tpSavePointTo 와 같게)
+  cf.folder.pts.push({ name, lat: +lat.toFixed(6), lon: +lon.toFixed(6), show: true });
   _tpSave('tpFolders', cf.f); _tpRefresh();
+  try { _tpRenderMapPoints(); } catch (e) { _swallow(e); }
 }
 function tpDelPoint(i) {
   const cf = _curFolder(); if (!cf || !cf.folder.pts[i]) return;
@@ -300,8 +325,7 @@ function tpDelPoint(i) {
 }
 function tpNavPoint(i) {
   const cf = _curFolder(); if (!cf) return; const p = cf.folder.pts[i]; if (!p) return;
-  pushWP({ ident: p.name, lat: p.lat, lon: p.lon });
-  selectWP(S.wps.length - 1);
+  mapDirectToPoint(_tpFplIdent(p.name), p.lat, p.lon);   // 참 Direct-To(지도 팝업과 같은 길)
   try { cduOpenMap(); } catch (e) { _swallow(e); }
 }
 // 체크 = 지도 표시(show). 내보내기 대상도 된다.
@@ -696,16 +720,13 @@ function tpExportTrack(ti, fmt) {
   else _trkDownload(base + '.kml', _kmlTrack(r.t, tpTrkStyle(r.fd)), 'application/vnd.google-earth.kml+xml');
 }
 function _parsePointsFile(text) {
-  const doc = new DOMParser().parseFromString(text, 'application/xml');
-  const out = [];
-  Array.from(doc.getElementsByTagNameNS('*', 'wpt')).forEach(w => {
-    const ll = extLatLon(parseFloat(w.getAttribute('lat')), parseFloat(w.getAttribute('lon')));   // 바깥 파일 — 범위 안만
+  const g = gpxRead(text), doc = g.doc, out = [];   // 10-notam
+  g.wpts.forEach(w => {
+    const ll = w && extLatLon(w.lat, w.lon);   // 바깥 파일 — 범위 안만
     if (!ll) return;
-    const nm = w.getElementsByTagNameNS('*', 'name')[0];
-    const o = { name: extName(nm && nm.textContent, 'PT', 40), lat: +ll[0].toFixed(6), lon: +ll[1].toFixed(6) };
+    const o = { name: extName(w.name, 'PT', 40), lat: +ll[0].toFixed(6), lon: +ll[1].toFixed(6) };
     // 가민 기호 이름(<sym>) → 이 앱의 가민 스타일 기호(19-ptsym.js)
-    const sy = w.getElementsByTagNameNS('*', 'sym')[0];
-    if (sy && typeof ptSymFromGarmin === 'function') { const ic = ptSymFromGarmin(sy.textContent); if (ic) o.icon = ic; }
+    if (w.sym && typeof ptSymFromGarmin === 'function') { const ic = ptSymFromGarmin(w.sym); if (ic) o.icon = ic; }
     out.push(o);
   });
   Array.from(doc.getElementsByTagNameNS('*', 'Placemark')).forEach(pm => {
@@ -720,19 +741,14 @@ function _parsePointsFile(text) {
   return out;
 }
 function _parseTrackFile(text) {
-  const doc = new DOMParser().parseFromString(text, 'application/xml');
+  const g = gpxRead(text), doc = g.doc;   // 10-notam
   let pts = [];
-  ['rtept', 'trkpt'].forEach(tag => Array.from(doc.getElementsByTagNameNS('*', tag)).forEach(p => {
-    const lat = parseFloat(p.getAttribute('lat')), lon = parseFloat(p.getAttribute('lon'));
-    if (isNaN(lat) || isNaN(lon)) return;
-    const nm = p.getElementsByTagNameNS('*', 'name')[0];
-    const el = p.getElementsByTagNameNS('*', 'ele')[0];
-    const tm = p.getElementsByTagNameNS('*', 'time')[0];
-    const o = { ident: extIdent(nm && nm.textContent) || undefined, lat, lon };
-    if (el) o.altM = parseFloat(el.textContent);
-    if (tm) { const ms = Date.parse(tm.textContent); if (!isNaN(ms)) o.t = ms; }
+  [].concat(...g.rtes.map(r => r.pts), ...g.trks.map(k => k.pts)).forEach(p => {
+    const o = { ident: extIdent(p.name) || undefined, lat: p.lat, lon: p.lon };
+    if (p.altM != null) o.altM = p.altM;
+    if (p.t != null) o.t = p.t;
     pts.push(o);
-  }));
+  });
   if (!pts.length) {          // KML gx:Track
     const whens = Array.from(doc.getElementsByTagNameNS('*', 'when'));
     const coords = Array.from(doc.getElementsByTagNameNS('*', 'coord'));
@@ -924,7 +940,7 @@ function renderTrackPointScreen(container, footer, title) {
       body += pts.length ? pts.map((p, i) => {
         const sel = !!p.show;
         return `<div style="display:flex;align-items:center;gap:6px;padding:6px 8px;margin-bottom:4px;border:1px solid ${sel ? '#00e5ff' : '#1e2630'};border-radius:4px;background:${sel ? '#001e28' : '#0a1116'};">` +
-          `<div ${act('tpSelToggle', i)} style="flex:0 0 18px;width:18px;height:18px;border-radius:3px;border:1.5px solid ${sel ? '#00e5ff' : '#3a4653'};display:flex;align-items:center;justify-content:center;color:#00e5ff;font-size:12px;font-weight:bold;cursor:pointer;">${sel ? '✓' : ''}</div>` +
+          `<div ${act('tpSelToggle', i)} style="flex:0 0 26px;width:26px;height:26px;border-radius:4px;border:1.5px solid ${sel ? '#00e5ff' : '#3a4653'};display:flex;align-items:center;justify-content:center;color:#00e5ff;font-size:15px;font-weight:bold;cursor:pointer;">${sel ? '✓' : ''}</div>` +
           `<div ${act('tpPickIcon', 'point', tpFolderIdx, i)} title="아이콘" style="flex:0 0 22px;display:flex;justify-content:center;cursor:pointer;">` +
             `${tpMarkerHtml(Object.assign({}, mk, { size: 'S' }), p.icon || (mk.shape === 'emoji' ? (fd.icon || '📍') : null), '', false)}</div>` +
           `<div style="flex:1;min-width:0;"><div style="color:#cdd6df;font-size:11px;font-weight:bold;">${escHtml(p.name)}</div>` +
@@ -973,7 +989,7 @@ function renderTrackPointScreen(container, footer, title) {
         const shown = !!t.show;
         return `<div style="padding:7px 8px;margin-bottom:4px;border:1px solid ${shown ? '#00e5ff' : '#1e2630'};border-radius:4px;background:${shown ? '#001e28' : '#0a1116'};">` +
           `<div style="display:flex;align-items:center;gap:6px;">` +
-            `<div ${act('tpTrkToggle', i)} style="flex:0 0 18px;width:18px;height:18px;border-radius:3px;border:1.5px solid ${shown ? '#00e5ff' : '#3a4653'};display:flex;align-items:center;justify-content:center;color:#00e5ff;font-size:12px;font-weight:bold;cursor:pointer;">${shown ? '✓' : ''}</div>` +
+            `<div ${act('tpTrkToggle', i)} style="flex:0 0 26px;width:26px;height:26px;border-radius:4px;border:1.5px solid ${shown ? '#00e5ff' : '#3a4653'};display:flex;align-items:center;justify-content:center;color:#00e5ff;font-size:15px;font-weight:bold;cursor:pointer;">${shown ? '✓' : ''}</div>` +
             `<div style="flex:1;min-width:0;"><div style="color:#cdd6df;font-size:11px;font-weight:bold;">${escHtml(t.name)}</div>` +
             `<div style="color:#667;font-size:10px;">${t.pts.length}개 지점 · ${uDist(_tpTrkLen(t))}</div></div>` +
             small(act('tpShowTrack', i), '⌖ 지도', '#00e5ff') +
@@ -992,7 +1008,7 @@ CDU_SCREENS.TRACKPOINT = renderTrackPointScreen;
 
 appRegister({
   tpSetTab, tpFolderAdd, tpFolderOpen, tpFolderBack, tpFolderRename, tpFolderDel,
-  tpAddPoint, tpDelPoint, tpNavPoint, tpSelToggle, tpSelAll, tpSelNone,
+  markHere, tpAddPoint, tpDelPoint, tpNavPoint, tpSelToggle, tpSelAll, tpSelNone,
   tpPickIcon, tpApplyIcon, tpIconCancel, tpExportPoints, tpImportPoints,
   tpRepoOpen, tpRepoBack, tpRepoImport,
   tpTrkFolderAdd, tpTrkFolderOpen, tpTrkFolderBack, tpTrkFolderRename, tpTrkFolderDel,

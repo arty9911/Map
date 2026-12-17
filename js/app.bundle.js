@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4429,"js/00-splash.js"],[4495,"js/00-storage.js"],[4903,"js/00-ui.js"],[5202,"js/00-consent.js"],[5287,"js/00-icons.js"],[5520,"js/01-state.js"],[6202,"js/01-events.js"],[6343,"js/02-math.js"],[7002,"js/03-pfd.js"],[7967,"js/04-map.js"],[8418,"js/05-gps.js"],[9202,"js/05-gps-map.js"],[10104,"js/06-nav.js"],[10910,"js/06-nav-wpt.js"],[11752,"js/07-loop.js"],[12268,"js/08-ifrdb.js"],[12907,"js/09-session.js"],[14118,"js/09-cdu.js"],[15331,"js/10-tools.js"],[15927,"js/10-mapinfo.js"],[16532,"js/10-notam.js"],[17274,"js/10-geo.js"],[17676,"js/10-mappanel.js"],[17856,"js/11-charts.js"],[18506,"js/11-chartcal.js"],[19395,"js/11-chartgeo.js"],[19824,"js/11-chartview.js"],[20608,"js/11c-charts-relay.js"],[21035,"js/12-assist.js"],[21366,"js/12-layers.js"],[21586,"js/12-design.js"],[22050,"js/12-flight.js"],[22449,"js/13-logbook.js"],[23201,"js/13-trackpoint.js"],[24224,"js/13-route.js"],[24511,"js/13-data.js"],[24871,"js/13-turn.js"],[25198,"js/13-hazard.js"],[25905,"js/13-ops.js"],[26727,"js/13-vsd.js"],[26915,"js/13-wind.js"],[27004,"js/13-gpsalt.js"],[27109,"js/13-search.js"],[27202,"js/13-dataupd.js"],[27451,"js/13-vfr.js"],[27890,"js/13-tips.js"],[27961,"js/13-polish.js"],[28041,"js/14-navaid.js"],[28383,"js/15-mapui.js"],[29093,"js/16-iconui.js"],[29235,"js/16-navauto.js"],[29348,"js/16-radio.js"],[29475,"js/17-ux.js"],[29804,"js/18-design.js"],[30217,"js/19-ptsym.js"],[30669,"js/20-wx.js"],[31116,"js/20-traffic.js"],[31612,"js/20-ops2.js"],[31952,"js/20-offline.js"],[32298,"js/21-power.js"],[32396,"js/21-share.js"],[32758,"js/22-qr.js"],[33067,"js/23-terrain.js"],[33404,"js/23-logpdf.js"],[33607,"js/23-help.js"],[33797,"js/24-route.js"],[34186,"js/24-sync.js"],[34465,"js/26-rx.js"],[34896,"js/26-dark.js"],[35006,"js/26-credit.js"],[35067,"js/27-tiles.js"],[35261,"js/28-check.js"],[35475,"js/29-fcst.js"],[35626,"js/29-team.js"],[36352,"js/29-team-ui.js"],[37173,"js/29-native.js"],[37281,"js/30-mapkind.js"],[37420,"js/31-view3d.js"],[38033,"js/32-mission.js"],[38362,"js/32-sea.js"],[38536,"js/32-maritime.js"],[38810,"js/32-drift.js"],[39088,"js/32-smooth.js"],[39185,"js/33-vflight.js"],[39391,"js/33-feedback.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/data/maritime.js"],[3958,"js/00-app.js"],[4291,"js/00-splash.js"],[4366,"js/00-storage.js"],[4783,"js/00-ui.js"],[5082,"js/00-consent.js"],[5167,"js/00-icons.js"],[5400,"js/01-state.js"],[6091,"js/01-events.js"],[6232,"js/02-math.js"],[6891,"js/03-pfd.js"],[7856,"js/04-map.js"],[8312,"js/05-gps.js"],[9133,"js/05-gps-map.js"],[10035,"js/06-nav.js"],[10848,"js/06-nav-wpt.js"],[11690,"js/07-loop.js"],[12213,"js/08-ifrdb.js"],[12852,"js/09-session.js"],[14060,"js/09-cdu.js"],[15271,"js/10-tools.js"],[15880,"js/10-mapinfo.js"],[16508,"js/10-notam.js"],[17261,"js/10-geo.js"],[17663,"js/10-mappanel.js"],[17843,"js/11-charts.js"],[18493,"js/11-chartcal.js"],[19382,"js/11-chartgeo.js"],[19811,"js/11-chartview.js"],[20595,"js/11c-charts-relay.js"],[21022,"js/12-assist.js"],[21353,"js/12-layers.js"],[21573,"js/12-design.js"],[22037,"js/12-flight.js"],[22455,"js/13-logbook.js"],[23197,"js/13-trackpoint.js"],[24236,"js/13-route.js"],[24523,"js/13-data.js"],[24861,"js/13-turn.js"],[25188,"js/13-hazard.js"],[25938,"js/13-ops.js"],[26775,"js/13-vsd.js"],[26963,"js/13-wind.js"],[27052,"js/13-gpsalt.js"],[27157,"js/13-search.js"],[27250,"js/13-dataupd.js"],[27510,"js/13-vfr.js"],[27949,"js/13-tips.js"],[28020,"js/13-polish.js"],[28100,"js/14-navaid.js"],[28442,"js/15-mapui.js"],[29147,"js/16-iconui.js"],[29289,"js/16-navauto.js"],[29402,"js/16-radio.js"],[29529,"js/17-ux.js"],[29858,"js/18-design.js"],[30271,"js/19-ptsym.js"],[30723,"js/20-wx.js"],[31170,"js/20-traffic.js"],[31666,"js/20-ops2.js"],[32005,"js/20-offline.js"],[32237,"js/21-power.js"],[32335,"js/21-share.js"],[32691,"js/22-qr.js"],[33000,"js/23-terrain.js"],[33337,"js/23-logpdf.js"],[33540,"js/23-help.js"],[33730,"js/24-route.js"],[34119,"js/24-sync.js"],[34400,"js/26-rx.js"],[34831,"js/26-dark.js"],[34941,"js/26-credit.js"],[35002,"js/27-tiles.js"],[35196,"js/28-check.js"],[35410,"js/29-fcst.js"],[35561,"js/29-team.js"],[36291,"js/29-team-ui.js"],[37114,"js/29-native.js"],[37222,"js/30-mapkind.js"],[37361,"js/31-view3d.js"],[37974,"js/32-mission.js"],[38303,"js/32-sea.js"],[38477,"js/32-maritime.js"],[38751,"js/32-drift.js"],[39029,"js/32-smooth.js"],[39126,"js/33-vflight.js"],[39349,"js/33-feedback.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -34,9 +34,10 @@ try {
 
 
 
+
+
+
 var IFR_FIXES={
-'BOPTA':{lat:36.7350,lon:126.6161},
-'AGAVO':{lat:37.1667,lon:124.0000},
 
 'KMH':{lat:35.19917,lon:128.93556},
 'IKHE':{lat:35.1967,lon:128.9371},
@@ -56,9 +57,7 @@ var IFR_FIXES={
 'DUBUN':{lat:38.0874,lon:128.8705},
 'YAG':{lat:38.0633,lon:128.6615},
 'KAE':{lat:37.7008,lon:128.7538},
-'BIKSI':{lat:37.6756,lon:128.5844},
 'NIMAL':{lat:38.07267,lon:128.76661},
-'PILIT':{lat:37.4419,lon:129.2919},
 'NY000':{lat:38.0958,lon:128.6472},
 'NY040':{lat:38.0408,lon:128.7542},
 'NY049':{lat:37.75311,lon:128.67353},
@@ -75,26 +74,14 @@ var IFR_FIXES={
 'IKMA':{lat:35.1971,lon:128.9348},
 'PSN':{lat:35.12264,lon:128.99958},
 'ULSUK':{lat:35.00667,lon:128.74056},
-'MASTA':{lat:35.4797,lon:128.5611},
-'KALOD':{lat:35.5033,lon:128.7739},
-'SAPDI':{lat:35.12694,lon:128.49778},
-'TOPAX':{lat:34.76528,lon:128.49778},
-'ENGOT':{lat:34.80958,lon:128.49769},
-'BESNA':{lat:34.62167,lon:129.13083},
-'APELA':{lat:34.72306,lon:129.23333},
-'INVOK':{lat:34.78861,lon:129.32306},
-'KALEK':{lat:35.20889,lon:129.88472},
-'SARAM':{lat:35.12675,lon:128.52964},
 'SOORO':{lat:35.29167,lon:128.71889},
 'BEVSI':{lat:35.30667,lon:128.72944},
 'ATLAX':{lat:35.36361,lon:129.075},
 'OPONO':{lat:35.30672,lon:128.7295},
 'AKEVI':{lat:34.9750,lon:128.9330},
 'OLMOG':{lat:35.0900,lon:128.9370},
-'APARU':{lat:35.4117,lon:129.1589},
 'BAHDA':{lat:34.89289,lon:128.95161},
 'ARECO':{lat:35.23947,lon:128.78308},
-'ANROD':{lat:34.6328,lon:128.4978},
 'BURIM':{lat:34.99786,lon:128.94669},
 'HAEUN':{lat:35.18994,lon:129.68261},
 'IKESI':{lat:35.1600,lon:128.9370},
@@ -111,140 +98,7 @@ var IFR_FIXES={
 'PC251':{lat:33.483,lon:126.399},
 
 'KUZ':{lat:35.9104,lon:126.6114},
-'LINTA':{lat:35.5211,lon:126.8553},
-'ENTEL':{lat:36.3864,lon:126.9514},
 'PORIX':{lat:35.6742,lon:126.7614},
-'MANGI':{lat:35.5031,lon:126.7421},
-
-'AGSUS':{lat:36.7558,lon:130.0789},
-'AKPON':{lat:33.7806,lon:127.3308},
-'ANDOL':{lat:37.6661,lon:133.0000},
-'ANKUS':{lat:35.1250,lon:128.7711},
-'ANSIM':{lat:37.3897,lon:124.8358},
-'ANUBA':{lat:35.1294,lon:127.5897},
-'ATASO':{lat:35.8956,lon:126.9492},
-'ATINA':{lat:33.7222,lon:127.0731},
-'ATOTI':{lat:30.0036,lon:125.1983},
-'BASEM':{lat:36.8436,lon:127.9528},
-'BEDAR':{lat:31.9003,lon:126.4861},
-'BEDES':{lat:36.1514,lon:126.8122},
-'BEDOM':{lat:35.4203,lon:129.2983},
-'BELTU':{lat:37.2050,lon:125.7997},
-'BEPKO':{lat:33.6528,lon:126.9206},
-'BIDRI':{lat:36.3353,lon:124.4147},
-'BIGOB':{lat:36.7236,lon:128.1644},
-'BILUM':{lat:33.7703,lon:127.0775},
-'BINIL':{lat:37.3969,lon:125.2331},
-'BITUX':{lat:36.2792,lon:128.0300},
-'BODOL':{lat:37.1894,lon:124.8317},
-'BOGAN':{lat:37.2114,lon:126.4700},
-'BONSO':{lat:30.4778,lon:125.1475},
-'BULGA':{lat:35.9358,lon:129.8233},
-'BULTI':{lat:36.7228,lon:126.8250},
-'BUSKO':{lat:37.6758,lon:130.2694},
-'DABIK':{lat:36.2953,lon:130.1953},
-'DALPO':{lat:36.9764,lon:124.4147},
-'DANPA':{lat:35.5100,lon:124.4147},
-'DANTI':{lat:37.3017,lon:124.6581},
-'DOMKO':{lat:32.4800,lon:125.9831},
-'DOTOL':{lat:34.2542,lon:126.6103},
-'EGOBA':{lat:37.4875,lon:127.3794},
-'ELAPI':{lat:36.3372,lon:128.8475},
-'ELGEP':{lat:31.7814,lon:125.9381},
-'ELPOS':{lat:35.9028,lon:126.7853},
-'ENSAL':{lat:36.9317,lon:127.7964},
-'ENSUM':{lat:32.2172,lon:124.7764},
-'ESNEG':{lat:37.1706,lon:129.8475},
-'GOGET':{lat:37.4117,lon:126.5100},
-'GONAV':{lat:37.1800,lon:124.4147},
-'GONAX':{lat:36.3864,lon:126.8378},
-'GOSBO':{lat:34.25467,lon:127.79289},
-'GUKDO':{lat:37.0197,lon:127.6397},
-'GUKSU':{lat:33.8808,lon:126.7325},
-'GUNKU':{lat:36.5706,lon:126.9969},
-'IGDOK':{lat:35.5178,lon:127.8186},
-'IGRAS':{lat:37.3128,lon:132.7364},
-'IKEDO':{lat:31.7206,lon:125.6633},
-'IPDAS':{lat:34.2542,lon:126.7169},
-'KAKSO':{lat:37.1292,lon:127.4436},
-'KALMA':{lat:37.3125,lon:127.1125},
-'KAMIT':{lat:34.2539,lon:126.7717},
-'KANKA':{lat:31.5319,lon:125.5844},
-'KANSU':{lat:38.6333,lon:132.4750},
-'KARBU':{lat:37.5331,lon:127.6644},
-'KIDOS':{lat:33.8411,lon:126.5672},
-'LAMEN':{lat:31.6100,lon:124.0000},
-'LANAT':{lat:36.3733,lon:131.4283},
-'LAPAL':{lat:35.9036,lon:129.0811},
-'LESBU':{lat:37.6878,lon:129.6844},
-'LIMDI':{lat:33.5536,lon:125.8314},
-'LOSNI':{lat:33.5542,lon:126.6981},
-'LOSTO':{lat:36.3378,lon:129.4300},
-'MAKDU':{lat:36.4533,lon:127.8192},
-'MAKET':{lat:33.9144,lon:127.3314},
-'MAKSA':{lat:35.5031,lon:126.9061},
-'MALSO':{lat:37.9111,lon:131.8178},
-'MANOL':{lat:33.6081,lon:126.9206},
-'MEKIL':{lat:36.5561,lon:126.8314},
-'MELES':{lat:35.8808,lon:127.2617},
-'MONSI':{lat:37.2131,lon:126.8375},
-'MOXID':{lat:36.3864,lon:126.7331},
-'MUGUS':{lat:30.0017,lon:124.9533},
-'NIRAT':{lat:32.0650,lon:126.0581},
-'NISAV':{lat:34.2553,lon:127.9764},
-'NOBUT':{lat:37.1208,lon:129.3325},
-'NOGON':{lat:37.3806,lon:124.4181},
-'NONOS':{lat:36.6794,lon:124.4147},
-'NOPIK':{lat:37.4033,lon:125.6514},
-'NULDI':{lat:34.4206,lon:126.6275},
-'OLBIM':{lat:37.2364,lon:124.1308},
-'OLMEN':{lat:36.7369,lon:126.9911},
-'OLMUD':{lat:35.0403,lon:128.8211},
-'OMKIM':{lat:33.2222,lon:126.6872},
-'OMOTU':{lat:35.0092,lon:128.8394},
-'ONATA':{lat:38.4756,lon:132.1006},
-'ONIKU':{lat:32.1950,lon:126.6547},
-'OPEDA':{lat:35.8636,lon:127.6144},
-'OROGA':{lat:36.7489,lon:127.4550},
-'OSPOT':{lat:36.8383,lon:127.3486},
-'OSVOM':{lat:36.6456,lon:129.3919},
-'PALDU':{lat:37.9703,lon:132.6069},
-'PALSA':{lat:34.0253,lon:124.4147},
-'PANSI':{lat:33.0039,lon:126.2069},
-'PAPLU':{lat:33.5781,lon:127.0603},
-'PEBRI':{lat:36.3864,lon:127.0036},
-'POLEG':{lat:37.2136,lon:126.9931},
-'PONIK':{lat:32.0058,lon:125.7831},
-'POSAN':{lat:36.9375,lon:127.2211},
-'POVEM':{lat:34.9231,lon:128.9044},
-'POVOR':{lat:34.2556,lon:127.7333},
-'REBIT':{lat:37.2008,lon:125.4869},
-'REMOS':{lat:33.4347,lon:126.3914},
-'RILRO':{lat:37.1758,lon:124.2450},
-'RIMPO':{lat:35.1275,lon:127.5839},
-'RINBO':{lat:35.8978,lon:126.8969},
-'RUGMA':{lat:32.5033,lon:126.9647},
-'RUNIT':{lat:35.1261,lon:128.4978},
-'SABET':{lat:37.6414,lon:132.6719},
-'SADLI':{lat:31.8300,lon:125.0000},
-'SAKTI':{lat:36.8500,lon:127.7667},
-'SAMDO':{lat:33.5842,lon:128.3158},
-'SAMLO':{lat:32.5397,lon:126.2600},
-'SAMUL':{lat:35.1267,lon:126.8650},
-'SAPRA':{lat:35.8239,lon:130.7236},
-'SELPA':{lat:37.9208,lon:130.8197},
-'SOSDO':{lat:33.0033,lon:126.4597},
-'TAMNA':{lat:33.4708,lon:127.3314},
-'TEBEX':{lat:36.5614,lon:127.9914},
-'TEDAN':{lat:35.1289,lon:127.3144},
-'TENAS':{lat:37.6389,lon:131.5742},
-'TESIM':{lat:31.5906,lon:125.8578},
-'TOLIS':{lat:33.8417,lon:124.4147},
-'TORUS':{lat:37.6069,lon:128.1353},
-'TOSAN':{lat:33.0033,lon:126.7719},
-'UGOVI':{lat:37.6847,lon:129.8475},
-'UPGOS':{lat:33.9592,lon:127.3314},
-'VASLI':{lat:36.7144,lon:127.5008},
 };
 } catch (e) { __bundleErr(e); }
 // ── js/data/ifr-procedures.js
@@ -4100,7 +3954,7 @@ try {
 var MARITIME={"ver":"Marine Regions v12 · 시행령 2002","made":"2026-12-08","base":[[1,"달만갑","Dalman Gap",36.105556,129.433333],[2,"호미곶","Homi Got",36.091389,129.557778],[3,"화암추","Hwaam Chu",35.471389,129.411111],[4,"범월갑","Beomwol Gap",35.432222,129.368889],[5,"1.5미터암","1.5 metre Am",35.169167,129.2175],[6,"생도","Saeng Do",35.036944,129.093056],[7,"홍도","Hong Do",34.534722,128.733056],[8,"간여암","Ganyeo Am",34.287778,127.855],[9,"하백도","Habaek Do",34.028333,127.609167],[10,"거문도","Geomun Do",34.004722,127.324444],[11,"여서도","Yeoseo Do",33.968333,126.923889],[12,"장수도","Jangsu Do",33.917778,126.637778],[13,"절명서","Jeolmyeong Seo",33.866944,126.312222],[14,"소흑산도","Soheuksan Do",34.046944,125.122778],[15,"소국흘도","Sogukheul Do",34.118611,125.076389],[16,"홍도","Hong Do",34.674722,125.172778],[17,"고서","Go Seo",34.720833,125.188056],[18,"횡도","Hoeng Do",35.336667,125.984722],[19,"상왕등도","Sangwangdeung Do",35.66,126.100278],[20,"직도","Jik Do",35.889444,126.066944],[21,"어청도","Eocheong Do",36.121111,125.9675],[22,"서격렬비도","Seogyeokryeolbi Do",36.613056,125.541389],[23,"소령도","Soryeong Do",36.982222,125.749444]],"baseRuns":[[1,2],[3,4],[5,23]],"ts":{"lines":["saiiFis_qWnEgAj]_Nff@aTnd@gQhr@wTjs@sg@hl@s^ln@a]jo@oZ|{@k]pf@cPj]}JrUkRjn@kd@|r@cd@fW}Nhp@y\\fq@aZdr@gW~r@kTrs@oQpYcGnt@aMzY}Dbu@sHtr@iEvb@qf@l_@c`@tT_Tlk@eg@zl@ud@jV{Pny@ah@tT_]fe@kp@|f@en@rSyU|ScU`j@si@lk@eg@vUcRrx@uk@nc@oXhW{Nhp@w\\~WyLdl@_Vzv@sl@~[{Tpc@mXxo@a^~{@ea@pj@ez@jRmW|f@an@l]m`@l_@_`@xj@ih@jUwRxl@sd@pa@cYv{@ih@hp@u\\d_Awb@z~@__@dk@mj@lk@ag@zl@qd@|t@yf@t^sv@tOkZlXsf@hZof@ld@gq@hRiW~f@an@pSsUtT{Ubm@kl@|o@yj@ja@g[r\\{a@x_@oc@fg@kh@tT}Snk@_g@nr@yh@fv@ow@d|@ysAzQyWbf@ao@tq@qw@d\\w\\hf@kd@t`Aux@xl@od@bn@}a@fo@i_@hp@q\\fq@{Ydr@aW~r@gTrs@kQt}@wP~f@ah@xj@eh@bl@ue@nm@cc@tcAkn@dj@wXnWgOxp@g[vq@mXtXsJ|X_Jhs@wR|s@{Oly@cN|~@_R~l@aJ|k@co@j_@y_@xj@ah@bl@se@nm@cc@xj@}]bbAek@`j@kYvTu_@pc@_r@fe@}o@|f@ym@ph@qk@`j@gi@nk@yf@xl@id@na@_Ypc@gXxo@y]xp@c[x}@a^nf@{Ohs@wR`n@aNfm@sv@pSoU~S_U~i@ci@nk@yf@vU}Qfa@qYxh@i]`j@q]h`@aUhp@m\\~WuLtp@yWfr@ec@xo@y]`mBu_Atn@eXrb@}Op`AcZfYmH~s@yObaA{OjcAkKdZsBnu@aDlbAeA`dAtApeArFpi@aTzf@sP~a@ee@l_@s_@vj@{g@dl@me@lm@}b@fd@kYna@qUn{@od@xn@yZj_@ePtz@m[`i@kPpi@qN|i@uLjc@aIvf@mHhh@_G`ZkClu@oEfZcAru@aAru@\\pu@zBdZ`Bfu@hGrf@|Fds@`Lxg@fKriAxYbv@Zpu@zBpZbBptA{Ipi@gBpw@sAl|@WhZX|l@dBzj@}[pW_NvWiMhq@qYdr@yV~r@_Trs@cQpk@}KtV}Izs@o_@r_@yQ``@qPrp@_Wp`A}Yts@cQpY_GtYgFvs@eKjq@}G|d@aDxo@oCd\\q@~i@]vh@`@pu@zBbs@nErbAsBbg@YbdArAly@|D|`@v@nu@jDfu@fGtf@zFrbAnP|s@~OdYpHfr@~Sl`AnSllBtg@nr@tUtq@jXtp@b[lb@~TrbAeK|j@{Phf@aMrf@mKpl@kK~`@qGnj@iGfx@eGv^eBpr@cB|d@Uxh@`@nu@zBfZ~Afu@hG~YdDtt@tKdt@nNjYxGfs@xRd~@b[fl@_@ddAnAp~@fEfd@lDzu@jIzp@lKn_@lHjo@~NniAj[~y@xYz{@bWz\\jLtq@hX|WtLfp@h\\lz@zf@ty@xk@vp@pi@d_@yAjPs`AhRe~@nT_}@tVy{@h_@whAjTwj@|\\ow@|^wu@bi@q`AhZqe@ld@ep@bf@an@tq@mv@j_@e_@vj@kg@lUgRxl@wc@bn@ea@fo@u^hp@_\\hq@iYdr@qV|uBao@xj@_N|~@eQxk@gY`XoLvq@}Wrr@eUhs@mRlYsGft@cNvt@gK`u@iHlu@mEz_A}B~v@cDhZk@lu@Qfu@hA`[jA|u@vEd[pCjg@|F~g@~Hdt@jNrs@hQ~XdInr@lUtq@dX~WpLfp@f\\`v@pc@d]lN|e@pTpaA`h@hjAt\\pCc@fZk@fg@Y|}@bAnq@tB|e@jCxe@zDnn@dH~g@|Hdt@jNps@fQ`YbI`e@dOt`@xNh_@lO~i@xVjs@nH|Y|DvYrEft@jNjYvGfs@rR~d@bOlx@tZpbAhKvm@nJn]rGl{@|Rpk@dPb`@dM`y@~I~g@zHzf@jJpb@|Epz@|Mtp@fNl]rItfA`[jh@eDzf@kBddAgApqB`BhZp@fZhAju@tExaAdK~g@|Hdt@hN|{@lT`l@^pu@xBdZ~Afu@bGvf@vF|g@|HbbAzRll@vD`ZlCzt@`Jnt@zLzs@vOhs@nR~d@bOd_Af^tp@tZvo@f]db@|Vtb@hY~U~P`l@xd@tj@bg@j^`^b[z\\dc@zg@br@p~@d^bd@jp@nF~YbDtt@nKdt@fNrs@bQ`_AbY|e@jQfXxKtp@tZvo@f]db@zV`XfQhe@~[td@h]xu@po@hb@ha@jS`T`m@|q@xUfZlQzUh`@`k@`Vl_@~Xjf@hh@dcAfyJvyEkt@tze@nlXb}V~n`Bl}dAf__@ynDdTxfAjvCfyO","qgibFu{i~Vjm@nOrp@~Mx{@tNbu@~Ifu@~FfZzApu@pB|q@PzLtrAnEb`@xL`{@hU`tA|Idd@dMzj@``@`{A`Lr`@jMx_@tq@`fB|]fw@x_@pu@nXff@xl@b_Afe@to@~f@pm@pSlUhi@dj@tTtSni@|d@|p@pg@l_@bWve@nYxp@d^~cAxf@`ucAxne@xw@`b@hq@nYdr@vVzXxIhs@pR~s@tOve@~HfZ~D|fAvKpd@xCvg@lBleAhAtf@_@t`@_Abs@kDx^qC|o@_HxY}Dnt@cMnYcGps@mQ`YgI~d@iO|e@sQdXaLvp@a[nWaNbo@a_@|VePhi@u_@v}@{q@hr@wn@dgxAgplAlac@_rNvaE{[dQkB~c@yCxyW{tBbgl@h`Ob{oBpxpC`{@lgA|Zp]~SxTj_@t^xj@rf@bl@jd@tx@zi@v{@rf@jp@n[hq@|Xrd@lPbd@jNbp@bQ~z@zQjo@|O~tClo@bw@`Rnw@~Nts@~JnolB|tQrv@|Fvk@dCdbAvAds@]ru@wBdZ}Afu@_Gxf@sF|g@wHdt@aNbf@aLrj@cCp`@kCxf@sEdj@}Glt@sL|s@oOfYgHb_AwXze@aQfq@{XvW}Lto@y\\dp@m`@ls@uf@lq@ki@pd@oa@`ZoYh^y_@zf@{k@hRgVfd@}n@pb@yp@fd@ox@nu@s_AzQuV~k@}{@ti@w_Av^it@x\\}u@`Xoq@tK_[bj@}fBfSmx@zLkj@lGu\\pK}s@hL}p@jDeV|Gem@vDga@nI}uAxEqf@xf]uzfE`~@gOp_A_Tl}@oWro@cUdq@yXfp@k[pz@se@pp@kc@tj@zy@rd@nm@tc@|bA|^`t@di@n~@lh@vv@rW~m@|]xt@dOhYx`@hr@pP~Wpc@po@he@rm@~f@pk@n]r^za@l`@fn@xh@|[xVni@t_@|^xUnc@~Vlu@z_@lh@fk@hi@hh@xj@`f@h^tXjo@jl@nk@zd@xl@pb@ra@vWnc@|Vnc@dU`h@za@vU`Qnm@ha@tn@z^xo@j\\zp@vY|}@p\\lf@`Ojs@xQ~s@~NfaAbOfh@rFfu@rFpu@xCpbAbA`dAmAnu@cDfu@}Fvo@qHfa@eG~n@gLvbA{UlcAe[tq@kW~WeLfp@g[do@w]rViOjm@oa@vs@oj@zv@i`@nz@ke@ty@cj@`l@yc@~TgRlf@yc@zp@ki@|i@gg@|^g_@ph@ol@vf@sn@|k@mx@jh@_Bju@oE|aA{Jzg@qHft@{Mrs@sPd_AoXpn@_Uns@_Zzm@cYb|@ce@dq@gb@vl@qb@jk@{d@`t@aq@h^m_@bS}T~e@ml@hd@kn@~PmWra@eq@rOwXlb@kz@pm@qxAf_@ydAbT}q@nRyr@`XajApTelArFc^pLy}@vLgnA|HioAhDo_Ax@i_@|@_pAY_q@q@{f@wAmj@iCio@oHclAsFan@cFce@_Icn@wHmg@{Hgd@mL_m@y[{uAaQun@aKc\\s_@ufA}Skh@y\\iu@sNsYw_@}r@aYge@qYic@mQ_Wee@mm@{f@kk@i^m_@k^g]uj@af@al@uc@aVoPsb@qXia@sUnBuUpBe_@hDq_Ax@k_@|@cpA{@kmAoAwj@}Cky@qIosAqH_x@yKc~@cNk}@wIye@yEs{@jJafAdCc_@nEm_AdCu_Ad@m_@Vuo@Uun@yB}pAcCoo@uCmi@}M_gBaQquAyNc}@kLim@sMel@mTwz@sVoy@qKy[_S_j@sb@ycAy]st@cOgY{U}a@y_@cn@oRiYgZsa@g[s`@wc@ah@s^m`@wPgm@sW}x@_Saj@uVqm@eHsx@kKi~@wMq}@qTklAaXgjAoUez@uW_y@_Saj@qb@{cAy]ut@w_@_s@_Yke@{bAg{Awc@ql@sl@{y@_f@ql@mr@ou@m^i]uj@cf@al@yc@km@ma@qn@a_@wo@o\\wp@_Zq[aMsa@ci@{f@qk@g^q_@ct@eq@_UgRal@{c@km@oa@m`@wUoReSm^i]uj@ef@al@{c@sy@ej@ib@kVwo@q\\wp@_ZgXqK{e@{P_aA}Yuk@kOgq@yNib@gYeZ}Qco@{]oWmMq~Aer@uq@mWuXeJ{r@mSss@uPgt@_N}g@sHwf@qFcZiCku@qEiZeAko@cAep@sCsu@iAuu@Pqu@lBgZvAiu@tFgh@rFgaAbO_t@`Ois@zQof@`O}}@r\\_XbLkp@b[go@t]cn@d`@aVnPel@xc@yj@bf@k_@d^o]t^_g@pk@ie@tm@oc@ro@wa@nq@gP|Y}e@`w@{_@fs@m^~s@}\\tu@kTji@i_@pfAuV|y@aJ|\\iXfkAgLbm@}Np}@sLj~@{D|^}Fho@kEho@qBl_@kDb`Ay@r_@q@zv@ic@xcA{Y~w@yWhy@qUrz@mSt{@cP|x@}Od~@mPvgAoyA}}NupEybgAg@se@eCi`A}Aq_@sDgn@_Dqa@ilCudt@wKmkBmKucAuQqpAwXo{AaX{jAoUuz@aKm\\oQwh@cYsu@s_@_}@ci@_fAch@}|@_l@}{@ee@{m@uRwUmr@}u@at@qq@aUmRal@cd@kq@sd@e~c@ubb@{fMotq@uNmt@sMgu@{Lwm@kO{{@ouUyvoA","umydFg{wvV_f@bo@qg@~l@ei@tj@sj@jh@al@|e@im@lc@qn@z`@so@f^wp@n[sq@xXor@~Ugs@bS{s@fPuYpF_h@dIuaApK","qlkdFwgcyVtQlv@`Hn\\lSrhAlOrdAhOnsApSpjAnKdt@bJnu@jHpt@lG~x@tF|bAjDhcA|ApcAVlr@}@vtAcClcAqEbcAkE`r@uLzrAoLlaA{Nv`AkL~o@qMvn@kTd~@qJb^sWf|@wYzz@w[jy@eNp[sNb[u_@~u@aYrg@aVt`@cz@roAcXv}@_Spl@{Stj@y\\rx@w^zv@u`@bu@ob@fs@kQjX","eqqeFufivVmu@lDiZp@yh@`@cg@YiZk@mu@aDgu@aGit@{Iih@~Wkp@vY}p@`g@kk@l_@}`@`Van@z[}n@jYmc@dQu^rM{r@rTgYvH{s@hPmt@jMkh@`Hcr@pHau@jGou@lDadAtAqr@g@gf@sAiq@qDm`@_Dwq@uHmf@qHgt@oNss@mQ}r@iTer@eWiXcLyp@k[wo@a^_WqO_fAaq@_o@}c@","as`kFwl`pWzs@kj@rYeSpc@uXxo@i^xp@s[v}@o^pf@eP`YkIrs@qQpYeGvs@}Llg@yRt^yLdy@wf@hp@}\\hq@eZti@qSti@}^fo@s_@nWiNxp@q[x}@m^pf@ePhs@_SjY{Gds@iN`c@q_@vUgRnm@qc@na@}Wbe@oXbi@yXni@qVbb@uPds@og@x{@qh@hp@{\\hq@cZjn@sUbv@{U","ifhcFkpf~VUrh@}AjcAkAba@qE~bAkE|q@yFfq@{Dl`@qLjaAyNp`AwGl_@eRb_AmIt^_Jj^qVv|@q_@zjAob@pgAeNn[w^vv@si@vbAqYhe@gd@bq@gRfWyf@~m@mh@tk@gTpTsj@fh@al@xe@oYdTy[p^o^`_@","{fheF}jt~W`Rcw@lO}j@nPgj@pQsi@|Xuu@vM_\\z]uw@dOuZdi@waAvl@u_A`i@qt@rT_^jd@aq@bf@_o@dSeVph@sk@`j@ii@`UgSjUsRzl@md@na@_Ypc@iXfWyNhp@o\\hq@{Ynd@_Qpf@}Ohs@wRjYyGft@mNlf@qHhh@aGfu@_GfZ}Apu@oBbg@Yjq@X~X^zr@bCtr@xEvXlCfu@pJ`n@lKvl@xLfd@vKzc@dMtYjJdo@rUda@nP~WzL|n@~[bk@vN~XjInr@zUtq@tX|WzLfp@v\\jz@lg@pf@b]nXtSpd@j_@lu@hr@tZf[j^ha@vf@zm@hRfWfd@~p@p]jk@td@ry@hf@x`Azh@vq@jb@vm@ff@lw@pj@zcAbOrZv]nw@pb@jgAp_@tjApVt|@~Ih^hSn~@`Qn_AdGp_@tMz`AjKpaA`IdbAtFtbAhFjiBr@faBSda@}AfcAkD~bA}HvsAiEjh@eI|w@kNxfAuRblA}RxaAmPnr@eLbu@kLzo@_XbnAqr@|oCk[pdAyYzeAuXj{@wZ|y@uMz[w]nw@cOrZu`@zt@on@rcAw^zh@e`@~g@wUpYqb@`f@}s@vs@_UfSaiAx_Aul@pd@cq@dd@a|@hg@}z@ta@aaA``@go@tSqz@|Tq|@rQ_u@pL{kAd\\{s@dPubAtPwaAnKiu@|Equ@zByh@b@cg@Yqu@qBmu@qEkcAmKkr@uK}pA{Wc_AeVeo@kSy}@c^yp@e[yo@{]qc@iXoa@_YaVkQel@ue@wj@ah@kToToh@sk@eSeVcf@}n@md@aq@aQyXqPiYy`@_u@eOuZ}]uw@ac@qhAi_@cjAuV}|@qTg~@yMmo@oXm`ByMubAgG}i@aHo`@{Ny`AsLsaA}Dq`@{HaaA}Mwf@oTg~@{Mmo@oTgpAwMgaAmK_bAaIsbAeC_a@aAcWsGs`AqEicAeCscAy@wcAd@ubAbDucB~Cu|@vGggAzLksApLsaA|Ny`AbQ}_AdRuy@nRs~@","sppcFcvzcXv@asAfDyrAvGkrAdKuqArNwpA~QqoAjUgnArXslAx[yjAz^{hA~a@qfAzd@edAvg@saAlj@y~@`m@y{@no@ux@zq@mu@`t@_r@`v@mn@~w@uj@vy@{f@h{@_c@v|@}^~}@yZ`_AsV|_AkRt`AaNfaAwIpaAiEvaA_AtaAlApaAxEdaAdJp`AlNz_AxR~~@~Vz}@d[r|@f_@d{@fc@py@bg@zw@|j@|u@pn@zs@br@rq@nu@jo@tx@zl@x{@fj@v~@pg@naAtd@~cAxa@lfAx^phAt[pjAlXhlAfUzmA|QdoAnNjpAbKdqAtG|qAfDjrAv@rrAw@rrAgDjrAuG|qAcKdqAoNjpA}QdoAgUzmAmXhlAu[pjAy^phAya@lfAud@~cAqg@naAgj@v~@{l@x{@ko@tx@sq@nu@{s@br@}u@pn@{w@|j@qy@bg@e{@fc@s|@f_@{}@d[__A~V{_AxRq`AlNeaAdJqaAxEuaAlAwaA_AqaAiEgaAwIu`AaN}_AkRa_AsV_~@yZw|@}^i{@_c@wy@{f@_x@uj@av@mn@at@_r@{q@mu@oo@ux@am@y{@mj@y~@wg@saA{d@edA_b@qfA{^{hAy[yjAsXslAkUgnA_RqoAsNwpAeKuqAwGkrAgDyrAw@asA"],"rings":["}ytdFyua~Vrrk@qyCsB~lB}GbeBeMddBmRxbBqW~`Bs\\x~Aqa@b|Aq_@zjAob@pgA}m@fsAsi@vbAy~@lwAaz@ffAmh@tk@{_Ax}@qfA~z@i{@r~@uhK_|AwiHuoEuiB{dDggBc|CaqAoiA_m@cnBsxBybGca@gsAsTsb@lGoO`nKi[zB~ApPJzDiD","keedFofv_Xnu@aD|eAeAzgAx@vlAdFflAfL|z@rMl|@bQvv@tRf|Afh@dz@j^|n@~[bkBri@bxA|l@lhArl@zo@va@jr@rg@zgA~_Axm@|m@lr@nx@fkA|`Bt{@|yAzm@zlAvz@zhAraA`~Axp@npAll@jtAzg@zwArW~{@nUh}@r\\r~A|O|_AdT`bBtLprA|HtsAbFbeBl@dr@GntAiDheBqExbAuKf{AuOzwAkQzmAgS`hAiZjrA}TnuAeR~~@oq@npCuaAnjDq_@vjAqb@lgA{m@bsAui@rbAsu@jkAyo@j|@am@js@qj@`l@sj@dh@w_BzrAuy@nl@ojAnq@c`B|t@mx@jYiz@bVeeAlUi`AtO{kAd\\qnAtWsoAbQgu@jGwpA~E}pAHypAoEgu@_G{fAiNsuAaXgoAm[eo@kSy}@a^kiAij@y{@ch@qx@kk@gbA}y@cu@ut@sq@mw@ay@wgAyl@s_Aci@waAy|@ipBah@gxAwWi|@_j@k}B}YobBqY_|B}WibBsLsaAyNsbB_YefAkSy~@aa@waCsLsaAyLksAsV{oE_EkhCd@ubA|G}uCzPoeCdZgdCnTgpApj@wiCbk@yxB~^eiAbc@shAz]uw@~p@upArb@cs@p{@{mAbg@iw@dmA}~Aph@sk@b`Aq}@bl@ue@rx@kk@x{@ch@hp@o\\hq@{Y`lA}a@hs@wRrnAgWvt@oKfpAcL","siggFinswV`T}fBw@w_@l@coBdCydBpJ{zAX}b@l\\swCvKwbB|zA}sB~tCukEfgEuyKveJh{A|gChh@dzCqrAzeBvWp_SgpDbuNeqDtwHb{BfqEdyAvZ|sA~^rxBdTbiB~Y`eBjUxlBjIx`A|H`tAhGzgC?|eB}AncAkDhcA}H`tAuLzrAcTlbBsTvpA_XnnAoUp}@wd@jzAox@tsBy^zv@si@zbAeqAhqBcl@hkBuq@hdBm`A~lB{t@rlA{x@~gAmr@vx@}s@|s@abAhz@uy@tl@kz@pg@eiAxj@sq@xXqlAl`@anA|YubAvP{|AlOwpA~E}pAFwpAmEqjB}QuyAvr@i}AngAkx@xd@qfAng@_w@lZgyAvc@onAxWecA|NehB|PwpA`Fk|AEqxAeGesAuMu{AaXumAw[alAeb@cjAoh@wgAsn@_fAaq@_o@}c@lbDykb@jm@_tF","avvjFsrfpWtmA}[hnAcUbgAs`@dy@wf@hp@}\\~{Awn@|yAq_AhiA{j@jeBso@hs@_SpmAeWxy@yr@~oAo|@foAir@rlAgh@v_Amp@xgA{n@pcBgu@~dBci@`~Aqo@j~@oZjiAgw@x}Ac{@ftAyj@|dAa\\|`BilAfo@o_@hiAuj@lkAmd@rgB{f@r{AeXlcAqKtr@iEdcAugAbaAe|@fdAqv@ny@ah@|z@knAp{@_eA~~@w_AdbAiz@b}AeeArhAsl@deAyc@zv@sl@p`Ain@xo@a^~{@ea@pj@ez@hz@ofAz}@maAdaAa|@joAw~@v{@ih@npBm`Az~@__@rwAorAzl@qd@|t@yf@jo@_rAvs@cnAvw@qiAp{@udAxbAgcAhrAagAzl@it@xw@mz@daA}{@nr@yh@fv@ow@d|@ysAfe@cp@|f@_n@tz@a~@~gBa~AjoAq~@htAiw@pcBut@|fBoi@`xAqYxrAgqArzAyiAtcAkn@ntBgeAlkAad@fmAw]|s@{OjgDel@hlA}oA|wAunAhyAabAdmBqeAhy@urAdmAw~ArsAyuAhyAclA`fAgr@raB}y@heB}n@jbBya@fm@sv@z}@{`Axj@}g@`}@es@nfC{~Ahp@m\\tiAoe@pjA}r@l`Bmy@xsAom@bjA{`@vmAm[t{A{Wp~A_OvpAmE~pAFx`BfHlqAue@lbAyeAdaAk{@joAa~@p{@wg@jkA}m@h_Aqb@roAkd@btAa^fwA_WvlAoMtpAsG|pA_AzpAvClkBrOftArT~}Ad`@bv@ZbqA~EptA{IbbB{Dl|@WfhA~Bd|Agy@xjAye@tlAq_@d`Ba^tV}IntAir@tqAqh@p`A}YfnAcYrgBgW|nBuLjy@iApv@ZtiBjI|}AiCru@\\~qCpJhu@xE~oAvN~nAfUxfBlf@l`AnSjrAl]zr@fTjkA`d@btAbq@rbAeK~w@wUvs@uPtjB{ZrgBqNl_AgCjs@MblBtFbkBnRjiB~]fs@xRd~@b[fl@_@rkA`Bbw@tDb{AxNjqAzTdgApWlgEbsArjA~e@lhA~k@|eAxq@vgAv{@d_@yAtc@y_Cdl@yyBtt@otBz|@gnBldAcgBpkAg_B`rAsvAvj@kg@fcA_w@j~A{`ArbBiv@dr@qV|uBao@vjBe`@zdAwf@vq@}W|fBsh@tnAwVxjBqTlu@mEzwBaHnbAeAp_B|CbrAhJjpA|PxhBt`@nlAr_@tjAve@fp@f\\`v@pc@bdA~c@paA`h@hjAt\\`gAiBlpBxDvlAfInwAbRdt@jNrmAj[vfA~^hjAfg@hnAlN~nA~TrmAj[l~Axj@pbAhKflAbSl{@|RtlAj^`y@~I~nDbj@boAzXtfA`[fpAqGddAgAzlCrCrpA~GxjBbUdt@hN|{@lTjgAnArpA~G~oAnNz|AnYfoB|Pb}AdXngB`f@jkApc@diAni@xfAho@~cA~t@`aAhz@fq@zq@ll@|q@hqAtcBjkArKtt@nKdt@fNrmAf[pr@fUrjAle@fp@~[fcArl@nhA|v@pv@fn@ht@|q@nj@|l@vl@ht@vr@|aA`p@xfAhh@dcAfyJvyEkt@tze@nlXb}V~n`Bl}dAf__@ynDruk@n{}Cd~c@tbb@jq@rd@bbApw@`t@pq@lr@|u@zx@rdA~k@|{@bh@||@bi@~eAr_@~|@rk@j_Bpa@bxA`XzjAvXn{AtQppAlKtcAvKlkBhlCtdt@pLjqBlD|fBtpExbgAnyA|}Nja@}fCpd@suBjn@}tBzY_x@hc@ycAjBowA|Gq`BhMs_BnRi~Ad\\ukBhXgkAva@{wAnf@_uAbk@sqAh_AghB|yAodCxiAi~AneAgkAdkAieAdl@yc@tx@ii@htAmt@bjAif@dfB_j@|hBe_@|jB}StpAiGhlBc@dwClInkB|Ntt@bKrnAnVhs@`R~kAr`@~~Azp@fp@h[nz@ne@br@pd@tgAvV`z@bV`cAb]fq@vXfp@f[pz@ne@hpAh|@`aA|x@|q@nq@xnAfx@vwA~jAt}@z}@niAtuAhmA`h@~rAzs@jpAf|@`aAxx@v}@x}@bz@pbAjqAlgBfz@hoAfr@bkA|m@znAli@lrAxd@nuA|_@dxA~ZrzA|Up|ApT|wBtj@rxAji@dgB|t@by@ti@~p@vm@|{@x_@bn@~e@d|@x]rt@rb@xcAp_@xfA`l@fuBdc@nyBtXttBrRlqC|FlaCg@x_CuIb`CqNdfBxEr{@dWr|AhPpuAjM~aBrExcAtCluADpcBkDb`B_IbvA~{At`AvwAvjAt}@t}@`mAxyA`fApaBp~@nhBpv@tnBvi@phBfi@|cCr\\v{BpR`xBvJ~cCdAhgAQbaAiGf`CwP|~BcZp|Bec@hyB{k@duBat@hpB}^p{@mb@jz@gdAjcBikAx{A{qArsAwwAvjAsy@`j@ujAxn@kbBbt@utArd@umAnZc}AlWc}AnNqcAzDgfAlxAedAxjAu{@xx@inBlaBmzAffAsn@~^aoAjo@wjA`|@}eA|o@ohAhj@gq@tXip@hU_bAzX{cApTsbArO{aAzJmu@nE{pAnCuu@Q_lBsHkcAyJgaAcOkhBya@keBsl@uaBcw@afAuo@}uAmeA_hAcm@ux@gi@el@uc@meAs_AcjAw_AwrAqtA}yA{w@}sA{~@wwAcnAo}@g`Acy@cdAcu@qhA_q@slAqv@ycBmh@wv@ei@o~@}^at@uc@}bAsd@om@uj@{y@qp@jc@qz@re@mbBdu@so@bUm}@nWq_A~Sa~@fOsm]fbhEoI|uAuMloAg^`}BiU`hAgSlx@cj@|fBwd@nmAml@xpA{p@`mAob@xp@id@|n@ou@r_Aem@reA_l@z{@amAzzAky@hz@k}@xv@amAv{@khAto@obBju@_lAz`@smAvZ_oApT_rApNelAnGs`A|SsbA|O{aA~Jku@pEsu@vBsiANcbAcC{aAoGszlBwvQelB_[crIaoBgbBei@ubBmu@i~Aw_AkyAsiAau@yr@ab@_d@}hAyvAc{oBqxpCcgl@i`Ows_@|yCmac@~qNegxAfplAir@vn@uqAraAgeAnq@mhAbl@eq@vY_fBdl@anApYot@bMwjA|Meu@dFmhAbDmdACacAsCiu@cFqy@yI_aA_OgnAcY}r@}SodBgq@yw@ab@aucAyne@a|Amu@ghAop@cr@kf@_`Ayw@cu@it@sq@_w@ay@ggAqc@uq@wa@us@qo@oqA{\\ax@kq@cjBcm@u|BcXapAiUatAiSe|A{LurAohBcCopA{I}qBuY__Bo^tdr@ipDp{fApog@fBrCjD[v__BefrA|fl@olRvwk@eoE`e~@`qU~gwBbrzCd_Hn~AtrkBlyQpwDmvBvp@nCjViDfQxGdCtIsIz\\lBxLhEYrAgAxU{u@wFgRvL}d@n^ip@hIuE|cA}UpGqQlO_IlBaIu@aAvcb@cggFw|Hwq~@}zHe{v@saFg}lAlB}Fg@gCmBkAwrCwmv@fAs@uFqTwF^kCpDkbq@gnn@kfo@{njDwP{N]pAeo`Bu{dAmyXwhWqg^y~Pl@kVwQiBge@wQtCoQkSmMe\\qAiA_AaBwOuGcBTiGjI_AkGe\\mr@oPwA{g@hKaAzDwM~KaAiV{h@rCoWeIu^cUmPkJzDIdHyUe@kQ|SnFzIcCbEsd@wHz@p[kL`IzDbPeAjJ{UcAyOzHw[iTaTzFiHqCiGqNaEw^_JyDyU`EyI_LmPl]cE{PnA{PcTqb@aCfK}WyFbB`h@a~BehAQaf@}A|^iEn@{tFcgGaFcKyMiOm\\QyIeVbGoPw@q]zEkGaI|CmAfP{O~C_C_DM{GrBeV|UuHXaM{M}EiNgZge@qPjEiWgAmAmL|BuPzZfSpb@gCbVmRxG{SwOmB{i@}G}RkC}@cVjAiEzEg@nDrCjYhLdUyCrGmb@_Dz@as@`JeBgL_WqrAw\\{IjQlQ`HrEfc@pKhAVvE_s@[aCkz@hPib@ocApOo]yM}HtFeTcJuAcKsXhAqCaQ_p@sBkJ`IkOqCeGvOk_@~Moc@n@cD}EsE|DkH}DcB}NqWkC|BiYeMgTmGtEkCyE_GlFq\\FoUmHi[nCaExFaEmHy@JkVxRu@xU{_@wE{Chs@aSMvH{TuDd@m]dm@iqG{_A|I{R{IuGDo[}S{@yIpIis@qGrDqTeCgKqb@qNmCcJoVYsFmLkHvEvF`@{@fHoJwFiMrDqRgDc@jFq^nPiUoG_]yZvKaTrKjB}FmG_^dPeh@}NwYFs_@u\\goAlP{HiGLsI_SiJi[gf@yBi@mMlReSdCuFw@UeKkKyIco@dGmLgWaVzQiLgBFtF{IdEsu@hIiRgQ`LoB_Zag@ke@bNyQ}b@gSqNxA~QyPe@jMmi@_EsGaa@bIq\\uSsElMec@hRm[mZm_@qEqHyJxA}G{LyDy@eS_g@f\\}JkMgR~BuPwLmIc\\uMfGiWwJcA{NcGQH~KiAz@_LeCw[uk@}Am@eTg@uC~C[|LbEjb@{HfXpEvJM~AkMnG_d@gGkAy@kCaStDwSj`@cHm\\lAsV{LwOfA_J|Wo]fCg[kNfDkDaJe_@oKqDqCNsJ`H_Zxf@aRcEs@nIkOfDZbI}SkHo@vNkTjRoh@hBuPeCqR}QaFkPjRuYyCoHcOrE{M_YsTuK}HfGkCwK{JgAuCwSyV~EmHgJfGkMqT_LjIqKaEkIoMnNwEwHaHlAm[uP{Q|QwUsq@_`@lUuJ{O{EpMqPd@eGaYcUoNcDpDzF~FaAfLiNzKeMqUwIuAbAePfPhM|JsCaTyRiG{k@eI}DkJpLaHsD_NhFgDcU{c@sIpEub@{@o@qDjAyC~JyPwEqG{L}IdJeNi[yKyAiGcKqAGqQnEm@lHcc@lYsMe\\}U}Dy@n@a@l[k@tAaKfAaDa@kKoZwPbP{`@cZ_EUgBX{MxRq@zNkl@^a]tJsa@xT{ChKq~@yAkK|[|FnYs@fAwG~CiDmEeAZmAnLo`@vDAfC`EnE_@jAe]eFuuAjxVaZqIc@_LoDv@|@to@mHh@eK{ZK`YfKfJShA}Y|k@aFxXeR|Ieb@fcAuJfBaCfRuF{AgZpX}R}@aP~SwL_COaJwMyH}Ba@sC|Hit@gX{GrTgXcPkEhQy@MwXyRiKhRwZhBoAdIeNwB}[hPsOoFcUnJeCjVvPxPwHt@_FvTwTz[cVtTsr@hToN?yT}NtC_XaJiBqMg`@oVwKuq@iG{WnYk\\|HwGqQkl@oJma@nx@s]jLyMfI{a@mKmcAoFwc@y`@gKpCoWn\\s_@jJsM}@{FaW{B{Aou@}Col@lOiEwMmSsFei@xIkGmNoQqCe|@pNu]sGiEeHqZJkHyVi\\aM_XzC}WcAoH{DgCdFdEjWkFnUkqAkKkIpEwKvZ_XzCe@[~TcMdUca@ttAxOnAo{@eX}Tsb@aHcpAm}@_a@uD}KmCuCcDq@}YyFkHug@eRmKoUme@{[_AmOykAsU_]kUyVoGmFOav@hUwWeBwBgHwPKoGgH{hArDwk@aM{gAxZaa@VyFqCtJeGcQmHyZmq@}_BeG}FeH^aVmPcJoF|AqDfTnJ|GyPeDp@}UcJfVuAt]qc@yCm]pMk{@jLm[vAarAqEqOtGgQ~Wkp@dd@I|]zEpKzEhCff@|Eq@hAi`@vBa\\yU{CNubArs@w`B~`@w]_DkHyQnEwIiMcI{WEaw@jXst@?qn@u[sm@WeYyf@aTm@uS}\\_~@aOojAch@ii@u{@iF_PhAcMsM}]fC}JfP_DbSbQxMx@}NcH{[eg@sk@]mFcBaDuOca@]kIcI{Go]wO{Ogp@dRqViJaRbQ{l@rIiN_C_DuIlCmFsJ_Mq\\rHaLcFoVxXsHmBzVjQ{b@wG{f@nSuq@dGoROqIaHgJw\\iNoPgTqKcDPc]vQqHfMc_@rKks@rp@sp@RmLrSoZrKcS_Fy_@vL_UoDcP|Vg~@`r@w@qNjPeM`CyIgC{@wZjc@cRXaQzJsU|d@_e@bh@uvBfaAyZjFq`@iM_EtHqMcCgGbL}j@dTmSfDoQJ}Xoa@uVFeIjLgi@`SoVqLoO`HgMv@{LkKi@{AfDeDwRX}H}GkGrH}IoBqZjJqX_PqBvHaFkP{l@dA}]fPcPsIud@dVar@tCeUzMw@rArCxSxL~K~HzZwC|QiCa]cJaB{Vu`@oLUeR`JuCjVeHuTm}@sc@gWs_@gNhLya@qE}FrEmMiHch@~MqhAnj@w_@n@{GiBuPqOoCwWuKqFeG~Lym@`Qe~@kJcGwK]uSsI_DkBoFl@mK|HcDrAXxFfP|F~GlAs@iRat@h@gLwFaBwv@b`@yfAznCwOdUeR|@qLb_@}W@{Kj`@iaAr~@w@tN}Kn@wJkPoLjX}L?{FvBqHwBqQmTb@wEsRqBsFzE~@`PaIpGe\\bSiSeA_CxFqUoYeM?[lVeTzSi^rEwI`EyAtJcJeE{GtJIdBsDdCyOm@o_@`SkK~Het@leAiSIc^|Yo^iMqZdEyXtOcQ^qHaVcNl@i\\}Rgc@o@aNsJg_@~Ri^tFcL|ReVy@_OuSlTwCcVsIgT{o@mOeJgK`FsOta@yr@hEg@bj@yh@bAoIvYsUdRqPha@kH|JiCRgLgP_G`GiXcFoFdHsOkImTC_Ubw@o^sD}LjP\\vGlEbYhRp@gFtNmWZb@bNnIdMUxNaNxOqz@eJgv@zVuIhMhL|YM~WcmAx}B}SqCoOsSuWd]i`AmDcWrf@mEaEw\\`GmPnX{MmGyCnNo\\`[ojA_GyFoG`LuD_PoE{AwQwMsCxGfPmCh[_m@vpAsHQo@nJxBrErHeM|LnGhKbKPtRmQ_[}QbEmHlUi[zm@aNlDm@jAyR|n@oVpLc^xo@{WhWe@fLu`AvYqFdOwa@[mH|SzGdT`@jb@gGxYgRxYnS{v@cI_{@dJ_RF}BsBp@qO`[sAb@aJqGBqGtVcOcy@jHoRzMmc@xA{m@~]_Rf\\sLrDej@lmAuPlG_Px^cIwAobA||@mT|]vAvVmWwJxDv[~f@jnA}FhLoGuKiKzBpDgTaReb@eSdCwHwKyBfU}LgGe@gLj^gt@RqGcGsDa[~_Ail@jl@ab@pTmTnWq`@uR{h@re@iGtPiJc@w]pXeR_J_FjKmN?}A}JaN`H{GwI`v@iPlJqFiAmDax@`I_r@q[uFhI{I_HcKfIoVv@{Q|Rgh@{Ci]tXsHUdEf_@aa@~o@cLh`@uw@ziA_P|f@e`AhfA}a@zSkEQJjLq@x@{EsD{PvFnFzKm@nOaXrBtA{UhQe_@aE{EwUxq@~@~b@mX`E_FpMgk@dRkWIqu@u_@_C}DlEeHrV`Ge\\wNcGsM}d@wKm\\zEoFpL{S_P{]eIkCvSmIgDyStNsAjKu`@de@e\\fx@uf@vy@gThWgD?iH|GkHrRoQjSkm@xSiJtTyiAvrAyhAhh@yxAt|BgrAndBuNxh@kGllBhf@v}Ah`@dVuAr@iVoCcDgCcRyYkYoeAoBajBfPgx@_@wAeQnFr@}T}A}BuBnBy@vVzHlLo{BrbDeHxE}]zg@ap@pj@m_@pq@cjBz{Bk]dW}DyE}Q|DnPwNaFmCuc@|Q_bBjdCeZnVMbV{RfBcTkG_Uxm@{lAbcAaQzAoFoJ}BrLa^uL~DoJqDiD}UoEoPfFmNtWuVsAuGhp@iMxIsuB`hD{n@rh@aMMuAuKsQpE_AvKoJqLwPfNnHbPmYpf@zHb^iAbOaXTvO{QQoXaYr`@so@jJih@bo@{FuBaIuW_Fp_@cXzHuOyQo@iL{S|ShGvPmOpc@iVxVcNuHiIlEuAnf@gUrRiI{AqKjNoVjBeJr^cHpEaGJ{AoHyIhCg\\yMwKnAoS}PsJhAkE`KzHfTsFpJdClIwb@rdA_gCp`Dmz@`t@_a@xF`@jSyC`Am^nCe`@aGyT~Z_D}GLeDnHmWmC}C{@d@cK~WqPbGxCpUeu@d]dHbWmPhWoj@ba@{Q|\\aAnGNbCt\\vWdo@mG~ZnG~m@~k@}F`L}BP_n@us@o[yD_s@hKoi@cMoZpSwV`c@ga@hKiI_Sob@lb@`CjWaGlMsYvJca@la@c_@vN?|Acj@jZmBZiMiDJsTu]vNsh@|Bgh@rS_NeRmToD}DuVoKoIcPrb@ki@nc@yEcCgp@`t@kKpE{PhCkf@kE^uc@|T}GtKnBoA{Gwq@bEgIdKn@jOoErIsy@nl@oBuIdIqCuGaBk`@hu@_SrJ{Yl^yGa@gs@tu@c\\eE|@tMoZlc@}MbAwEeKkEfTa^yEqIrPu`@qQ{Mhf@gN`BuNqGe^pc@mH}EoUrNaPmGj@{LcMsGyV|i@}MqGtAeZkKcAiNzSgHd^kIn@eBwLaFj@CbVsIhW_h@nd@~B`OoJjDsHfGcRH}Nu^_J~QmYfKoSn^a\\`^aQhNal@lToXeH}LfSiYxL_Z{LqIic@_JtJaPJ_GnRcNnEvBtQoMpPwmCxgCaEdO`Pb_@qEx@gQqVoNXaoAdhAoa@zE_WjQkEbOiu@tVkt@}JgNw^xNgMwYg]id@ri@kj@z_@aRh[ca@pGaQr_@JlTyKpOuUxHqYyMqQ|@sCpF~DxVq@~C}Xh[o_@wGuE|QyO`LsFuOvHqG}YyFuFfGxJvRkHdW}SlI}P{OfD~TmA`CcFtBoCEcHaT{FhMaQDmCvK_F{HFcX}TuG{C|DxBfe@_c@v@}Gp]kWuDaj@xk@}O\\uKgb@gOlPgK}TgJfGaSiBkCvLvIhOkG~JsRwLYbNqj@`GxE`c@_TfQkXaBmBp^q{@`~@gWhH}Prc@{|@fb@mPSkI~UqaAla@uTmeBdGgi@yQsqDz@urBsK_eBin@{yDi~EapTky@geFnnAq~@jtA_x@`jAyh@`lAob@","sppcFcvzcXv@asAfDyrAvGkrAdKuqArNwpA~QqoAjUgnArXslAx[yjAz^{hA~a@qfAzd@edAvg@saAlj@y~@`m@y{@no@ux@zq@mu@`t@_r@`v@mn@~w@uj@vy@{f@h{@_c@v|@}^~}@yZ`_AsV|_AkRt`AaNfaAwIpaAiEvaA_AtaAlApaAxEdaAdJp`AlNz_AxR~~@~Vz}@d[r|@f_@d{@fc@py@bg@zw@|j@|u@pn@zs@br@rq@nu@jo@tx@zl@x{@fj@v~@pg@naAtd@~cAxa@lfAx^phAt[pjAlXhlAfUzmA|QdoAnNjpAbKdqAtG|qAfDjrAv@rrAw@rrAgDjrAuG|qAcKdqAoNjpA}QdoAgUzmAmXhlAu[pjAy^phAya@lfAud@~cAqg@naAgj@v~@{l@x{@ko@tx@sq@nu@{s@br@}u@pn@{w@|j@qy@bg@e{@fc@s|@f_@{}@d[__A~V{_AxRq`AlNeaAdJqaAxEuaAlAwaA_AqaAiEgaAwIu`AaN}_AkRa_AsV_~@yZw|@}^i{@_c@wy@{f@_x@uj@av@mn@at@_r@{q@mu@oo@ux@am@y{@mj@y~@wg@saA{d@edA_b@qfA{^{hAy[yjAsXslAkUgnA_RqoAsNwpAeKuqAwGkrAgDyrAw@asA"]},"cz":{"lines":["yzxdFctxvV{QzW","ssugFkwutVfg@~SxEjA`n@bW`n@vSjLzEvzAtd@dgAfY`uAlZlhAdSliArP|yAfPrrAfK`wAfHboA~CjwAz@huAaA~iAyCtpAmGfpAyJzkBeSjyAqSddB_[|s@}Ots@iQhzAsb@faBsj@b{A_m@`o@_Y|q@g\\bxAeC|iAqEhwAkJdpAaMdjA{N|tAcUhuAaYvs@}Pzl@}O~lAo^fxAkg@jxAol@ziA}h@bj@{Xxo@{]~oA}u@|bA}p@tg@q^zl@id@bhAi~@z`Ae|@td@}c@tm@wn@~bAciAbv@c_Afa@{h@je@yo@p{@opAxz@iuAly@gzAbt@gxAhb@c~@h]_x@pc@mgAp\\u|@zd@ux@jq@cpAjc@a}@~e@ieAlo@k|Anj@kyAxe@gvAra@srAdh@ckB~Tu}@jQiv@v_@kiB~Xo}AjU{xAbLsx@|LeaArTusBfOggBlM{qBjJ}uBjEw|A|Ayz@fAkcAd@kaB}@orB}CanBkGqqB","wwjuEifduWko@_[","m|obFojm|VrAqCts@tdApe@lo@jk@dt@hg@bm@vhAlnApm@zm@hj@rh@bp@`l@xg@tb@|d@|^~o@df@zwAlaAltA|x@`nA~o@nbBhx@x~bAf|d@`mAhm@pw@l]~w@r[jjAza@dnAx_@pmA`\\tgAzVb}@~PnlAlRh~@jLzqA|MdiAhInfAlF`qAlD||A`AngAo@~gA_CxqA{FnnAuIdaAiJlhAaNphAaQtaAwQpz@yQxmAyZpfAi[v`Am[zcA{_@hdA{b@`w@g^vhAik@naAej@~v@ue@`l@ga@~UiO|o@qe@fbBupAva@y]zf@ed@hesAqjhAl|YyuJnnSgbBpiZlrHrmhB~~fC|tArgBfh@|n@pl@rp@dn@~o@ls@lr@vo@nl@bk@df@xk@~d@~w@xl@hm@hb@f{@nj@j_Br~@lfAfj@pp@|Zt}@``@~w@|Z|y@~Yv`AlZlbAvXtw@rRzcHl~ArkArV~sArU`x@dLxi@tGbq@bHf{kB~fQbcAzHpgAbG|rAdEfbAnAxq@Pfm@Yxn@w@j|@{Bvn@gCju@eEhu@sF|{@iIp|AkRpn@qJzv@_Nj{@qHv{@mJpg@sGv|@{MraAcQrz@cQzmA}Yty@gUnx@sVhr@uUxx@mZrw@y[xp@_ZxhA}i@pu@aa@xk@o\\~k@a^r{@kk@bs@kg@`o@gf@pk@_e@lu@}o@vh@of@nm@{l@~`AkdAt_A}gA`t@w~@r{@ylAvk@c|@tg@sy@bi@gs@~c@eo@b{@sqAl}@g|A|_@es@|^ct@dZan@b]su@|r@qcBfUyl@pX{v@jf@a{AfY__A|Qmo@lc@geB`_@}bBjP_{@|Juk@|_@kbCrNodAnPsxAdMetA|KsaB|rSyfgCbBcTBoH``Avk@jQlNxx@pj@~s@xd@|a@tVpi@rZno@`]`p@x[rp@lZ`q@dYpq@zWvw@dYlr@`U~y@lVfs@bRrs@xPpz@jQpm@`Llt@tLrcAnNvl@xGbu@hHhu@xFju@nExpA~El|@bBpx@j@pj@?z}@u@hcA}Bnu@wClu@cEb|@sG||AwOfqAeQrvAeVtuAuY~xA__@npAw_@xvAqf@rjAud@tj@iVjp@{Zzo@e\\hu@ga@|n@{^td@kYzp@mc@rm@yb@blAyp@j}@kj@djAew@h}@_q@naA_x@`m@{h@fhAs_AhzAo]rfAaZteAk\\vsAgf@n|Ayn@`qAwl@zkAqm@~aAwj@piAws@~cAqs@bhA{z@`k@ke@|d@oa@zeA_cAb{@_}@fg@yj@ra@ef@xx@{cAl{@clAbz@{oAtu@uoAdy@m{Ajj@oiAjy@elBtk@wxAzf@wuAve@mzAj`@qtAta@y_B`b@ykBnZq_BpXucBfMm}@nJ}u@tPw}AhPenBvLeoBzGm_BrEygBbB{wA^ucAEen@sAkiBkEeoB}Co|@sEebAyE_y@wGg`AiH}z@mKmgAaV_qB}X_lBqMis@kBwNwN_v@wNes@}Ss_AoSk{@iP_o@wc@y}AgTwq@o[o_Aq[g|@iSeh@_]qy@c`@i|@sYan@k^_t@k_@gs@g`@kr@sw@mqAuf@gu@ql@g{@iHq}@gJ_bAbDw|ArAc`BHwlAcAicBoC}{AyE}yA{GkwAcKs~AmKusAwOu}A{PmuA_Uq|AkUatA_XytAgYspA_Y{iAkf@kfB}Vgy@yTmq@an@sdBgo@_~AwXwn@m]}t@_x@u}Aex@mvA_k@i~@i`@ul@mWswAgVkkA_a@odBa]upAee@e~Aoa@gnAmd@goAsk@ewAc`@o|@cm@moAgk@cgAod@{x@ql@waAa`AkxAwi@ww@wjAq_Ba`@_h@ue@}l@mf@{k@ig@}j@an@_p@q`@k`@}k@}i@yo@mk@cgAu|@gl@mc@cg@}]apAuy@{lAur@wc@uc@}k@}i@kj@sf@ak@oe@ahAa{@av@ki@ws@eo@cgAw|@gl@oc@ox@}j@u~@yl@eaAgk@saAqh@_oA_m@wcAgc@}jAwc@qu@mWamAc_@us@o_@wX_Mgu@}^yk@aVaDuBs_A{`@ek@{Tqy@eZm~A}f@cs@uRos@kQws@}Oct@sNit@eMsn@oJqf@wGw{@uJeu@_Hon@uEupA_HipCwIsu@_Bqo@o@}}AN}pAxBswAvFku@rEon@~EmuAjNm~ApTavApVkqBi}i@yI}jBeP}hCkNe{AsOotAyU{dBgWg~Ak_@aqBc[uwAw[arAsc@y_BiX_}@__@ehAyq@ujBct@efBuYko@oh@mfAi_@qs@e`@wr@{d@ow@i\\yh@eg@_v@}c@go@wd@in@se@im@ok@{q@{{@w`As`@wa@gv@}t@{`@o^s_Awx@wk@sd@mu@oj@ceYw|Wk~Jaqi@qMqt@iaNurt@","_xmpEqzrpWbNxt@","ctiiFml_qWnQ{E","qgibFu{i~Vw}]hjB","_vpeFqjivVeZzB","gz`uE__tvWkz@qeAggA}nA_x@}y@ibAe`Am~@kx@giAq}@irA{_AocAgq@c|@uh@qaAoi@whAqj@aw@w]_~@g_@wdA}_@gfAo]caAwXsyAsqAwk@ie@kl@cd@am@{b@kh@{]ua@{Wyt@sc@io@e^yo@}\\kp@s[{p@gZkq@_Ymu@kYch@yQay@sWa`AoX_z@_TknAkXet@aNibBmW{|@kKcn@gGckAsR{aAuMmq@qHeu@{Gug@uDyjAyGyj@{KivAySyoAsNkpAoKyiAsGk|@}Csu@{AovC_CqdA{QsnAwQspAwSy{@_UyfAgV{{@uPc`AwO}sA}`@_{Ac_@iaAiS}z@iOkdAe^isAga@agAcY_uAmZgt@_Nkq@yKuxAuRet@uHey@_Hw{AyIu_A_e@m}@ca@ww@}[o~@e]u_A_[my@kVks@iR}`AcU_|AgZ{cBoWy|@iKgp@mGcx@iG}r@eE}{@qDqcAaC_iA}@icAZajAjBw~BdHou@dDku@rEa|@dHq|@bJax@bKa~@jN}nAlU}s@xOez@nSg`A|WasAtb@kx@zYen@pV{{@hT_aAjXccB`h@{x@rX_{@v[qjAhf@}v@l^k|@~c@qmAbr@a{@`i@}oAh|@u}@br@ogAl~@{z@bw@g}@`}@o_AxcA}qAkNe`AcIid@{CyiAwFwm@qNwz@eQit@qMcz@qMieBsSmn@wFiu@qFowAaHajAuC{oAaAemAj@yrAtC{fAvEufAfHkyAfNumBie@g_B{b@em@mNat@gO_{@qO_bAmOkbA{Lcu@qHa|@_Hku@mEkfDmMyn@uAa~@y@wzA^wvAkEw}AuAiiAf@_hAxBmkArE_gA`HkdA~IkdAlLshAdPwaA~Pct@~Nkz@vRms@`RamAf^kt@jVkdAf`@maAla@}`@vQcbBnd@uz@bXie@hPiZbAejAuRm{@sLo~@iKipAwKe|@kFou@_Dqu@qBuy@cAgy@Ms{@l@su@xAi|@|CspAnHgu@dGy_AtJas@|Iox@xLkz@`Ogz@zPgo@|Ny~@bVsn@vQez@`Xsm@lTus@vXyw@r\\_cB`x@kfAxj@at@|`@iz@fg@wt@|e@qtAtJ}zA~N{aAnMorAhTahAvTutAh\\wfAtZo~@|Yk{Atj@}n@vWiz@n_@a_CnjAwbB`~@kXfLwp@h[yqA~q@ey@xe@}n@v`@s`Aln@an@tb@eqAlbAyk@ff@gg@zc@sx@|[gq@|Y}v@~^ep@z\\w{@hf@ev@zd@gj@n^mp@vd@am@|c@ybAxx@{p@dl@ku@|r@_s@ls@wd@dg@ah@jl@w}@dhAifArt@_aA`t@gt@tQgs@~RsyAfe@kxA|i@ek@|Uiw@b^sf@hVonAxo@{dApl@yvAd}@cm@bb@oh@b`@ooAvb@ozArl@{cAxd@kj@lXap@j]ou@vb@qz@jh@az@`k@km@lc@u}@fs@ioAfeAqu@pq@wj@vi@edAtfAcfAnnAqu@f`Asy@xiAer@dm@ap@vm@w}@h~@wr@pv@}o@|j@s[`Zuu@bu@}d@`f@kcAbjA}_AnkA{e@po@k`@hj@gt@|gA{tAlr@so@l^ci@t[cfAjr@}g@j^cm@`d@cnAzbAik@ng@ce@nc@giA~iAgbAjhAukAxv@}l@rYep@b]so@n^il@z]_cAhp@{g@l^cm@bd@ol@je@yk@rf@ak@zg@mj@`i@_p@xp@{]z_@{q@pw@gShVqClEqCxA{n@~Mez@bTes@hSml@~QclA`b@qk@|Tqq@jYapA|l@kv@z`@w{@tf@ueAnp@mpAvh@ysAzn@q`Alg@uqAhv@_j@tT_zApe@aeAh`@{jAlf@yiApi@kv@|`@si@rZ{nA`v@i_Ahd@q~@rf@gz@nf@_{@ti@st@tUmr@nVqw@xZyw@z\\_q@`[op@n\\_p@x]sy@`f@mx@j^_cAbg@cq@|O_z@zTcs@|SeeAt]u_Af^uq@dYs}@ta@ax@|`@","mnldFwsfaXdu@yGhu@iFlu@yDpu@iCpu@yAlx@k@vjBl@dv@nAzr@xBzr@bDdy@jFhlAnKnjA`NlVdJ","q`tbFwex`XfTrGtLhHb{@li@xeAzt@`r@hh@jt@nl@hh@xc@dm@bj@vn@tm@di@dj@~jA`rA`g@nm@ff@pn@je@po@bi@|v@`_@jk@nh@|z@hfA`mBxr@tcAdaA||Ani@j_At\\xm@~_@ju@~b@f}@|]fw@rk@ztAfb@lgAz[~}@~Oph@t\\~bAbVb|@|EjNzU~|@vTp}@tSb~@zUtiAn_@ztBdO``A`Np`A|L|`AfMriAnJtaAtKrqA|IftAjFnbApK`_DB|XtBbt@h@r_@Lhx@XtII|m@Vne@]pz@eAbcAmC`tA}CzbAaExbAeG~jAiItoA}IpgAsIj~@wLthAyMpfA}PzmA{O~bAiVduAwb@|tB}_@`vBwT|eAuSd~@ao@jhCuU`}@}aAhjD_[hcA{Z`_AeUvo@c^~_Ac\\vx@c]~w@a^bw@a_@fv@kh@zbAqh@t_A{j@h_Aib@lp@gk@dz@gg@jr@gn@tx@ql@|s@ch@tl@qk@dn@kn@vn@ij@th@qp@nl@uyAjnAql@fe@_m@zc@ex@lj@qo@ra@yw@ne@q|@bf@geArh@_m@lXq|@~^}`Av^uo@pT_u@lUkz@vUyu@dRoaA`Tc{@bPyqAt\\qz@`RsaA|Q{|@rNenAxOau@rHa|@bHqn@xDi|@vDqu@pBi}@fAsu@Js{@m@qu@yAqu@iCg|@sEkpAyJcu@uHqr@qIa}@wMs~@gPscAoSmk@kMi_AmUyv@kTwgAm]uj@}Rqt@_Yqq@eYaq@qZqp@}[cv@ea@mo@w^qz@ih@az@_k@km@kc@kr@mi@_l@af@ik@ig@qj@oh@uo@so@}h@ak@{l@kq@gl@ks@mf@un@qe@yo@gw@cjAkc@kr@ia@mq@ag@_}@o`@ku@q_@iv@s^gw@q]ax@s\\}x@aXir@sVcq@w]mdAae@szAaTcu@aVo}@wd@ymB_a@cnBkNwv@yTurAaRooAgQssAwWgfBgWesBgHk_@eS}~@gPo`AyE_UqUoyAiL}x@aMuaAyTotBeKikAaIcgAoP_pCwHa}AaG_fBiCmlA_BeuA]_}Ah@ysAp@{q@dGwzCxDqjArCep@bEqu@jJqxA`LwtArJmbAlMmjAfKky@`PqiAfMqx@x^ysBtV{lAnc@uqB~Okr@|Tq}@vYqfAtV{z@h\\}dAvUmr@zX{v@n]w}@r\\}x@na@c_AtZep@vc@e}@r`@iu@lr@umAfh@gz@h_@ok@rr@ubApk@y{@~d@mp@ze@ko@vf@gn@ng@em@rb@_f@~h@ak@to@so@pj@oh@hk@ig@|k@af@tl@yd@fm@qc@|z@{k@n_A{k@lo@y^~o@m]np@c\\hw@c^nq@cYrw@oZzu@sWrv@gVfs@cSps@uQpz@iRznA{Urt@mLdo@{IjaAuK","wqwdFcvzcXlB{eDlIkeDjPmdDdWacD~]gaDvd@{~Chk@e|Cxq@_yCdx@muCj~@kqCjdA}lCdjAchCxoA}bCduAk}BhzAmwBd_BgqBzcBujBdhBycBflBu|A~oBiuAlsBwmApvB{eAhyB}}@x{Buu@|}Bkm@r_C_e@`aCm\\bbCwSxbCeKbcCmBbcCfDtbCzL|aCpUx`C`^h_Cnf@p}B|n@h{B`w@zxBd_A~uB~fAzrBtnAhoBbvArkBj}AngBfdBbcB~jBn~AhqBryAhwBntAb}BboAlbCniAngCvcAdlCv}@jpCrw@htCjq@vwCzj@vzChd@l}Ct]t_D~VjaDbPvbDhIrcDlB`dDmB`dDiIrcDcPvbD_WjaDu]t_Did@l}C{j@vzCkq@vwCsw@htCw}@jpCwcAdlCoiAngCcoAlbCotAb}BsyAhwBo~AhqBccB~jBogBfdBskBj}AioBbvA{rBtnA_vB~fA{xBd_Ai{B`w@q}B|n@i_Cnf@y`C`^}aCpUubCzLccCfDccCmBybCeKcbCwS","o~ocFutdaX_pBiuAglBu|AehBycB{cBujBe_BgqBizAmwBeuAk}ByoA}bCejAchCkdA}lCk~@kqCex@muCyq@_yCik@e|Cwd@{~C_^gaDeWacDkPmdDmIkeDmB{eD"],"rings":["{_{gEqhtaWg@yuA_G_nB}K}aB{RcgBa[okBgb@mkBc]ykAs_@ufAwq@u~Ako@qmAss@qiAsw@meAk{@y`A{~@a|@abA}v@_|Au`A~HcvAjDc`BEqcBuCmuAsEycAkM_bBiPquAeWs|AyEs{@bH}u@~HkoAhGm`CW}zBwG}uB_QkaCaQquAyNc}@_[ozAmTwz@ip@yrBoi@irAy]st@edAogBk~@upAsqAezAki@egBuj@sxAqT}wB}Uq|Ame@sxBqa@kwAs_@{fAuq@{~Amo@umAwdAgaBy|By~Ck{@_aA{~@e|@abAcw@_eAwq@ugAgl@imAah@oiAuuAksAwqAabAcw@ynAgx@qgAkeAcyAwhAe~Ac_AobB_u@{gByk@}}Ae_@cr@qd@oz@oe@gp@i[__B{p@_lAs`@umAqZ_oAmT}t@wIopA{IorDgJglB~BqpAlIojBvVihB|a@meBtl@kiAfh@k~Az~@gcAhu@ekAheAoeAfkAyiAh~A}yAndCi_AfhBir@``Bi_@pfAwa@zwAiXfkAe\\tkBoRh~AiMr_B}Gp`BkBnwAic@xcA{Y~w@kn@|tBqd@ruBka@|fCoyA}}NupEybgAmD}fBqLkqBilCudt@wKmkBgQ__Bw^yyB}^ybBoUuz@q]efAml@i{A_h@}fAof@{|@si@c{@sw@cfAyf@}k@w}@i~@uj@mf@al@cd@kq@sd@e~c@ubb@m`k@us{Cof@qaCal@cwBq_@{gA{h@_pAaq@asAq`@uq@}w@_kAkf@ao@cn@yr@cf@ef@usAijAeo@ef@epAkv@e~O}eKbxGdy@teDhrA|aIvyE~oRt_Lz{PvpQ~rNfoSpvH`iGfoZhz`BbeYv|WdbBbpAnaBfxAzwAtwAjhBrsBjkAr|AblAffBdbAhaBn`AhgBdcAxvBbt@dfBxq@tjBhx@dfCrc@x_Bv[`rAb[twAj_@`qBfWf~AxUzdB~^tpDdP|hCxI|jBjqBh}i@lcByYvfBmUfoBgQzkB{JflBcEvdBUj_B`CbwCdJtpA~GlkBzOp|AfR|cBtXzhBp_@baBpb@|yAnd@pwAjh@zpCrkAn}B`jAbwAnc@fkA~a@hdAva@voAbk@lzAdv@jnAjs@boAzx@hiA~x@~aAfw@viAnbAvlAn{@~aAfw@npAzhA~eApdAdcBjbApgBlmAtnBr|AtwAlqAzcBtfBffBjuBfxBvxC~qBh}Cl~@f_Bzz@vaB~z@lkBzm@d{AfeAbzCr{@hyCtr@pxCtg@vmChlA~kBdx@lvA~w@t}Adw@tdBfo@~}A`n@rdBvl@tkBjf@jfBfs@n{Cjn@ziDzf@~rDvOt}AlKtsA~S~vDhJzvDx@`qDsAb`BcDv|ApSp`C|pBpzC`x@huAjo@lmAbm@hoAzj@~pAdo@j`Bhl@dcBb\\vdAlc@~}Aj`@l_Bd_@pdBfSfeAjb@jjCdd@jvDtOrgB~MhvBjIpoBbFtuBfBndC_@jaBqB|_BeGzwBkJjoB{LvgBiQdmBqV`uBsX`lBk^nrB}ZfzAme@loBgf@ffB_l@fjByk@j`Bqp@paBcq@h|Aio@tqAu|@~_Be`Aj}AybAhyAefAlvAaz@jbAiqAdvAqmAbkAyeAp~@_bA`w@{tAjaA_lAxu@i|Ah{@w_Bpw@ovArm@sqAlg@wtArd@k`B|d@{`Bx_@obDxoCehAvz@i~@do@eeAzp@s{Af{@ivAt`A_cAdn@i|Ahz@oaBjw@{vAbl@gqAde@cmAl_@asAh^ezAr\\wpAzUwyArT{uAtOokBxN{rBpIqyBjCkzB_B}rBkHeyB{OahBkSqsBa\\ecCoh@ggBkf@alBun@{cBmq@{aBsv@ifB_`A}vAo|@ekA_z@a`Awk@gBr]}rSxfgC}KraBqWzjCk[n~Beb@biCaR`bAa_@pcBw_@d|A_Xt_As`A`{C{`@fhAqn@n}Amo@bxAaj@vhAet@btAuu@rpAu~@vvAcnAlcBmtAvvBabBj{Bq}AniBydBhfBogBf~AgoBjzAcgBbkAowBzlAszB|dAmqBfw@ykBhm@sgBhe@{hBx_@}uB`]y|Cv[g`Cl_@u_CxVm{C`Q_mChEuuA_@qxAyC{rA_G__BiLyvlB{kQq`C{ZiaCuc@}uI_oB}nAk\\{zAee@ckBmr@goB_|@atBugAsyBkuAwvBa_Bm|AwrAehBogBgvAu_Bc_BwsBsmhB__gCqiZmrHmnSfbBo|YxuJiesApjhAsiA~bAc_CvgBcrAl}@mxBtpA{fCjnAeiCvcAihCvw@kiCrm@_qCbe@yoCtYktA|IsnA|Eg`CpCieCeCoqCuM}cCqUgeCq^arBab@i{Bim@q_Cgx@qpBaz@amAim@y~bAg|d@obBix@anA_p@mtA}x@{wAmaAa{AojAqiBa`BomAqmAswAk`B{mAu}AyfAa}AuEpJacd@quJ_~Bck@koB{Yh{@s~@pfA_{@z_Ay}@lh@uk@`z@gfAx~@mwAri@wbA|m@gsAnb@qgAp_@{jApa@c|Ar\\y~ApW_aBlRybBdMedB|GceBrB_mBv}]ijB~~An^|qBtYnpAzInhBbCzLtrAhSd|AhU`tAbX`pA``@`{AlZlaAtq@`fB|]fw@x_@pu@xs@hmAld@tp@hz@reAnh@hk@b`Ab}@jeAjy@pl@h`@jr@z`@`|Alu@`ucAxne@xw@`b@vjAve@tlAl_@fnAbYvrAjRvzAdMlfA~CfyAW~iA{EvoAqLhoAaSzs@_PfyAcc@b_Au^fiAcj@lz@}f@ttB{{Ahr@wn@dgxAgplAlac@_rNvs_@}yCbgl@h`Ob{oBpxpC|hAxvA`b@~c@`u@xr@fbAzw@d}AfbAraB`x@|}@`]r|@vWbrI`oBnw@~NrgAxNtflB|rQfxAhItlAxAh_BwClpA}IvoAkPh{Ac[dlAoG~qAqN~nAqTrmAwZ~kA{`@nbBku@jhAuo@h|AuhA~sAooAtnAyxAz~@ssAdm@seAjhAiwA`fAsbBjo@knAzu@mhBxv@}bCba@ycBha@qcC`SsfBnI}uArm]gbhE`~@gOp_A_Tl}@oWro@cUlbBeu@pz@se@pp@kc@tj@zy@rd@nm@tc@|bA|^`t@di@n~@lh@vv@pv@xcB~p@rlAbu@phAby@bdAn}@f`AheAt~@`q@lg@ht@ze@|yAzw@lr@lu@`u@|q@jt@|k@leAr_AfcAdu@bn@``@n{@xd@|uAleAj~At~@rbBpt@fr@xUfmAd\\~s@~NfaAbOjcAxJju@fEru@jB~pAGpu@uBnpAyIj`AkLr`AsPhl@wM~aA{XpbB_o@fp@g[nz@ke@ty@ej@vs@oj@jrBufAty@cj@`l@yc@hnBmaBt{@yx@ddAyjAffAmxAv~AoHxjBmTzhBo_@`|Aqe@`uBa}@tjAyn@jpAc|@hvA_mAlh@ki@bz@kbAhv@yfAra@eq@`s@ctA|^q{@xa@ufAd`@amA|\\wpAfRu{@|Os|@dT}|AvLgnA|HioAhDo_ApBc`B","}eleFcvw`XpmBotAvxAg}@x`Bg|@diBaz@tqB{v@tsBmo@znBef@xvBga@rfBoV`vB_SbgCaMjoBqC|zBr@v`C`HzlBfMpwBvUxhQntGbqLvnDfoBroAl~BtfBniBf`BzlBdoBbnBr~BnyAfsBdmApmBhfA`mB~iBpqCpeAbjBrpAvgCxp@xzAbg@hnAzu@~tBrfAnmDfn@lcCdk@zkCnh@tzC|_@xrC`^vmDfRzmCzOj{D`FngCz@j~C{BvoCiHjoCgQflDcTnnCq\\r{Cmi@hsDatAziHek@|kCmt@`xC}xAdhFys@v{Bc_AnfCqjAbmCklAbaCixApeCa}Ax}Bo`BpuBsyAzbB}eBbeBgkCz{Bk`BrnAqfB`kAoyBznAe_CxgAcpBrv@k`Brh@eqB|h@s}Bde@kmCvo@kkChd@kxBtVmrBtNwyBfHasBv@ogCqE{kB_KsyBwScwB}ZujCkh@moBwf@isBqo@orBuw@kuB{aAoxBumA_oBkqAg`BynAomBcdBa_B}`BczAweBudBo~B_~AodCulA_yBicAkuBafA}gCqcA}sCet@eaC_r@elCmo@eyCoo@exDyv@{rFoSqbBm\\i_Buk@uhD{XgsBgXeeCuTgoCkXqxEcKoyC{DmqCPeiDbGktDzIoiCbQmvCvYydDt]guCja@akC|m@{`Dhy@_sDd~@ghDrbAy{CrmAc~CvqAurCjuAghCrsAcwB~iC_wD`bBquBz{AgcBv`Bg~A|tBweB","_mfdFyvgxVSscAiDweBuIaeBsK}qAiOcrAa`@w_CiOosAmOsdAmSshAwZ}sApnLxvDfd]pmIjGpqB|C`nB|@nrBa@xxAoBpeB{E|mBgGn|AaK|hB}Kv{A}Q~oB{PlzA}VbjBso@tvDq]zaBya@jeBuj@bsBud@fzAkg@ryAqw@|rBil@rtAsr@ryAsl@ziA{u@nsA{dAflCeyAj`D{xA|lCet@nkAyv@hjAg`BlwBo~@|fAkx@|{@arA`qAwwAboAkzAfjAswAlaAqdBvcAmaBrz@kcBfu@qbBpn@k|Adf@_hB`e@obBl]{|A|Vg}AbRudBrN}kBzI}~ArC_|A`s@wgA~c@ijA`b@ivApc@kaB|b@{gAbV_~AxXwfAhOgtDx^aeB`J_jAxCiuA`A{aBkAgqAsDqcBmJyaAkI_`B}QyiBaZwnAaWuaBwa@}vAwb@weAa_@scB_r@bcEqzd@py@auK~n@|c@~}AraAphArl@xvA`l@zzA|c@liB~]x_BrPnmB~GtbBgArpAgHdhByRf}AaYpmAe\\~|A_k@pfAog@jx@yd@h}AogAtyAwr@pjB|Q`lBbF|pAqAtkByLroAeQvhBoa@plAm`@jcBiu@d_Bc`AjzAkjAxtAatApg@_m@zx@_hAzt@slAl`A_mBtq@idBbl@ikBno@s`Ati@o}@r`@au@|m@msAji@cwAvd@kzA|_@i}Adc@o`CbTmbB|N_dBtIaeB|D_hC","iezsEyv}sWtc@`x@y`Jo}Fw{VopUoz@ws@}s@{h@y{@qi@kx@ob@k`TkdKih@ecAm`@}p@}o@}`Agh@cq@ey@w~@qj@qi@yu@qo@{bAit@kcAco@wo@g]}iAog@cr@sVcmAg]{s@wOubAcPaxAgNiqAucBec@{g@oz@}{@uj@cg@acAyv@{eAgq@ohAmk@eq@kY}kAoa@is@oRkiBs]{t@aJogAeIcbA{RuoAuPmpAcJsbByCmvAm\\kjB_XwkBmLm~BkCsrA~@gpApGufAa[coA{X_oDcj@ay@_JulAk^m{@}RglAcSqbAiKm~Ayj@smAk[_oA_UinAmNijAgg@wfA__@smAk[et@kNowAcRwlAgImpByDagAhBijAu\\qaAah@cdA_d@qnAor@}iAyg@_fB{k@cnAkYakBgXenBuLukBw@esClImu@lEkcAdKcaArO_t@nO}fBrh@wq@|W{dAvf@wjBd`@}uB`o@mkAjc@kiAni@w{@hg@moAh}@qvAtoAopAxxAyiAhaBqbA~hB{z@zoBsr@|uB_j@`{BwYh`Be_@xAwp@qi@uy@yk@mz@{f@eiA_j@qoAue@{{@cW_z@yYoiAk[{oAmXwgByUycBuJedAoAgl@^e~@c[gs@yRqnAiWut@uKgpAoLwpA{EwnAKirAhEgx@dGolAzOetAxWgrA|^sbAdKctAcq@eeBao@mlBug@m`AoSmlAq]}s@_PsbAoP}|AcO{qCaLcdAsAwjBlCuiBkIwsAC_mA`EiwA~LmnAlRgnAbYq`A|Yqp@~Vw`Ajc@{s@n_@uV|Ie`B`^efBxk@ajAzg@mcA|j@ghA_Cm|@VcbBzDqtAzIcqA_Fcv@[siAyY_|AiX{|AgOwpA_F}pAGqu@pBopAzIapAlPinAvVssA|_@uz@l[eoA~k@_~A`{@urAh}@}wAhnAmbAxeAmqAte@qeAsFadAuAmbAdAupAtGkcAjKcaAzOgnAfYq`AbZirAbi@amBt_Ayo@x]gr@dc@uiAne@ip@l\\kkArs@akAzw@gbAvy@__Ab_AyaAbmAkbBxa@ieB|n@saB|y@afAfr@iyAblAssAxuAemAv~Aiy@trAemBpeAiyA`bA}wAtnAilA|oAkgDdl@}s@zOgmAv]mkA`d@otBfeAucAjn@szAxiAyrAfqAu}@vPss@jQefBhl@qbBlw@k~AfbAonBd~AocAbbAuq@pw@cf@`o@aoArlBgv@nw@or@xh@ok@~f@}|@h}@m}@jfAirA`gAybAfcAq{@tdAww@piAws@bnAko@~qA}t@xf@{l@pd@swAnrA{~@~^opBl`Aw{@hh@koAv~@eaA`|@{}@laAiz@nfAqj@dz@_|@da@yo@`^q`Ahn@{v@rl@eeAxc@shArl@c}AdeAebAhz@__Av_Aq{@~dA}z@jnAoy@`h@gdApv@caAd|@ecAtgAur@hEmcApKs{AdXsgBzf@mkAld@iiAtj@go@n_@}`BhlA}dA`\\gtAxj@y}Ab{@kiAfw@k~@nZa~Apo@_eBbi@qcBfu@ygAzn@w_Alp@slAfh@goAhr@_pAn|@yy@xr@qmAdWis@~RkeBro@iiAzj@}yAp_A_|Avn@ip@|\\ey@vf@cgAr`@inAbUumA|[ieBto@saB|z@e~@zl@{s@jj@egKmno@fpBu`A|~Be_AhyBsr@blBye@l|BofArjB{dAnbBqx@jpBux@`hBem@fvBeqAz~B}kAznAav@~`Bq|@xiAqi@zjAmf@`eAi`@~yAqe@~i@uTtqAiv@p`Amg@xsA{n@lpAwh@lbCexAlgCynAb~Aio@blAab@r`Bif@rnB}e@fhAsrAhqAktAnvA}qAhyA_mA~uAqcA~bAip@||Ak}@b~Aww@tkAyv@fbAkhAfiA_jAlqA_lAbnA{bA`vAmcAbfAkr@vyAc{@ztAmr@ft@}gAfgA{zA~dAiqAzbAciA`wAkwAplA_fAnqB{uBfcB}{AlcA{uA|_AmkAlcA_jAnw@wx@vuB}mBtqC_zB~nBoqA~jC}xAxhCmjA`eCy|@rvAgcAr~AobAdtDkoBncBau@jxA}i@ryAge@nhBue@hhCuiBzbA}mAtbAqhAvcAedAdfAwaAhjBuzAfiBgpArqA{w@ltAwt@j|A_t@xqAgi@j_BwtA~vAafAhfC}`BviA}p@liAql@bjAqh@vbBa~@`_CojAfrA_l@lfBeq@dsCk{@`nAeZtnA{VjuCyb@|zA_OptAuJ`rAcz@pxAay@tcCanAd`Bmr@bzAcj@xiByj@`oBaf@`oBg_@fzByZbjCaUj`CwJt`CmBx`CbDnyBnKrvC~XrfCh`@hZcA~`Bmi@bbBod@~zAap@zfBap@dnA{_@haB}b@`iBu_@pxBg]~uB}TbkB{L|zBwGlxBi@~tCpGtnAe@xwArAhoEdP~zC~UxrCj`@d}Bpd@hhFbrAvrCyUhbCkJtaC_BbmCrEbeBxIjkBfPzrCd`@bxCrm@doBrK`sCnXxlAkqAj{AqxA|wAomAxtAedAlqA}{@prAgw@~`Byz@~bBmu@dnCcbAhdCcu@t|As`@pmCabAtuC{x@hvB}c@tpBe[dkBoSrkBuM~dF{OzxAw@vnA|@ljArCnbBhIxaBbNvxAxP~uAnTluAdX`nApYxsAh_@bsA~b@nqArf@vvArm@blA~k@v{AxIjnBtQtxAtRrfBxZ~tAlZ`gAbYhsAfa@jdAd^f}Brc@~zAb_@|sA|`@~|Bla@rcCfl@xeFjy@nvC~B|pAzC`eBtIlkB~OfcB~SlzAtW`aCpOvyB|UhnBvZdoCv[nuCph@fuBbh@`mBdl@|dBjo@`cBrt@h_ChmAbhArp@|}@fm@bqBrzAnuBtiB|bCxt@r|B~{@|tBbaAvzBjnAtoAtx@`yAndAniAb}@bcAd|@xfAjdA`x@|y@dgA|nA~{@pgApOlcD`mHnkXxmGrvWdgBfxGn}@v|AfxGvvI|dEzmG","}lluEaeeuWvhIn~Dzv@`d@d~@tn@|kA`bAv{VnpUx`Jn}FxuCpiFv|Av|Abr]nh\\baXrnF`s@?|ShCd~O|eKxy@|e@peArv@tsAhjAbaA`cAnz@~eApd@~o@|s@tlAla@zw@pc@baA|g@ttAdc@vwAvf@jvBg__@xnD_o`Bm}dAolXc}Vjt@uze@","wqwdFcvzcXlB{eDlIkeDjPmdDdWacD~]gaDvd@{~Chk@e|Cxq@_yCdx@muCj~@kqCjdA}lCdjAchCxoA}bCduAk}BhzAmwBd_BgqBzcBujBdhBycBflBu|A~oBiuAlsBwmApvB{eAhyB}}@x{Buu@|}Bkm@r_C_e@`aCm\\bbCwSxbCeKbcCmBbcCfDtbCzL|aCpUx`C`^h_Cnf@p}B|n@h{B`w@zxBd_A~uB~fAzrBtnAhoBbvArkBj}AngBfdBbcB~jBn~AhqBryAhwBntAb}BboAlbCniAngCvcAdlCv}@jpCrw@htCjq@vwCzj@vzChd@l}Ct]t_D~VjaDbPvbDhIrcDlB`dDmB`dDiIrcDcPvbD_WjaDu]t_Did@l}C{j@vzCkq@vwCsw@htCw}@jpCwcAdlCoiAngCcoAlbCotAb}BsyAhwBo~AhqBccB~jBogBfdBskBj}AioBbvA{rBtnA_vB~fA{xBd_Ai{B`w@q}B|n@i_Cnf@y`C`^}aCpUubCzLccCfDccCmBybCeKcbCwSaaCm\\s_C_e@}}Bkm@y{Buu@iyB}}@qvB{eAmsBwmA_pBiuAglBu|AehBycB{cBujBe_BgqBizAmwBeuAk}ByoA}bCejAchCkdA}lCk~@kqCex@muCyq@_yCik@e|Cwd@{~C_^gaDeWacDkPmdDmIkeDmB{eD"]},"iw":["uwvfFehdeWt`IlaAtwCpvAlUrj@}L|dAijA~q@k}@yNoVpO~w@f~Bl^zpCrbBh{@ndCupBl[erAd~@|Jps@|oIbcBllF`zBweArrA~p@ppAeGlWtWti@iOxB{e@`o@wa@zbFdJtyDzeBvs@uOzfBasBpm@awBryBsvD`~CqvIhn@ft@wy@pzAw\\vnBkgAvrBcjA~wDwk@hTk`Aj}CkeA`kAuy@b`@yy@sc@_x@fIojC}o@ckBnHsuAjXadB|mAmJtz@xQtgAb`Anr@xz@vdBg_@jvAbc@d{BoTll@okAdu@iX|~BhM~~@pj@~q@xtAkkAnsEnw@f_BudAhrAsErqAhf@x[wiA`TfBxNs`@vs@nmAteDswBhyBuWxo@_`@l_CwcClhByq@|Fsn@|u@uu@nsAl_G~nBpsCqQvbBuVeBcf@lr@|R|jBzpCpu@tp@dsAdGfjEgRThQfG`Jf`DhwChjG}I`wAdj@ng@d_Akd@xHop@vo@hA|Fi[d_@`w@zEmkAxb@u[q\\UjA_z@wXk@yKci@hf@ab@dm@lx@cGwq@y_@eb@|c@sy@vx@iIbf@jf@y`@{yArGyfBgpC}gGmsBwfBoaA_kDk{@oo@~c@idA}GabBocAmlBeb@eJf@rSe`AfUyRfq@ws@zX}VrhC{pBapCeI}b@nPs\\a]_Jat@qjDffApBNne@df@FHq`@hi@oBt@_e@f_A}JyBl`AnRy@`e@w`Av@ry@gWpNzdAsEod@oHZey@vx@t@x@ucAyy@w_BrcAkDfPco@aRnkAdZdc@qCrnA|f@~tA`nArs@xc@s\\{K{_Auk@jNgGg\\pg@aTjXyy@cN~|@`MpCl^qjAoDfg@xVcYuXniAvK~q@kSaCwGblAlm@mJlC}f@zGhj@pd@bT`k@mP`Efe@nPh@oPyeBsbAer@nZxC`Vs]nKvl@tb@i`@|k@lUCg_BswBka@feFu~@bhCirD|TysA|hBnaBkgB_pBjY}~CyNsrA}fBqsBi_Dn]bGuRzoBaSgC_Y_m@sT{_@fc@zOav@teBfV`JuqAsQqh@~e@pV`@ipAfTy_@gE~cCbOrIqb@`FmEfpBhz@j}@rE}`@j^_NgYjaA`gEv|DzRoLvQ|xAdk@nNzJ{a@~SHtgCbmN`~BfwE}Sze@ro@}\\he@hbAtLaMtTx_@s@fa@ga@~CpQvW_U|Js_@lpBjn@yl@fKmr@nvA_bAhp@?tHi_@fs@te@bw@m]l]ft@@~fAp^aI~JnXnk@kb@uLmj@|c@yQ~BrpAtj@_SrQpp@bi@tShI}Xkl@wc@sB_m@brAibA}Uma@uPvGZiSid@|IyeAmj@k@ce@i]yD`C{[ng@_UsSeMtQ{JoH_Pbk@{`@qWySrZqo@k`AvIci@_i@_`AuRtv@yCbv@{d@rh@}kBfc@l]vq@nAfd@_Zii@od@e}CaW{rEtzBw[qVa]fGoB~[pg@v^Zna@{cA|mAseAdvCe|@b`@scCedFeqB{{KjnAijEbhBsyBbt@cnEsAmjHxo@my@vp@uPxPq}@zl@qQzO_`@sUeg@tXv`@eMxf@wt@jXwJn_AqlAjn@{RbjAr[~xEp|@~Fan@nj@y@t{@hb@Ksb@rFie@zoCtXvy@bj@iOnMsx@Ijc@fV|Kqf@bmAd`@zV{OlPnMxf@wTiOgIxX|u@|g@qCv]`h@~m@iObnBn|@aE|n@bqAjh@bFfsCuqAbkD~l@xM{Nd~@lp@fj@ur@nvA{[nn@xcAqAk`A_]yc@`SwNuRkoAja@iHgEks@hrBtpBq@p`@zPsSaGmb@`k@{`@|s@ePbZr`@~RqIxSqi@y[rF}r@_`@cOqx@ko@s_@_A{c@|N_Emt@oxAesDkjCnJ{eDi[is@eiAeSoFy[xy@rIxNsl@hc@lMnIw_@`fA~lCuDubHxZaSrKdhCvr@a~@cNhy@zj@tXdXr`Asc@|fAt_Bl}Bds@xO||Ain@fyFpo@mgGtgJ`nGgnIhlAny@ztAoU|@m}Fz^uc@|m@SpAgkGeOwx@kaFmzDclBqb@|`BhG`tCdeBzQayAkBnxAfrBf~B`RvbHyYvH]v}@ta@vr@zoAs_AsRmzApIk^hb@f]vGc\\if@oRhUyeA|c@f]dJ_o@xhAolAdhAya@kTvj@xp@}`@fI{x@ha@_a@mCq\\piBab@}SaaC|e@_oAx`@mZt~@kAaeAsdDoGgzByr@_}CcuExCak@rb@{x@{Xgx@s`AK}h@jlAwaCd\\w{B{|Aqc@qeB|gAdDpnAut@sKtx@i@}MyjAphBmoApDocAlRb^kBnn@lsAve@gDptAyj@`aCep@~~@bDb[p]ze@r~@jPtNkKsNcH`_Acf@nnBw`@jt@`UnC{Sz_A`Ef}@xa@kE~w@jj@vkC~cCzbGjWzlDzk@jeCreCjd@tfBx|@`UojBva@_r@k]x|AjPrUoJbv@v^zMzpDoqBz~@sDr]zYtLhxBdrAd\\uw@nB}d@uZqQazBwf@iJe}F|sDkwDmJws@~KaLvXeDcXweArFe_Ar~@eoDxc@oGfa@xVjValA`i@wYyQcoC|eBwr@qUqQlT_f@`fEkRlJyw@v~EqBdl@dXo@qu@bi@~FfdDsW|`GgqErxL{Hj{Bwh@p`AueA`f@eb@dqAeMuRcFpQ`OzNsNly@va@tYNd_@xdAvl@jh@aVt{B~fCwVfg@~tBgoAza@`hAmeAnzDfAlzAkL|LmXoT^rn@}ZsNgH`_@ng@cB|G_]fXtJhBblBqYtVtf@p_@jNz}BkmAnl@}SoKjUtb@zn@wn@hj@ta@pPzo@_YnOmGmSBt_@xg@}SfXl~@iRhc@t|@Zr`@gSrL{aEfW}NeWcm@dMyk@te@nQnBy_Ah^sHlCziA`s@dc@az@pl@F``Dpl@zVjLuRgHyrAdw@iHdLk~@rv@r\\rViQax@{eAxLgdA~i@lEcCsPza@g@jT_j@cf@su@jQuBiLu[|OkAmBqVqn@wAxT}x@|mAg@zYv]q@xz@rh@ip@`_@nMvIukBxTwVbWxGmBtk@~_@nm@wRj_Ate@hEaJtl@jlAwIaKx{BbY`iAzRdJjf@wg@`cAl@h|@l`B~gBcv@wPj~@_pAnaA_rAm\\~A|x@aVfq@pjAxc@_@b^|ZcZx_@pq@~k@}mArWjVne@}E~r@obAnIzq@i]fh@pm@rr@mTlq@rSxSbb@sPxGfQ{XhUp`A|Y{Ble@e}Ah@wVpk@o_@gLiDaqAck@yoBid@gSqFzwA{O{FgLzWnH|^abAmDue@iw@wh@zM{Eya@giB_d@iLqaBea@kKoBtdA{pA|FcI`t@wh@xJ}l@`}@eU{^wKdQot@_Suv@lOsjAe_AeMxXzQze@}x@~s@_MmbAge@oYck@tOnEp_@xr@vc@Xhx@xk@j]b_@_f@xgC{Ipi@u\\da@|YhTkPvEtXx|@`Yfu@aYuFxg@`U`^kaAv{Cwb@cOxWtmAgVzUfJ`TdOiVn^|yBth@re@mh@ny@vp@qInWlk@vRuSpYxV{U`eBrZ~UvSof@eLsX~l@u[r^|JdElm@fW{Dl@kh@~z@d@y@{~@zfAf^zrAvgBhSgo@ts@aj@zC~dAt|Acd@w@a`@ziC{`@_Qrc@wmD`uArZhk@ky@jJkj@k\\iYxo@}eAa^iBz`Aiy@pDde@n_@aKvh@bs@gd@bBjx@~`AebBrYhg@ve@_GtCti@~Pgi@jM~IkF`ZjUxk@lJuXnSlGkAm\\hrAfXhm@zeAwY~Xbh@|BnVeWbZb`@cJzh@d]n^kU~]fZoD|W}q@j~AoUaNuc@zO{SxTvR`b@wThyAlkApm@iZd}@li@]u^mlCskD}eBrIag@dw@cp@pIbm@sjBa\\wu@xN}X{KkdA|S{TkHuw@jdAzbArz@}dCa]mjAdyBlsAsa@}`Azc@}~@jbA|i@|_@f|@_Cfs@agAboCdAl|@|a@|c@nSkOh_@x`Bvb@ie@tMfTllBqf@wFqd@pP_PiSaHfIiTqNaQz\\iZySeWvC{b@jc@qQy]yWfOwXis@{ZsSnVcQ}jA_^|IrEqaC_v@ySgHoj@{OuEqYne@}q@qHrOmZ_Q}g@dXw^uVcG_Rc|@u~@eq@Bcd@jl@m]`Sjd@up@bFnGdT~pCwJvi@rbAbd@pHpe@eGhO}`@nUpVtk@cHyGulBpxAyxAhjE_Wjb@nSrTfo@a\\eKcAp|@lT{^fpAsQzpAlk@ff@ir@t^`GlVsUot@afAus@fC~Egg@x^k@eAcd@}lAea@cp@qy@yo@evAwK{fAy[nB_`@wq@|s@{n@h_@k_Gfg@oNrShRaBciAnv@qiEh]rOvf@iu@l|@dBheBeq@frA|g@nrBmpCny@r_@orAg~BnOko@d`@sO~Z{qBneAwwA~I}}@s\\ka@b]lIrHbiBu~ApqB_H`sAq_@zu@fChUlaBv}@}A`Vke@jPttFpFzs@sx@~V|[~n@}NrZxWfy@k~AbaApRbDm]m{@{sAcKuy@clAqZiBcq@kgAs]}~@k_Cgf@sEj]c^cXy_@jo@sbBam@cvCnp@nh@b_@lhAlApp@od@~tAtqCxk@jLx\\{OndAzQrNDpn@`h@bDtRda@bInfBheAdfAfHt_A`]kWqBne@hrAto@n`DpZtJcxDj`Do{E`YexEp_@qh@sVdi@kKrqBxa@|{A|d@jRzf@hlCtl@np@mSjs@f[b_@lrAupAxmAiVd@s`AxqBsiAhVbX_A_h@dnAgi@|Tno@zPuJvW|^no@p@jjAndAbJu\\tjA|Dp{@qv@hy@mCtQpf@jqAf~@|{@cZvm@rItq@vj@yHn]vWvhAiR~CeD`s@lpC~Abw@ybAalAjFaq@q]uR_uAxp@ccDru@ou@vi@yB{Ca[sa@_QtHsZsi@_RnyAmoCbwDmsBod@wr@|Rk~@hq@qBqNgmA~SeM|OnUz^lz@yTpl@nv@zm@mSih@bKo[ntC{QgBodAvhCatCjSlDdGzk@nu@q^jy@lY|b@oh@e]ykAts@_nHig@al@afAm]`S{t@q[dp@eg@y^kv@}zB}GuiFymAcrAmmAscGenAkv@}|FsVgmBu{@c_AeeAyK}uAxV_`BsvA}rB}NasBjfAmxDwCyfAu^c_@sdA@i}Atm@yvCtnDyhFln@u|@l|DyTliEot@lx@_fBwGwz@{n@mp@{gB_bCqkAoq@}iCms@yz@sl@ixCykEib@{cFcuIm_EydBqx@{wCqo@y~@y}Awz@}F}x@|ZqwAb|AgnDdw@krEtq@yzAnBylBgzBa|@yl@soC{cA{\\oq@aqC_p@i|@{kCscBxBek@sWu^_f@`Tyt@nnBgkBzR`jBqZf}@aaCnc@cJvd@`Zmw@e}Fhp@aWd`AzeA~[uD`e@sqAi}@}tAlOiu@vwAy~AhgDhLoEezDlk@qoAaHuqAhQ`sAki@b}@tD|nEzz@vdAl]wB~{Bq_Dpj@sPrcBhj@ziBdCnq@fnBtiCe~@tNsj@xe@_Tmc@~]aDra@h{@nN`nBnbBdi@c@ep@lIwnBahBqoB_F{j@js@wl@rARptApRzi@zaBhgCji@bBif@zJc|BgfDsZ{{DqXyWcaBSgyBof@ecD~vDkuA{uAibBdHocAyWe_BlpBfAf^nv@r}@oW||Aik@v\\eaAybAwh@@~p@ruEkAv_A`a@vhAxgChkBbl@~oCdiAll@tr@bxCjxBvv@{AfzB}r@jfBeq@vqEemBdzEyEthAhoBjtA`~A`dErqDvhBv_FzcI|rEvk@p|@x~A~|AdsFr~BziAhWrkAzpAbpA`~AaFlj@{o@lImsDjeAejEjoE_b@bmA_|@~~Ac~B`hBgw@vbBx\\|Zl{@vIhhB_dAn~AgIpv@x}BfuEmXpoDdiEnhBf_Eob@nbBhz@deEdcKd^~rGbi@fk@|fC`n@jn@l`A~Dv}@_z@vtC|aApvBne@|oKbDqQ~e@~@pApe@ej@tE{D~m@be@lfP~wCqAn]kr@pc@p`@`YkMse@sEpGwb@n\\l]xDsV_aAec@wMgtCsOq~Dhe@mlCpoCl_@lmEwVlNipIw`Ay{Apr@qtDoC}yAaUsMeC_v@tEudEquAajBkQefBtKadAgd@{xBq}@}qA~Fme@rhAu\\_g@i{Dj}@rhDoc@nn@oz@xYh{Bp|Clh@rnCl|@t[fr@oU~{@`}@LxeArU~KUdYok@dlDlEdsAnj@ncApTjjCr^xFsAxSzu@fs@zN__Bt{DyxHvk@coBjAgrA~b@|Xl]ue@`e@|X`}@}^hl@vb@nsAxAjMafBzd@cj@hV~Dq[lE_Y~i@p`@p{@{^fj@waCzf@i{A~gCo`A`jHd^ffBxExhE_p@bwBxpAtfAn`@_e@fiEcGfrA|nBd|A`e@bo@hq@l|@pjBbh@|b@zPcRiAbh@xo@gDik@|Ks`@dbAicE|}CsKlp@qnAx}@|rAue@~c@ylAjqDadClq@bhBmG|_@lrAlQ`Aln@veAnh@YjYry@zr@mEbi@pWvw@p`@lMiHtS~[nK~L|r@sKpZn^fCnItq@`d@wd@iLgGxI}XxVaFfh@dy@bIcr@`M|TcR~Ohz@zWhj@er@pj@d@o]gVh@uy@ba@kLxEkj@zXhVnf@mg@|Oc~ArUsNyv@ui@pl@wBzIwiAsy@mmArTq\\m`@cxDfLmjBmh@yb@zy@}w@_x@wfAnWcQyVmMhTuUiIuf@el@aLha@yu@aC_i@t`@ql@pY]JyyA~d@xb@kOd^t_@xG`M}p@jd@mXxIp_@|^RxgBoo@zI|Iej@jBsv@xhBq`Avp@w^z}Axl@xfAqR`_@hlA|A|ItLuSgC{FzUraA`f@zWyGhv@r`Ahk@lDwaAxPoOfbDhp@hdBhz@dp@yt@hwA`Tt|Ax~@n|Anb@lDpGs`@nVn_@eLji@{{@~c@fnAx^rPpg@p`@wDfnBreAbMqL`Rbb@noDfgBt@tc@btAxn@pVkNea@qxA~EeS~^d@vRtTsHnz@jTjr@cT`^dmAncBbX}Qrr@lf@pAy^rHj`@`Vmd@`IfKkRnWlYlHfg@gGcXsHnH{PfhAkBoByhAjVp`@yFh_@hWoI~Gef@rYeEpC{r@xv@{]aJmlA|a@yN}I|jBir@h|@nPzVwMpp@bL~S{`@bBi@zj@bbBp{@fcB~Tzh@jo@z`AsOrfBfMlX{[dCnl@`sAbUeCriEbjAfo@hVcNa[ieAfTei@hfAxa@zh@pdApkAyj@dO`t@b}@`]i{Cj~Arr@nk@juAv[bZwqAnt@sJtEaUtr@dFdAskAtQ}b@`K|HaS_b@}u@bWg]xaAqSWbEawA~]zUpp@ic@fe@xPcd@ii@|KeuArb@|Jox@syBxjAvWpNzb@hm@wWr`@tsBzAoo@nRaOjiApO~Bkh@xu@yg@bIw}@rxAyUxv@}t@mByr@|jDglB`FczCvb@kqBn|@bn@nd@bgC~r@ojCluBjyAfo@dpBdc@b`@fTrGxkAgk@sArnC{aBlHFh|@ox@aoBhEn}@c`Ayt@oxAjcAzeAxi@{Kva@sm@gG}\\wa@vEcy@{QeAe]nqAt^zh@r\\eG|pAty@pGzZyy@jB_QfVqWuPwFrXv`@lZu_@pk@nVbP{MzSwo@tLcFeu@asAsDjs@t}@}KtjAeT_`@og@x@qSxa@ml@}HwRsr@{`@rFgwA_s@_lCnCfbAlbAzBjX{TbN`MbQjTrLfIoh@zQuAtuA|~@~ApjA}z@_Ac\\zgBlFbSdHsUpQbG`CxfAwbBlc@|D`T`WsBj@xr@fX``@f_AgV|F`UgTd`@zdBtp@pi@ow@vWr@vAke@zj@uIzHmh@b@vbBr_Bt\\nLo{@oXcxAl]wjAcWn_A~ZjbBdqBkm@ln@tCaFouAol@a]lJqu@l]eYvg@~YwHyZfVui@d^nc@}oA}oB{]~IoOvfAkc@coAeZyGaP`Wc^mf@gItv@ms@pe@_YsFfgAay@in@e}@rFau@b\\c\\dyA{q@tf@z^`Hxp@`R}PmGoo@fO{i@p[_QtIvZh^Wzh@q]hE}^iTzBa]mqA`RyZqSaj@v{@km@fnAiDh}DnbJlOkEkc@sd@h[_oB`q@c@pKhj@hk@hTdr@tyBywAnx@pc@jOYrj@_jAsQbL|g@xp@hOxHxb@z`AjN||@}fAfm@uQpZudAnaArbAcF`\\hd@uIzKyY_e@}h@zUkWiGkd@fsA{JbJ}mA}m@i~Amo@fMpw@w_@jGes@qmAxM{x@cn@oGfs@q^_h@qx@eRgc@tk@|Crp@am@bC_i@i|@yZ|UysA_Jg^c`@~x@{G|Omf@bdBr@`g@osAxvBra@n\\mFrc@qw@vm@xs@fj@sOj|@umAlaA|[hLdYsJh[nb@gHb}Azg@gj@{x@}OsbC~f@nmCrSoq@~b@`j@z\\n@rTmp@bgB}Hx\\_n@vBf{@ze@pvAvm@tNhAj\\|eCvqBbIaLFt`@fGib@fZt`@uXtJtd@rk@~YidAfoAkp@bHolA_v@ex@hm@`WuNyuAq`@wqA_XnQ~D}_Aeo@wrBfpAwn@_zAvi@gBg`AvSelBjkCkwDdHy`@yOgd@yjAwk@e{@~Fok@yvAmaA{{@o`H}x@_}AlRquE~gEi_AhTqr@okAhOaq@`y@_]yDq[}kBdbAa|AhSm_E_lBk`@on@kDcfA|`@_j@|t@sHpAq]q}A}hAfoAx_@hYhz@e{Av_AmB~f@|c@v|@fgErcBxxD}wA`[|s@{iArhAxZpr@ru@aNzbEodEftBov@lmGhp@rd@yR~{A~fCxEtl@taCnMreAhh@d^rnBsEv`AysCppC_Ax]h~@p{C}F|x@zz@ppGjp@lAzh@jx@wRyr@l\\wBhDjRlQqNYd}Af_@rM~\\uHjl@mjClsAgdMoMwhAdWsAwI{d@hYqaA`eCe`CrVqaBdIp_BjnA{bAji@uwA_]ydAxh@`j@vaBwbCxSoeApr@}z@re@mhGyRbvGor@fo@sTvvAuh@~bAen@zrGwpBrjCnmArQnm@m[vQyd@yCy`Bv~BkiCqeBbdCr@fmBae@`uAojCvsBmj@xFct@u_@iw@~\\m}ArbLf}@xdAtu@uy@j|AvJzcBtwBtmCwy@xhCusCa^gq@m}AfD|nAgSmTy`A`^ty@be@hKtrAexC~j@jKzZoTxY}vAy`@knCtjApdCg[rlCijAdtA?r{@i~@htBs@xs@urA`Wqs@`w@ukAfB{jExoCg~@cHqo@adA{g@Fi|@rz@uMpu@ctBlJbFnb@gVtc@_n@cMjTvq@yIrZoc@_T}v@zeA~^lsAvwD|fAzh@qSpnBhdAc[|WrOjNneApKlp@q[li@pp@bh@c\\ht@tXxj@wk@`Q`QvoAyCbs@kiAtNwgAka@}]j_@u\\|Xz]pa@iC{Btv@`XiRdi@~UhXyf@vh@~TjTnj@r[ecB{f@_[nm@yJpSmzAjw@zv@tgA{}@ud@o~Bf]qjA{Byk@l}@wz@kM_t@lLcVoRsQdOq~@pa@`\\fOk_@fP|Bb}@lz@le@kv@{g@o~Aol@tCy@k{AgnAtEfSeQnH}fBhYeAqGcZjmAvGvTbWuV_{@rWaTii@_WfXap@o\\pM_E{[jf@yTdh@bb@|VxaB|\\bJgFa~AdXjEyD}c@hiAqq@rk@bvA`[iPxAe]xl@ln@sD{Xre@_c@vJt~@r[fBtp@oh@uCov@he@cSdJte@z^a@vn@sp@zFji@{d@|[zd@~bAdYay@bhBamAvKcf@mt@yFoEmr@nTqUcr@wsApb@o_@`l@|b@rjAoq@|i@jt@xj@hHaq@npAd@nb@`S}XlY~]xtAkiAtOfT}[xgAdYzG~BrbAhRwX_Ekd@f_@nm@nEum@d`@xZxh@mz@mBlYhQnEmOp]lb@{ZjPfZwl@lm@xHtYxqAyq@_dAypB|Mun@_v@yj@d`@a{ArfBmBtdAye@nx@tg@bTpp@hp@}i@td@dX`hA{FrKqgAyp@kEwPwbBglA_i@wi@i}@zQq{C`m@o|@cTsx@uYp^wiAmReUnWun@ms@ed@hg@u{@ynBya@~Au@xVmsA}^kElf@wg@lO{~@g{@ii@v[ca@sj@x`@iZgy@_j@`Mq{@omAa`@vGmo@ic@oc@|_A{lAg]eJ_g@zW`Fef@{_@mw@i~@yk@`NqlAij@qy@zQia@{Pw\\kfDw}BmvAnw@y_@}tAxEqb@a_@H{Rci@cTt[mbCbOcSkvAqi@ht@g{BgWa\\nUisFok@cqB|G{`@{q@stBcw@lGmQh_@ji@pzAx`@d_CuUhSxUlp@_`Are@}FnYfTn{@{x@~k@vg@|N_TlVxQp^kP~Agb@ni@ni@~pAaCx{Ab]pPs]xuAlDrfB}d@hMdx@ru@~IhAkhC~x@rSdu@aLyXsS~f@wr@nCq`Ac`@uy@v]y]uSoJnu@{|@tCs_@`q@y\\sYiNpCo_@paBglAmmAyKmhCl|AcBetByO_NjSkKrJcbDbi@si@pBe^wEqc@yu@is@ua@nc@cxAtYgb@w[_gAtm@fV_g@hcC}}A?iq@{S|Geb@ib@dT_l@tb@^uNeTehBrLkVx{@i[xPesAyZsDc`AyX`^q~@zL_p@e\\xFg_@tjBxWm_Dup@?{Sq`CzAiIkv@vn@ue@wyAcVyDxVpZ`a@yUpRvK|]_e@r}@ku@{lAehA}EuY}c@qb@nGpDu^gWcf@sh@xrAsz@`JwGvfBdVjd@}_AnkBnd@atA}Qq~AhVmsDc\\ujBwl@iy@rI_l@}vAafAiRwj@}[fL}j@}a@uGc|Ay\\o\\yHq`Amp@ghAutAib@k_A{uAdLqi@ds@gm@zCyxEgPml@{tCodC_iAu]qm@nGmxByvBkPgyAdiCcgApi@st@k}@}u@zNwh@~ZjAcK}j@db@ag@}cAqWkq@sq@cTws@pJcxAv}A|@ztBg`@tUiPwI}u@r[{DlVlkAtpAhg@f\\iF~j@fw@rdAoMhe@bg@}SnhBfGv`Awk@zr@isA{McWm_@_S|O_I{RkTdf@qYkOmn@j`@ko@{PyA``@|k@rYc[vi@lYjVxEpq@db@iN{@nb@~d@tYm@nXxl@_I`Bvb@`o@in@hSfNlGbw@laDl[fd@lrDwLpNze@lKpEl_@zy@fb@vk@ncAhdCx@fPh\\xm@eY~Y~n@mCl_@gPbt@mf@bK|_Anc@xc@aLhc@ldAfc@wGu@jc@x`AvlAhcB~Zfd@i~@z_AfD`j@e`BePg`Era@u]gk@mDeq@sr@vWaNmBybA|aBkvA_IqOeVrQ{dAcM{t@t^qd@{Hh`AeVnWwe@`h@h^ok@}r@hm@gXhFsq@`h@vNeA_}@`XiOog@yEU}|@xq@cj@ne@yhAd^qJ@ge@~[oNbNh^fUsW_Ibr@hcA|c@`Toi@eJya@t`@g{@~UkDfEwx@pi@pSmG_i@tn@fGsa@yi@l^v@eJeSx^e\\p@zeA|`@Z_Esf@`d@_HoE{h@~Q~IcI}o@xL{JgY_~@cTeNaNhTmc@eDnFd\\yf@|f@\\|r@eo@m^lc@cz@aWk[wu@dgAdEcb@}RyKaGeq@ow@hD`b@sLW{_@b_@rI`DyPwc@u^el@pAiF_Yd]_r@~VbDdRu[M}Vuj@}c@dv@aOao@iE~QyUqb@yWw}AnoAaCgk@ka@wYt^oS\\}bAip@mYqIz`@g_@g`@sCsm@p]gRpTceAyQmCmSzr@uHsy@_Fn^gx@~WwC{Xgg@sV~Lcd@oa@~EiJxs@}e@efA_Rj`@jU|d@gh@q[oAzZrm@ds@}_@dH{Wqh@jKvd@wUwBl@d^|RvJq_@`iApn@j~C}|@_o@gB~XtW~VoU{E{Epi@oA_uBoQcj@lVgZcbBieAzJ|v@tl@zf@_fAxJC`xBt\\hp@c@fw@yFwu@kZ_RaPlzAoGqlEyd@xPxg@}aAcP_S}fAhq@|aAu|@kA_tA~l@kk@u`@gwAxb@x@la@sfAkUkFbFeWs[wj@iWjQ_WaUnC}S~k@kB~Bc[xNnXve@}dA_]}^bb@kv@{`@xD_h@q`AgV~BmZyoAwfAbOobAdw@yaBEmY~YxRnF_Xdo@rJdh@aOn}@sn@|q@qWsY~i@aYtFad@ak@wUza@kvAcm@pHo@nr@ka@jIlEnc@sYuDsJx\\eW{k@qk@oAqElf@~YvFyKvo@xZgLyAch@f\\zVgPfg@fMdRsh@h@`i@~hA_b@rI{Ru`@sQlJjGjZo`@pd@rS|PiBjl@_]ce@mNbl@mz@|I`Fx]_XbSaOx{@}KcHkRx`@qKo^iShjA}o@ne@wS{Vum@r`Bil@sJkq@nb@cy@wm@Eat@_n@{x@gz@}X{o@h{@aVdhDx@}`Cgv@}EiScYdIkWyg@rDga@udByiAseByLrLjZlk@i\\rn@aB|nAnMxa@wnAr}@mk@luCoPgAhCu{CxfA}qA}QetAe_@_l@uJaaBknAuMiHs^vlAcGjFeg@e[yQm[gbBn]wiBwj@wm@s~@dL_ZiWyP`^k|@}K]gpAq_@{oAzeA_AZlOl_@yi@pgBkSr\\ar@oB_}@~|@p\\pt@xhAfvAvKaLgN~[i_@~FkdAa\\gWnUkbArcAuFr\\mp@|m@mLKaWjYpIsGlm@lTj]_@_|@`VaUnYkP~y@|NaIkj@gn@mUzhAgl@pj@rg@mCcm@re@ugAiCh{Bpd@}D|Ar`@xd@eBj^tgAaXtc@pTfJ|YwVz]jmAlt@`M{Rmp@`rAlSur@u~@zk@aAuLug@|L}c@xi@q[_\\bw@iCjhAhWzWpKmQpGfj@lrAnAtSkgA~]lNfL~r@d_A_BuAwc@~^yf@luBsw@x\\}d@r@}P_lB~q@a]kpAfs@k}C`_AmhA`X|BkOu{@~f@aNmFut@qYrBc_@qe@uExSh_@dSw_@~WN~~@{d@q_AiQpc@pDw`@}\\yOxB`nAi`@fDyVo_@`Rq`@cz@ln@k|@zMgOx\\fJdNul@j^bX_gA_[sz@iVt|A}g@sCgMwWkZvSwMl}@yOiMoFzRyO{QtKm^yt@eBcOoVzk@wAzCyl@j`@qb@_GgQalAno@\\k\\ytCwgAmPmn@gy@vHwGub@fe@r@dLaz@rp@iz@x`@|Wln@gqBtW}YdP`Jiq@amE}y@}RdNscBwf@qg@}MgjAak@jIda@zOrStm@yPnk@uZzCwMgb@}Rhb@wq@wYywAbu@wk@}bAqgA\\cWcUH{x@ot@pLi[iUi^zPwTsl@}Jbi@ar@g@i]ke@ii@eE_Fkn@mBrl@}h@dT\\sx@mlAnqAsCfn@jl@dmBrh@Gcs@d|Au]wg@dBfh@nf@ji@qFrgCab@|[fjD`zCem@du@lmAfjBXr\\n|@vDkoAfhAs[cD|@go@ol@yDpG~yAuq@dl@|Nt[_L|Zy\\lRuSqPk@bXyiAfbA_i@qUmu@nq@aKlgAe[yd@`Za]eJsb@nZ}FbHm^aj@jb@}Swd@fe@_AjVyc@mw@fB{NzYgTc\\zx@uaAax@vv@wRwHqsAd`BsKdqAqe@u^~@qbBccBsYu}@nSje@kn@`zBrKzo@mu@xZMcHyOf\\m]`a@?cJcjCt^d|Br`ByaBifBk_EaT|LlIe[_fAk}B{SxGugAwv@aX{~@iyBw`CwaDf]_]nl@ywAxCrjAeb@jd@uw@rwBjH`f@u[sk@gsB}bBsj@{t@otAmeAwDoB{U}t@mZkwA~Ti|@`nAyoBxMk{@v}CwsAhe@kv@n}BmhAhr@o_AftAowBqJch@hTcmBljBqjAnlBoJrgAa_Arc@xt@uc@xJiqA`nDw{Ef`E}Un]{~@|_BeyArV}mB`{AwK~_@sr@N{wAlf@k\\vzBib@teAklAj_AkElfCde@z_AvtAxq@|Kv`@gc@fbAaGzrAkmAaUkrCqRoAqJyt@vr@q[ufAa~@{fAoBvx@w`@ml@iNlIeU`tA{RqWk{@`PgJrHwnA}Tm~@ob@mGtTwQs_@ud@vFmVm_Bw_@wFk~@u`AjU}G_`@|X{Vsn@h@cAa]wPde@wK{U{[bNkj@a`@ip@zk@pKwVqd@m`@h~@cq@xO{q@fb@p\\wBst@dIdc@l[iAiRjQnVlXre@eOiRyVb^ia@fAnn@tRoBd\\waBaRdXqQgTgHhZkO}`@nI_Yy{@g^uLyl@tj@g\\b^lIwH{[d~@yf@wb@oq@}e@n`@_HkWp]sZk|@fFqHk]di@{V|`@zMsZka@vYrGvIsX_[yZgw@fZbT}k@gx@mQcLpWmCsb@aU`RcTuOgOniAyx@aFyz@frAy`@gF}Ezu@l`@eAfIl{@ga@f_@mNeDjXqDRea@qaA_f@|PilBt_@_i@_O}Zkr@p]pz@}m@fe@|iAv`@mxAq^gb@idBw`@mg@ha@yk@_x@_e@~GcVuu@kf@bu@goAeYop@zu@wcAtKlgAoTpc@qr@v{A~QzNm_A}Xol@au@sSjm@vJzOcg@hs@pjAnlDn|@t`AaNxr@nf@n_@cNy`@mj@xm@}[re@jLdVzd@t{@~Ol{A_e@bVgt@`u@tS|eAlzBdlB_}@zeAwuAdPqnBlScE_\\wo@|He|@rs@`Oop@yo@la@iMg^{WfRwMcCehBbVeEnUdYyh@d]nbA~z@hu@kp@oKgbAzbB}eAg_@oo@}r@aCjSws@sb@hUtCcb@_]c\\~iAiy@g`@aCha@mM`Gon@uq@lZkXmSjE}Tn_@~K`e@ed@sbAe[vlAH_A}~A}`@yEeoAti@esAeo@sYh[aWeO_Szd@aXqaA|_@kJkg@uRrSu`@ck@e\\~_@mX|AkcAe^}NlIua@`m@uAwc@iQr_@ml@_WuQ~RaZuMsTb}@cIrNb_@{Klc@`hAsaAtb@`MmHc`@pVs]tb@h]xY_JcU{FmJyw@uUbPok@yKzd@el@a[ag@n@{c@{LvNkTeb@mK|Ya_@iB@tRkPsRcj@|IKuq@_`@mK|Sa]sYZqHcf@yf@t[cFqVu}@tK|^cR|@}aAjy@rJvM__@oV{b@|`@qFth@jj@oSyr@|n@cNfn@r\\uDj]|Y~A}Cgd@_VmLrMVFif@|IfVdO{r@pThSfi@yWdR|r@wWft@zDtbEf`@~{@d`@{M|\\qy@nq@d@Fi_@x_@uMhAkWul@kk@~_AcAcGq|@{^bWpCuo@hk@gBdLwYqX{Zg|@zAzl@gP{DmYdu@hGxJyYsN{o@dRw_@mMkQ{tArh@hQat@ic@iLni@k]|QhX|^cCuPcg@`PoNb@hYva@qArLymEbWNbMdh@}RxiAdWxQe[lIErm@|Mh[dYoFvb@h~Ad^}l@pGv_@nQsMoCysAhg@dm@oHwJxUuOaLaa@nf@cOsg@iq@nScPbZlBQb^jd@jp@g[iDqItr@fnAg[|N|Lm`AlSmSxc@eQeIpAp_@}b@pE`\\`e@o^~D~Ohz@qg@oUfBvXuXlGdGza@hf@eIfMrb@}v@`J@v^lhAePvIpLqb@lU`k@sSiRhm@pWe@pToa@ha@y@gp@cfAcB}cAll@yq@lVqkA|`BpHuWf^vl@rr@lJmz@d^{Emd@{HsIof@`T|Kzi@cbAja@x^vZqOwToONg_@l{A}DaS{z@pb@pEoMi_BtSkMct@y@uaAijA}cA|`B~NcrAqZ_e@sw@ds@o_@uGja@eTwCyb@yzAtLqNoNus@jNlVr^}b@bHqVvlCsb@_aBfQul@iR{_@iS``@xGck@k[agAqfA{Gcp@xf@|Daw@uu@pRdJoTg}@oAf{@sT`Kcj@mgAoDeLcSqSdMsOwe@sS~IrFvo@mo@`IuFt}@qUeg@ad@du@_YoCxIdsAtu@qj@bGy_@~Lpe@vl@r`@x]ub@j@`uA|Y~EhAiXfd@|Jt\\ldAs_AwM}rAdYeh@mf@ci@`q@uUsR_Emn@mrAWqR}k@}w@hcAi\\e_@}fA|Egi@_|@iTrQm|@kq@ke@tOuTrnAgD|cA~Y|z@_jAGcLal@dZef@uKkoB~YuhBuMkIvXqh@_r@hIyHcWz_@kbA{b@nAqFwl@q|@zEgEwZ`c@iWwr@qz@sl@dA{S`iAsi@p\\zGvQoy@yXzHnSaWtBcBri@``@fH{_@zIsa@xeA}MsVvPo|Aee@oSgL|k@{dAuf@wAn[w|@jr@pm@~Ar[lg@wh@xm@vIzp@ps@xXjr@eg@zObbA~VoCwJf_@rl@xtEzd@z|@rjBdF}Jja@`Pd_Bbe@nq@kc@fCsr@}kB_i@ph@pG}`@cf@on@eeApgB|Oso@m]aJ`@cSfTq[o[cJsUqaBq\\~E|@i~@aWuOxCcYbh@xCuN{`@hOoj@ijBuzAqJ}hAzL{j@u{@_j@f_@st@s`@qQwY~tA}bAdlBih@eYmMjNnBkx@vi@g{AeX{d@rOcLaLgSij@`BhN_}@dn@iy@rA{oAof@}Q{Hew@ouA_v@xjAoDsLk_@rSmWh_@bf@vCwb@fq@nEcXcVdd@yfE`RxAdDpw@pc@l_Al|@yR|Xt\\mTfy@zGrz@taBetAzBigAocApb@{PoCsBch@yQ|@vJif@bSQuTu\\rWcKqr@if@lVys@hs@hnBvo@zc@cSa{DwlAwiEgSXcMxt@hYrtAsEzXi^cMpAts@uMm[gRvSlEgo@c_@scB}_@x]Pll@_J~KwMsY_s@taBagBrFcGzz@h\\vq@sOpCeb@qjByt@_EjZp`BaTx}@_b@}EW}Ytg@qo@a_@fC`JiVqk@em@ad@daAm^yYyPve@oN}c@uk@p}@qs@vN}V`~@}|@lZ{lCsgCuR}iEgt@cwAlv@~z@X|xA|lAhxBv_DqQtjAe{@}Bsl@pj@zJhz@{i@|[nl@vY|CmK}t@xi@ao@a~AqXjPq~@w\\vMeDsiAr^|^n{@}PoOiQ|g@st@{[_Qtj@a\\fp@lEcRmXvh@t@yw@qgAsbBrk@k]yxBzl@zMla@oZoPtGgDk`@~YyDzJvUp{@qc@ZcYniAbq@fUh{@xt@}g@kBiz@wb@mQrCwx@`u@o@{Iw{@jk@{`@sy@}sAdq@jk@b~@{_@kRf@qGm]xo@xXuXiz@|[}ZG{o@xr@kRouAfHnCywAq~A{[?|qBw^z\\iMeN~Gkc@z[aR}Rui@}q@kOav@e}@laCvQe@utAtZrPeFbw@j{@lr@lm@uMdAnOTszHdf@TfJ~lAfo@uQjK`gBpSfDzOvu@pc@sHfFoo@pg@wb@n_@yApH|[hb@uq@rUxLMdu@~RwDqCg`@hQVpa@qdBxUfj@tV{UxRh^xr@sUv@cq@rb@zHms@ilAgUtOwk@oPuZbj@g{DujBy|Az`@zP|]mIpl@q}DsGih@htAoVJbx@{vAjf@sRkLs~DjSeHbHcrAcuDw_@aeCydAoj@b^w`I_}@kbAnM{fAe~Aoa@eFa_AslBnEy{Eqk@uzBz\\bUnO~~@jHrsGl|CnoDx~AaOjoDfa@hbD_Rbo@nLjHpa@hH}l@le@xb@jkEv^M_kBg|@oO{XscAitB}s@glAI{dAb^ujB{j@uMkoBnSjmBjR~Mr{AxThs@oc@rdAlQmBe`@avByeByfEkf@c`CvAa_C_qDylEih@azA{w@maBoMoHgz@riFfdBpbD`XdxCddEzaIhKpgHpsAbuEgu@d_@e{@fu@~XhTgOun@qh@vBa[}g@bt@mL}OnK_`Aok@mHsEvaA}CqZ__@gP~Ok~@tnAiLnEua@a[oW_sE|w@tP}r@{X`BiB{QdnAqC|j@_d@djAmMyAmPwu@_n@{sAjj@cO_RbQyVu{@kSkDs^{h@tZ{S{MwE_t@{h@_e@mNzSJwUwOjO{c@iQhJoc@g[pLpD}]od@rOfZaYyt@i`A`Ua@zF_h@l_BrT~Uet@{BknAca@oJjuAcTjS{YsV|@fX}j@qUtTgn@q~@r]cuA_\\dMoaBkb@ecBzu@|SvUkT^gFxf@m^ck@gp@dQye@_]|G{~@oSaa@s~BtiB_eBbYz|CimAft@yeAqLaF~h@yVhFyViYq`@~_@hNpC_Oam@sg@_C_}@b^goAa]e_@|@_^si@ec@{tAkPtBug@iTuRvLaImj@e]zVySwN_^m`Ak@qA{^k]mKegA`z@u^ie@me@g@rR}AnE_a@t[ViqAig@sL}\\ag@xImSec@aRh]aRkv@kuAhBsFzi@lPGhF`l@uYbc@aJaz@_p@kGpEak@wY{[wwBoa@_cAlQooAm`@ms@unBvm@yi@jAsaAofAsZ~Asb@pg^x~PlyXvhWdo`Bt{dAyG`]nZwOjfo@znjDjbq@fnn@yz@di@rQ|Ijz@}b@brCdmv@ku@g@aP~]|MnXvx@ug@raFf}lA|zHd{v@v|Hvq~@wcb@bggFgTkC|Mmz@sHo~@oOiBwzBvaCus@nNkh@kOLbp@sn@~ZgJ~qA`l@~KqwDlvBurkBmyQmtAg[tTiEeE}ReO~XaiE_bA_hwBcrzCcb~@spUjSwhA}aA`@rj@fgAwwk@doE}fl@nlR{f~A~nqAme@sC|C`Wq{fAqog@aw}BdvL}i@o]cEn\\vT|AanKh[nq@wiBoFcy@qXsz@oaFe_HhgC{~GxgLa`GqzF}jOYosC}cIuqLrKsmBn}CcrFyn@quBaUu`Cvh@}`Iw^wo@a}CgeAkeCpe@o~Das@__BnDqcA{{AopAakExZocB`JajGaiAk{ErNsnCqzAeeEblAqlDqOgyAbZm{Alw@gmA|aBuy@p{@ygEvqAwuChHeqBpzA_uCtiAi~@cZmwEs{AelBiNceBxJqbCwaHwl@uz@muBs[nCm`A}kEvOukBgHgoBkwEzzCwvBeoA{sA_tG|e@_b@b}@fIhaAmc@dJwh@}Owc@c_C}uAmfKowA~o@uC","wzj{Eex~tWh]?m[qTtuAkxVd]dFdKxbAtu@rCzSj[jb@t@r^rn@hWeFKb}@h|Adt@n\\z~@foAnIbiCxsGhl@|El]fd@eWttBo~@jgBga@}g@g|@eExm@jJxAhXcV|Mn[dQ}XYb@bSfk@jPea@rIfMxoAqiBm_B`Psx@iEq{AcQb@ys@p|Df~@z~AxrB`}@xs@|jApDrhH|Yjm@fPtrBtl@zVlc@b}AuyAenBmIm`Byg@{{A~AueEkl@orBicCkoAmuBbp@|Bil@{XtZqc@iMyZ}a@bBuiAs{@}gA`@wr@ozAeAew@yjAepAoG~VuE","{r}wEsjctWz@wx@on@o[tVweFyLcl@fm@kpB|fDcfDneBoC`K}m@fg@u]`dBnc@j`@qv@fuFtgGsb@|\\u`Aq`@vF}_@iKpa@fo@dXvR~{@_PpGkJq^k^yC|L~k@cOpOswBjZ_e@bq@gm@jCiM~n@bDsp@bo@}Lpe@}`At{@a]bq@snBui@vJ}M|m@cnAcsBygAoRsUs[ehAv|@nGpiA{h@t]uRht@`l@gcBaCwhBa}AhH{Bf`Ags@hFeTkXy~@hbAc|@ttByCzbGz`@d~@ow@niD}^hd@|m@g{Cr[kU"],"kj74":["opbhEqaljWas@?{jKwyEyaW}~LygOwvImcG}gAma}Aou~AqnFyjKowHo}@e}x@inp@_sNgoSygOu|Oas@as@_pRu_L}aIwyEueDirAamHo}@as@?caXsnFcr]oh\\w|Aw|AozDsbH}dE{mGgxGwvIo}@w|AegBgxGymGsvWamHokXgxGufvA{Sa~[smc@wmUsmq@_db@y~Z{~Zq~dAsirA{dSuvW"],"jdz":["opbhEgnijW~uJ~rN~lVltZn_h@fzn@fejA~heAflqGhhuDv~h@agP|cp@shNxtkIkblHe~jCurfA_cmAiuzB_etBe|cBy|pBxgOez|@jql@stmB??~dtBekpA~bmAoyo@_pR?urfA_t`B??vbwB"],"dokdo":[37.24135,131.8693]};
 } catch (e) { __bundleErr(e); }
 // ── js/00-app.js
-try { __g({ appCacheVer: appCacheVer$$b, appVersionLabel: appVersionLabel$$b, relayUrls: relayUrls$$b, _relayRecall: _relayRecall$$b, relayFetch: relayFetch$$b, b64Enc: b64Enc$$b, b64Dec: b64Dec$$b, sigWrap: sigWrap$$b, relayJson: relayJson$$b, omGet: omGet$$b, omLatLon: omLatLon$$b, appVendor: appVendor$$b, _ihParseArgs: _ihParseArgs$$b, _ihParse: _ihParse$$b, inlineResolve: inlineResolve$$b, inlineRun: inlineRun$$b });
+try { __g({ appCacheVer: appCacheVer$$b, appVersionLabel: appVersionLabel$$b, relayUrls: relayUrls$$b, _relayRecall: _relayRecall$$b, fetchTo: fetchTo$$b, relayFetch: relayFetch$$b, b64Enc: b64Enc$$b, b64Dec: b64Dec$$b, sigWrap: sigWrap$$b, relayJson: relayJson$$b, omGet: omGet$$b, omLatLon: omLatLon$$b, appVendor: appVendor$$b, _ihParseArgs: _ihParseArgs$$b, _ihParse: _ihParse$$b, inlineResolve: inlineResolve$$b, inlineRun: inlineRun$$b });
 
 
 
@@ -4156,6 +4010,14 @@ return DATA_RELAY_REPOS.map(r=>`https://raw.githubusercontent.com/${r}/${branch}
 function _relayRecall$$b(k,n){
 const g=_relayGood[k];
 return g&&Date.now()-g.at<RELAY_GOOD_MS&&g.i<n?g.i:-1;
+}
+
+
+function fetchTo$$b(url,init,ms){
+const ctl=new AbortController(),outer=init&&init.signal;
+if(outer){if(outer.aborted)ctl.abort();else outer.addEventListener('abort',()=>ctl.abort(),{once:true});}
+setTimeout(()=>ctl.abort(),ms||10000);
+return fetch(url,Object.assign({},init,{signal:ctl.signal}));
 }
 
 
@@ -4425,7 +4287,7 @@ on('change','data-onchange');
 })();
 } catch (e) { __bundleErr(e); }
 // ── js/00-splash.js
-try { __g({ splashOffSet: splashOffSet$$b, _splashReady: _splashReady$$b, splashShow: splashShow$$b, splashStart: splashStart$$b, splashToggle: splashToggle$$b });
+try { __g({ splashInFlight: splashInFlight$$b, splashOffSet: splashOffSet$$b, _splashReady: _splashReady$$b, splashShow: splashShow$$b, splashStart: splashStart$$b, splashToggle: splashToggle$$b });
 
 
 
@@ -4434,6 +4296,15 @@ try { __g({ splashOffSet: splashOffSet$$b, _splashReady: _splashReady$$b, splash
 
 
 var splashOn=false;
+
+
+function splashInFlight$$b(){
+try{
+if(localStorage.getItem('uxFlightOn')==='1')return true;
+const s=JSON.parse(localStorage.getItem('flightSession')||'null');
+return!!(s&&s.gps&&Date.now()-s.ts<30*60000);
+}catch(e){return false;}
+}
 function splashOffSet$$b(){try{return localStorage.getItem('splashOff')==='1';}catch(e){return false;}}
 function _splashReady$$b(){
 const b=document.getElementById('splash-start');
@@ -4475,7 +4346,7 @@ const b=document.getElementById('splash-start');
 if(b)b.addEventListener('click',splashStart);
 
 document.addEventListener('keydown',e=>{if(splashOn&&(e.key==='Enter'||e.key===' ')&&!document.getElementById('splash-start').disabled){e.preventDefault();splashStart();}});
-const skip=splashOffSet()||navigator.webdriver||
+const skip=splashOffSet()||navigator.webdriver||splashInFlight()||
 /[#&](nx|fpl|tpf|sync)=/.test(location.hash||'')|| /[?&]go=/.test(location.search||'');
 if(skip){el.classList.add('off');return;}
 splashShow();
@@ -4491,7 +4362,7 @@ appRegister({splashStart,splashShow});
 });
 } catch (e) { __bundleErr(e); }
 // ── js/00-storage.js
-try { __g({ appDbName: appDbName$$b, _storeErr: _storeErr$$b, _storeKeyRe: _storeKeyRe$$b, _keepWatch: _keepWatch$$b, _keepDb: _keepDb$$b, _keepTx: _keepTx$$b, _keepStampGet: _keepStampGet$$b, _keepStampSet: _keepStampSet$$b, _keepQueue: _keepQueue$$b, _keepFlush: _keepFlush$$b, _keepRoom: _keepRoom$$b, _keepStart: _keepStart$$b, _keepReloadOnce: _keepReloadOnce$$b, _keepAfterLoad: _keepAfterLoad$$b, _keepRestoredUi: _keepRestoredUi$$b, appKeepPersist: appKeepPersist$$b });
+try { __g({ appDbName: appDbName$$b, idbWatch: idbWatch$$b, _storeErr: _storeErr$$b, _storeKeyRe: _storeKeyRe$$b, _keepWatch: _keepWatch$$b, _keepDb: _keepDb$$b, _keepTx: _keepTx$$b, _keepStampGet: _keepStampGet$$b, _keepStampSet: _keepStampSet$$b, _keepQueue: _keepQueue$$b, _keepFlush: _keepFlush$$b, _keepRoom: _keepRoom$$b, _keepStart: _keepStart$$b, _keepReloadOnce: _keepReloadOnce$$b, _keepAfterLoad: _keepAfterLoad$$b, _keepRestoredUi: _keepRestoredUi$$b, appKeepPersist: appKeepPersist$$b });
 
 
 
@@ -4516,6 +4387,15 @@ var APP_IS_DEV=(()=>{try{return String(location.pathname||'').startsWith('/Map/'
 var APP_LS_PREFIX=APP_IS_DEV?'navaid-dev:':'navaid:';
 
 function appDbName$$b(base){return APP_IS_DEV?`${base}-dev`:String(base);}
+
+
+function idbWatch$$b(db,gone){
+try{
+db.onclose=()=>{try{gone();}catch(e){_swallow(e);}};
+db.onversionchange=()=>{try{db.close();}catch(e){_swallow(e);}try{gone();}catch(e){_swallow(e);}};
+}catch(e){_swallow(e);}
+return db;
+}
 
 var _lsHook=null;
 (function navaidStorage(){
@@ -4657,8 +4537,8 @@ function _storeErr$$b(e){if(typeof appErr==='function')appErr('저장',e);else i
 
 var STORE_DEVICE=['trkRecBackup','flightSession','gpsDenied','consentV','consentAt','teamCfg','teamMsgs','teamGroups',
 'errRepDay','debug','vwKeyCheck','fbMine','fbAdmin','fbName',
-'hzIndex','dataUpd','aipUpd','appErrLog',
-'keepStamp','keepBackupAt',
+'hzIndex','dataUpd','aipUpd','aipUpdChk','appErrLog',
+'keepStamp','keepBackupAt','swState',
 'migStep'];
 var STORE_NO_SYNC=['tpFolders','tpTrkFolders','tpPoints','tpTracks','fplLib','fplSave','ftLog','ftCur','flightLogLS',
 'savedCharts','chartCalib','chartFavs','mapAreas','rmRun','uxFlightOn','chgSeen','curNoticed',
@@ -4710,7 +4590,7 @@ KEEP.db=new Promise((res,rej)=>{
 if(!window.indexedDB){rej(new Error('IndexedDB 없음'));return;}
 const q=indexedDB.open(appDbName('navaid-keep'),1);
 q.onupgradeneeded=()=>{q.result.createObjectStore('kv');};
-q.onsuccess=()=>res(q.result);
+q.onsuccess=()=>res(idbWatch(q.result,()=>{KEEP.db=null;}));
 q.onerror=()=>rej(q.error);
 q.onblocked=()=>rej(new Error('사본 저장소가 막혔습니다'));
 });
@@ -5516,7 +5396,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 } catch (e) { __bundleErr(e); }
 // ── js/01-state.js
-try { __g({ appSrcAt: appSrcAt$$b, _swallow: _swallow$$b, _swallowed: _swallowed$$b, appHidden: appHidden$$b, _appErrNet: _appErrNet$$b, appErrLog: appErrLog$$b, appErr: appErr$$b, appErrClear: appErrClear$$b, _swallowSummary: _swallowSummary$$b, navSuspended: navSuspended$$b, updateSuspBtn: updateSuspBtn$$b, toggleSusp: toggleSusp$$b, toggleBrg1: toggleBrg1$$b, toggleBrg2: toggleBrg2$$b, groundSpdKt: groundSpdKt$$b, activeCrs: activeCrs$$b, updateCrsButtons: updateCrsButtons$$b, toggleObs: toggleObs$$b, holdDefaultCrsMag: holdDefaultCrsMag$$b, _holdEntryType: _holdEntryType$$b, holdPatternLatLngs: holdPatternLatLngs$$b, navTurnRadiusNM: navTurnRadiusNM$$b, _resolveVor: _resolveVor$$b, setNavRadio: setNavRadio$$b, applyNavRadioToPfd: applyNavRadioToPfd$$b, brg1Station: brg1Station$$b, gsStation: gsStation$$b, _gsFieldElev: _gsFieldElev$$b, gsDeviation: gsDeviation$$b, dmeDist: dmeDist$$b, oatNow: oatNow$$b, activeCourseLine: activeCourseLine$$b, courseXtk: courseXtk$$b, courseCrsHere: courseCrsHere$$b, swElapsedMs: swElapsedMs$$b, swAddMs: swAddMs$$b, swToggle: swToggle$$b, swReset: swReset$$b, setNavSrc: setNavSrc$$b, setRnp: setRnp$$b, rnpCycle: rnpCycle$$b, swSetMode: swSetMode$$b, swRender: swRender$$b, clockRender: clockRender$$b });
+try { __g({ appSrcAt: appSrcAt$$b, _swallow: _swallow$$b, _swallowed: _swallowed$$b, appHidden: appHidden$$b, _appErrNet: _appErrNet$$b, appErrLog: appErrLog$$b, appErr: appErr$$b, appErrClear: appErrClear$$b, _swallowSummary: _swallowSummary$$b, navSuspended: navSuspended$$b, updateSuspBtn: updateSuspBtn$$b, toggleSusp: toggleSusp$$b, toggleBrg1: toggleBrg1$$b, toggleBrg2: toggleBrg2$$b, groundSpdKt: groundSpdKt$$b, activeCrs: activeCrs$$b, updateCrsButtons: updateCrsButtons$$b, toggleObs: toggleObs$$b, holdDefaultCrsMag: holdDefaultCrsMag$$b, _holdEntryType: _holdEntryType$$b, holdPatternLatLngs: holdPatternLatLngs$$b, navTurnRadiusNM: navTurnRadiusNM$$b, _resolveVor: _resolveVor$$b, setNavRadio: setNavRadio$$b, applyNavRadioToPfd: applyNavRadioToPfd$$b, brg1Station: brg1Station$$b, gsStation: gsStation$$b, _gsFieldElev: _gsFieldElev$$b, gsDeviation: gsDeviation$$b, dmeDist: dmeDist$$b, oatNow: oatNow$$b, activeCourseLine: activeCourseLine$$b, courseXtk: courseXtk$$b, courseCrsHere: courseCrsHere$$b, swElapsedMs: swElapsedMs$$b, _swSave: _swSave$$b, _swBtn: _swBtn$$b, swToggle: swToggle$$b, swReset: swReset$$b, setNavSrc: setNavSrc$$b, setRnp: setRnp$$b, rnpCycle: rnpCycle$$b, swSetMode: swSetMode$$b, swRender: swRender$$b, clockRender: clockRender$$b });
 
 
 
@@ -6116,32 +5996,41 @@ var rnp=1.0;
 
 
 
-var SW={running:false,accMs:0};
 
-function swElapsedMs$$b(){
-return SW.accMs;
+
+var SW={running:false,accMs:0,startAt:0};
+
+function swElapsedMs$$b(now){
+return SW.accMs+(SW.running?Math.max(0,(now||Date.now())-SW.startAt):0);
 }
-
-function swAddMs$$b(ms){
-if(SW.running&&ms>0)SW.accMs+=ms;
+function _swSave$$b(){
+try{if(SW.running||SW.accMs)appStore.set('swState',{r:SW.running,a:SW.accMs,s:SW.startAt});else appStore.del('swState');}catch(e){_swallow(e);}
+}
+function _swBtn$$b(){
+const b=document.getElementById('sw-toggle');if(!b)return;
+b.textContent=SW.running?'STP':'GO';
+b.classList.toggle('run',SW.running);
 }
 function swToggle$$b(){
-if(SW.running){
-SW.running=false;
-document.getElementById('sw-toggle').textContent='GO';
-document.getElementById('sw-toggle').classList.remove('run');
-}else{
-SW.running=true;
-document.getElementById('sw-toggle').textContent='STP';
-document.getElementById('sw-toggle').classList.add('run');
-}
+const now=Date.now();
+if(SW.running){SW.accMs=swElapsedMs(now);SW.running=false;}
+else{SW.running=true;SW.startAt=now;}
+_swBtn();_swSave();
 }
 function swReset$$b(){
-SW.running=false;SW.accMs=0;
-document.getElementById('sw-toggle').textContent='GO';
-document.getElementById('sw-toggle').classList.remove('run');
-document.getElementById('sw-display').textContent='00:00.0';
+SW.running=false;SW.accMs=0;SW.startAt=0;
+_swBtn();_swSave();
+const d=document.getElementById('sw-display');if(d)d.textContent='00:00.0';
 }
+
+(function swRestore(){
+let o=null;
+try{o=appStore.get('swState',null);}catch(e){_swallow(e);}
+if(!o||!Number.isFinite(o.a))return;
+if(o.r&&!(Number.isFinite(o.s)&&Date.now()-o.s<864e5))return;
+SW.accMs=Math.max(0,o.a);SW.running=!!o.r;SW.startAt=o.s||0;
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_swBtn,{once:true});else _swBtn();
+})();
 
 
 function setNavSrc$$b(src){
@@ -7963,7 +7852,7 @@ var hsiCrsBox=null;
 var hsiLastCompass=null;
 } catch (e) { __bundleErr(e); }
 // ── js/04-map.js
-try { __g({ tiltAdj: tiltAdj$$b, need3d: need3d$$b, toggle3dMap: toggle3dMap$$b, _init3dMap: _init3dMap$$b, _update3dMarker: _update3dMarker$$b, loadWindLayer: loadWindLayer$$b, _loadAirportWinds: _loadAirportWinds$$b, _makeWindIcon: _makeWindIcon$$b, _windBtnLabel: _windBtnLabel$$b, toggleWind: toggleWind$$b, makeAircraftIcon: makeAircraftIcon$$b, _bindAcPointerDown: _bindAcPointerDown$$b });
+try { __g({ tiltAdj: tiltAdj$$b, need3d: need3d$$b, toggle3dMap: toggle3dMap$$b, _init3dMap: _init3dMap$$b, _update3dMarker: _update3dMarker$$b, loadWindLayer: loadWindLayer$$b, _loadAirportWinds: _loadAirportWinds$$b, _makeWindIcon: _makeWindIcon$$b, _windBtnLabel: _windBtnLabel$$b, toggleWind: toggleWind$$b, makeAircraftIcon: makeAircraftIcon$$b, _bindAcPointerDown: _bindAcPointerDown$$b, acDragSync: acDragSync$$b });
 
 
 
@@ -8399,7 +8288,7 @@ function _bindAcPointerDown$$b(){
 const el=acMarker.getElement();
 if(!el||el===_acEl)return;
 _acEl=el;
-const onDown=()=>{acDragging=true;};
+const onDown=()=>{if(!acMarker.dragging||acMarker.dragging.enabled())acDragging=true;};
 el.addEventListener('mousedown',onDown);
 el.addEventListener('touchstart',onDown,{passive:true});
 }
@@ -8410,11 +8299,16 @@ acMarker.on('drag',e=>{const p=e.target.getLatLng();S.lat=p.lat;S.lon=p.lng;upda
 acMarker.on('dragend',()=>{acDragging=false;S.trail=[];updateTrail();updateNav();});
 
 
+function acDragSync$$b(){
+try{if(acMarker.dragging)(typeof gpsMode!=='undefined'&&gpsMode)?acMarker.dragging.disable():acMarker.dragging.enable();}catch(e){_swallow(e);}
+}
+
+
 document.addEventListener('mouseup',()=>{acDragging=false;});
 document.addEventListener('touchend',()=>{acDragging=false;});
 } catch (e) { __bundleErr(e); }
 // ── js/05-gps.js
-try { __g({ altValid: altValid$$b, toggleGPS: toggleGPS$$b, startGPS: startGPS$$b, stopGPS: stopGPS$$b, _devHdgFresh: _devHdgFresh$$b, _hdgGlide: _hdgGlide$$b, _tiltFromEvent: _tiltFromEvent$$b, toggleAhrs: toggleAhrs$$b, updateAhrsBtn: updateAhrsBtn$$b, _onDevOrientation: _onDevOrientation$$b, _headingFromEvent: _headingFromEvent$$b, _onDevOrientationAbs: _onDevOrientationAbs$$b, startDevOrientation: startDevOrientation$$b, _bindDevOrientation: _bindDevOrientation$$b, stopDevOrientation: stopDevOrientation$$b, _devHdgAuto: _devHdgAuto$$b, applyGPS: applyGPS$$b, _gsPart: _gsPart$$b, showGpsError: showGpsError$$b, gpsError: gpsError$$b, updateGpsBtn: updateGpsBtn$$b, updateSpeedVector: updateSpeedVector$$b, _tcKeyXY: _tcKeyXY$$b, _tcTile: _tcTile$$b, _tcElev: _tcElev$$b, demTileGet: demTileGet$$b, _demTrim: _demTrim$$b, vnavCalc: vnavCalc$$b, vnavAlertCheck: vnavAlertCheck$$b, _vnavReadoutHtml: _vnavReadoutHtml$$b, terrainProfile: terrainProfile$$b, nearField: nearField$$b });
+try { __g({ altValid: altValid$$b, toggleGPS: toggleGPS$$b, startGPS: startGPS$$b, _gpsArm: _gpsArm$$b, gpsRearm: gpsRearm$$b, gpsRearmCheck: gpsRearmCheck$$b, stopGPS: stopGPS$$b, _devHdgFresh: _devHdgFresh$$b, _hdgGlide: _hdgGlide$$b, _tiltFromEvent: _tiltFromEvent$$b, toggleAhrs: toggleAhrs$$b, updateAhrsBtn: updateAhrsBtn$$b, _onDevOrientation: _onDevOrientation$$b, _headingFromEvent: _headingFromEvent$$b, _onDevOrientationAbs: _onDevOrientationAbs$$b, startDevOrientation: startDevOrientation$$b, _bindDevOrientation: _bindDevOrientation$$b, stopDevOrientation: stopDevOrientation$$b, _devHdgAuto: _devHdgAuto$$b, applyGPS: applyGPS$$b, _gsPart: _gsPart$$b, showGpsError: showGpsError$$b, gpsError: gpsError$$b, updateGpsBtn: updateGpsBtn$$b, updateSpeedVector: updateSpeedVector$$b, _tcKeyXY: _tcKeyXY$$b, _tcTile: _tcTile$$b, _tcElev: _tcElev$$b, demTileGet: demTileGet$$b, _demTrim: _demTrim$$b, vnavCalc: vnavCalc$$b, vnavAlertCheck: vnavAlertCheck$$b, _vnavReadoutHtml: _vnavReadoutHtml$$b, terrainProfile: terrainProfile$$b, nearField: nearField$$b });
 
 
 
@@ -8447,8 +8341,14 @@ return!_gpsAltAt||(now||Date.now())-_gpsAltAt<ALT_FRESH_MS;
 }catch(e){return false;}
 }
 
-function toggleGPS$$b(){
-gpsMode?stopGPS():startGPS();
+
+async function toggleGPS$$b(){
+if(!gpsMode)return startGPS();
+if(gpsFresh(GPS_LIVE_MS)&&(S.spd||0)>=30){
+const ok=await uiConfirm('비행 중입니다. GPS 를 끌까요?\n지도 · 계기의 내 위치가 더 바뀌지 않습니다.',{okText:'GPS 끄기',cancelText:'그대로 두기'});
+if(!ok||!gpsMode)return;
+}
+stopGPS();
 }
 
 function startGPS$$b(){
@@ -8495,9 +8395,14 @@ onPos,gpsError,
 {enableHighAccuracy:true,maximumAge:3000,timeout:15000}
 );
 
+_gpsStartAt=Date.now();_gpsRearmAt=0;
+_gpsArm();
+}
 
 
 
+
+function _gpsArm$$b(){
 gpsWatchId=navigator.geolocation.watchPosition(
 pos=>{
 if(!gpsMode)return;
@@ -8508,6 +8413,28 @@ gpsError,
 {enableHighAccuracy:true,maximumAge:3000}
 );
 }
+
+
+
+
+var GPS_REARM_MS=20000;
+var _gpsStartAt=0,_gpsRearmAt=0,gpsRearms=0;
+function gpsRearm$$b(now){
+if(!gpsMode||!('geolocation'in navigator))return false;
+if(gpsWatchId!==null){try{navigator.geolocation.clearWatch(gpsWatchId);}catch(e){_swallow(e);}gpsWatchId=null;}
+_gpsRearmAt=now||Date.now();gpsRearms++;
+_gpsArm();
+return true;
+}
+function gpsRearmCheck$$b(now,quietMs){
+now=now||Date.now();
+if(!gpsMode||appHidden())return false;
+const since=Math.max(lastGpsMs||0,_gpsStartAt,_gpsRearmAt);
+return now-since>(quietMs||GPS_REARM_MS)?gpsRearm(now):false;
+}
+appEvery('gpsRearm',5000,gpsRearmCheck);
+
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)gpsRearmCheck(Date.now(),5000);});
 
 function stopGPS$$b(){
 if(gpsWatchId!==null){navigator.geolocation.clearWatch(gpsWatchId);gpsWatchId=null;}
@@ -8864,7 +8791,9 @@ if(err&&err.code===1){
 
 
 appStore.setStr('gpsDenied','1');
-showGpsError('위치 권한이 거부되었습니다<br>설정 → Safari(브라우저) → 위치 → 허용');
+
+showGpsError(uiIsIOS()?'위치 권한이 거부되었습니다<br>설정 → Safari(브라우저) → 위치 → 허용 → GPS 단추를 다시 누르세요'
+:'위치 권한이 거부되었습니다<br>주소창 🔒(설치한 앱은 앱 정보) → 권한 → 위치 → 허용 → GPS 단추를 다시 누르세요');
 stopGPS();
 return;
 }
@@ -8882,6 +8811,7 @@ status.innerHTML=(err&&err.code===3)
 }
 
 function updateGpsBtn$$b(){
+acDragSync();
 const status=document.getElementById('gps-status');
 
 
@@ -9037,6 +8967,7 @@ if(!r.ok)throw new Error('HTTP '+r.status);
 const bmp=await createImageBitmap(await r.blob());
 const c=document.createElement('canvas');c.width=c.height=256;
 const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(bmp,0,0);
+try{bmp.close();}catch(e){_swallow(e);}
 const d=g.getImageData(0,0,256,256).data,arr=new Int16Array(256*256);
 for(let i=0,j=0;i<arr.length;i++,j+=4)arr[i]=Math.max(-500,Math.min(9000,Math.round(d[j]*256+d[j+1]+d[j+2] / 256-32768)));
 if(!(key in _TC.tiles))_TC.n++;
@@ -10769,7 +10700,11 @@ const cur=fpPlanWind();
 const v=await uiPrompt('계획 바람 — 부는 방향(°M)/속도(kt)\n예: 270/15 · 지우려면 0',cur?`${Math.round(toMag(cur.dir))}/${Math.round(cur.kt)}`:'',{numeric:false});
 if(v===null)return;
 const m=String(v).trim().match(/^(\d{1,3})\s*[\/ ,]\s*(\d{1,3})$/);
-if(!m){appStore.del('fplWind');fpRender();return;}
+if(!m){
+
+if(/^0?$/.test(String(v).trim())){appStore.del('fplWind');fpRender();return;}
+uiToast('읽지 못했습니다 — 예: 270/15 (있던 값은 그대로 둡니다)','warn');return;
+}
 appStore.set('fplWind',{dir:toTrue(+m[1]%360),kt:+m[2]});
 fpRender();
 }
@@ -10784,7 +10719,10 @@ const v=await uiPrompt('연료 — 지금 실린 양 / 시간당 소모 / 예비
 if(v===null)return;
 const p=String(v).split(/[\/ ,]+/).map(x=>x.trim()).filter(Boolean);
 let fob=parseFloat(p[0]),burn=parseFloat(p[1]);
-if(!(fob>0)||!(burn>0)){appStore.del('fplFuel');fpRender();return;}
+if(!(fob>0)||!(burn>0)){
+if(/^0?$/.test(String(v).trim())){appStore.del('fplFuel');fpRender();return;}
+uiToast('읽지 못했습니다 — 예: 400/180/30/L (있던 값은 그대로 둡니다)','warn');return;
+}
 const U=_fuelUnitIn(p[3]||(ac&&ac.unit));
 if(U.k!==1){
 fob*=U.k;burn*=U.k;
@@ -10892,7 +10830,7 @@ html+=`<div class="fp-sum">`+
 `</div>`+
 `<div id="fp-wx" class="fp-wx">${typeof fpWxHtml==='function'?fpWxHtml():''}</div>`+
 `<div class="ui-btns" style="margin-top:5px;"><button class="ui-btn block sm" data-act="routePrefetch">🗺 경로 지도 받기</button>`+
-`<button class="ui-btn block sm" data-act="fpShareCurrentQr">📱 QR 로 보내기</button>`+
+`<button class="ui-btn block sm" data-act="fplShareOpen">${icon('link','cat-'+iconCat('link'))} 공유</button>`+
 `<button class="ui-btn block sm" data-act="briefOpen">📝 브리핑</button></div>`;
 area.innerHTML=html;
 appEmit('plan:list',area);
@@ -11748,7 +11686,7 @@ fpWptOpen(S.wps.length-1);
 appOn('coord:changed',()=>{try{fpRender();}catch(e){_swallow(e);}});
 } catch (e) { __bundleErr(e); }
 // ── js/07-loop.js
-try { __g({ applyDelta: applyDelta$$b, fcpSync: fcpSync$$b, stopAllHolds: stopAllHolds$$b, pfdLive: pfdLive$$b, pfdFrameMs: pfdFrameMs$$b, _pfdSigNow: _pfdSigNow$$b, _frameFromRaf: _frameFromRaf$$b, frameWake: frameWake$$b, _frameSchedule: _frameSchedule$$b, frameStep: frameStep$$b, cduFrameRect: cduFrameRect$$b, _scaleFrame: _scaleFrame$$b, scaleCdu: scaleCdu$$b, applyPanels: applyPanels$$b, cduOpenMap: cduOpenMap$$b, toggleRuler: toggleRuler$$b, _rulerClick: _rulerClick$$b, _rulerUndo: _rulerUndo$$b, _rulerReset: _rulerReset$$b, _rulerClearAll: _rulerClearAll$$b, _rulerRender: _rulerRender$$b, updateSoloBtn: updateSoloBtn$$b, fpGoCduHome: fpGoCduHome$$b, openFlightPlan: openFlightPlan$$b, fpBackToCdu: fpBackToCdu$$b, cduFooter: cduFooter$$b, splitAvailable: splitAvailable$$b, splitActive: splitActive$$b, toggleSplitView: toggleSplitView$$b, setSolo: setSolo$$b, _refreshCduFooters: _refreshCduFooters$$b });
+try { __g({ applyDelta: applyDelta$$b, fcpSync: fcpSync$$b, crsAsk: crsAsk$$b, stopAllHolds: stopAllHolds$$b, pfdLive: pfdLive$$b, pfdFrameMs: pfdFrameMs$$b, _pfdSigNow: _pfdSigNow$$b, _frameFromRaf: _frameFromRaf$$b, frameWake: frameWake$$b, _frameSchedule: _frameSchedule$$b, frameStep: frameStep$$b, cduFrameRect: cduFrameRect$$b, _scaleFrame: _scaleFrame$$b, scaleCdu: scaleCdu$$b, applyPanels: applyPanels$$b, cduOpenMap: cduOpenMap$$b, toggleRuler: toggleRuler$$b, _rulerClick: _rulerClick$$b, _rulerUndo: _rulerUndo$$b, _rulerReset: _rulerReset$$b, _rulerClearAll: _rulerClearAll$$b, _rulerRender: _rulerRender$$b, updateSoloBtn: updateSoloBtn$$b, fpGoCduHome: fpGoCduHome$$b, openFlightPlan: openFlightPlan$$b, fpBackToCdu: fpBackToCdu$$b, cduFooter: cduFooter$$b, splitAvailable: splitAvailable$$b, splitActive: splitActive$$b, toggleSplitView: toggleSplitView$$b, setSolo: setSolo$$b, _refreshCduFooters: _refreshCduFooters$$b });
 
 
 
@@ -11818,6 +11756,17 @@ applyDelta(m[0],m[1]);
 
 var btnMap={'crs-dn':['crs',-1],'crs-up':['crs',1]};
 
+async function crsAsk$$b(){
+const cur=Math.round(toMag(activeCrs()))%360;
+const v=await uiPrompt('CRS — 넣을 코스(°M, 0~360)',String(cur||360).padStart(3,'0'),{numeric:true});
+if(v==null)return null;
+const n=Math.round(+String(v).trim());
+if(!Number.isFinite(n)||n<0||n>360||!/^\s*\d{1,3}\s*$/.test(v)){uiToast('0~360 사이 숫자로 넣어 주세요','warn');return null;}
+let d=((n%360)-cur)%360;if(d>180)d-=360;if(d<-180)d+=360;
+if(d)applyDelta('crs',d);
+return n%360||360;
+}
+
 
 
 
@@ -11855,6 +11804,9 @@ clearTimeout(guard);guard=null;
 _holdStops.delete(stop);
 }
 el.addEventListener('pointerdown',start);
+
+el.addEventListener('pointerdown',()=>{clearTimeout(el._crsAskT);if(!el.classList.contains('dis'))el._crsAskT=setTimeout(()=>{stop();crsAsk();},700);});
+['pointerup','pointercancel','pointerleave'].forEach(n=>el.addEventListener(n,()=>clearTimeout(el._crsAskT)));
 el.addEventListener('pointerup',stop);
 el.addEventListener('pointercancel',stop);
 el.addEventListener('pointerleave',stop);
@@ -11866,7 +11818,6 @@ updateCrsButtons();
 
 
 
-var _swPrevTs=null;
 var _frameLastTick=0;
 var _pfdDrawLast=0;
 var PFD_FRAME_MS=100;
@@ -11919,12 +11870,6 @@ _frameLastTick=performance.now();
 let _slow=false;
 try{
 try{updateSuspBtn();}catch(e){_swallow(e);}
-
-if(_swPrevTs!==null){
-const _swReal=ts-_swPrevTs;
-if(_swReal>0&&_swReal<2000)swAddMs(_swReal);
-}
-_swPrevTs=ts;
 swRender();
 
 
@@ -12943,7 +12888,7 @@ const head=JSON.stringify({
 s:{lat:S.lat,lon:S.lon,hdg:S.hdg,spd:S.spd,alt:S.alt,pit:S.pit,bnk:S.bnk,
 crs:S.crs,vs:S.vs,wps:S.wps,awp:S.awp,fwp:S.fwp},
 gps:gpsMode,
-nav:{obsOn,navSrc,navRadios,vorObsCrs},
+nav:{obsOn,navSrc,navRadios,vorObsCrs,dto:!!S.dtoLive,rnp},
 view:{mapHdgUp,followMode,screen:_soloCurrent},
 });
 
@@ -12971,6 +12916,8 @@ try{updateTrail();}catch(e){_swallow(e);}
 }
 const n=snap.nav||{};
 obsOn=!!n.obsOn;navSrc=n.navSrc||'FMS';vorObsCrs=n.vorObsCrs??360;
+S.dtoLive=!!n.dto&&S.awp>=0;
+if(n.rnp!=null){try{setRnp(n.rnp);}catch(e){_swallow(e);}}
 if(n.navRadios){try{['NAV1','NAV2'].forEach(k=>{if(n.navRadios[k])navRadios[k]=Object.assign({},navRadios[k],n.navRadios[k]);});}catch(e){_swallow(e);}}
 const v=snap.view||{};
 mapHdgUp=!!v.mapHdgUp;followMode=!!v.followMode;
@@ -14048,23 +13995,18 @@ if(!p.sky.length&& /\b(SKC|CLR|NSC|NCD)\b/.test(raw))p.sky.push('Clear');
 }
 
 
-const tdm=raw.match(/\b(M?\d{1,2})\/(M?\d{1,2})\b/);
-if(tdm){
-const toC=s=>uTemp(parseInt(s.replace('M','-'),10));
-p.temp=`${toC(tdm[1])} / DP ${toC(tdm[2])}`;
+
+const tq=metarTempQnh(raw);
+if(tq.t!=null){
+p.temp=`${uTemp(tq.t)} / DP ${tq.dp!=null?uTemp(tq.dp):'---'}`;
 
 
-_oatSurfaceC=parseInt(tdm[1].replace('M','-'),10);
+_oatSurfaceC=tq.t;
 _oatSurfaceAt=Date.now();
 }
-
-
-const qm=raw.match(/\bQ(\d{4})\b/);
+const qm=raw.match(/\bQ(\d{4})\b/),am=!qm&&raw.match(/\bA(\d{4})\b/);
 if(qm)p.qnh=`Q${qm[1]} hPa`;
-else{
-const am=raw.match(/\bA(\d{4})\b/);
-if(am)p.qnh=`${(parseInt(am[1]) / 100).toFixed(2)} inHg (≈${Math.round(parseInt(am[1]) / 100*33.8639)} hPa)`;
-}
+else if(am)p.qnh=`${(+am[1] / 100).toFixed(2)} inHg (≈${Math.round(tq.qnh)} hPa)`;
 
 return p;
 }
@@ -14360,8 +14302,6 @@ function renderHomeScreen(container,footer,title){
 title.innerText="홈";
 const links={
 'weather':"https://www.windy.com",
-'notam':"https://aim.koca.go.kr/xNotam/index.do?type=search2&language=ko_KR",
-'metar':"https://global.amo.go.kr/observation/metar.do",
 'directTo':"https://global.amo.go.kr/aami/lamis/main",
 };
 const actions={
@@ -14371,6 +14311,8 @@ map:`data-act="cduOpenMap"`,afld:`data-act="switchMode" data-arg='["AIRFIELD"]'`
 cctv:`data-act="switchMode" data-arg='["CCTV"]'`,vnav:`data-act="utilOpen" data-arg='["VNAV"]'`,
 charts:`data-act="switchMode" data-arg='["CHARTS"]'`,
 nrst:`data-act="switchMode" data-arg='["NRST"]'`,emerg:`data-act="switchMode" data-arg='["EMERG"]'`,
+
+metar:`data-act="homeWxOpen" data-arg='["metar"]'`,notam:`data-act="homeWxOpen" data-arg='["notam"]'`,
 };
 const homeIcon=id=>icon(id,'ic-home');
 let keys='';
@@ -14974,7 +14916,6 @@ UNI('coord','좌표',Object.keys(COORD_SYS).map(k=>({v:k,t:COORD_SYS[k]})),coord
 `PFD 계기(속도·고도·VSI·BRG)와 지도·T-CUT·VNAV·INFO·경보에 모두 적용됩니다.<br>`+
 `좌표는 지도 · 경로점 · 팝업 · 비상 화면 · 복사 글에 그 꼴로 보이고, 경로점 좌표도 그 꼴로 넣습니다(도 · 도분 · 도분초 · MGRS).<br>`+
 `고도를 m로 두면 수직속도(VSI)는 m/s로 표시됩니다.</div>`+
-TOG('night','야간 모드','지도·화면 저휘도 + 붉은 딤',nightMode)+
 TOG('rings','거리 링',`항공기 중심 거리·방위 링 — 축척에 맞춰 반지름을 저절로 고른다 (지금 ${ringRadii.map(r=>_ringLbl(r)).join(' · ')})`,rangeRingsOn)+
 TOG('ndb','NDB 표시','지도에 국내 NDB(무지향표지) 표시',typeof ndbLayerOn!=='undefined'&&ndbLayerOn)+
 TOG('rwy','활주로 · 연장선','확대하면 활주로 모양과 진입 연장선(3NM)을 그림',typeof rwyLayerOn!=='undefined'&&rwyLayerOn)+
@@ -14988,13 +14929,12 @@ GRP('nav','항법 보조',
 TOG('metar','자동 METAR','근처 공항 METAR로 OAT 자동 반영',autoMetarOn)+
 xr('nav'))+
 GRP('log','기록',
-TOG('autorec','자동 녹화','지상속도 30kt 를 30초 넘으면 항적 녹화 시작 · 2분 멈추면 끝(GPS)',typeof autoRecOn!=='undefined'&&autoRecOn)+
+TOG('autorec','자동 녹화','이륙하면 항적 녹화 시작 · 착륙하면 끝 — 이·착륙 기록과 같은 판단(호버링은 비행 중)',typeof autoRecOn!=='undefined'&&autoRecOn)+
 xr('log')+
 ACT(act('switchMode','DIAG'),'🩺 진단 기록 · 기기 점검',`버전 ${APP_VERSION} · 오류 · 저장 공간 · GPS · 성능 진단 · 기기 점검 — 문제가 생기면 복사해서 보내기`))+
 GRP('app','앱 · 오프라인',
 ACT(act('pwaInstall'),'홈 화면에 추가','PWA 설치(앱처럼 실행)')+
-ACT(act('prefetchTiles'),'주변 지도 캐시','현재 화면 주변 타일 미리 저장')+
-ACT(act('routePrefetch'),'🗺 경로 지도 미리 받기','비행계획 경로 양옆 5NM · 줌 8~12 (오프라인 대비)')+
+ACT(act('switchMode','MAPS'),'🗺 받아 둔 지도 · 미리 받기','경로 양옆 5NM · 지금 화면 주변 — 받은 지역 · 용량 · 지우기를 한 곳에')+
 ACT(act('backupExport'),'💾 전체 백업 내보내기','설정 · 포인트·트랙 · 계획 보관함 · 비행 기록을 파일 하나로')+
 ACT(act('backupImport'),'♻ 백업에서 복원','새 기기에서 백업 파일로 한 번에 되살리기')+
 ACT(act('showHelpOverlay'),'❓ 도움말 — 사용 안내',
@@ -15327,7 +15267,7 @@ _afldUnlocked:{get:()=>_afldUnlocked,configurable:true},
 })();
 } catch (e) { __bundleErr(e); }
 // ── js/10-tools.js
-try { __g({ _trkSaveBackup: _trkSaveBackup$$b, _trkClearBackup: _trkClearBackup$$b, _trkLoadBackup: _trkLoadBackup$$b, _trkSegments: _trkSegments$$b, _trkRedraw: _trkRedraw$$b, _trkStartTimer: _trkStartTimer$$b, toggleTrackRec: toggleTrackRec$$b, _trkPosLive: _trkPosLive$$b, _trkCapture: _trkCapture$$b, _trkStop: _trkStop$$b, gpxDoc: gpxDoc$$b, gpxPt: gpxPt$$b, gpxRte: gpxRte$$b, gpxWpt: gpxWpt$$b, kmlDoc: kmlDoc$$b, _trkToGpx: _trkToGpx$$b, _trkRestoreOnStart: _trkRestoreOnStart$$b, _trkDownload: _trkDownload$$b, shareFile: shareFile$$b, pickTextFile: pickTextFile$$b, _wakeAcquire: _wakeAcquire$$b, _wakeRelease: _wakeRelease$$b, _wakeWanted: _wakeWanted$$b, toggleInhibMenu: toggleInhibMenu$$b, toggleInhib: toggleInhib$$b, _inhibRender: _inhibRender$$b, _aspcDistNM: _aspcDistNM$$b, _aspcAltVal: _aspcAltVal$$b, aspcAltRange: aspcAltRange$$b, aspcVertical: aspcVertical$$b, _aspcFmtFt: _aspcFmtFt$$b, _aspcAlertCheck: _aspcAlertCheck$$b, _enrFixList: _enrFixList$$b, _mapSymPopup: _mapSymPopup$$b, _fixPopupHtml: _fixPopupHtml$$b, _afldIndexOf: _afldIndexOf$$b, _mapOpenWpt: _mapOpenWpt$$b, _mapSaveWptPt: _mapSaveWptPt$$b, _mapOpenAirfield: _mapOpenAirfield$$b, _aptInfoAvailable: _aptInfoAvailable$$b, mapAptWx: mapAptWx$$b, mapAptAtis: mapAptAtis$$b, mapTuneNav: mapTuneNav$$b, fixCopyCoord: fixCopyCoord$$b, fixAddToPlan: fixAddToPlan$$b });
+try { __g({ _trkSaveBackup: _trkSaveBackup$$b, trkBackupGapMs: trkBackupGapMs$$b, _trkClearBackup: _trkClearBackup$$b, _trkLoadBackup: _trkLoadBackup$$b, _trkSegments: _trkSegments$$b, _trkRedraw: _trkRedraw$$b, _trkStartTimer: _trkStartTimer$$b, toggleTrackRec: toggleTrackRec$$b, _trkPosLive: _trkPosLive$$b, _trkCapture: _trkCapture$$b, _trkStop: _trkStop$$b, gpxDoc: gpxDoc$$b, gpxPt: gpxPt$$b, gpxRte: gpxRte$$b, gpxWpt: gpxWpt$$b, kmlDoc: kmlDoc$$b, _trkToGpx: _trkToGpx$$b, _trkRestoreOnStart: _trkRestoreOnStart$$b, _trkDownload: _trkDownload$$b, shareFile: shareFile$$b, pickTextFile: pickTextFile$$b, _wakeAcquire: _wakeAcquire$$b, _wakeRelease: _wakeRelease$$b, _wakeWanted: _wakeWanted$$b, toggleInhibMenu: toggleInhibMenu$$b, toggleInhib: toggleInhib$$b, _inhibRender: _inhibRender$$b, _aspcDistNM: _aspcDistNM$$b, _aspcAltVal: _aspcAltVal$$b, aspcAltRange: aspcAltRange$$b, aspcVertical: aspcVertical$$b, _aspcFmtFt: _aspcFmtFt$$b, _aspcAlertCheck: _aspcAlertCheck$$b, _enrFixList: _enrFixList$$b, _mapSymPopup: _mapSymPopup$$b, _fixPopupHtml: _fixPopupHtml$$b, _afldIndexOf: _afldIndexOf$$b, _mapOpenWpt: _mapOpenWpt$$b, _mapSaveWptPt: _mapSaveWptPt$$b, _mapOpenAirfield: _mapOpenAirfield$$b, _aptInfoAvailable: _aptInfoAvailable$$b, mapAptWx: mapAptWx$$b, mapAptAtis: mapAptAtis$$b, mapTuneNav: mapTuneNav$$b, fixCopyCoord: fixCopyCoord$$b, fixAddToPlan: fixAddToPlan$$b });
 
 
 
@@ -15365,6 +15305,7 @@ pts:_trkPts.map(p=>[+p.lat.toFixed(6),+p.lon.toFixed(6),Math.round(p.altM),p.t])
 }));
 }catch(e){_swallow(e);}
 }
+function trkBackupGapMs$$b(n){return n>1500?30000:10000;}
 function _trkClearBackup$$b(){appStore.del(TRK_BAK_KEY);}
 function _trkLoadBackup$$b(){
 let raw=null;
@@ -15448,7 +15389,8 @@ _trkPts.push({lat:S.lat,lon:S.lon,altM:(S.alt||0)*0.3048,t:Date.now()});
 
 
 
-if(_trkPts.length<=30||Date.now()-(_trkSaveBackup._t||0)>=10000)_trkSaveBackup();
+
+if(_trkPts.length<=30||Date.now()-(_trkSaveBackup._t||0)>=trkBackupGapMs(_trkPts.length))_trkSaveBackup();
 _trkRedraw();
 }
 
@@ -15579,6 +15521,8 @@ return'download';
 }
 
 
+
+var PICK_TEXT_MAXB=20*1024*1024;
 function pickTextFile$$b(cb){
 const inp=document.createElement('input');
 inp.type='file';
@@ -15586,8 +15530,13 @@ inp.style.display='none';
 document.body.appendChild(inp);
 inp.onchange=()=>{
 const f=inp.files[0];
-if(f){const r=new FileReader();r.onload=e=>cb(String(e.target.result),f.name);r.readAsText(f);}
 inp.remove();
+if(!f)return;
+if(f.size>PICK_TEXT_MAXB){uiToast(`파일이 너무 큽니다(${(f.size / 1048576).toFixed(0)}MB) — 20MB 까지 읽습니다`,'warn');return;}
+const r=new FileReader();
+r.onload=e=>cb(String(e.target.result),f.name);
+r.onerror=()=>uiToast('파일을 읽지 못했습니다 — 다시 골라 보세요','warn');
+r.readAsText(f);
 };
 inp.click();
 }
@@ -15595,17 +15544,21 @@ inp.click();
 
 
 
-var _wakeLock=null;
+
+
+var _wakeLock=null,_wakeAsk=null;
 async function _wakeAcquire$$b(){
+if(_wakeLock||_wakeAsk||!('wakeLock'in navigator))return;
 try{
-if(!_wakeLock&&'wakeLock'in navigator){
-_wakeLock=await navigator.wakeLock.request('screen');
-_wakeLock.addEventListener('release',()=>{_wakeLock=null;});
-}
+_wakeAsk=navigator.wakeLock.request('screen');
+const lk=await _wakeAsk;
+lk.addEventListener('release',()=>{if(_wakeLock===lk)_wakeLock=null;});
+if(_wakeWanted())_wakeLock=lk;else lk.release().catch(_swallow);
 }catch(e){_swallow(e);}
+finally{_wakeAsk=null;}
 }
 function _wakeRelease$$b(){
-try{if(_wakeLock){_wakeLock.release();_wakeLock=null;}}catch(e){_swallow(e);}
+try{if(_wakeLock){const lk=_wakeLock;_wakeLock=null;lk.release().catch(_swallow);}}catch(e){_swallow(e);}
 }
 function _wakeWanted$$b(){return flyLive()||_trkRec||(typeof appDark==='function'&&appDark());}
 appEvery('wakeLock',5000,()=>{_wakeWanted()?_wakeAcquire():_wakeRelease();});
@@ -15923,7 +15876,7 @@ try{leafMap.closePopup();}catch(e){_swallow(e);}
 }
 } catch (e) { __bundleErr(e); }
 // ── js/10-mapinfo.js
-try { __g({ pointElevM: pointElevM$$b, _mapLpClose: _mapLpClose$$b, mapLongPressAt: mapLongPressAt$$b, mapLpAddToPlan: mapLpAddToPlan$$b, mapClientToLatLng: mapClientToLatLng$$b, _drawFixLayer: _drawFixLayer$$b, _clearFixLayer: _clearFixLayer$$b, _fixUpdateBtn: _fixUpdateBtn$$b, toggleFixLayer: toggleFixLayer$$b, _fixRenderPanel: _fixRenderPanel$$b, _fixRows: _fixRows$$b, _awyWpCoord: _awyWpCoord$$b, _drawAwyLayer: _drawAwyLayer$$b, locList: locList$$b, _drawLocGroup: _drawLocGroup$$b, enrVorList: enrVorList$$b, _aptVorVisible: _aptVorVisible$$b, aptVorList: aptVorList$$b, _drawVorGroup: _drawVorGroup$$b, _clearAwyLayer: _clearAwyLayer$$b, _awySave: _awySave$$b, _awyUpdateBtn: _awyUpdateBtn$$b, toggleAwyCat: toggleAwyCat$$b, _awySetAll: _awySetAll$$b, _awyRenderPanel: _awyRenderPanel$$b, _infoOpen: _infoOpen$$b, _infoBody: _infoBody$$b, _infoHeadText: _infoHeadText$$b, _infoFilter: _infoFilter$$b, toggleAwyLayer: toggleAwyLayer$$b, _aspcDraw: _aspcDraw$$b, _aspcClear: _aspcClear$$b, _aspcSave: _aspcSave$$b, toggleAspcItem: toggleAspcItem$$b, _aspcGroupSet: _aspcGroupSet$$b, _aspcUpdateBtn: _aspcUpdateBtn$$b, _aspcToggleGrp: _aspcToggleGrp$$b, _aspcIsTma: _aspcIsTma$$b, _aspcTmaGrps: _aspcTmaGrps$$b, _aspcTmaSet: _aspcTmaSet$$b, _aspcGrpHead: _aspcGrpHead$$b, _aspcRows: _aspcRows$$b, _aspcRenderPanel: _aspcRenderPanel$$b });
+try { __g({ pointElevM: pointElevM$$b, _mapLpClose: _mapLpClose$$b, mapLongPressAt: mapLongPressAt$$b, mapLpDirect: mapLpDirect$$b, mapLpSavePoint: mapLpSavePoint$$b, mapLpAddToPlan: mapLpAddToPlan$$b, mapClientToLatLng: mapClientToLatLng$$b, _drawFixLayer: _drawFixLayer$$b, _clearFixLayer: _clearFixLayer$$b, _fixUpdateBtn: _fixUpdateBtn$$b, toggleFixLayer: toggleFixLayer$$b, _fixRenderPanel: _fixRenderPanel$$b, _fixRows: _fixRows$$b, _awyWpCoord: _awyWpCoord$$b, _drawAwyLayer: _drawAwyLayer$$b, locList: locList$$b, _drawLocGroup: _drawLocGroup$$b, enrVorList: enrVorList$$b, _aptVorVisible: _aptVorVisible$$b, aptVorList: aptVorList$$b, _drawVorGroup: _drawVorGroup$$b, _clearAwyLayer: _clearAwyLayer$$b, _awySave: _awySave$$b, _awyUpdateBtn: _awyUpdateBtn$$b, toggleAwyCat: toggleAwyCat$$b, _awySetAll: _awySetAll$$b, _awyRenderPanel: _awyRenderPanel$$b, _infoOpen: _infoOpen$$b, _infoBody: _infoBody$$b, _infoHeadText: _infoHeadText$$b, _infoFilter: _infoFilter$$b, toggleAwyLayer: toggleAwyLayer$$b, _aspcDraw: _aspcDraw$$b, _aspcClear: _aspcClear$$b, _aspcSave: _aspcSave$$b, toggleAspcItem: toggleAspcItem$$b, _aspcGroupSet: _aspcGroupSet$$b, _aspcUpdateBtn: _aspcUpdateBtn$$b, _aspcToggleGrp: _aspcToggleGrp$$b, _aspcIsTma: _aspcIsTma$$b, _aspcTmaGrps: _aspcTmaGrps$$b, _aspcTmaSet: _aspcTmaSet$$b, _aspcGrpHead: _aspcGrpHead$$b, _aspcRows: _aspcRows$$b, _aspcRenderPanel: _aspcRenderPanel$$b });
 
 
 
@@ -15993,6 +15946,10 @@ div.innerHTML=
 (fromAc?`<div style="color:#555;font-size:11px;">${fromAc}</div>`:'')+
 extra.join('')+
 `<div style="display:flex;gap:5px;margin-top:7px;">`+
+`<span class="map-lp-dto" style="${btn}background:#fce4ec;color:#ad1457;border:1px solid #ad145755;">➜ D→ 여기로</span>`+
+`<span class="map-lp-save" style="${btn}background:#ede7f6;color:#4527a0;border:1px solid #4527a055;">📍 포인트 저장</span>`+
+`</div>`+
+`<div style="display:flex;gap:5px;margin-top:5px;">`+
 `<span class="map-lp-copy" style="${btn}background:#eef3f7;color:#3b5a70;border:1px solid #3b5a7055;">📋 좌표 복사</span>`+
 `<span class="map-lp-add" style="${btn}background:#e3f2ee;color:#00796b;border:1px solid #00796b55;">✈ PLAN 추가</span>`+
 `</div>`+
@@ -16001,6 +15958,8 @@ extra.join('')+
 `</div>`+
 (xbtn.length?`<div style="display:flex;gap:5px;margin-top:5px;">`+
 xbtn.map(b=>`<span class="${b.cls}" style="${btn}${b.style||'background:#eef3f7;color:#3b5a70;border:1px solid #3b5a7055;'}">${b.label}</span>`).join('')+`</div>`:'');
+div.querySelector('.map-lp-dto').onclick=()=>mapLpDirect(lat,lon);
+div.querySelector('.map-lp-save').onclick=()=>mapLpSavePoint(lat,lon);
 div.querySelector('.map-lp-copy').onclick=ev=>fixCopyCoord(ev.currentTarget,'지도 지점',lat,lon);
 div.querySelector('.map-lp-add').onclick=()=>mapLpAddToPlan(lat,lon);
 div.querySelector('.map-lp-sar').onclick=()=>sarOpen(lat,lon);
@@ -16026,6 +15985,23 @@ div.dataset.elevFt=String(ft);
 return _mapLpPopup;
 }
 
+
+function mapLpDirect$$b(lat,lon){
+const cnt=S.wps.filter(w=> /^WP\d*$/.test(w.ident)).length;
+mapDirectToPoint('WP'+(cnt+1),lat,lon);
+}
+
+async function mapLpSavePoint$$b(lat,lon){
+let fi=tpFolders().findIndex(f=>f&&f.name===MARK_FOLDER);
+const n=fi<0?1:tpFolders()[fi].pts.length+1;
+const name=((await uiPrompt('포인트 이름','PT'+n))||'').trim();
+if(!name)return null;
+if(fi<0)fi=tpFolderCreate(MARK_FOLDER);
+const r=tpSavePointTo(fi,{name,lat,lon});
+try{leafMap.closePopup();}catch(e){_swallow(e);}
+if(r)uiToast(r.dup?`${r.name} 은(는) 이미 '${r.folder}' 폴더에 있습니다`:`📍 ${r.name} 을(를) '${r.folder}' 폴더에 저장했습니다`);
+return r;
+}
 function mapLpAddToPlan$$b(lat,lon){
 const cnt=S.wps.filter(w=> /^WP\d*$/.test(w.ident)).length;
 const ident='WP'+(cnt+1);
@@ -16528,7 +16504,7 @@ if(f){wp.lat=f.lat;wp.lon=f.lon;}
 })();
 } catch (e) { __bundleErr(e); }
 // ── js/10-notam.js
-try { __g({ _notamClear: _notamClear$$b, _notamSetActive: _notamSetActive$$b, _notamTimer: _notamTimer$$b, _notamTick: _notamTick$$b, _notamRefresh: _notamRefresh$$b, _notamPhaseSig: _notamPhaseSig$$b, toggleNotamLayer: toggleNotamLayer$$b, openNotamFile: openNotamFile$$b, _notamCacheGet: _notamCacheGet$$b, _notamCachePut: _notamCachePut$$b, _notamFetch: _notamFetch$$b, loadNotamRelay: loadNotamRelay$$b, _notamShort: _notamShort$$b, notamAlongRoute: notamAlongRoute$$b, notamPrefetch: notamPrefetch$$b, _notamErrTxt: _notamErrTxt$$b, _notamColor: _notamColor$$b, _notamAreaShapes: _notamAreaShapes$$b, _notamPhase: _notamPhase$$b, _notamDur: _notamDur$$b, _notamPhaseHtml: _notamPhaseHtml$$b, _notamYmd: _notamYmd$$b, _notamDraw: _notamDraw$$b, _notamRenderPanel: _notamRenderPanel$$b, _notamShowFlat: _notamShowFlat$$b, closeNotamPanel: closeNotamPanel$$b, loadNotamFile: loadNotamFile$$b, _parseDms: _parseDms$$b, _extractNotamPolygon: _extractNotamPolygon$$b, _extractNotamRadius: _extractNotamRadius$$b, _notamPopupHtml: _notamPopupHtml$$b, _interpretNotam: _interpretNotam$$b, _notamSubject: _notamSubject$$b, _fmtNotamDt: _fmtNotamDt$$b, _gpxLatLon: _gpxLatLon$$b, _xmlAll: _xmlAll$$b, _xml1: _xml1$$b, _parseGpx2: _parseGpx2$$b, _parseKml: _parseKml$$b });
+try { __g({ _notamClear: _notamClear$$b, _notamSetActive: _notamSetActive$$b, _notamTimer: _notamTimer$$b, _notamTick: _notamTick$$b, _notamRefresh: _notamRefresh$$b, _notamPhaseSig: _notamPhaseSig$$b, toggleNotamLayer: toggleNotamLayer$$b, openNotamFile: openNotamFile$$b, _notamCacheGet: _notamCacheGet$$b, _notamCachePut: _notamCachePut$$b, _notamFetch: _notamFetch$$b, loadNotamRelay: loadNotamRelay$$b, _notamShort: _notamShort$$b, notamAlongRoute: notamAlongRoute$$b, notamPrefetch: notamPrefetch$$b, _notamErrTxt: _notamErrTxt$$b, _notamColor: _notamColor$$b, _notamAreaShapes: _notamAreaShapes$$b, _notamPhase: _notamPhase$$b, _notamDur: _notamDur$$b, _notamPhaseHtml: _notamPhaseHtml$$b, _notamYmd: _notamYmd$$b, _notamDraw: _notamDraw$$b, _notamRenderPanel: _notamRenderPanel$$b, _notamShowFlat: _notamShowFlat$$b, closeNotamPanel: closeNotamPanel$$b, loadNotamFile: loadNotamFile$$b, _parseDms: _parseDms$$b, _extractNotamPolygon: _extractNotamPolygon$$b, _extractNotamRadius: _extractNotamRadius$$b, _notamPopupHtml: _notamPopupHtml$$b, _interpretNotam: _interpretNotam$$b, _notamSubject: _notamSubject$$b, _fmtNotamDt: _fmtNotamDt$$b, _xmlAll: _xmlAll$$b, _xml1: _xml1$$b, _gpxPt: _gpxPt$$b, gpxRead: gpxRead$$b, _parseGpx2: _parseGpx2$$b, _parseKml: _parseKml$$b });
 
 
 
@@ -16982,8 +16958,9 @@ _notamLayers.push(layer);
 }
 });
 if(_notamLayers.length===0){
-const hasPm=isKml?_xmlAll(new DOMParser().parseFromString(text,'application/xml'),'Placemark').length:0;
-const hasWpt=!isKml?_xmlAll(new DOMParser().parseFromString(text,'application/xml'),'wpt').length+_xmlAll(new DOMParser().parseFromString(text,'application/xml'),'trkpt').length:0;
+const xdoc=new DOMParser().parseFromString(text,'application/xml');
+const hasPm=isKml?_xmlAll(xdoc,'Placemark').length:0;
+const hasWpt=!isKml?_xmlAll(xdoc,'wpt').length+_xmlAll(xdoc,'trkpt').length:0;
 _notamSetActive(false);
 if(isKml&&hasPm===0)
 uiAlert('표시할 지형지물이 없습니다.\n\n이 KML 파일에 Placemark(위치/도형) 데이터가 없습니다.\nNOTAM 좌표 정보가 포함된 KML 파일을 사용해 주세요.');
@@ -17169,38 +17146,48 @@ return`20${s.slice(0,2)}-${s.slice(2,4)}-${s.slice(4,6)} ${s.slice(6,8)}:${s.sli
 
 
 
-function _gpxLatLon$$b(el){
-return[parseFloat(el.getAttribute('lat')),parseFloat(el.getAttribute('lon'))];
-}
-
 
 
 function _xmlAll$$b(parent,tag){return Array.from(parent.getElementsByTagNameNS('*',tag));}
 function _xml1$$b(parent,tag){return parent.getElementsByTagNameNS('*',tag)[0]??null;}
 
+
+
+
+
+function _gpxPt$$b(p){
+const lat=parseFloat(p.getAttribute('lat')),lon=parseFloat(p.getAttribute('lon'));
+if(!Number.isFinite(lat)||!Number.isFinite(lon))return null;
+const nm=_xml1(p,'name'),el=_xml1(p,'ele'),tm=_xml1(p,'time'),ds=_xml1(p,'desc'),sy=_xml1(p,'sym');
+const o={name:nm?nm.textContent.trim():'',lat,lon};
+if(el&&Number.isFinite(parseFloat(el.textContent)))o.altM=parseFloat(el.textContent);
+if(tm){const ms=Date.parse(tm.textContent);if(Number.isFinite(ms))o.t=ms;}
+if(ds)o.desc=ds.textContent;
+if(sy)o.sym=sy.textContent;
+return o;
+}
+function gpxRead$$b(text){
+const doc=typeof text==='string'?new DOMParser().parseFromString(text,'application/xml'):text;
+
+const own=(el,tag)=>{const c=Array.from(el.children).find(x=>x.localName===tag);return c?c.textContent.trim():'';};
+return{
+doc,
+wpts:_xmlAll(doc,'wpt').map(_gpxPt),
+rtes:_xmlAll(doc,'rte').map(r=>({name:own(r,'name'),desc:own(r,'desc'),pts:_xmlAll(r,'rtept').map(_gpxPt).filter(Boolean)})),
+trks:_xmlAll(doc,'trk').map(r=>{
+const sg=_xmlAll(r,'trkseg');
+const segs=(sg.length?sg:[r]).map(s=>_xmlAll(s,'trkpt').map(_gpxPt).filter(Boolean));
+return{name:own(r,'name'),desc:own(r,'desc'),segs,pts:[].concat(...segs)};
+}),
+};
+}
+
 function _parseGpx2$$b(text){
-const doc=new DOMParser().parseFromString(text,'application/xml');
-const features=[];
-_xmlAll(doc,'wpt').forEach(w=>{
-const[lat,lon]=_gpxLatLon(w);
-features.push({type:'point',lat,lon,
-name:_xml1(w,'name')?.textContent||'',
-desc:_xml1(w,'desc')?.textContent||''});
-});
-_xmlAll(doc,'trk').forEach(trk=>{
-const name=_xml1(trk,'name')?.textContent||'';
-const desc=_xml1(trk,'desc')?.textContent||'';
-_xmlAll(trk,'trkseg').forEach(seg=>{
-const coords=_xmlAll(seg,'trkpt').map(_gpxLatLon);
-if(coords.length>1)features.push({type:'line',coords,name,desc});
-});
-});
-_xmlAll(doc,'rte').forEach(rte=>{
-const name=_xml1(rte,'name')?.textContent||'';
-const desc=_xml1(rte,'desc')?.textContent||'';
-const coords=_xmlAll(rte,'rtept').map(_gpxLatLon);
-if(coords.length>1)features.push({type:'line',coords,name,desc});
-});
+const g=gpxRead(text),features=[];
+const ll=pts=>pts.map(p=>[p.lat,p.lon]);
+g.wpts.filter(Boolean).forEach(w=>features.push({type:'point',lat:w.lat,lon:w.lon,name:w.name,desc:w.desc||''}));
+g.trks.forEach(t=>t.segs.forEach(seg=>{if(seg.length>1)features.push({type:'line',coords:ll(seg),name:t.name,desc:t.desc});}));
+g.rtes.forEach(r=>{if(r.pts.length>1)features.push({type:'line',coords:ll(r.pts),name:r.name,desc:r.desc});});
 return features;
 }
 
@@ -17459,7 +17446,7 @@ detail:[other,ad.zipcode?'우편 '+ad.zipcode:'','VWorld'].filter(Boolean).join(
 
 async function _nomFetch$$b(params){
 const qs=new URLSearchParams(Object.assign({format:'jsonv2',limit:'8','accept-language':'ko'},params));
-const res=await fetch(`${GEO_URL}?${qs.toString()}`,{headers:{'Accept':'application/json'}});
+const res=await fetchTo(`${GEO_URL}?${qs.toString()}`,{headers:{'Accept':'application/json'}},GEO_TIMEOUT_MS);
 if(!res.ok)throw new Error('HTTP '+res.status);
 const raw=await res.json();
 return(Array.isArray(raw)?raw:[]).map(r=>{
@@ -18019,7 +18006,7 @@ if(_idb)return Promise.resolve(_idb);
 return new Promise((res,rej)=>{
 const req=indexedDB.open(appDbName('CduCharts'),1);
 req.onupgradeneeded=e=>e.target.result.createObjectStore('pdfs');
-req.onsuccess=e=>{_idb=e.target.result;res(_idb);};
+req.onsuccess=e=>{_idb=idbWatch(e.target.result,()=>{_idb=null;});res(_idb);};
 req.onerror=e=>rej(e.target.error);
 });
 }
@@ -18028,7 +18015,7 @@ const db=await openIDB();
 return new Promise((res,rej)=>{
 const tx=db.transaction('pdfs','readwrite');
 tx.objectStore('pdfs').put(blob,key);
-tx.oncomplete=res;tx.onerror=e=>rej(e.target.error);
+tx.oncomplete=res;tx.onerror=e=>rej(e.target.error);tx.onabort=()=>rej(tx.error||new Error('저장 중단(저장 공간)'));
 });
 }
 
@@ -18053,7 +18040,7 @@ const store=tx.objectStore('pdfs');
 store.getAllKeys().onsuccess=e=>{
 e.target.result.filter(k=>k.startsWith(prefix)).forEach(k=>store.delete(k));
 };
-tx.oncomplete=res;tx.onerror=e=>rej(e.target.error);
+tx.oncomplete=res;tx.onerror=e=>rej(e.target.error);tx.onabort=()=>rej(tx.error||new Error('저장 중단(저장 공간)'));
 });
 }
 async function idbGetAllKeys$$b(){
@@ -20852,7 +20839,7 @@ const db=await openIDB();
 await new Promise((res,rej)=>{
 const tx=db.transaction('pdfs','readwrite'),s=tx.objectStore('pdfs');
 keys.forEach(k=>s.delete(k));
-tx.oncomplete=res;tx.onerror=e=>rej(e.target.error);
+tx.oncomplete=res;tx.onerror=e=>rej(e.target.error);tx.onabort=()=>rej(tx.error||new Error('저장 중단(저장 공간)'));
 });
 const drop=new Set(keys);
 const saved=loadSavedCharts().filter(c=>!drop.has(`${c.icao}|${c.chartNum}`));
@@ -22046,7 +22033,7 @@ a.classList.remove('ui-fade');void a.offsetWidth;a.classList.add('ui-fade');
 appRegister({toggleLayerGroup,mapStatusMore,alertMoreToggle});
 } catch (e) { __bundleErr(e); }
 // ── js/12-flight.js
-try { __g({ _flGsKt: _flGsKt$$b, dtoMarkOrigin: dtoMarkOrigin$$b, _dtoTrack: _dtoTrack$$b, gpsSeqCheck: gpsSeqCheck$$b, nrstList: nrstList$$b, nrstDirect: nrstDirect$$b, renderNrstScreen: renderNrstScreen$$b, nrstOpen: nrstOpen$$b, nearestVor: nearestVor$$b, _emAptFind: _emAptFind$$b, emergRefInfo: emergRefInfo$$b, emergRefPick: emergRefPick$$b, emergRefSet: emergRefSet$$b, emergRefClear: emergRefClear$$b, _emPlanApts: _emPlanApts$$b, emergencyInfo: emergencyInfo$$b, emergencyText: emergencyText$$b, renderEmergScreen: renderEmergScreen$$b, _emRefHtml: _emRefHtml$$b, emergencyCopy: emergencyCopy$$b, _domShape: _domShape$$b, _domPatchText: _domPatchText$$b, cduLivePatch: cduLivePatch$$b, cduLiveRefresh: cduLiveRefresh$$b, screenLiveTick: screenLiveTick$$b, sunState: sunState$$b, sunChipHtml: sunChipHtml$$b, sunAlertTick: sunAlertTick$$b, autoRecToggle: autoRecToggle$$b, autoRecTick: autoRecTick$$b });
+try { __g({ _flGsKt: _flGsKt$$b, dtoMarkOrigin: dtoMarkOrigin$$b, _dtoTrack: _dtoTrack$$b, gpsSeqCheck: gpsSeqCheck$$b, nrstList: nrstList$$b, nrstHeliList: nrstHeliList$$b, nrstHeliDirect: nrstHeliDirect$$b, nrstTwrMemo: nrstTwrMemo$$b, nrstDirect: nrstDirect$$b, renderNrstScreen: renderNrstScreen$$b, _nrstHeliHtml: _nrstHeliHtml$$b, nrstOpen: nrstOpen$$b, nearestVor: nearestVor$$b, _emAptFind: _emAptFind$$b, emergRefInfo: emergRefInfo$$b, emergRefPick: emergRefPick$$b, emergRefSet: emergRefSet$$b, emergRefClear: emergRefClear$$b, _emPlanApts: _emPlanApts$$b, emergencyInfo: emergencyInfo$$b, emergencyText: emergencyText$$b, renderEmergScreen: renderEmergScreen$$b, _emRefHtml: _emRefHtml$$b, emergencyCopy: emergencyCopy$$b, _domShape: _domShape$$b, _domPatchText: _domPatchText$$b, cduLivePatch: cduLivePatch$$b, cduLiveRefresh: cduLiveRefresh$$b, screenLiveTick: screenLiveTick$$b, sunState: sunState$$b, sunChipHtml: sunChipHtml$$b, sunAlertTick: sunAlertTick$$b, autoRecToggle: autoRecToggle$$b, autoRecTick: autoRecTick$$b });
 
 
 
@@ -22140,6 +22127,21 @@ eteMin:gs>30?d / gs*60:null,elev:rw?rw.elev:null,
 rwys:rw&&rw.rwys?rw.rwys.map(r=>r.id).join(' '):'',longestFt:Math.round(longest),twr};
 }).sort((x,y)=>x.d-y.d).slice(0,n||10);
 }
+
+function nrstHeliList$$b(n){
+try{
+return identIndex().filter(x=>x.kind==='heli'&&Number.isFinite(x.lat)&&Number.isFinite(x.lon))
+.map(x=>({id:x.ident,name:x.name||'',lat:x.lat,lon:x.lon,d:distance(S.lat,S.lon,x.lat,x.lon),
+brg:toMag(bearing(S.lat,S.lon,x.lat,x.lon))}))
+.sort((a,b)=>a.d-b.d).slice(0,n||5);
+}catch(e){_swallow(e);return[];}
+}
+function nrstHeliDirect$$b(id,lat,lon){
+mapDirectToPoint(id,+lat,+lon);
+try{setSolo('map');}catch(e){_swallow(e);}
+}
+
+function nrstTwrMemo$$b(f,icao){comMemoAdd(f,`${icao} TWR`);}
 function nrstDirect$$b(icao){
 const a=AIRPORTS_KR.find(x=>x.icao===icao);if(!a)return;
 mapDirectToPoint(a.icao,a.lat,a.lon);
@@ -22155,11 +22157,21 @@ container.innerHTML=
 `<div class="nrst-row${k===0?' first':''}">`+
 `<div class="nrst-main"><div class="nrst-id">${a.icao} <span>${escHtml(a.name)}</span></div>`+
 `<div class="nrst-sub">${a.rwys?'RWY '+escHtml(a.rwys):'활주로 자료 없음'}${a.longestFt?` · 최장 ${a.longestFt.toLocaleString()}ft`:''}`+
-`${a.elev!=null?` · 표고 ${a.elev}ft`:''}${a.twr?` · TWR ${escHtml(a.twr)}`:''}</div></div>`+
+`${a.elev!=null?` · 표고 ${a.elev}ft`:''}${a.twr?` · <span class="nrst-twr" ${act('nrstTwrMemo',a.twr,a.icao)} title="누르면 주파수 메모에 남깁니다">TWR ${escHtml(a.twr)}</span>`:''}</div></div>`+
 `<div class="nrst-nav"><b>${brg3(a.brg)}°</b><span>${a.d<10?a.d.toFixed(1):Math.round(a.d)}NM${a.eteMin!=null?' · '+Math.round(a.eteMin)+'분':''}</span></div>`+
 `<div class="nrst-acts"><div ${act('nrstDirect',a.icao)} class="ui-btn primary sm">D→</div></div>`+
-`</div>`).join('')+`</div>`;
+`</div>`).join('')+`</div>`+_nrstHeliHtml();
 footer.innerHTML=cduFooter("switchMode('HOME')");
+}
+function _nrstHeliHtml$$b(){
+const h=nrstHeliList(5);
+if(!h.length)return'';
+return`<div class="br-h" style="margin-top:8px;">가까운 헬기장</div><div class="nrst-list nrst-heli-list">`+h.map(x=>
+`<div class="nrst-row nrst-heli">`+
+`<div class="nrst-main"><div class="nrst-id">${escHtml(x.id)} <span>${escHtml(x.name)}</span></div><div class="nrst-sub">헬기장</div></div>`+
+`<div class="nrst-nav"><b>${brg3(x.brg)}°</b><span>${x.d<10?x.d.toFixed(1):Math.round(x.d)}NM</span></div>`+
+`<div class="nrst-acts"><div ${act('nrstHeliDirect',x.id,x.lat,x.lon)} class="ui-btn primary sm">D→</div></div>`+
+`</div>`).join('')+`</div>`;
 }
 CDU_SCREENS.NRST=renderNrstScreen;
 function nrstOpen$$b(){try{setSolo('cdu');}catch(e){_swallow(e);}switchMode('NRST');}
@@ -22404,45 +22416,39 @@ appEvery('sunAlert',30000,sunAlertTick);
 
 
 
-var AUTOREC_ON_KT=30,AUTOREC_ON_S=30,AUTOREC_OFF_KT=5,AUTOREC_OFF_S=120;
+
+
+
 var autoRecOn=true;
 try{autoRecOn=appStore.str('autoRec')!=='0';}catch(e){_swallow(e);}
-var _arFastSince=0,_arSlowSince=0,_arStartedByMe=false;
+var _arStartedByMe=false,_arOff=0;
 function autoRecToggle$$b(){
 autoRecOn=!autoRecOn;
 appStore.setFlag('autoRec',autoRecOn);
 uiToast(autoRecOn?'● 자동 녹화 켬':'자동 녹화 끔');
 }
-function autoRecTick$$b(nowMs){
-const now=nowMs||Date.now();
-if(!autoRecOn||typeof gpsMode==='undefined'||!gpsMode){_arFastSince=_arSlowSince=0;return;}
-const gs=_flGsKt();
+function autoRecTick$$b(){
+if(!autoRecOn||typeof gpsMode==='undefined'||!gpsMode)return;
+const cur=ftCurrent();
 if(!_trkRec){
 _arStartedByMe=false;
-if(gs>=AUTOREC_ON_KT){
-if(!_arFastSince)_arFastSince=now;
-if(now-_arFastSince>=AUTOREC_ON_S*1000){
-_arFastSince=0;
+if(cur&&cur.off!==_arOff){
+_arOff=cur.off;
 toggleTrackRec();
 _arStartedByMe=true;
 uiToast('● 이륙 — 자동으로 녹화를 시작합니다');
 }
-}else _arFastSince=0;
 return;
 }
+if(cur){_arOff=cur.off;return;}
 if(!_arStartedByMe)return;
-if(gs<AUTOREC_OFF_KT){
-if(!_arSlowSince)_arSlowSince=now;
-if(now-_arSlowSince>=AUTOREC_OFF_S*1000){
-_arSlowSince=0;_arStartedByMe=false;
+_arStartedByMe=false;
 
 if(_trkPts.length<2)_trkStop({quiet:true});else toggleTrackRec();
 }
-}else _arSlowSince=0;
-}
 appEvery('autoRec',1000,()=>autoRecTick(),{flying:true});
 
-appRegister({nrstDirect,nrstOpen,emergencyCopy,autoRecToggle,emergRefSet,emergRefPick,emergRefClear});
+appRegister({nrstDirect,nrstHeliDirect,nrstTwrMemo,nrstOpen,emergencyCopy,autoRecToggle,emergRefSet,emergRefPick,emergRefClear});
 } catch (e) { __bundleErr(e); }
 // ── js/13-logbook.js
 try { __g({ _lbDate: _lbDate$$b, _lbDateTime: _lbDateTime$$b, _lbFileStamp: _lbFileStamp$$b, _lbSafeName: _lbSafeName$$b, _lbHms: _lbHms$$b, fplLib: fplLib$$b, _fplLibSave: _fplLibSave$$b, _fplClone: _fplClone$$b, fplTotalNM: fplTotalNM$$b, _fplDefaultName: _fplDefaultName$$b, _fplValidWps: _fplValidWps$$b, extIdent: extIdent$$b, extName: extName$$b, extLatLon: extLatLon$$b, extWp: extWp$$b, extWps: extWps$$b, fplLibSaveCurrent: fplLibSaveCurrent$$b, _fplLibFind: _fplLibFind$$b, fplLibLoad: fplLibLoad$$b, fplLibRename: fplLibRename$$b, fplLibDelete: fplLibDelete$$b, fpClearInFlight: fpClearInFlight$$b, fpClearUndo: fpClearUndo$$b, fplLibJson: fplLibJson$$b, fplLibGpx: fplLibGpx$$b, fplLibExport: fplLibExport$$b, fplParseImport: fplParseImport$$b, fplLibImport: fplLibImport$$b, fpRenderLib: fpRenderLib$$b, _flogOpen: _flogOpen$$b, _flogTx: _flogTx$$b, _flogLsAll: _flogLsAll$$b, _flogLsPut: _flogLsPut$$b, flogAll: flogAll$$b, _flogIds: _flogIds$$b, flogLatest: flogLatest$$b, flogGet: flogGet$$b, flogPut: flogPut$$b, flogDelete: flogDelete$$b, flogMake: flogMake$$b, flightLogSave: flightLogSave$$b, renderFlightLogScreen: renderFlightLogScreen$$b, flogExport: flogExport$$b, flogRename: flogRename$$b, flogDeleteAsk: flogDeleteAsk$$b, flogParseGpx: flogParseGpx$$b, flogImport: flogImport$$b, replayStateAt: replayStateAt$$b, _replayIcon: _replayIcon$$b, _replayBar: _replayBar$$b, _replayRender: _replayRender$$b, replayProfile: replayProfile$$b, _replayGraphBase: _replayGraphBase$$b, _replayGraphDraw: _replayGraphDraw$$b, replay3d: replay3d$$b, _replay3dSync: _replay3dSync$$b, _replay3dDrop: _replay3dDrop$$b, _replayTick: _replayTick$$b, replayPlay: replayPlay$$b, replayPause: replayPause$$b, replayPlayPause: replayPlayPause$$b, replaySpeedNext: replaySpeedNext$$b, replayFollowToggle: replayFollowToggle$$b, replayOpen: replayOpen$$b, replayClose: replayClose$$b });
@@ -22664,19 +22670,14 @@ out.push({name:extName(p.name,_fplDefaultName(wps)),wps});
 return out;
 }
 if(/<gpx[\s>]/i.test(t)){
-const doc=new DOMParser().parseFromString(t,'application/xml');
-const grab=(nodes)=>extWps(nodes.map(n=>{
-const nm=n.getElementsByTagNameNS('*','name')[0];
-return{ident:nm?nm.textContent:'',lat:parseFloat(n.getAttribute('lat')),lon:parseFloat(n.getAttribute('lon'))};
-}));
-const rtes=Array.from(doc.getElementsByTagNameNS('*','rte'));
-rtes.forEach(r=>{
-const wps=grab(Array.from(r.getElementsByTagNameNS('*','rtept')));
-const nm=Array.from(r.children).find(c=>c.localName==='name');
-if(wps.length)out.push({name:extName(nm&&nm.textContent,_fplDefaultName(wps)),wps});
+const g=gpxRead(t);
+const grab=pts=>extWps(pts.filter(Boolean).map(p=>({ident:p.name,lat:p.lat,lon:p.lon})));
+g.rtes.forEach(r=>{
+const wps=grab(r.pts);
+if(wps.length)out.push({name:extName(r.name,_fplDefaultName(wps)),wps});
 });
 if(!out.length){
-const wps=grab(Array.from(doc.getElementsByTagNameNS('*','wpt')));
+const wps=grab(g.wpts);
 if(wps.length)out.push({name:extName(String(fname||'').replace(/\.[^.]+$/,''),_fplDefaultName(wps)),wps});
 }
 }
@@ -22749,7 +22750,7 @@ return new Promise((res,rej)=>{
 try{
 const req=indexedDB.open(appDbName(FLOG_DB),1);
 req.onupgradeneeded=e=>{const db=e.target.result;if(!db.objectStoreNames.contains(FLOG_STORE))db.createObjectStore(FLOG_STORE,{keyPath:'id'});};
-req.onsuccess=e=>{_flogDb=e.target.result;res(_flogDb);};
+req.onsuccess=e=>{_flogDb=idbWatch(e.target.result,()=>{_flogDb=null;});res(_flogDb);};
 req.onerror=e=>rej(e.target.error);
 }catch(e){rej(e);}
 });
@@ -22910,15 +22911,10 @@ if(window.currentMode==='FLIGHTLOG')switchMode('FLIGHTLOG');
 }
 
 function flogParseGpx$$b(text){
-const doc=new DOMParser().parseFromString(String(text||''),'application/xml');
 const pts=[];
-Array.from(doc.getElementsByTagNameNS('*','trkpt')).forEach(p=>{
-const lat=parseFloat(p.getAttribute('lat')),lon=parseFloat(p.getAttribute('lon'));
-const el=p.getElementsByTagNameNS('*','ele')[0],tm=p.getElementsByTagNameNS('*','time')[0];
-const t=tm?Date.parse(tm.textContent):NaN;
-if(!Number.isFinite(lat)||!Number.isFinite(lon)||!Number.isFinite(t))return;
-pts.push({lat,lon,altM:el?parseFloat(el.textContent):0,t});
-});
+gpxRead(String(text||'')).trks.forEach(k=>k.pts.forEach(p=>{
+if(p.t!=null)pts.push({lat:p.lat,lon:p.lon,altM:p.altM!=null?p.altM:0,t:p.t});
+}));
 return pts;
 }
 function flogImport$$b(){
@@ -23197,7 +23193,7 @@ replayOpen,replayPlayPause,replaySpeedNext,replayFollowToggle,replayClose,replay
 });
 } catch (e) { __bundleErr(e); }
 // ── js/13-trackpoint.js
-try { __g({ _tpLoad: _tpLoad$$b, _tpSave: _tpSave$$b, _tpUndoable: _tpUndoable$$b, _tpRefresh: _tpRefresh$$b, _tpEdge: _tpEdge$$b, tpFolders: tpFolders$$b, _tpNextFree: _tpNextFree$$b, _tpDefaultMk: _tpDefaultMk$$b, tpSafeColor: tpSafeColor$$b, tpSafeIcon: tpSafeIcon$$b, tpSafeMk: tpSafeMk$$b, tpSafeTrkSt: tpSafeTrkSt$$b, tpFolderMk: tpFolderMk$$b, _tpShapeSvg: _tpShapeSvg$$b, tpMarkerHtml: tpMarkerHtml$$b, _tpLabelOn: _tpLabelOn$$b, _tpPointIcon: _tpPointIcon$$b, _tpRenderMapPoints: _tpRenderMapPoints$$b, _tpMapPt: _tpMapPt$$b, tpMapHide: tpMapHide$$b, _tpFplIdent: _tpFplIdent$$b, tpMapAddFpl: tpMapAddFpl$$b, tpMapDirect: tpMapDirect$$b, tpFolderAdd: tpFolderAdd$$b, tpSavePointTo: tpSavePointTo$$b, tpFolderCreate: tpFolderCreate$$b, tpFolderOpen: tpFolderOpen$$b, tpFolderBack: tpFolderBack$$b, tpFolderRename: tpFolderRename$$b, tpFolderDel: tpFolderDel$$b, _curFolder: _curFolder$$b, tpAddPoint: tpAddPoint$$b, tpDelPoint: tpDelPoint$$b, tpNavPoint: tpNavPoint$$b, _tpSetShow: _tpSetShow$$b, tpSelToggle: tpSelToggle$$b, tpSelAll: tpSelAll$$b, tpSelNone: tpSelNone$$b, _tpSelCount: _tpSelCount$$b, tpPickIcon: tpPickIcon$$b, tpApplyIcon: tpApplyIcon$$b, tpIconCancel: tpIconCancel$$b, tpTrkFolders: tpTrkFolders$$b, tpTrkStyle: tpTrkStyle$$b, trkDashArray: trkDashArray$$b, _tpCurTrkFolder: _tpCurTrkFolder$$b, _tpTrkLen: _tpTrkLen$$b, _tpTrkPopup: _tpTrkPopup$$b, tpRenderTracks: tpRenderTracks$$b, _tpArrowIcon: _tpArrowIcon$$b, trkArrowSpots: trkArrowSpots$$b, _tpRenderArrows: _tpRenderArrows$$b, tpTrkFolderAdd: tpTrkFolderAdd$$b, tpTrkFolderOpen: tpTrkFolderOpen$$b, tpTrkFolderBack: tpTrkFolderBack$$b, tpTrkFolderRename: tpTrkFolderRename$$b, tpTrkFolderDel: tpTrkFolderDel$$b, tpSaveTrackFromFP: tpSaveTrackFromFP$$b, tpImportTrack: tpImportTrack$$b, _tpTrk: _tpTrk$$b, tpTrkToggle: tpTrkToggle$$b, _tpTrkShowAll: _tpTrkShowAll$$b, tpTrkShowAll: tpTrkShowAll$$b, tpTrkHideAll: tpTrkHideAll$$b, tpShowTrack: tpShowTrack$$b, tpDelTrack: tpDelTrack$$b, tpLoadTrack: tpLoadTrack$$b, tpMoveTrack: tpMoveTrack$$b, tpStyleOpen: tpStyleOpen$$b, tpStyleClose: tpStyleClose$$b, tpStyleSet: tpStyleSet$$b, tpStyleResetPoints: tpStyleResetPoints$$b, tpTrkPreviewSvg: tpTrkPreviewSvg$$b, _tpChip: _tpChip$$b, _tpColorRow: _tpColorRow$$b, _tpRenderStyleEditor: _tpRenderStyleEditor$$b, _gpxPts: _gpxPts$$b, _kmlPts: _kmlPts$$b, _gpxTrack: _gpxTrack$$b, _kmlTrack: _kmlTrack$$b, tpExportPoints: tpExportPoints$$b, tpExportTrack: tpExportTrack$$b, _parsePointsFile: _parsePointsFile$$b, _parseTrackFile: _parseTrackFile$$b, tpImportPoints: tpImportPoints$$b, tpRepoOpen: tpRepoOpen$$b, tpRepoBack: tpRepoBack$$b, tpRepoImport: tpRepoImport$$b, tpSetTab: tpSetTab$$b, tpKeepHtml: tpKeepHtml$$b, renderTrackPointScreen: renderTrackPointScreen$$b });
+try { __g({ _tpLoad: _tpLoad$$b, _tpSave: _tpSave$$b, _tpUndoable: _tpUndoable$$b, _tpRefresh: _tpRefresh$$b, _tpEdge: _tpEdge$$b, tpFolders: tpFolders$$b, _tpNextFree: _tpNextFree$$b, _tpDefaultMk: _tpDefaultMk$$b, tpSafeColor: tpSafeColor$$b, tpSafeIcon: tpSafeIcon$$b, tpSafeMk: tpSafeMk$$b, tpSafeTrkSt: tpSafeTrkSt$$b, tpFolderMk: tpFolderMk$$b, _tpShapeSvg: _tpShapeSvg$$b, tpMarkerHtml: tpMarkerHtml$$b, _tpLabelOn: _tpLabelOn$$b, _tpPointIcon: _tpPointIcon$$b, _tpRenderMapPoints: _tpRenderMapPoints$$b, _tpMapPt: _tpMapPt$$b, tpMapHide: tpMapHide$$b, _tpFplIdent: _tpFplIdent$$b, tpMapAddFpl: tpMapAddFpl$$b, tpMapDirect: tpMapDirect$$b, tpFolderAdd: tpFolderAdd$$b, tpSavePointTo: tpSavePointTo$$b, tpFolderCreate: tpFolderCreate$$b, tpFolderOpen: tpFolderOpen$$b, tpFolderBack: tpFolderBack$$b, tpFolderRename: tpFolderRename$$b, tpFolderDel: tpFolderDel$$b, _curFolder: _curFolder$$b, markHere: markHere$$b, tpAddPoint: tpAddPoint$$b, tpDelPoint: tpDelPoint$$b, tpNavPoint: tpNavPoint$$b, _tpSetShow: _tpSetShow$$b, tpSelToggle: tpSelToggle$$b, tpSelAll: tpSelAll$$b, tpSelNone: tpSelNone$$b, _tpSelCount: _tpSelCount$$b, tpPickIcon: tpPickIcon$$b, tpApplyIcon: tpApplyIcon$$b, tpIconCancel: tpIconCancel$$b, tpTrkFolders: tpTrkFolders$$b, tpTrkStyle: tpTrkStyle$$b, trkDashArray: trkDashArray$$b, _tpCurTrkFolder: _tpCurTrkFolder$$b, _tpTrkLen: _tpTrkLen$$b, _tpTrkPopup: _tpTrkPopup$$b, tpRenderTracks: tpRenderTracks$$b, _tpArrowIcon: _tpArrowIcon$$b, trkArrowSpots: trkArrowSpots$$b, _tpRenderArrows: _tpRenderArrows$$b, tpTrkFolderAdd: tpTrkFolderAdd$$b, tpTrkFolderOpen: tpTrkFolderOpen$$b, tpTrkFolderBack: tpTrkFolderBack$$b, tpTrkFolderRename: tpTrkFolderRename$$b, tpTrkFolderDel: tpTrkFolderDel$$b, tpSaveTrackFromFP: tpSaveTrackFromFP$$b, tpImportTrack: tpImportTrack$$b, _tpTrk: _tpTrk$$b, tpTrkToggle: tpTrkToggle$$b, _tpTrkShowAll: _tpTrkShowAll$$b, tpTrkShowAll: tpTrkShowAll$$b, tpTrkHideAll: tpTrkHideAll$$b, tpShowTrack: tpShowTrack$$b, tpDelTrack: tpDelTrack$$b, tpLoadTrack: tpLoadTrack$$b, tpMoveTrack: tpMoveTrack$$b, tpStyleOpen: tpStyleOpen$$b, tpStyleClose: tpStyleClose$$b, tpStyleSet: tpStyleSet$$b, tpStyleResetPoints: tpStyleResetPoints$$b, tpTrkPreviewSvg: tpTrkPreviewSvg$$b, _tpChip: _tpChip$$b, _tpColorRow: _tpColorRow$$b, _tpRenderStyleEditor: _tpRenderStyleEditor$$b, _gpxPts: _gpxPts$$b, _kmlPts: _kmlPts$$b, _gpxTrack: _gpxTrack$$b, _kmlTrack: _kmlTrack$$b, tpExportPoints: tpExportPoints$$b, tpExportTrack: tpExportTrack$$b, _parsePointsFile: _parsePointsFile$$b, _parseTrackFile: _parseTrackFile$$b, tpImportPoints: tpImportPoints$$b, tpRepoOpen: tpRepoOpen$$b, tpRepoBack: tpRepoBack$$b, tpRepoImport: tpRepoImport$$b, tpSetTab: tpSetTab$$b, tpKeepHtml: tpKeepHtml$$b, renderTrackPointScreen: renderTrackPointScreen$$b });
 
 
 
@@ -23390,7 +23386,7 @@ tpFolders().forEach((fd,fi)=>fd.pts.forEach((p,pi)=>{
 if(!p.show)return;
 const m=L.marker([p.lat,p.lon],{icon:_tpPointIcon(fd,p),keyboard:false});
 m._tp={fi,pi};
-const btn='cursor:pointer;border-radius:4px;padding:4px 6px;font-size:10px;font-weight:bold;text-align:center;flex:1;';
+const btn='cursor:pointer;border-radius:4px;padding:8px 6px;font-size:12px;font-weight:bold;text-align:center;flex:1;';
 const mk=tpFolderMk(fd);
 const sym=p.icon?(tpSafeIcon(p.icon)||'📍'):(mk.shape==='emoji'?(tpSafeIcon(fd.icon)||'📍'):'');
 
@@ -23424,9 +23420,8 @@ try{leafMap.closePopup();}catch(e){_swallow(e);}
 }
 function tpMapDirect$$b(fi,pi){
 const r=_tpMapPt(fi,pi);if(!r||!r.p)return;
-pushWP({ident:_tpFplIdent(r.p.name),lat:r.p.lat,lon:r.p.lon});
-selectWP(S.wps.length-1);
-try{leafMap.closePopup();}catch(e){_swallow(e);}
+
+mapDirectToPoint(_tpFplIdent(r.p.name),r.p.lat,r.p.lon);
 }
 
 
@@ -23476,22 +23471,48 @@ f.splice(i,1);_tpSave('tpFolders',f);_tpRenderMapPoints();_tpRefresh();undo();
 function _curFolder$$b(){const f=tpFolders();return f[tpFolderIdx]?{f,folder:f[tpFolderIdx]}:null;}
 
 
+
+
+var MARK_FOLDER='표시';
+function markHere$$b(){
+if(!Number.isFinite(S.lat)||!Number.isFinite(S.lon)){uiToast('지금 자리를 모릅니다 — GPS 를 켜 주세요','warn');return null;}
+let fi=tpFolders().findIndex(f=>f&&f.name===MARK_FOLDER);
+if(fi<0)fi=tpFolderCreate(MARK_FOLDER);
+const d=new Date(),hm=String(d.getUTCHours()).padStart(2,'0')+String(d.getUTCMinutes()).padStart(2,'0');
+const fd=tpFolders()[fi];
+let name=`MOB-${hm}Z`;
+for(let k=2;fd&&fd.pts.some(p=>p.name===name);k++)name=`MOB-${hm}Z-${k}`;
+const r=tpSavePointTo(fi,{name,lat:S.lat,lon:S.lon});
+if(!r)return null;
+try{if(navigator.vibrate)navigator.vibrate(60);}catch(e){_swallow(e);}
+uiUndoToast(`📍 ${r.name} 표시 — ${coordFmt(S.lat,S.lon)}`,()=>{
+const f=tpFolders(),x=f[fi];if(!x)return;
+const i=x.pts.findIndex(p=>p.name===r.name);if(i<0)return;
+x.pts.splice(i,1);_tpSave('tpFolders',f);
+try{_tpRenderMapPoints();}catch(e){_swallow(e);}
+_tpRefresh();
+});
+return r;
+}
+
+
 async function tpAddPoint$$b(src){
 const cf=_curFolder();if(!cf)return;
 let lat,lon;
 if(src==='pos'){lat=S.lat;lon=S.lon;}
 else if(src==='cross'){const c=leafMap.getCenter();lat=c.lat;lon=c.lng;}
 else{
-const v=await uiPrompt('좌표 입력 (위도,경도) 십진수\n예: 37.3895, 126.6550','');
-if(!v)return;
-const m=v.split(',').map(x=>parseFloat(x.trim()));
-if(m.length<2||isNaN(m[0])||isNaN(m[1])){uiAlert('좌표 형식이 올바르지 않습니다.');return;}
-lat=m[0];lon=m[1];
+
+const c=await coordAsk('포인트 좌표');
+if(!c)return;
+lat=c.lat;lon=c.lon;
 }
 const def='PT'+(cf.folder.pts.length+1);
 const name=((await uiPrompt('포인트 이름',def))||'').trim()||def;
-cf.folder.pts.push({name,lat:+lat.toFixed(6),lon:+lon.toFixed(6)});
+
+cf.folder.pts.push({name,lat:+lat.toFixed(6),lon:+lon.toFixed(6),show:true});
 _tpSave('tpFolders',cf.f);_tpRefresh();
+try{_tpRenderMapPoints();}catch(e){_swallow(e);}
 }
 function tpDelPoint$$b(i){
 const cf=_curFolder();if(!cf||!cf.folder.pts[i])return;
@@ -23500,8 +23521,7 @@ cf.folder.pts.splice(i,1);_tpSave('tpFolders',cf.f);_tpRenderMapPoints();_tpRefr
 }
 function tpNavPoint$$b(i){
 const cf=_curFolder();if(!cf)return;const p=cf.folder.pts[i];if(!p)return;
-pushWP({ident:p.name,lat:p.lat,lon:p.lon});
-selectWP(S.wps.length-1);
+mapDirectToPoint(_tpFplIdent(p.name),p.lat,p.lon);
 try{cduOpenMap();}catch(e){_swallow(e);}
 }
 
@@ -23896,16 +23916,13 @@ if(fmt==='gpx')_trkDownload(base+'.gpx',_gpxTrack(r.t),'application/gpx+xml');
 else _trkDownload(base+'.kml',_kmlTrack(r.t,tpTrkStyle(r.fd)),'application/vnd.google-earth.kml+xml');
 }
 function _parsePointsFile$$b(text){
-const doc=new DOMParser().parseFromString(text,'application/xml');
-const out=[];
-Array.from(doc.getElementsByTagNameNS('*','wpt')).forEach(w=>{
-const ll=extLatLon(parseFloat(w.getAttribute('lat')),parseFloat(w.getAttribute('lon')));
+const g=gpxRead(text),doc=g.doc,out=[];
+g.wpts.forEach(w=>{
+const ll=w&&extLatLon(w.lat,w.lon);
 if(!ll)return;
-const nm=w.getElementsByTagNameNS('*','name')[0];
-const o={name:extName(nm&&nm.textContent,'PT',40),lat:+ll[0].toFixed(6),lon:+ll[1].toFixed(6)};
+const o={name:extName(w.name,'PT',40),lat:+ll[0].toFixed(6),lon:+ll[1].toFixed(6)};
 
-const sy=w.getElementsByTagNameNS('*','sym')[0];
-if(sy&&typeof ptSymFromGarmin==='function'){const ic=ptSymFromGarmin(sy.textContent);if(ic)o.icon=ic;}
+if(w.sym&&typeof ptSymFromGarmin==='function'){const ic=ptSymFromGarmin(w.sym);if(ic)o.icon=ic;}
 out.push(o);
 });
 Array.from(doc.getElementsByTagNameNS('*','Placemark')).forEach(pm=>{
@@ -23920,19 +23937,14 @@ out.push({name:extName(nm&&nm.textContent,'PT',40),lat:+ll[0].toFixed(6),lon:+ll
 return out;
 }
 function _parseTrackFile$$b(text){
-const doc=new DOMParser().parseFromString(text,'application/xml');
+const g=gpxRead(text),doc=g.doc;
 let pts=[];
-['rtept','trkpt'].forEach(tag=>Array.from(doc.getElementsByTagNameNS('*',tag)).forEach(p=>{
-const lat=parseFloat(p.getAttribute('lat')),lon=parseFloat(p.getAttribute('lon'));
-if(isNaN(lat)||isNaN(lon))return;
-const nm=p.getElementsByTagNameNS('*','name')[0];
-const el=p.getElementsByTagNameNS('*','ele')[0];
-const tm=p.getElementsByTagNameNS('*','time')[0];
-const o={ident:extIdent(nm&&nm.textContent)||undefined,lat,lon};
-if(el)o.altM=parseFloat(el.textContent);
-if(tm){const ms=Date.parse(tm.textContent);if(!isNaN(ms))o.t=ms;}
+[].concat(...g.rtes.map(r=>r.pts),...g.trks.map(k=>k.pts)).forEach(p=>{
+const o={ident:extIdent(p.name)||undefined,lat:p.lat,lon:p.lon};
+if(p.altM!=null)o.altM=p.altM;
+if(p.t!=null)o.t=p.t;
 pts.push(o);
-}));
+});
 if(!pts.length){
 const whens=Array.from(doc.getElementsByTagNameNS('*','when'));
 const coords=Array.from(doc.getElementsByTagNameNS('*','coord'));
@@ -24124,7 +24136,7 @@ btnC(act('tpImportPoints'),'가져오기','#ffcc44')+`</div>`;
 body+=pts.length?pts.map((p,i)=>{
 const sel=!!p.show;
 return`<div style="display:flex;align-items:center;gap:6px;padding:6px 8px;margin-bottom:4px;border:1px solid ${sel?'#00e5ff':'#1e2630'};border-radius:4px;background:${sel?'#001e28':'#0a1116'};">`+
-`<div ${act('tpSelToggle',i)} style="flex:0 0 18px;width:18px;height:18px;border-radius:3px;border:1.5px solid ${sel?'#00e5ff':'#3a4653'};display:flex;align-items:center;justify-content:center;color:#00e5ff;font-size:12px;font-weight:bold;cursor:pointer;">${sel?'✓':''}</div>`+
+`<div ${act('tpSelToggle',i)} style="flex:0 0 26px;width:26px;height:26px;border-radius:4px;border:1.5px solid ${sel?'#00e5ff':'#3a4653'};display:flex;align-items:center;justify-content:center;color:#00e5ff;font-size:15px;font-weight:bold;cursor:pointer;">${sel?'✓':''}</div>`+
 `<div ${act('tpPickIcon','point',tpFolderIdx,i)} title="아이콘" style="flex:0 0 22px;display:flex;justify-content:center;cursor:pointer;">`+
 `${tpMarkerHtml(Object.assign({},mk,{size:'S'}),p.icon||(mk.shape==='emoji'?(fd.icon||'📍'):null),'',false)}</div>`+
 `<div style="flex:1;min-width:0;"><div style="color:#cdd6df;font-size:11px;font-weight:bold;">${escHtml(p.name)}</div>`+
@@ -24173,7 +24185,7 @@ body+=fd.trks.length?fd.trks.map((t,i)=>{
 const shown=!!t.show;
 return`<div style="padding:7px 8px;margin-bottom:4px;border:1px solid ${shown?'#00e5ff':'#1e2630'};border-radius:4px;background:${shown?'#001e28':'#0a1116'};">`+
 `<div style="display:flex;align-items:center;gap:6px;">`+
-`<div ${act('tpTrkToggle',i)} style="flex:0 0 18px;width:18px;height:18px;border-radius:3px;border:1.5px solid ${shown?'#00e5ff':'#3a4653'};display:flex;align-items:center;justify-content:center;color:#00e5ff;font-size:12px;font-weight:bold;cursor:pointer;">${shown?'✓':''}</div>`+
+`<div ${act('tpTrkToggle',i)} style="flex:0 0 26px;width:26px;height:26px;border-radius:4px;border:1.5px solid ${shown?'#00e5ff':'#3a4653'};display:flex;align-items:center;justify-content:center;color:#00e5ff;font-size:15px;font-weight:bold;cursor:pointer;">${shown?'✓':''}</div>`+
 `<div style="flex:1;min-width:0;"><div style="color:#cdd6df;font-size:11px;font-weight:bold;">${escHtml(t.name)}</div>`+
 `<div style="color:#667;font-size:10px;">${t.pts.length}개 지점 · ${uDist(_tpTrkLen(t))}</div></div>`+
 small(act('tpShowTrack',i),'⌖ 지도','#00e5ff')+
@@ -24192,7 +24204,7 @@ CDU_SCREENS.TRACKPOINT=renderTrackPointScreen;
 
 appRegister({
 tpSetTab,tpFolderAdd,tpFolderOpen,tpFolderBack,tpFolderRename,tpFolderDel,
-tpAddPoint,tpDelPoint,tpNavPoint,tpSelToggle,tpSelAll,tpSelNone,
+markHere,tpAddPoint,tpDelPoint,tpNavPoint,tpSelToggle,tpSelAll,tpSelNone,
 tpPickIcon,tpApplyIcon,tpIconCancel,tpExportPoints,tpImportPoints,
 tpRepoOpen,tpRepoBack,tpRepoImport,
 tpTrkFolderAdd,tpTrkFolderOpen,tpTrkFolderBack,tpTrkFolderRename,tpTrkFolderDel,
@@ -24507,7 +24519,7 @@ try{routeEditBind();}catch(e){_swallow(e);}
 appRegister({fpSetWind,fpSetFuel,fpWxRefresh:()=>fpWxRefresh(true)});
 } catch (e) { __bundleErr(e); }
 // ── js/13-data.js
-try { __g({ _rtTile: _rtTile$$b, routeTiles: routeTiles$$b, _rtUrl: _rtUrl$$b, _tilePinsKey: _tilePinsKey$$b, tilePinsList: tilePinsList$$b, tilePinsSync: tilePinsSync$$b, storageRoom: storageRoom$$b, storageLowHtml: storageLowHtml$$b, tileJobRun: tileJobRun$$b, routePrefetch: routePrefetch$$b, _nearApt: _nearApt$$b, flogEnds: flogEnds$$b, flogStats: flogStats$$b, flogStatsHtml: flogStatsHtml$$b, flogCsv: flogCsv$$b, flogExportCsv: flogExportCsv$$b, backupCollect: backupCollect$$b, backupExport: backupExport$$b, backupApply: backupApply$$b, backupImport: backupImport$$b, fplShareEncode: fplShareEncode$$b, fplShareDecode: fplShareDecode$$b, fplShareUrl: fplShareUrl$$b, qrSvg: qrSvg$$b, qrReady: qrReady$$b, qrInto: qrInto$$b, fplShowQr: fplShowQr$$b, fplLibQr: fplLibQr$$b, fpShareCurrentQr: fpShareCurrentQr$$b, fplCheckSharedHash: fplCheckSharedHash$$b, fplReceive: fplReceive$$b });
+try { __g({ _rtTile: _rtTile$$b, routeTiles: routeTiles$$b, _rtUrl: _rtUrl$$b, _tilePinsKey: _tilePinsKey$$b, tilePinsList: tilePinsList$$b, tilePinsSync: tilePinsSync$$b, storageRoom: storageRoom$$b, storageLowHtml: storageLowHtml$$b, tileJobRun: tileJobRun$$b, routePrefetch: routePrefetch$$b, _nearApt: _nearApt$$b, flogEnds: flogEnds$$b, flogStats: flogStats$$b, flogStatsHtml: flogStatsHtml$$b, flogCsv: flogCsv$$b, flogExportCsv: flogExportCsv$$b, backupCollect: backupCollect$$b, backupExport: backupExport$$b, backupApply: backupApply$$b, backupImport: backupImport$$b, fplShareEncode: fplShareEncode$$b, fplShareDecode: fplShareDecode$$b, fplShareUrl: fplShareUrl$$b, qrSvg: qrSvg$$b, qrReady: qrReady$$b, qrInto: qrInto$$b, fplCheckSharedHash: fplCheckSharedHash$$b, fplReceive: fplReceive$$b });
 
 
 
@@ -24639,7 +24651,7 @@ let idx=0;
 const worker=async()=>{
 while(!job.cancel&&idx<tiles.length){
 const t=tiles[idx++];
-try{await fetch(_rtUrl(t,sat),{mode:'no-cors'});job.done++;}catch(e){job.fail++;}
+try{await fetchTo(_rtUrl(t,sat),{mode:'no-cors'},20000);job.done++;}catch(e){job.fail++;}
 if(span&&(job.done+job.fail)%10===0)span.textContent=`🗺 ${label} 받는 중 ${job.done+job.fail}/${tiles.length}`;
 }
 };
@@ -24811,28 +24823,6 @@ return appVendor('qrcode').then(()=>true,e=>{_swallow(e);uiToast('QR 을 만들 
 function qrInto$$b(el,text,cell){
 return qrReady().then(ok=>{if(ok&&el){try{el.innerHTML=qrSvg(text,cell);}catch(e){_swallow(e);}}return ok;});
 }
-async function fplShowQr$$b(plan){
-if(!plan||!plan.wps||!plan.wps.length){uiToast('보낼 비행계획이 없습니다','warn');return;}
-if(!await qrReady())return;
-const url=fplShareUrl(plan);
-let svg='';
-try{svg=qrSvg(url,4);}catch(e){uiAlert('QR 로 만들기에는 계획이 너무 깁니다. JSON 으로 내보내 주세요.');return;}
-const back=document.createElement('div');
-back.className='ui-dlg-back qr-back';
-back.innerHTML=`<div class="ui-dlg qr-dlg"><div class="qr-t">📱 ${escHtml(plan.name)}</div>`+
-`<div class="qr-img">${svg}</div>`+
-`<div class="qr-d">받는 휴대폰의 카메라로 비추면 이 앱이 열리며 계획을 받습니다.<br>${plan.wps.length} WPT · ${escHtml(plan.wps.map(w=>w.ident).join(' → '))}</div>`+
-`<div class="ui-dlg-btns"><button type="button" class="qr-copy">🔗 링크 복사</button><button type="button" class="ui-dlg-ok">닫기</button></div></div>`;
-back.addEventListener('click',e=>{if(e.target===back||e.target.classList.contains('ui-dlg-ok'))back.remove();});
-back.querySelector('.qr-copy').onclick=async(e)=>{
-let ok=false;try{ok=await copyText(url);}catch(er){_swallow(er);}
-e.target.textContent=ok?'✓ 복사됨':'복사 실패';
-};
-document.body.appendChild(back);
-return{url,back};
-}
-function fplLibQr$$b(id){const p=fplLib().find(x=>x.id===id);fplShowQr(p);}
-function fpShareCurrentQr$$b(){fplShowQr({name:_fplDefaultName(S.wps),wps:S.wps});}
 
 async function fplCheckSharedHash$$b(){
 const m= /[#&]fpl=([^&]+)/.exec(location.hash||'');
@@ -24864,7 +24854,7 @@ return true;
 setTimeout(()=>{try{fplCheckSharedHash();}catch(e){_swallow(e);}},1200);
 window.addEventListener('hashchange',()=>{try{fplCheckSharedHash();}catch(e){_swallow(e);}});
 
-appRegister({routePrefetch,flogExportCsv,backupExport,backupImport,fplLibQr,fpShareCurrentQr});
+appRegister({routePrefetch,flogExportCsv,backupExport,backupImport});
 } catch (e) { __bundleErr(e); }
 // ── js/13-turn.js
 try { __g({ turnRadiusNm: turnRadiusNm$$b, turnSpeedKt: turnSpeedKt$$b, turnAt: turnAt$$b, turnArcPoints: turnArcPoints$$b, flyOverTurn: flyOverTurn$$b, wpFlyToggle: wpFlyToggle$$b, turnLeadNm: turnLeadNm$$b, routeTurnCoords: routeTurnCoords$$b, routeTurnsRedraw: routeTurnsRedraw$$b, routeTurnsToggle: routeTurnsToggle$$b, turnAdvice: turnAdvice$$b, turnAlertTick: turnAlertTick$$b, _trendTurnRate: _trendTurnRate$$b, lookaheadPath: lookaheadPath$$b, trendPath: trendPath$$b, trendRedraw: trendRedraw$$b, trendToggle: trendToggle$$b });
@@ -25194,7 +25184,7 @@ appEvery('trendDraw',1000,trendRedraw,{visual:true});
 appRegister({routeTurnsToggle,trendToggle,wpFlyToggle});
 } catch (e) { __bundleErr(e); }
 // ── js/13-hazard.js
-try { __g({ hzParseHeight: hzParseHeight$$b, hzDefaultHeight: hzDefaultHeight$$b, hzAipObst: hzAipObst$$b, hzTopFt: hzTopFt$$b, _hzBbox: _hzBbox$$b, hzQuery: hzQuery$$b, hzParse: hzParse$$b, _hzOpen: _hzOpen$$b, _hzDbGet: _hzDbGet$$b, _hzIndex: _hzIndex$$b, _hzIndexSave: _hzIndexSave$$b, _hzTouch: _hzTouch$$b, hzStats: hzStats$$b, _hzEvict: _hzEvict$$b, _hzDbPut: _hzDbPut$$b, hzCellKey: hzCellKey$$b, hzWant: hzWant$$b, _hzPump: _hzPump$$b, hzReset: hzReset$$b, overpassFetch: overpassFetch$$b, _hzLoad: _hzLoad$$b, _hzChanged: _hzChanged$$b, _hzCellsAround: _hzCellsAround$$b, hzObstacles: hzObstacles$$b, hzHelis: hzHelis$$b, hzNearestHelis: hzNearestHelis$$b, hzRequestTick: hzRequestTick$$b, _hzMastIcon: _hzMastIcon$$b, _hzAipIcon: _hzAipIcon$$b, hzAipPopupHtml: hzAipPopupHtml$$b, hzPopupHtml: hzPopupHtml$$b, hzDraw: hzDraw$$b, heliPopupHtml: heliPopupHtml$$b, _hzLayerToggle: _hzLayerToggle$$b, obstToggle: obstToggle$$b, heliToggle: heliToggle$$b, msaToggle: msaToggle$$b, obstWarnToggle: obstWarnToggle$$b, _hzXY: _hzXY$$b, obstThreats: obstThreats$$b, obstAlertTick: obstAlertTick$$b, _msaTileKeys: _msaTileKeys$$b, msaTerrainFt: msaTerrainFt$$b, msaCell: msaCell$$b, msaLabelHtml: msaLabelHtml$$b, msaDraw: msaDraw$$b, msaHere: msaHere$$b });
+try { __g({ hzParseHeight: hzParseHeight$$b, hzDefaultHeight: hzDefaultHeight$$b, hzAipObst: hzAipObst$$b, hzTopFt: hzTopFt$$b, _hzBbox: _hzBbox$$b, hzQuery: hzQuery$$b, hzParse: hzParse$$b, _hzOpen: _hzOpen$$b, _hzDbGet: _hzDbGet$$b, _hzIndex: _hzIndex$$b, _hzIndexSave: _hzIndexSave$$b, _hzTouch: _hzTouch$$b, hzStats: hzStats$$b, _hzEvict: _hzEvict$$b, _hzDbPut: _hzDbPut$$b, hzCellKey: hzCellKey$$b, hzWant: hzWant$$b, _hzPump: _hzPump$$b, hzReset: hzReset$$b, overpassFetch: overpassFetch$$b, _hzLoad: _hzLoad$$b, _hzChanged: _hzChanged$$b, _hzCellsAround: _hzCellsAround$$b, hzObstacles: hzObstacles$$b, hzHelis: hzHelis$$b, hzNearestHelis: hzNearestHelis$$b, hzRequestTick: hzRequestTick$$b, _hzMastIcon: _hzMastIcon$$b, _hzAipIcon: _hzAipIcon$$b, hzAipPopupHtml: hzAipPopupHtml$$b, hzPopupHtml: hzPopupHtml$$b, hzDraw: hzDraw$$b, heliPopupHtml: heliPopupHtml$$b, _hzLayerToggle: _hzLayerToggle$$b, obstToggle: obstToggle$$b, heliToggle: heliToggle$$b, msaToggle: msaToggle$$b, obstWarnToggle: obstWarnToggle$$b, _hzXY: _hzXY$$b, obstThreats: obstThreats$$b, obstAlertTick: obstAlertTick$$b, _msaTileKeys: _msaTileKeys$$b, _msaTileMax: _msaTileMax$$b, msaTerrainFt: msaTerrainFt$$b, msaCell: msaCell$$b, msaLabelHtml: msaLabelHtml$$b, msaDraw: msaDraw$$b, msaHere: msaHere$$b });
 
 
 
@@ -25322,7 +25312,7 @@ return new Promise((res,rej)=>{
 try{
 const rq=indexedDB.open(appDbName('navaid-hazard'),1);
 rq.onupgradeneeded=e=>{const db=e.target.result;if(!db.objectStoreNames.contains('cells'))db.createObjectStore('cells',{keyPath:'key'});};
-rq.onsuccess=e=>{_hzDb=e.target.result;res(_hzDb);};
+rq.onsuccess=e=>{_hzDb=idbWatch(e.target.result,()=>{_hzDb=null;});res(_hzDb);};
 rq.onerror=e=>rej(e.target.error);
 }catch(e){rej(e);}
 });
@@ -25560,11 +25550,19 @@ sub:`높이 ${hm} m (${hft} ft)${o.hk?'':' — 높이 자료 없음, 추정값'}
 note:'OpenStreetMap 자료(참고용) — 빠진 장애물이 있을 수 있습니다',noAdd:true,
 });
 }
-function hzDraw$$b(){
+
+
+
+var _hzDrawn=null;
+function hzDraw$$b(force){
 if(typeof leafMap==='undefined')return;
+const z=leafMap.getZoom(),view=leafMap.getBounds();
+const sig=[z,obstLayerOn,heliLayerOn,HZ.cells.size,_hzVer,hzAipObst().length].join();
+if(!force&&_hzDrawn&&_hzDrawn.sig===sig&&_hzDrawn.b.contains(view))return;
 if(_hzGroup){leafMap.removeLayer(_hzGroup);_hzGroup=null;}
 if(_heliGroup){leafMap.removeLayer(_heliGroup);_heliGroup=null;}
-const z=leafMap.getZoom(),vb=leafMap.getBounds().pad(0.2);
+const vb=view.pad(0.5);
+_hzDrawn={sig,b:vb};
 if(obstLayerOn&&z>=Math.min(HZ_OBST_Z,HZ_AIP_Z)){
 _hzGroup=L.layerGroup();
 const{lines:allLines,obs}=hzObstacles();
@@ -25785,6 +25783,24 @@ const a=tileXY(n,w,_TC.z),b=tileXY(s,e,_TC.z);
 return{x0:a.x,x1:b.x,y0:a.y,y1:b.y};
 }
 
+
+
+var _msaPart=new WeakMap();
+function _msaTileMax$$b(t,px0,px1,py0,py1){
+let m=_msaPart.get(t);if(!m){m=new Map();_msaPart.set(t,m);}
+const k=px0+','+px1+','+py0+','+py1;
+let max=m.get(k);
+if(max===undefined){
+max=-Infinity;
+
+for(let py=py0;py<=py1;py++)for(let px=px0;px<=px1;px++){
+const v=t[py*256+px];
+if(v>max)max=v;
+}
+m.set(k,max);
+}
+return max;
+}
 function msaTerrainFt$$b(i,j){
 const s=i*MSA_CELL,w=j*MSA_CELL,n=s+MSA_CELL,e=w+MSA_CELL;
 const r=_msaTileKeys(s,w,n,e);
@@ -25796,11 +25812,7 @@ const t=_tcTile(key);
 if(!t){missing=true;continue;}
 const px0=Math.max(0,Math.floor((r.x0-tx)*256)),px1=Math.min(255,Math.ceil((r.x1-tx)*256));
 const py0=Math.max(0,Math.floor((r.y0-ty)*256)),py1=Math.min(255,Math.ceil((r.y1-ty)*256));
-
-for(let py=py0;py<=py1;py++)for(let px=px0;px<=px1;px++){
-const m=t[py*256+px];
-if(m>max)max=m;
-}
+max=Math.max(max,_msaTileMax(t,px0,px1,py0,py1));
 }
 }
 if(missing)return null;
@@ -25836,19 +25848,30 @@ const th=Math.floor(v / 1000),hu=Math.round((v%1000) / 100);
 const c=cls===true?'low':(cls||'');
 return`<div class="msa-lbl${c?' '+c:''}"><b>${th}</b><small>${hu}</small></div>`;
 }
-function msaDraw$$b(){
+
+
+var _msaSig='';
+function msaDraw$$b(force){
 if(typeof leafMap==='undefined')return;
-if(_msaGroup){leafMap.removeLayer(_msaGroup);_msaGroup=null;}
 const z=leafMap.getZoom();
-if(!msaGridOn||z<MSA_MIN_Z||z>MSA_MAX_Z)return;
+if(!msaGridOn||z<MSA_MIN_Z||z>MSA_MAX_Z){
+if(_msaGroup){leafMap.removeLayer(_msaGroup);_msaGroup=null;}
+_msaSig='';return;
+}
 const b=leafMap.getBounds();
 const i0=Math.floor(b.getSouth() / MSA_CELL),i1=Math.floor(b.getNorth() / MSA_CELL);
 const j0=Math.floor(b.getWest() / MSA_CELL),j1=Math.floor(b.getEast() / MSA_CELL);
-if((i1-i0+1)*(j1-j0+1)>400)return;
 const cur=Number.isFinite(S.lat)?Math.floor(S.lat / MSA_CELL)+':'+Math.floor(S.lon / MSA_CELL):'';
 
 const flying=flyLive()&&altValid();
 const alt=S.alt||0;
+const sig=[z,i0,i1,j0,j1,cur,flying,Math.floor(alt / 100),unitAlt,_msaObstVersion,_TC.seq,
+Number.isFinite(S.lat)?S.lat.toFixed(2)+S.lon.toFixed(2):'',
+(S.wps||[]).map(w=>(+w.lat).toFixed(3)+(+w.lon).toFixed(3)).join()].join('|');
+if(!force&&_msaGroup&&sig===_msaSig)return;
+if(_msaGroup){leafMap.removeLayer(_msaGroup);_msaGroup=null;}
+_msaSig=sig;
+if((i1-i0+1)*(j1-j0+1)>400)return;
 
 
 const rpts=S.wps&&S.wps.length>1?routeSamples(2):[];
@@ -25870,7 +25893,17 @@ _msaGroup.addLayer(L.marker([la,lo],{interactive:false,keyboard:false,
 icon:L.divIcon({className:'',iconSize:[0,0],html:msaLabelHtml(c.v,cls)})}));
 }
 _msaGroup.addTo(leafMap);
-if(pending){clearTimeout(msaDraw._t);msaDraw._t=setTimeout(()=>{try{msaDraw();}catch(e){_swallow(e);}},1200);}
+
+
+clearTimeout(msaDraw._t);
+if(pending){
+const seq=_TC.seq;
+const wait=()=>{
+if(_TC.seq!==seq){try{msaDraw();}catch(e){_swallow(e);}}
+else if(Object.keys(_TC.pend).length)msaDraw._t=setTimeout(wait,1200);
+};
+msaDraw._t=setTimeout(wait,1200);
+}
 }
 
 function msaHere$$b(){
@@ -25901,7 +25934,7 @@ try{hzRequestTick();hzDraw();}catch(e){_swallow(e);}
 appRegister({obstToggle,heliToggle,msaToggle,obstWarnToggle,mapDirectToPoint});
 } catch (e) { __bundleErr(e); }
 // ── js/13-ops.js
-try { __g({ settingsExtraRows: settingsExtraRows$$b, wxMins: wxMins$$b, wxMinsSet: wxMinsSet$$b, wxMinsStep: wxMinsStep$$b, metarWind: metarWind$$b, rwyHeadings: rwyHeadings$$b, rwyWind: rwyWind$$b, wxMinsCheck: wxMinsCheck$$b, renderMinsScreen: renderMinsScreen$$b, wxMinsReset: wxMinsReset$$b, gpsAccLevel: gpsAccLevel$$b, gpsAccTick: gpsAccTick$$b, apprAirport: apprAirport$$b, _aptFreqs: _aptFreqs$$b, apprInfo: apprInfo$$b, apprCardHtml: apprCardHtml$$b, apprShow: apprShow$$b, apprMini: apprMini$$b, apprExpand: apprExpand$$b, apprClose: apprClose$$b, apprPutCom: apprPutCom$$b, apprTick: apprTick$$b, divertTo: divertTo$$b, pbdParse: pbdParse$$b, pbdBase: pbdBase$$b, pbdResolve: pbdResolve$$b, rulerFromAc: rulerFromAc$$b, _vhf: _vhf$$b, _infoOk: _infoOk$$b, _appFreqByName: _appFreqByName$$b, aspcFreqFor: aspcFreqFor$$b, freqSuggestCalc: freqSuggestCalc$$b, freqTick: freqTick$$b, freqChipTap: freqChipTap$$b, ftLog: ftLog$$b, _ftSave: _ftSave$$b, ftCurrent: ftCurrent$$b, _ftSetCur: _ftSetCur$$b, ftPlace: ftPlace$$b, ftAglFt: ftAglFt$$b, ftTick: ftTick$$b, ftToggle: ftToggle$$b, ftToggleHere: ftToggleHere$$b, ftDelete: ftDelete$$b, ftCsv: ftCsv$$b, ftExportCsv: ftExportCsv$$b, renderFtimesScreen: renderFtimesScreen$$b, briefData: briefData$$b, _briefObstTop: _briefObstTop$$b, briefText: briefText$$b, renderBriefScreen: renderBriefScreen$$b, _briefMoonTxt: _briefMoonTxt$$b, briefStatus: briefStatus$$b, briefJump: briefJump$$b, briefOpen: briefOpen$$b, briefRefresh: briefRefresh$$b, briefCopy: briefCopy$$b, briefShare: briefShare$$b, _ymAge: _ymAge$$b, dataValidity: dataValidity$$b, _dcAgo: _dcAgo$$b, dataCollect: dataCollect$$b, renderDataScreen: renderDataScreen$$b });
+try { __g({ settingsExtraRows: settingsExtraRows$$b, wxMins: wxMins$$b, wxMinsSet: wxMinsSet$$b, wxMinsStep: wxMinsStep$$b, metarWind: metarWind$$b, rwyHeadings: rwyHeadings$$b, rwyWind: rwyWind$$b, wxMinsCheck: wxMinsCheck$$b, renderMinsScreen: renderMinsScreen$$b, wxMinsReset: wxMinsReset$$b, gpsAccLevel: gpsAccLevel$$b, gpsAccTick: gpsAccTick$$b, apprAirport: apprAirport$$b, _aptFreqs: _aptFreqs$$b, apprInfo: apprInfo$$b, apprCardHtml: apprCardHtml$$b, apprShow: apprShow$$b, apprMini: apprMini$$b, apprExpand: apprExpand$$b, apprClose: apprClose$$b, apprPutCom: apprPutCom$$b, apprTick: apprTick$$b, divertTo: divertTo$$b, pbdParse: pbdParse$$b, pbdBase: pbdBase$$b, pbdResolve: pbdResolve$$b, rulerFromAc: rulerFromAc$$b, _vhf: _vhf$$b, _infoOk: _infoOk$$b, _appFreqByName: _appFreqByName$$b, aspcFreqFor: aspcFreqFor$$b, freqSuggestCalc: freqSuggestCalc$$b, freqTick: freqTick$$b, freqChipTap: freqChipTap$$b, ftLog: ftLog$$b, _ftSave: _ftSave$$b, ftCurrent: ftCurrent$$b, _ftSetCur: _ftSetCur$$b, ftPlace: ftPlace$$b, ftAglFt: ftAglFt$$b, ftTick: ftTick$$b, ftToggle: ftToggle$$b, ftToggleHere: ftToggleHere$$b, ftDelete: ftDelete$$b, ftCsv: ftCsv$$b, ftExportCsv: ftExportCsv$$b, renderFtimesScreen: renderFtimesScreen$$b, briefData: briefData$$b, _briefObstTop: _briefObstTop$$b, briefText: briefText$$b, renderBriefScreen: renderBriefScreen$$b, _briefMoonTxt: _briefMoonTxt$$b, briefStatus: briefStatus$$b, briefJump: briefJump$$b, briefOpen: briefOpen$$b, homeWxOpen: homeWxOpen$$b, homeWxBrief: homeWxBrief$$b, homeWxExt: homeWxExt$$b, briefRefresh: briefRefresh$$b, briefCopy: briefCopy$$b, briefShare: briefShare$$b, _ymAge: _ymAge$$b, dataValidity: dataValidity$$b, _dcAgo: _dcAgo$$b, dataCollect: dataCollect$$b, renderDataScreen: renderDataScreen$$b });
 
 
 
@@ -26617,6 +26650,21 @@ switchMode('BRIEF');
 
 try{Promise.all([fpWxRefresh(),notamPrefetch()]).then(()=>{if(window.currentMode==='BRIEF')switchMode('BRIEF');}).catch(_swallow);}catch(e){_swallow(e);}
 }
+
+var HOME_WX_EXT={
+metar:{url:'https://global.amo.go.kr/observation/metar.do',name:'항공기상청 METAR'},
+notam:{url:'https://aim.koca.go.kr/xNotam/index.do?type=search2&language=ko_KR',name:'항공정보 NOTAM'},
+};
+function homeWxOpen$$b(kind){
+const x=HOME_WX_EXT[kind]||HOME_WX_EXT.metar;
+uiSheetOpen('homewx',kind==='notam'?'NOTAM':'METAR · TAF',
+`<div class="ui-btns" style="flex-direction:column;gap:8px;">`+
+`<div ${act('homeWxBrief')} class="ui-btn primary block">📝 앱 안 브리핑 — ${kind==='notam'?'경로 NOTAM · 기상':'출발 · 도착 METAR · TAF'}</div>`+
+`<div ${act('homeWxExt',kind)} class="ui-btn block">↗ ${escHtml(x.name)} 사이트 열기</div></div>`+
+`<div class="sh-note">앱 안 브리핑은 받아 둔 자료를 먼저 보여 주고, 인터넷이 되면 새로 받습니다.</div>`);
+}
+function homeWxBrief$$b(){try{uiSheetClose();}catch(e){_swallow(e);}briefOpen();}
+function homeWxExt$$b(kind){try{uiSheetClose();}catch(e){_swallow(e);}uiOpenExternal((HOME_WX_EXT[kind]||HOME_WX_EXT.metar).url);}
 function briefRefresh$$b(){fpWxRefresh(true).then(()=>{if(window.currentMode==='BRIEF')switchMode('BRIEF');}).catch(_swallow);}
 async function briefCopy$$b(){
 const t=briefText(briefData());
@@ -26720,7 +26768,7 @@ _SETTINGS_EXTRA.push({grp:'alert',fn:(TOG)=>
 TOG('obstwarn','장애물 · 송전선 경고',`진행 방향 ${uDistC(1)}~${uDistC(3)} · 고도 여유 ${uAltC(300)} 미만이면 경고(OSM 자료, 참고용)`,obstWarnOn)});
 
 appRegister({wxMinsStep,wxMinsReset,apprClose,apprPutCom,divertTo,rulerFromAc,freqChipTap,
-ftDelete,ftExportCsv,ftToggle,ftToggleHere,briefOpen,briefRefresh,briefCopy,briefShare,briefJump,apprMini,apprExpand});
+ftDelete,ftExportCsv,ftToggle,ftToggleHere,briefOpen,homeWxOpen,homeWxBrief,homeWxExt,briefRefresh,briefCopy,briefShare,briefJump,apprMini,apprExpand});
 } catch (e) { __bundleErr(e); }
 // ── js/13-vsd.js
 try { __g({ vsdLine: vsdLine$$b, vsdSample: vsdSample$$b, vsdProfile: vsdProfile$$b, vsdTopFt: vsdTopFt$$b, drawVsd: drawVsd$$b, _vsdTitle: _vsdTitle$$b, vsdToggleMode: vsdToggleMode$$b });
@@ -27198,7 +27246,7 @@ pushWP({ident:x.ident,lat:x.lat,lon:x.lon});
 appRegister({identPick});
 } catch (e) { __bundleErr(e); }
 // ── js/13-dataupd.js
-try { __g({ dataUpdApply: dataUpdApply$$b, aipWatchDiff: aipWatchDiff$$b, aipWatchFor: aipWatchFor$$b, dataUpdAsOf: dataUpdAsOf$$b, dataUpdFetch: dataUpdFetch$$b, aipUpdValid: aipUpdValid$$b, aipUpdApply: aipUpdApply$$b, aipUpdFetch: aipUpdFetch$$b, dataUpdRefresh: dataUpdRefresh$$b, updRecAt: updRecAt$$b, _airacNow: _airacNow$$b, aipCollectRow: aipCollectRow$$b });
+try { __g({ dataUpdApply: dataUpdApply$$b, aipWatchDiff: aipWatchDiff$$b, aipWatchFor: aipWatchFor$$b, dataUpdAsOf: dataUpdAsOf$$b, dataUpdFetch: dataUpdFetch$$b, aipUpdValid: aipUpdValid$$b, aipUpdApply: aipUpdApply$$b, aipUpdFetch: aipUpdFetch$$b, dataUpdRefresh: dataUpdRefresh$$b, updRecAt: updRecAt$$b, _updRecAt: _updRecAt$$b, _airacNow: _airacNow$$b, aipCollectRow: aipCollectRow$$b });
 
 
 
@@ -27347,8 +27395,11 @@ const u=(await relayJson('aip-data','aip.json',{ms:DATA_UPD_TIMEOUT_MS})).j;
 if(!aipUpdValid(u))throw new Error('format');
 
 if(aipUpd&&aipUpd.published&&u.published<aipUpd.published)throw new Error('older');
-appStore.set('aipUpd',{at:Date.now(),u});
+
+
 const changed=JSON.stringify(u)!==JSON.stringify(aipUpd);
+if(changed||!appStore.str('aipUpd'))appStore.set('aipUpd',{at:Date.now(),u});
+appStore.setStr('aipUpdChk',String(Date.now()));
 aipUpd=u;
 if(changed)aipUpdApply(u);
 if(manual)uiToast(`eAIP AIRAC ${u.published} 판을 받았습니다 · ${aipUpdApplied}건 적용`);
@@ -27372,11 +27423,19 @@ try{arec=JSON.parse(appStore.str('aipUpd')||'null');}catch(e){appErr('기기 eAI
 if(arec&&aipUpdValid(arec.u)){aipUpd=arec.u;aipUpdApplied=dataUpdApply(arec.u);}
 if(rec&&rec.u){dataUpd=rec.u;dataUpdApplied=dataUpdApply(rec.u);}
 if(!rec||Date.now()-rec.at>DATA_UPD_EVERY_MS)setTimeout(()=>dataUpdFetch(false),5000);
-if(!arec||Date.now()-arec.at>DATA_UPD_EVERY_MS)setTimeout(()=>aipUpdFetch(false),7000);
+if(!arec||Date.now()-(updRecAt('aipUpd')||0)>DATA_UPD_EVERY_MS)setTimeout(()=>aipUpdFetch(false),7000);
 })();
 
 
+
 function updRecAt$$b(key){
+if(key==='aipUpd'){
+const a=_updRecAt(key),c=+(appStore.str('aipUpdChk')||0)||0;
+return a||c?Math.max(a||0,c):null;
+}
+return _updRecAt(key);
+}
+function _updRecAt$$b(key){
 let s=null;
 try{s=appStore.str(key);}catch(e){_swallow(e);}
 if(!s)return null;
@@ -28379,7 +28438,7 @@ setTimeout(()=>{try{navAutoGps();}catch(e){_swallow(e);}},800);
 appRegister({navGo,toggleSplitView});
 } catch (e) { __bundleErr(e); }
 // ── js/15-mapui.js
-try { __g({ _muAuto: _muAuto$$b, _muAwp: _muAwp$$b, routeRemainNM: routeRemainNM$$b, fmtEteMin: fmtEteMin$$b, phaseRaw: phaseRaw$$b, phaseAutoOn: phaseAutoOn$$b, phaseTick: phaseTick$$b, phaseAutoToggle: phaseAutoToggle$$b, databarSets: databarSets$$b, databarCount: databarCount$$b, _dbVal: _dbVal$$b, databarHtml: databarHtml$$b, databarRender: databarRender$$b, dbPhaseInfo: dbPhaseInfo$$b, databarPick: databarPick$$b, databarSet: databarSet$$b, databarReset: databarReset$$b, _longPress: _longPress$$b, nextWpHtml: nextWpHtml$$b, nextWpTap: nextWpTap$$b, mapPanned: mapPanned$$b, dockRender: dockRender$$b, uiSheetOpen: uiSheetOpen$$b, uiSheetClose: uiSheetClose$$b, uiSheetIsOpen: uiSheetIsOpen$$b, _sheetDrag: _sheetDrag$$b, mapSheetDock: mapSheetDock$$b, mapSheetUndock: mapSheetUndock$$b, mapMoreToggle: mapMoreToggle$$b, _moreRender: _moreRender$$b, orientBtnRender: orientBtnRender$$b, _dtoFrom: _dtoFrom$$b, _dtoRow: _dtoRow$$b, _dtoCoordRow: _dtoCoordRow$$b, dtoCoordPick: dtoCoordPick$$b, coordAsk: coordAsk$$b, dtoListHtml: dtoListHtml$$b, dtoOpen: dtoOpen$$b, dtoPick: dtoPick$$b, alertLogPush: alertLogPush$$b, alertLogHtml: alertLogHtml$$b, alertLogOpen: alertLogOpen$$b, alertLogClear: alertLogClear$$b, uiScaleGet: uiScaleGet$$b, uiScaleApply: uiScaleApply$$b, uiScaleSet: uiScaleSet$$b, uiScaleCycle: uiScaleCycle$$b, uiStateNow: uiStateNow$$b, uiStateSave: uiStateSave$$b, uiStateRestore: uiStateRestore$$b, _tileWatch: _tileWatch$$b, _tileShow: _tileShow$$b, ringsToggle: ringsToggle$$b });
+try { __g({ _muAuto: _muAuto$$b, _muAwp: _muAwp$$b, routeRemainNM: routeRemainNM$$b, fmtEteMin: fmtEteMin$$b, phaseRaw: phaseRaw$$b, phaseAutoOn: phaseAutoOn$$b, phaseTick: phaseTick$$b, phaseAutoToggle: phaseAutoToggle$$b, databarSets: databarSets$$b, databarCount: databarCount$$b, _dbVal: _dbVal$$b, databarHtml: databarHtml$$b, databarRender: databarRender$$b, dbPhaseInfo: dbPhaseInfo$$b, databarPick: databarPick$$b, databarSet: databarSet$$b, databarReset: databarReset$$b, _longPress: _longPress$$b, nextWpHtml: nextWpHtml$$b, nextWpTap: nextWpTap$$b, mapPanned: mapPanned$$b, dockRender: dockRender$$b, uiSheetOpen: uiSheetOpen$$b, uiSheetClose: uiSheetClose$$b, uiSheetIsOpen: uiSheetIsOpen$$b, _sheetDrag: _sheetDrag$$b, mapSheetDock: mapSheetDock$$b, mapSheetUndock: mapSheetUndock$$b, mapMoreToggle: mapMoreToggle$$b, _moreRender: _moreRender$$b, orientBtnRender: orientBtnRender$$b, _dtoFrom: _dtoFrom$$b, _dtoRow: _dtoRow$$b, _dtoCoordRow: _dtoCoordRow$$b, dtoCoordPick: dtoCoordPick$$b, coordAsk: coordAsk$$b, dtoListHtml: dtoListHtml$$b, dtoOpen: dtoOpen$$b, dtoPick: dtoPick$$b, alertLogPush: alertLogPush$$b, alertLogHtml: alertLogHtml$$b, alertLogOpen: alertLogOpen$$b, alertLogClear: alertLogClear$$b, uiScaleGet: uiScaleGet$$b, uiScaleApply: uiScaleApply$$b, uiScaleSet: uiScaleSet$$b, uiStateNow: uiStateNow$$b, uiStateSave: uiStateSave$$b, uiStateRestore: uiStateRestore$$b, _tileWatch: _tileWatch$$b, _tileShow: _tileShow$$b, ringsToggle: ringsToggle$$b });
 
 
 
@@ -28943,11 +29002,6 @@ uiScaleApply();
 try{databarRender(true);}catch(e){_swallow(e);}
 if(!quiet)uiToast(`글자 크기 ${Math.round(v*100)}%`);
 }
-function uiScaleCycle$$b(){
-const i=UI_SCALES.indexOf(uiScaleGet());
-uiScaleSet(UI_SCALES[(i+1)%UI_SCALES.length]);
-try{settingsRedraw();}catch(e){_swallow(e);}
-}
 
 
 
@@ -29070,7 +29124,7 @@ function ringsToggle$$b(){toggleRangeRings();try{_lyPanelSync();}catch(e){_swall
 appOn('layers:rows',()=>`<label class="aspc-item"><input type="checkbox" ${rangeRingsOn?'checked':''} data-onchange="ringsToggle()">`+
 `<span style="color:#00e5ff;">◎</span> 거리 링 <span class="aspc-sub">축척에 맞춰 저절로</span></label>`);
 if(typeof _SETTINGS_EXTRA!=='undefined'){
-_SETTINGS_EXTRA.push({grp:'display',fn:(TOG,ACT)=>ACT(act('uiScaleCycle'),`🔠 글자 크기 ${Math.round(uiScaleGet()*100)}%`,'지도 화면의 버튼 · 칩 · 정보 줄 · 좌표 · 시트 — 누를 때마다 90 → 100 → 115 → 130%')});
+
 _SETTINGS_EXTRA.push({grp:'nav',fn:(TOG,ACT)=>ACT(act('phaseAutoToggle'),`✈ 비행 단계 자동 전환 ${phaseAutoOn()?'켜짐':'꺼짐'}`,'이륙하면 지도 · 1인칭으로, 접근(목적지 8NM)에서 지도를 키운다 (GPS 비행일 때)')});
 _SETTINGS_EXTRA.push({grp:'alert',fn:(TOG,ACT)=>ACT(act('alertLogOpen'),'📋 경보 기록 보기','언제 어떤 경보가 떴는지 — 최근 100개')});
 }
@@ -29085,7 +29139,7 @@ if(typeof TIPS!=='undefined')TIPS.push(
 
 appRegister({
 dbPhaseInfo,databarSet,databarReset,uiSheetClose,mapMoreToggle,dtoOpen,dtoPick,dtoCoordPick,
-alertLogOpen,alertLogClear,uiScaleCycle,phaseAutoToggle,ringsToggle,
+alertLogOpen,alertLogClear,phaseAutoToggle,ringsToggle,
 });
 } catch (e) { __bundleErr(e); }
 // ── js/16-iconui.js
@@ -29388,7 +29442,7 @@ if(!m){uiAlert('주파수를 118.1 처럼 넣어 주세요.');return;}
 comMemoAdd(m[1],m[2]);
 }
 async function squawkSet$$b(){
-const v=await uiPrompt('스쿼크 코드 — 관제가 준 트랜스폰더 코드(0~7 네 자리)',squawkMemo||'');
+const v=await uiPrompt('스쿼크 코드 — 관제가 준 트랜스폰더 코드(0~7 네 자리)',squawkMemo||'',{numeric:true});
 if(v==null)return;
 const c=String(v).trim();
 if(c&&!/^[0-7]{4}$/.test(c)){uiAlert('0~7 숫자 네 자리로 넣어 주세요.');return;}
@@ -29729,7 +29783,7 @@ uxTapPlay();
 
 if(typeof TIPS!=='undefined'){
 TIPS.unshift(
-{key:'maplp',sel:'#map-wrap .leaflet-container',text:'지도를 길게 누르면 그 자리로 D→ · 지점 추가 · 거리 재기를 할 수 있습니다.'},
+{key:'maplp',sel:'#map-wrap .leaflet-container',text:'지도를 길게 누르면 그 자리로 D→ · 포인트 저장 · PLAN 추가 · 수색 패턴을 할 수 있습니다.'},
 {key:'dbcell',sel:'#map-databar .db-cell',text:'위 정보 칸을 길게 누르면 다른 값(ETA · XTK · 목적지 거리 …)으로 바꿉니다.'});
 TIPS.push({key:'flight',sel:'#flight-start-btn, .flight-start-btn',text:'✈ 비행 시작 — GPS · 항적 기록 · 따라가기를 한 번에 켭니다. 끝나면 비행 종료.'});
 }
@@ -30200,7 +30254,7 @@ SET_TOGGLES.swipe=()=>{dsSwipeOn=!dsSwipeOn;appStore.set('dsSwipe',dsSwipeOn);};
 }
 if(typeof _SETTINGS_EXTRA!=='undefined'){
 _SETTINGS_EXTRA.push({grp:'display',fn:(TOG,ACT)=>
-ACT(act('dsDisplayOpen'),'☀ 화면 — 일반 · 야간 · 햇빛',`밝기 ${Math.round((1-dsDim)*100)}% · 글자 크기 · 햇빛(고대비)은 낮 조종석용`)+
+ACT(act('dsDisplayOpen'),`☀ 화면 — ${nightMode?'야간':dsSunMode?'햇빛':'일반'} · 글자 ${Math.round(uiScaleGet()*100)}%`,`글자 · 대비 묶음 · 일반/야간/햇빛 · 밝기 ${Math.round((1-dsDim)*100)}% · 글자 크기 · 굵게`)+
 `<div class="ds-set-ac">내 비행기 기호 ${['s','m','l'].map(k=>`<span class="set-qk${dsAcSize===k?' on':''}" ${act('dsAcSizeSet',k)}>${{s:'작게',m:'보통',l:'크게'}[k]}</span>`).join('')}</div>`+
 TOG('tabsbottom','탭 줄을 아래로','큰 폰을 한 손으로 쥘 때 엄지가 닿는 자리에',dsTabsBottom)+
 TOG('swipe','비행계획 · CDU 옆으로 밀기','오른쪽으로 밀면 MAP → PFD 쪽으로, 왼쪽으로 밀면 CDU 쪽으로',dsSwipeOn)});
@@ -31608,7 +31662,7 @@ try{_droneDraw();if(adsbOn)trafficTick();if(elcLayerOn)_elcDraw();}catch(e){_swa
 window.addEventListener('load',()=>{try{_droneDraw();}catch(e){_swallow(e);}});
 } catch (e) { __bundleErr(e); }
 // ── js/20-ops2.js
-try { __g({ appUpdateReady: appUpdateReady$$b, appUpdateReload: appUpdateReload$$b, appUpdateLater: appUpdateLater$$b, rmList: rmList$$b, _rmSave: _rmSave$$b, rmState: rmState$$b, rmStart: rmStart$$b, rmStop: rmStop$$b, rmToggleRun: rmToggleRun$$b, rmNext: rmNext$$b, rmFire: rmFire$$b, rmTick: rmTick$$b, rmSet: rmSet$$b, rmAdd: rmAdd$$b, rmDelete: rmDelete$$b, rmAutoToggle: rmAutoToggle$$b, renderRemindScreen: renderRemindScreen$$b, posReportInfo: posReportInfo$$b, posReportText: posReportText$$b, posReportOpen: posReportOpen$$b, posReportShare: posReportShare$$b, posReportCopy: posReportCopy$$b, _ftPlaceLL: _ftPlaceLL$$b, nightMinutes: nightMinutes$$b, isNightAt: isNightAt$$b, ftNight: ftNight$$b, currencyCalc: currencyCalc$$b, _curHtml: _curHtml$$b, nightRuleToggle: nightRuleToggle$$b, ftLdgAdd: ftLdgAdd$$b, renderXtraScreen: renderXtraScreen$$b, xtraOpen: xtraOpen$$b });
+try { __g({ appUpdateReady: appUpdateReady$$b, appUpdateReload: appUpdateReload$$b, appUpdateLater: appUpdateLater$$b, rmList: rmList$$b, _rmSave: _rmSave$$b, rmState: rmState$$b, rmStart: rmStart$$b, rmStop: rmStop$$b, rmToggleRun: rmToggleRun$$b, rmNext: rmNext$$b, rmFire: rmFire$$b, rmTick: rmTick$$b, rmSet: rmSet$$b, rmAdd: rmAdd$$b, rmDelete: rmDelete$$b, rmAutoToggle: rmAutoToggle$$b, renderRemindScreen: renderRemindScreen$$b, posReportInfo: posReportInfo$$b, posReportText: posReportText$$b, posReportOpen: posReportOpen$$b, posReportShare: posReportShare$$b, posReportCopy: posReportCopy$$b, _ftPlaceLL: _ftPlaceLL$$b, nightMinutes: nightMinutes$$b, isNightAt: isNightAt$$b, ftNight: ftNight$$b, currencyCalc: currencyCalc$$b, _curHtml: _curHtml$$b, nightRuleToggle: nightRuleToggle$$b, ftLdgAdd: ftLdgAdd$$b, renderXtraScreen: renderXtraScreen$$b, xtraOpen: xtraOpen$$b, xtraLayers: xtraLayers$$b });
 
 
 
@@ -31905,23 +31959,20 @@ if(!c.ok)uiToast(`최근 ${CUR_DAYS}일 이·착륙 ${c.n}회 — 최근 경험(
 function renderXtraScreen$$b(container,footer,title){
 title.innerText='비행 도우미';
 const row=(attrs,ic,name,sub)=>`<div class="xt-row" ${attrs}>${icon(ic)}<span><b>${name}</b><small>${sub}</small></span></div>`;
-const tog=(fn,on,name,sub)=>`<div class="xt-row tog" ${act(fn)}><span class="rm-chk${on?' on':''}"></span><span><b>${name}</b><small>${sub}</small></span></div>`;
 const st=rmState();
+
+
+const lyOn=[[radarOn,'레이더'],[lgtOn,'낙뢰'],[sigmetOn,'SIGMET'],[adsbOn,'ADS-B'],[droneOn,'드론'],[elcLayerOn,'비상 착륙']].filter(x=>x[0]).map(x=>x[1]);
 container.innerHTML=
 `<div class="xt-h">비행 중</div>`+
 row(act('switchMode','REMIND'),'clock','주기 점검 알림',st?`돌고 있음 · ${hhmm(st.start)} 부터`:'연료 · 엔진 점검, 탱크 전환, 위치 보고 …')+
 row(act('posReportOpen'),'phone','위치 보고 보내기','기준 공항 방위 · 거리 · 고도 · 예정 시각을 카톡 · 문자로')+
 row(act('switchMode','EMERG'),'shield','비상 — 가까운 착륙 후보','공항 · 헬기장 · 공터, D→ 한 번에')+
 `<div class="xt-h">지도에 겹쳐 보기</div>`+
-tog('radarToggle',radarOn,'기상 레이더','RainViewer · 5분마다')+
-tog('lightningToggle',lgtOn,'낙뢰','최근 1시간 · 가까우면 알림')+
-tog('sigmetToggle',sigmetOn,'SIGMET','뇌우 · 난류 · 착빙 구역')+
-tog('adsbToggle',adsbOn,'주변 항공기 (ADS-B)','공개 수신망 · 참고용 · 2NM 안이면 알림')+
-tog('droneToggle',droneOn,'드론 · 초경량 비행구역','가까워지면 알림')+
-tog('elcLayerToggle',elcLayerOn,'경로 비상 착륙 후보','헬기장 · 골프장 · 운동장 (OSM)')+
+row(act('xtraLayers'),'layers','지도 레이어 열기',lyOn.length?`켜짐 — ${lyOn.join(' · ')}`:'기상 레이더 · 낙뢰 · SIGMET · ADS-B · 드론 · 비상 착륙 후보')+
 `<div class="xt-h">출발 전</div>`+
 row(act('elcPrefetch'),'download','비상 착륙 후보 받기','경로 양옆 5NM — 인터넷 될 때 한 번')+
-row(act('fly3dStart'),'cube','3D 경로 미리 날기','지형 위로 계획 경로를 따라 날아 봅니다')+
+row(act('routePreview3d'),'cube','3D 경로 미리 날기','지형 위로 계획 경로를 따라 날아 봅니다(가상 비행 · 경로 따라)')+
 row(act('switchMode','MAPS'),'folder','받아 둔 지도','지역 · 용량 · 지우기 · 경로에서 빠진 곳')+
 row(act('switchMode','FTIMES'),'logbook','이·착륙 기록 · 최근 경험','야간 시간 · 최근 90일 이·착륙');
 footer.innerHTML=cduFooter("switchMode('HOME')");
@@ -31929,10 +31980,12 @@ footer.innerHTML=cduFooter("switchMode('HOME')");
 CDU_SCREENS.XTRA=renderXtraScreen;
 function xtraOpen$$b(){try{setSolo('cdu');}catch(e){_swallow(e);}switchMode('XTRA');try{mapMoreToggle(false);}catch(e){_swallow(e);}}
 
-['radarToggle','lightningToggle','sigmetToggle','adsbToggle','droneToggle','elcLayerToggle'].forEach(n=>{
-const f=APP_ACT[n];
-if(f)APP_ACT[n]=(...a)=>{const r=f(...a);if(window.currentMode==='XTRA')switchMode('XTRA');return r;};
-});
+function xtraLayers$$b(){
+try{setSolo('map');}catch(e){_swallow(e);}
+try{navGo('map');}catch(e){_swallow(e);}
+const p=document.getElementById('awy-panel');
+if(p&&!p.classList.contains('open'))toggleAwyLayer();
+}
 
 (function(){
 const more=document.getElementById('map-more');
@@ -31944,11 +31997,11 @@ more.appendChild(b);
 })();
 _SETTINGS_EXTRA.push({grp:'log',fn:(TOG,ACT)=>ACT(act('xtraOpen'),'비행 도우미','주기 점검 알림 · 위치 보고 · 기상 · 교통 · 받아 둔 지도 · 3D 미리 날기')});
 
-appRegister({appUpdateReload,appUpdateLater,rmToggleRun,rmSet,rmAdd,rmDelete,rmAutoToggle,
+appRegister({xtraLayers,appUpdateReload,appUpdateLater,rmToggleRun,rmSet,rmAdd,rmDelete,rmAutoToggle,
 posReportOpen,posReportShare,posReportCopy,nightRuleToggle,ftLdgAdd,xtraOpen});
 } catch (e) { __bundleErr(e); }
 // ── js/20-offline.js
-try { __g({ mapAreas: mapAreas$$b, _bboxOf: _bboxOf$$b, mapCacheStats: mapCacheStats$$b, routeMissingTiles: routeMissingTiles$$b, mapCacheClear: mapCacheClear$$b, mapAreaDelete: mapAreaDelete$$b, mapAreasShow: mapAreasShow$$b, storagePersistAsk: storagePersistAsk$$b, renderMapsScreen: renderMapsScreen$$b, chartFavs: chartFavs$$b, chartFavToggle: chartFavToggle$$b, _chartFind: _chartFind$$b, chartPdfPut: chartPdfPut$$b, chartFetchStore: chartFetchStore$$b, fly3dLegs: fly3dLegs$$b, fly3dPos: fly3dPos$$b, _fly3dRouteLayer: _fly3dRouteLayer$$b, _fly3dBar: _fly3dBar$$b, _fly3dInfo: _fly3dInfo$$b, _fly3dStep: _fly3dStep$$b, fly3dStart: fly3dStart$$b, fly3dPause: fly3dPause$$b, fly3dSpeed: fly3dSpeed$$b, fly3dStop: fly3dStop$$b });
+try { __g({ mapAreas: mapAreas$$b, _bboxOf: _bboxOf$$b, mapCacheStats: mapCacheStats$$b, routeMissingTiles: routeMissingTiles$$b, mapCacheClear: mapCacheClear$$b, mapAreaDelete: mapAreaDelete$$b, mapAreasShow: mapAreasShow$$b, storagePersistAsk: storagePersistAsk$$b, renderMapsScreen: renderMapsScreen$$b, chartFavs: chartFavs$$b, chartFavToggle: chartFavToggle$$b, _chartFind: _chartFind$$b, chartPdfPut: chartPdfPut$$b, chartFetchStore: chartFetchStore$$b, mapsNearPrefetch: mapsNearPrefetch$$b });
 
 
 
@@ -32057,6 +32110,9 @@ const tot=st.caches.reduce((s,c)=>s+c.bytes,0);
 const areas=mapAreas();
 el.className='';
 el.innerHTML=
+
+`<div class="ui-btns" style="margin-bottom:6px;"><div ${act('routePrefetch')} class="ui-btn block sm primary">🗺 경로 지도 받기</div>`+
+`<div ${act('mapsNearPrefetch')} class="ui-btn block sm">지금 화면 주변 받기</div></div>`+
 `<div class="of-sum"><div><b>${_ofMB(tot)}</b><span>지도 타일(어림)</span></div>`+
 `<div><b>${st.est&&st.est.usage!=null?_ofMB(st.est.usage):'—'}</b><span>앱 전체 사용</span></div>`+
 `<div><b>${st.est&&st.est.quota?_ofMB(Math.max(0,st.est.quota-(st.est.usage||0))):'—'}</b><span>남은 공간</span></div></div>`+
@@ -32121,7 +32177,7 @@ async function chartFetchStore$$b(icao,num){
 const c=_chartFind(`${icao}|${num}`);
 if(!c.url){chartPdfPut(icao,num);return false;}
 try{
-const r=await fetch(c.url);
+const r=await fetchTo(c.url,{},60000);
 if(!r.ok)throw new Error('HTTP '+r.status);
 const b=await r.blob();
 if(b.size<1000||!/pdf/i.test(b.type||'application/pdf'))throw new Error('not pdf');
@@ -32173,125 +32229,8 @@ scroll.insertBefore(box,scroll.firstChild);
 });
 
 
-
-
-
-
-var FLY3D={on:false,t:0,last:0,speed:1,paused:false,total:0,durS:60,legs:[],hadFollow:false,was3d:false};
-
-function fly3dLegs$$b(wps){
-const legs=[];let at=0;
-for(let i=1;i<wps.length;i++){
-const a=wps[i-1],b=wps[i],d=distance(a.lat,a.lon,b.lat,b.lon);
-legs.push({i,a,b,at,d,crs:bearing(a.lat,a.lon,b.lat,b.lon)});at+=d;
-}
-return{legs,total:at};
-}
-
-function fly3dPos$$b(L,s){
-const x=Math.max(0,Math.min(L.total,s));
-let k=L.legs.findIndex(l=>x<=l.at+l.d);
-if(k<0)k=L.legs.length-1;
-const g=L.legs[k],u=g.d?(x-g.at) / g.d:0;
-const p=destPoint(g.a.lat,g.a.lon,g.crs,g.d*u);
-let brg=g.crs;
-const left=g.at+g.d-x,nx=L.legs[k+1];
-if(nx&&left<1){let dd=((nx.crs-g.crs+540)%360)-180;brg=normA(g.crs+dd*(1-left) / 2);}
-const pv=L.legs[k-1],into=x-g.at;
-if(pv&&into<1){let dd=((g.crs-pv.crs+540)%360)-180;brg=normA(pv.crs+dd*(0.5+into / 2));}
-return{lat:p[0],lon:p[1],brg,leg:g,nm:x};
-}
-function _fly3dRouteLayer$$b(){
-const m=_ml3d;
-if(!m||!m.isStyleLoaded||!m.isStyleLoaded())return;
-const coords=S.wps.map(w=>[w.lon,w.lat]);
-const line={type:'Feature',geometry:{type:'LineString',coordinates:coords}};
-const pts={type:'FeatureCollection',features:S.wps.map(w=>({type:'Feature',geometry:{type:'Point',coordinates:[w.lon,w.lat]}}))};
-try{
-if(m.getSource('fly3d-route')){m.getSource('fly3d-route').setData(line);m.getSource('fly3d-pts').setData(pts);return;}
-m.addSource('fly3d-route',{type:'geojson',data:line});
-m.addSource('fly3d-pts',{type:'geojson',data:pts});
-m.addLayer({id:'fly3d-route',type:'line',source:'fly3d-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ff40ff','line-width':4,'line-opacity':0.9}});
-m.addLayer({id:'fly3d-pts',type:'circle',source:'fly3d-pts',paint:{'circle-radius':6,'circle-color':'#ffffff','circle-stroke-color':'#ff40ff','circle-stroke-width':3}});
-}catch(e){_swallow(e);}
-}
-function _fly3dBar$$b(){
-let b=document.getElementById('fly3d-bar');
-const wrap=document.getElementById('map-wrap');
-if(!FLY3D.on){if(b)b.remove();return null;}
-if(!b&&wrap){
-b=document.createElement('div');b.id='fly3d-bar';
-b.innerHTML=`<div class="f3-i" id="f3-info"></div><div class="f3-b">`+
-`<button data-act="fly3dPause" id="f3-pp" aria-label="멈춤/계속">${icon('pause')}</button>`+
-`<button data-act="fly3dSpeed" id="f3-sp" aria-label="빠르기">×1</button>`+
-`<button data-act="fly3dStop" aria-label="끝내기">${icon('x')}</button></div>`;
-wrap.appendChild(b);
-}
-return b;
-}
-function _fly3dInfo$$b(p){
-const el=document.getElementById('f3-info');
-if(!el)return;
-let terr=null;try{const e=_tcElev(p.lat,p.lon);if(e!=null)terr=Math.round(Math.max(0,e)*3.28084);}catch(er){_swallow(er);}
-let msa=null;try{const c=msaCell(p.lat,p.lon);msa=c&&c.v!=null?c.v:null;}catch(er){_swallow(er);}
-el.innerHTML=`<b>${escHtml(p.leg.a.ident)} → ${escHtml(p.leg.b.ident)}</b> · ${Math.round(toMag(p.leg.crs)).toString().padStart(3,'0')}° · `+
-`${p.nm.toFixed(1)} / ${FLY3D.total.toFixed(1)}NM`+(terr!=null?` · 지형 ${terr.toLocaleString()}ft`:'')+(msa?` · MSA ${msa.toLocaleString()}ft`:'');
-}
-
-function _fly3dStep$$b(ts){
-if(!FLY3D.on)return false;
-const dt=FLY3D.last?Math.min(0.1,(ts-FLY3D.last) / 1000):0;
-FLY3D.last=ts;
-if(!FLY3D.paused)FLY3D.t+=dt*FLY3D.speed;
-const s=FLY3D.total*Math.min(1,FLY3D.t / FLY3D.durS);
-const p=fly3dPos(FLY3D,s);
-try{if(_ml3d)_ml3d.jumpTo({center:[p.lon,p.lat],bearing:p.brg,pitch:70,zoom:12.3});}catch(e){_swallow(e);}
-if(!FLY3D._ui||ts-FLY3D._ui>250){FLY3D._ui=ts;_fly3dInfo(p);}
-if(FLY3D.t>=FLY3D.durS){FLY3D.paused=true;const pp=document.getElementById('f3-pp');if(pp)pp.innerHTML=icon('play');}
-}
-async function fly3dStart$$b(){
-if(!S.wps||S.wps.length<2){uiAlert('비행계획이 없습니다 — 출발 · 도착을 넣으면 3D 로 미리 날아 봅니다.');return false;}
-try{await appVendor('maplibre');}catch(e){uiAlert('3D 지도를 불러오지 못했습니다.');return false;}
-if(FLY3D.on)fly3dStop();
-try{setSolo('map');}catch(e){_swallow(e);}
-try{navGo('map');}catch(e){_swallow(e);}
-try{mapMoreToggle(false);}catch(e){_swallow(e);}
-FLY3D.was3d=!!_view3dOn;
-if(!_view3dOn)toggle3dMap();
-FLY3D.hadFollow=!!followMode;
-if(followMode){try{toggleFollow();}catch(e){_swallow(e);}}
-const L0=fly3dLegs(S.wps);
-Object.assign(FLY3D,L0,{on:true,t:0,last:0,speed:1,paused:false,durS:Math.max(20,Math.min(120,L0.total*1.2))});
-_fly3dBar();
-
-for(let k=0;k<50&&_ml3d&&!(_ml3d.isStyleLoaded&&_ml3d.isStyleLoaded());k++)await new Promise(r=>setTimeout(r,100));
-_fly3dRouteLayer();
-appFrame('fly3d',_fly3dStep);
-uiToast(`3D 미리 날기 — ${FLY3D.total.toFixed(0)}NM 를 약 ${Math.round(FLY3D.durS)}초에`);
-return true;
-}
-function fly3dPause$$b(){
-if(!FLY3D.on)return;
-if(FLY3D.paused&&FLY3D.t>=FLY3D.durS)FLY3D.t=0;
-FLY3D.paused=!FLY3D.paused;
-const pp=document.getElementById('f3-pp');if(pp)pp.innerHTML=icon(FLY3D.paused?'play':'pause');
-}
-function fly3dSpeed$$b(){
-const sp=[1,2,4,0.5];
-FLY3D.speed=sp[(sp.indexOf(FLY3D.speed)+1)%sp.length];
-const b=document.getElementById('f3-sp');if(b)b.textContent='×'+FLY3D.speed;
-}
-function fly3dStop$$b(){
-if(!FLY3D.on)return;
-FLY3D.on=false;
-appFrameStop('fly3d');
-_fly3dBar();
-if(FLY3D.hadFollow&&!followMode){try{toggleFollow();}catch(e){_swallow(e);}}
-if(!FLY3D.was3d&&_view3dOn){try{toggle3dMap();}catch(e){_swallow(e);}}
-}
-
-appRegister({mapCacheClear,mapAreaDelete,mapAreasShow,storagePersistAsk,chartFavToggle,chartPdfPut,chartFetchStore,
-fly3dStart,fly3dPause,fly3dSpeed,fly3dStop,routePrefetch:(...a)=>routePrefetch(...a)});
+async function mapsNearPrefetch$$b(){await prefetchTiles();if(window.currentMode==='MAPS')switchMode('MAPS');}
+appRegister({mapCacheClear,mapAreaDelete,mapAreasShow,storagePersistAsk,chartFavToggle,chartPdfPut,chartFetchStore,mapsNearPrefetch});
 } catch (e) { __bundleErr(e); }
 // ── js/21-power.js
 try { __g({ batSaverOn: batSaverOn$$b, batDrainPerHour: batDrainPerHour$$b, _batSample: _batSample$$b, batModeCycle: batModeCycle$$b, batModeLabel: batModeLabel$$b, batStatusText: batStatusText$$b, gpsIdleTick: gpsIdleTick$$b, _thBatClass: _thBatClass$$b });
@@ -32376,7 +32315,7 @@ if(!BAT.idleSince){BAT.idleSince=now;return;}
 if(now-BAT.idleSince<GPS_IDLE_MIN*60e3||now-BAT.idleAsked<60*60e3)return;
 BAT.idleAsked=now;
 uiToast(`GPS 가 ${GPS_IDLE_MIN}분째 켜진 채 서 있습니다 — 배터리를 아끼려면 끄세요`,'warn',20000,
-{action:{label:'GPS 끄기',fn:()=>{try{if(gpsMode)toggleGPS();}catch(e){_swallow(e);}}}});
+{action:{label:'GPS 끄기',fn:()=>{try{if(gpsMode)stopGPS();}catch(e){_swallow(e);}}}});
 }
 appEvery('gpsIdle',30000,gpsIdleTick);
 
@@ -32568,7 +32507,7 @@ setTimeout(()=>{folderCheckSharedHash().catch(_swallow);},1200);
 
 
 function gpxFolderParse$$b(text,fname){
-const doc=new DOMParser().parseFromString(text,'application/xml');
+const g=gpxRead(text),doc=g.doc;
 const meta=doc.getElementsByTagNameNS('*','metadata')[0];
 const mName=meta&&meta.getElementsByTagNameNS('*','name')[0];
 const mDesc=meta&&meta.getElementsByTagNameNS('*','desc')[0];
@@ -32578,23 +32517,19 @@ const docName=(mName&&mName.textContent.trim())||(doc.getElementsByTagNameNS('*'
 String(fname||'가져온 폴더').replace(/\.(gpx|kml|xml)$/i,'');
 let pts=[];try{pts=_parsePointsFile(text);}catch(e){_swallow(e);}
 
-Array.from(doc.getElementsByTagNameNS('*','wpt')).forEach((w,i)=>{
-const ds=w.getElementsByTagNameNS('*','desc')[0];
-if(ds&&ds.textContent.startsWith(SH_STYLE_TAG)&&pts[i]){try{const o=JSON.parse(ds.textContent.slice(SH_STYLE_TAG.length));if(o.icon)pts[i].icon=o.icon;}catch(e){_swallow(e);}}
+g.wpts.forEach((w,i)=>{
+const ds=w&&w.desc;
+if(ds&&ds.startsWith(SH_STYLE_TAG)&&pts[i]){try{const o=JSON.parse(ds.slice(SH_STYLE_TAG.length));if(o.icon)pts[i].icon=o.icon;}catch(e){_swallow(e);}}
 });
 const trks=[];
-['rte','trk'].forEach(tag=>Array.from(doc.getElementsByTagNameNS('*',tag)).forEach((r,k)=>{
-const nm=Array.from(r.children).find(c=>c.localName==='name');
-const P=Array.from(r.getElementsByTagNameNS('*',tag==='rte'?'rtept':'trkpt')).map(p=>{
-const lat=parseFloat(p.getAttribute('lat')),lon=parseFloat(p.getAttribute('lon'));
-if(isNaN(lat)||isNaN(lon))return null;
-const n=p.getElementsByTagNameNS('*','name')[0],el=p.getElementsByTagNameNS('*','ele')[0],tm=p.getElementsByTagNameNS('*','time')[0];
-const o={ident:n?n.textContent.trim():'',lat,lon};
-if(el&&!isNaN(parseFloat(el.textContent)))o.altM=parseFloat(el.textContent);
-if(tm){const ms=Date.parse(tm.textContent);if(!isNaN(ms))o.t=ms;}
+[g.rtes,g.trks].forEach(list=>list.forEach((r,k)=>{
+const P=r.pts.map(p=>{
+const o={ident:p.name,lat:p.lat,lon:p.lon};
+if(p.altM!=null)o.altM=p.altM;
+if(p.t!=null)o.t=p.t;
 return o;
-}).filter(Boolean);
-if(P.length>=2)trks.push({name:(nm&&nm.textContent.trim())||`${docName} ${k+1}`,pts:P,timed:P.some(p=>p.t)});
+});
+if(P.length>=2)trks.push({name:r.name||`${docName} ${k+1}`,pts:P,timed:P.some(p=>p.t)});
 }));
 if(!trks.length){
 let P=[];try{P=_parseTrackFile(text);}catch(e){_swallow(e);}
@@ -32712,8 +32647,6 @@ return _tfLast;
 
 appOn('fp:screen',(mode,area)=>{
 if(mode!=='LIST'||!area)return;
-const qr=area.querySelector('[data-act="fpShareCurrentQr"]');
-if(qr){qr.setAttribute('data-act','fplShareOpen');qr.innerHTML=`${icon('link','cat-'+iconCat('link'))} 공유`;}
 if(!area.querySelector('[data-act="trackFileToPlan"]')){
 const d=document.createElement('div');
 d.className='ui-btns';d.style.marginTop='5px';
@@ -33733,7 +33666,7 @@ Object.entries(TXT_PRESETS).map(([k,p])=>`<div class="ds-seg${txtPresetCur()===k
 appOn('ds:display:bottom',()=>
 `<div class="ds-h">글자 굵게</div><div class="ds-row"><div class="ds-seg sm${txtBold?' on':''}" ${act('txtBoldToggle')}><b>${txtBold?'굵게 켬':'굵게 끔'}</b><span>CDU · PLAN · 시트 · 값 줄</span></div></div>`);
 _txtBoldApply();
-_SETTINGS_EXTRA.push({grp:'display',fn:(TOG,ACT)=>ACT(act('dsDisplayOpen'),`글자 · 대비 — ${(TXT_PRESETS[txtPresetCur()]||{t:'내 설정'}).t}`,'기본 · 크게(노안) · 햇빛 · 야간을 한 번에, 글자 굵게')});
+
 
 
 
@@ -33931,7 +33864,7 @@ html:`${icon('bolt')}<b>${c.h}m</b>`})})
 }
 function routeHazToggle$$b(){routeHazOn=!routeHazOn;appStore.set('routeHazOn',routeHazOn);_rhDraw();_lyPanelSync();}
 async function planAltSet$$b(){
-const v=await uiPrompt('계획 고도(ft, MSL) — 지점에 VNAV 고도가 없는 다리에 씁니다',String(planAltFt));
+const v=await uiPrompt('계획 고도(ft, MSL) — 지점에 VNAV 고도가 없는 다리에 씁니다',String(planAltFt),{numeric:true});
 if(v==null)return;
 const n=Math.round(+String(v).replace(/[^\d.]/g,''));
 if(!(n>=0&&n<=20000)){uiAlert('0~20,000ft 로 넣어 주세요.');return;}
@@ -34217,13 +34150,15 @@ return p;
 }
 
 
+
+var NTFY_TIMEOUT_MS=12000;
 async function ntfyPoll$$b(topic,sinceMs){
-const r=await fetch(`${SYNC_RELAY}${topic}/json?poll=1&since=${Math.floor(sinceMs / 1000)}`,{cache:'no-store'});
+const r=await fetchTo(`${SYNC_RELAY}${topic}/json?poll=1&since=${Math.floor(sinceMs / 1000)}`,{cache:'no-store'},NTFY_TIMEOUT_MS);
 if(!r.ok)throw new Error('HTTP '+r.status);
 return(await r.text()).split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l);}catch(e){return null;}}).filter(Boolean);
 }
 async function ntfyPost$$b(topic,body){
-const r=await fetch(SYNC_RELAY+topic,{method:'POST',body,cache:'no-store'});
+const r=await fetchTo(SYNC_RELAY+topic,{method:'POST',body,cache:'no-store'},NTFY_TIMEOUT_MS);
 if(!r.ok)throw new Error('HTTP '+r.status);
 return true;
 }
@@ -35432,7 +35367,7 @@ let n=0;
 for(const e of q){
 if(!_errDayOk())break;
 try{
-await fetch(errEndpoint(),{method:'POST',body:`SkyCompass ${ver||'?'} · ${plat} · ${e.kind}\n${e.msg}${e.at?'\n@ '+e.at:''}`,cache:'no-store'});
+await fetchTo(errEndpoint(),{method:'POST',body:`SkyCompass ${ver||'?'} · ${plat} · ${e.kind}\n${e.msg}${e.at?'\n@ '+e.at:''}`,cache:'no-store'},10000);
 n++;
 }catch(err){}
 }
@@ -36070,10 +36005,13 @@ if(e.k<n)return null;
 TEAM.parts.delete(pid);
 return e.got.join('');
 }
+
+var _teamPolling=false;
 async function teamPoll$$b(){
-if(!TEAM.id||navigator.onLine===false)return 0;
+if(!TEAM.id||navigator.onLine===false||_teamPolling)return 0;
 let n=0,kinds=new Set();
 const topic=teamTopic();
+_teamPolling=true;
 try{
 const msgs=await ntfyPoll(topic,TEAM.since||Date.now()-TEAM_BACK_MS);
 if(teamTopic()!==topic)return 0;
@@ -36082,7 +36020,8 @@ if(teamTopic()!==topic)break;
 try{const k=await _teamIngest(m);if(k){n++;kinds.add(k);}}catch(e){_swallow(e);}
 }
 TEAM.err='';
-}catch(e){TEAM.err='중계에 닿지 못함';}
+}catch(e){TEAM.err=e&&e.name==='AbortError'?'중계가 대답하지 않음(시간 초과)':'중계에 닿지 못함';}
+finally{_teamPolling=false;}
 _teamDraw();
 if(kinds.size)_teamChanged([...kinds].join(','));
 return n;
@@ -36747,7 +36686,7 @@ _teamImgDbP=new Promise((res,rej)=>{
 if(typeof indexedDB==='undefined'){rej(new Error('no idb'));return;}
 const rq=indexedDB.open(appDbName('navaid-teamimg'),1);
 rq.onupgradeneeded=e=>{const db=e.target.result;if(!db.objectStoreNames.contains('img'))db.createObjectStore('img',{keyPath:'id'});};
-rq.onsuccess=()=>res(rq.result);
+rq.onsuccess=()=>res(idbWatch(rq.result,()=>{_teamImgDbP=null;}));
 rq.onerror=()=>rej(rq.error);
 });
 _teamImgDbP.catch(()=>{_teamImgDbP=null;});
@@ -36945,9 +36884,11 @@ if(Date.now()>(it.exp||0)){set('exp');return;}
 if(navigator.onLine===false){set('fail');return;}
 set('load');
 try{
-const r=await fetch(it.url,{cache:'no-store'});
+const r=await fetchTo(it.url,{cache:'no-store'},45000);
 if(r.status===404||r.status===410){set('exp');return;}
 if(!r.ok)throw new Error('HTTP '+r.status);
+
+if(+r.headers.get('Content-Length')>TEAM_IMG_MAXB){const e=new Error('bad');e.bad=true;throw e;}
 const buf=new Uint8Array(await r.arrayBuffer());
 if(buf.length>TEAM_IMG_MAXB){const e=new Error('bad');e.bad=true;throw e;}
 const jpg=await _teamImgOpen(buf,id);
@@ -39181,7 +39122,7 @@ return acSmoothBusy();
 function ac2Run$$b(){if(!appFrameOn('ac2')&&_ac2On()&&acSmoothBusy())appFrame('ac2',_ac2Step);}
 } catch (e) { __bundleErr(e); }
 // ── js/33-vflight.js
-try { __g({ vfState: vfState$$b, _vfBegin: _vfBegin$$b, vfEnd: vfEnd$$b, _vfLegAlt: _vfLegAlt$$b, _vfRouteStart: _vfRouteStart$$b, vfStep: vfStep$$b, vfCtl: vfCtl$$b, vfUiSync: vfUiSync$$b, _vfRead: _vfRead$$b });
+try { __g({ vfState: vfState$$b, _vfBegin: _vfBegin$$b, vfEnd: vfEnd$$b, _vfLegAlt: _vfLegAlt$$b, _vfRouteStart: _vfRouteStart$$b, vfStep: vfStep$$b, vfCtl: vfCtl$$b, vfUiSync: vfUiSync$$b, _vfRead: _vfRead$$b, routePreview3d: routePreview3d$$b });
 
 
 
@@ -39384,7 +39325,24 @@ st.textContent=`
 document.head.appendChild(st);
 vfUiSync();
 })();
-appRegister({vfEnd,vfCtl});
+
+
+
+async function routePreview3d$$b(){
+if(!S.wps||S.wps.length<2){uiAlert('비행계획이 없습니다 — 출발 · 도착을 넣으면 3D 로 미리 날아 봅니다.');return false;}
+try{await appVendor('maplibre');}catch(e){uiAlert('3D 지도를 불러오지 못했습니다.');return false;}
+try{setSolo('map');}catch(e){_swallow(e);}
+try{navGo('map');}catch(e){_swallow(e);}
+try{mapMoreToggle(false);}catch(e){_swallow(e);}
+if(!_view3dOn)toggle3dMap();
+if(!_view3dOn)return false;
+if(!followMode){try{toggleFollow();}catch(e){_swallow(e);}}
+if(VF.on)vfEnd();
+const ok=_vfRouteStart();
+vfUiSync();
+return ok;
+}
+appRegister({vfEnd,vfCtl,routePreview3d});
 } catch (e) { __bundleErr(e); }
 // ── js/33-feedback.js
 try { __g({ fbQwerty: fbQwerty$$b, _fbAes: _fbAes$$b, fbSeal: fbSeal$$b, fbUnseal: fbUnseal$$b, fbAdminUnlock: fbAdminUnlock$$b, _fbSign: _fbSign$$b, _fbVerify: _fbVerify$$b, _fbMqOpen: _fbMqOpen$$b, _fbLinks: _fbLinks$$b, _fbLinksClose: _fbLinksClose$$b, _fbPub: _fbPub$$b, _fbSub: _fbSub$$b, _fbWaitReady: _fbWaitReady$$b, _fbRx: _fbRx$$b, _fbStatus: _fbStatus$$b, _fbForget: _fbForget$$b, _fbDecrypt: _fbDecrypt$$b, _fbMine: _fbMine$$b, _fbMineSave: _fbMineSave$$b, _fbCacheLoad: _fbCacheLoad$$b, _fbCacheSave: _fbCacheSave$$b, _fbDev: _fbDev$$b, fbSend: fbSend$$b, fbRefresh: fbRefresh$$b, _fbAdminGo: _fbAdminGo$$b, _fbAdminListen: _fbAdminListen$$b, fbAdminSet: fbAdminSet$$b, fbAdminLock: fbAdminLock$$b, _fbItems: _fbItems$$b, fbAdminExport: fbAdminExport$$b, _fbWrap: _fbWrap$$b, fbOpen: fbOpen$$b, fbIsOpen: fbIsOpen$$b, fbClose: fbClose$$b, _fbLinksCloseSoon: _fbLinksCloseSoon$$b, _fbSay: _fbSay$$b, _fbASay: _fbASay$$b, _fbCount: _fbCount$$b, _fbMineHtml: _fbMineHtml$$b, _fbAdminHtml: _fbAdminHtml$$b, _fbRender: _fbRender$$b, _fbRenderParts: _fbRenderParts$$b });

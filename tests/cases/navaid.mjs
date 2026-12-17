@@ -788,8 +788,8 @@ export async function run(page, t) {
     return { txt: bs.map(b => b.textContent.trim() || (b.querySelector('svg[data-ic="refresh"]') ? '⟳' : '')),
              widths: bs.map(b => Math.round(b.getBoundingClientRect().width)) };
   });
-  t.eq(bar7.txt.join(' '), 'PFD MAP CDU AHRS GPS ⟳',
-    `PFD · MAP · CDU · AHRS · GPS · ⟳ 순이다(PLAN 은 CDU 의 비행계획 단추로) (${bar7.txt.join(' ')})`);
+  t.eq(bar7.txt.join(' '), 'PFD MAP CDU AHRS GPS MARK ⟳',
+    `PFD · MAP · CDU · AHRS · GPS · MARK · ⟳ 순이다(PLAN 은 CDU 의 비행계획 단추로 · MARK 는 어느 창에서나) (${bar7.txt.join(' ')})`);
   const spreadW = Math.max(...bar7.widths) - Math.min(...bar7.widths);
   t.ok(spreadW <= 1, `일곱 칸의 폭이 같다 (편차 ${spreadW}px · ${bar7.widths.join('/')})`);
 

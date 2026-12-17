@@ -106,6 +106,9 @@ function renderMapsScreen(container, footer, title) {
     const areas = mapAreas();
     el.className = '';
     el.innerHTML =
+      // 지도 받기는 여기 한 곳에서(설정의 두 줄 · 따로 있던 들어가는 곳을 모았다) — PLAN 의 '경로 지도 받기'는 같은 일
+      `<div class="ui-btns" style="margin-bottom:6px;"><div ${act('routePrefetch')} class="ui-btn block sm primary">🗺 경로 지도 받기</div>` +
+        `<div ${act('mapsNearPrefetch')} class="ui-btn block sm">지금 화면 주변 받기</div></div>` +
       `<div class="of-sum"><div><b>${_ofMB(tot)}</b><span>지도 타일(어림)</span></div>` +
         `<div><b>${st.est && st.est.usage != null ? _ofMB(st.est.usage) : '—'}</b><span>앱 전체 사용</span></div>` +
         `<div><b>${st.est && st.est.quota ? _ofMB(Math.max(0, st.est.quota - (st.est.usage || 0))) : '—'}</b><span>남은 공간</span></div></div>` +
@@ -170,7 +173,7 @@ async function chartFetchStore(icao, num) {
   const c = _chartFind(`${icao}|${num}`);
   if (!c.url) { chartPdfPut(icao, num); return false; }
   try {
-    const r = await fetch(c.url);
+    const r = await fetchTo(c.url, {}, 60000);   // 큰 PDF 도 1분이면 — 멈추면 PDF 넣기로 안내한다
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const b = await r.blob();
     if (b.size < 1000 || !/pdf/i.test(b.type || 'application/pdf')) throw new Error('not pdf');
@@ -221,123 +224,6 @@ appOn('cdu:screen', (mode, container) => {
   scroll.insertBefore(box, scroll.firstChild);
 });
 
-// ══════════════════════════════════════════════════════════════════
-//  20. 3D 경로 미리 날기
-// ══════════════════════════════════════════════════════════════════
-// 3D 지도(MapLibre · 지형)에서 계획 경로를 그리고, 카메라가 경로를 따라 날아간다.
-// 지나는 곳의 지형 높이와 MSA 를 아래 띠에 보여 준다. 출발 전 브리핑용.
-const FLY3D = { on: false, t: 0, last: 0, speed: 1, paused: false, total: 0, durS: 60, legs: [], hadFollow: false, was3d: false };
-// 경로를 거리로 편 것 — 다리마다 [시작 NM, 길이, 진방위]
-function fly3dLegs(wps) {
-  const legs = []; let at = 0;
-  for (let i = 1; i < wps.length; i++) {
-    const a = wps[i - 1], b = wps[i], d = distance(a.lat, a.lon, b.lat, b.lon);
-    legs.push({ i, a, b, at, d, crs: bearing(a.lat, a.lon, b.lat, b.lon) }); at += d;
-  }
-  return { legs, total: at };
-}
-// s NM 지점의 위치 · 카메라 방위(다리 끝 1NM 에서 다음 다리 쪽으로 부드럽게 돈다)
-function fly3dPos(L, s) {
-  const x = Math.max(0, Math.min(L.total, s));
-  let k = L.legs.findIndex(l => x <= l.at + l.d);
-  if (k < 0) k = L.legs.length - 1;
-  const g = L.legs[k], u = g.d ? (x - g.at) / g.d : 0;
-  const p = destPoint(g.a.lat, g.a.lon, g.crs, g.d * u);
-  let brg = g.crs;
-  const left = g.at + g.d - x, nx = L.legs[k + 1];
-  if (nx && left < 1) { let dd = ((nx.crs - g.crs + 540) % 360) - 180; brg = normA(g.crs + dd * (1 - left) / 2); }
-  const pv = L.legs[k - 1], into = x - g.at;
-  if (pv && into < 1) { let dd = ((g.crs - pv.crs + 540) % 360) - 180; brg = normA(pv.crs + dd * (0.5 + into / 2)); }
-  return { lat: p[0], lon: p[1], brg, leg: g, nm: x };
-}
-function _fly3dRouteLayer() {
-  const m = _ml3d;
-  if (!m || !m.isStyleLoaded || !m.isStyleLoaded()) return;
-  const coords = S.wps.map(w => [w.lon, w.lat]);
-  const line = { type: 'Feature', geometry: { type: 'LineString', coordinates: coords } };
-  const pts = { type: 'FeatureCollection', features: S.wps.map(w => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [w.lon, w.lat] } })) };
-  try {
-    if (m.getSource('fly3d-route')) { m.getSource('fly3d-route').setData(line); m.getSource('fly3d-pts').setData(pts); return; }
-    m.addSource('fly3d-route', { type: 'geojson', data: line });
-    m.addSource('fly3d-pts', { type: 'geojson', data: pts });
-    m.addLayer({ id: 'fly3d-route', type: 'line', source: 'fly3d-route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ff40ff', 'line-width': 4, 'line-opacity': 0.9 } });
-    m.addLayer({ id: 'fly3d-pts', type: 'circle', source: 'fly3d-pts', paint: { 'circle-radius': 6, 'circle-color': '#ffffff', 'circle-stroke-color': '#ff40ff', 'circle-stroke-width': 3 } });
-  } catch (e) { _swallow(e); }
-}
-function _fly3dBar() {
-  let b = document.getElementById('fly3d-bar');
-  const wrap = document.getElementById('map-wrap');
-  if (!FLY3D.on) { if (b) b.remove(); return null; }
-  if (!b && wrap) {
-    b = document.createElement('div'); b.id = 'fly3d-bar';
-    b.innerHTML = `<div class="f3-i" id="f3-info"></div><div class="f3-b">` +
-      `<button data-act="fly3dPause" id="f3-pp" aria-label="멈춤/계속">${icon('pause')}</button>` +
-      `<button data-act="fly3dSpeed" id="f3-sp" aria-label="빠르기">×1</button>` +
-      `<button data-act="fly3dStop" aria-label="끝내기">${icon('x')}</button></div>`;
-    wrap.appendChild(b);
-  }
-  return b;
-}
-function _fly3dInfo(p) {
-  const el = document.getElementById('f3-info');
-  if (!el) return;
-  let terr = null; try { const e = _tcElev(p.lat, p.lon); if (e != null) terr = Math.round(Math.max(0, e) * 3.28084); } catch (er) { _swallow(er); }
-  let msa = null; try { const c = msaCell(p.lat, p.lon); msa = c && c.v != null ? c.v : null; } catch (er) { _swallow(er); }
-  el.innerHTML = `<b>${escHtml(p.leg.a.ident)} → ${escHtml(p.leg.b.ident)}</b> · ${Math.round(toMag(p.leg.crs)).toString().padStart(3, '0')}° · ` +
-    `${p.nm.toFixed(1)} / ${FLY3D.total.toFixed(1)}NM` + (terr != null ? ` · 지형 ${terr.toLocaleString()}ft` : '') + (msa ? ` · MSA ${msa.toLocaleString()}ft` : '');
-}
-// 화면 일 하나(01-events appFrame · 초당 30번)에 붙는다
-function _fly3dStep(ts) {
-  if (!FLY3D.on) return false;
-  const dt = FLY3D.last ? Math.min(0.1, (ts - FLY3D.last) / 1000) : 0;
-  FLY3D.last = ts;
-  if (!FLY3D.paused) FLY3D.t += dt * FLY3D.speed;
-  const s = FLY3D.total * Math.min(1, FLY3D.t / FLY3D.durS);
-  const p = fly3dPos(FLY3D, s);
-  try { if (_ml3d) _ml3d.jumpTo({ center: [p.lon, p.lat], bearing: p.brg, pitch: 70, zoom: 12.3 }); } catch (e) { _swallow(e); }
-  if (!FLY3D._ui || ts - FLY3D._ui > 250) { FLY3D._ui = ts; _fly3dInfo(p); }
-  if (FLY3D.t >= FLY3D.durS) { FLY3D.paused = true; const pp = document.getElementById('f3-pp'); if (pp) pp.innerHTML = icon('play'); }
-}
-async function fly3dStart() {
-  if (!S.wps || S.wps.length < 2) { uiAlert('비행계획이 없습니다 — 출발 · 도착을 넣으면 3D 로 미리 날아 봅니다.'); return false; }
-  try { await appVendor('maplibre'); } catch (e) { uiAlert('3D 지도를 불러오지 못했습니다.'); return false; }
-  if (FLY3D.on) fly3dStop();
-  try { setSolo('map'); } catch (e) { _swallow(e); }
-  try { navGo('map'); } catch (e) { _swallow(e); }
-  try { mapMoreToggle(false); } catch (e) { _swallow(e); }
-  FLY3D.was3d = !!_view3dOn;
-  if (!_view3dOn) toggle3dMap();
-  FLY3D.hadFollow = !!followMode;
-  if (followMode) { try { toggleFollow(); } catch (e) { _swallow(e); } }
-  const L0 = fly3dLegs(S.wps);
-  Object.assign(FLY3D, L0, { on: true, t: 0, last: 0, speed: 1, paused: false, durS: Math.max(20, Math.min(120, L0.total * 1.2)) });
-  _fly3dBar();
-  // 지도 모양이 다 읽힐 때까지 기다린다(처음 켤 때)
-  for (let k = 0; k < 50 && _ml3d && !(_ml3d.isStyleLoaded && _ml3d.isStyleLoaded()); k++) await new Promise(r => setTimeout(r, 100));
-  _fly3dRouteLayer();
-  appFrame('fly3d', _fly3dStep);
-  uiToast(`3D 미리 날기 — ${FLY3D.total.toFixed(0)}NM 를 약 ${Math.round(FLY3D.durS)}초에`);
-  return true;
-}
-function fly3dPause() {
-  if (!FLY3D.on) return;
-  if (FLY3D.paused && FLY3D.t >= FLY3D.durS) FLY3D.t = 0;
-  FLY3D.paused = !FLY3D.paused;
-  const pp = document.getElementById('f3-pp'); if (pp) pp.innerHTML = icon(FLY3D.paused ? 'play' : 'pause');
-}
-function fly3dSpeed() {
-  const sp = [1, 2, 4, 0.5];
-  FLY3D.speed = sp[(sp.indexOf(FLY3D.speed) + 1) % sp.length];
-  const b = document.getElementById('f3-sp'); if (b) b.textContent = '×' + FLY3D.speed;
-}
-function fly3dStop() {
-  if (!FLY3D.on) return;
-  FLY3D.on = false;
-  appFrameStop('fly3d');
-  _fly3dBar();
-  if (FLY3D.hadFollow && !followMode) { try { toggleFollow(); } catch (e) { _swallow(e); } }
-  if (!FLY3D.was3d && _view3dOn) { try { toggle3dMap(); } catch (e) { _swallow(e); } }
-}
-
-appRegister({ mapCacheClear, mapAreaDelete, mapAreasShow, storagePersistAsk, chartFavToggle, chartPdfPut, chartFetchStore,
-  fly3dStart, fly3dPause, fly3dSpeed, fly3dStop, routePrefetch: (...a) => routePrefetch(...a) });
+// 지금 지도 화면 둘레(09-session prefetchTiles) — 끝나면 이 화면을 다시 그린다
+async function mapsNearPrefetch() { await prefetchTiles(); if (window.currentMode === 'MAPS') switchMode('MAPS'); }
+appRegister({ mapCacheClear, mapAreaDelete, mapAreasShow, storagePersistAsk, chartFavToggle, chartPdfPut, chartFetchStore, mapsNearPrefetch });

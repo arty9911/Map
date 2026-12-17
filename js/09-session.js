@@ -37,7 +37,7 @@ function saveSession(force) {
       s: { lat:S.lat, lon:S.lon, hdg:S.hdg, spd:S.spd, alt:S.alt, pit:S.pit, bnk:S.bnk,
            crs:S.crs, vs:S.vs, wps:S.wps, awp:S.awp, fwp:S.fwp },
       gps: gpsMode,
-      nav: { obsOn, navSrc, navRadios, vorObsCrs },
+      nav: { obsOn, navSrc, navRadios, vorObsCrs, dto: !!S.dtoLive, rnp },   // D→ 중인지 · RNP 도 — 다시 열면 그대로
       view: { mapHdgUp, followMode, screen: _soloCurrent },
     });
     // 지도 위 지나온 자리(초록 선) — 다른 화면에 갔다 와서 앱이 새로 열려도 남게
@@ -65,6 +65,8 @@ function restoreSession() {
     }
     const n = snap.nav || {};
     obsOn=!!n.obsOn; navSrc=n.navSrc||'FMS'; vorObsCrs=n.vorObsCrs??360;
+    S.dtoLive = !!n.dto && S.awp >= 0;
+    if (n.rnp != null) { try { setRnp(n.rnp); } catch(e) { _swallow(e); } }
     if (n.navRadios) { try { ['NAV1','NAV2'].forEach(k => { if (n.navRadios[k]) navRadios[k] = Object.assign({}, navRadios[k], n.navRadios[k]); }); } catch(e) { _swallow(e); } }
     const v = snap.view || {};
     mapHdgUp=!!v.mapHdgUp; followMode=!!v.followMode;
@@ -1141,24 +1143,19 @@ function _parseMetar(raw) {
     if (!p.sky.length && /\b(SKC|CLR|NSC|NCD)\b/.test(raw)) p.sky.push('Clear');
   }
 
-  // Temp/Dew: ##/## or M##/## etc.
-  const tdm = raw.match(/\b(M?\d{1,2})\/(M?\d{1,2})\b/);
-  if (tdm) {
-    const toC = s => uTemp(parseInt(s.replace('M', '-'), 10));
-    p.temp = `${toC(tdm[1])} / DP ${toC(tdm[2])}`;
+  // 기온 · 이슬점 · QNH — 20-wx metarTempQnh 한 곳에서 읽는다(밀도고도 · 브리핑과 같은 값).
+  // 낱말 하나가 통째로 ##/## 꼴일 때만 — 종전에는 1/2SM 시정을 기온 1 · 이슬점 2 로 읽었다.
+  const tq = metarTempQnh(raw);
+  if (tq.t != null) {
+    p.temp = `${uTemp(tq.t)} / DP ${tq.dp != null ? uTemp(tq.dp) : '---'}`;
     // PFD OAT 계산용 지면 온도 갱신(가장 최근 조회한 METAR 기준).
     // 받은 시각도 남긴다 — 자료가 아예 없는 것과 15°C 인 것을 구분해야 한다.
-    _oatSurfaceC = parseInt(tdm[1].replace('M', '-'), 10);
+    _oatSurfaceC = tq.t;
     _oatSurfaceAt = Date.now();
   }
-
-  // QNH
-  const qm = raw.match(/\bQ(\d{4})\b/);
+  const qm = raw.match(/\bQ(\d{4})\b/), am = !qm && raw.match(/\bA(\d{4})\b/);
   if (qm) p.qnh = `Q${qm[1]} hPa`;
-  else {
-    const am = raw.match(/\bA(\d{4})\b/);
-    if (am) p.qnh = `${(parseInt(am[1]) / 100).toFixed(2)} inHg (≈${Math.round(parseInt(am[1]) / 100 * 33.8639)} hPa)`;
-  }
+  else if (am) p.qnh = `${(+am[1] / 100).toFixed(2)} inHg (≈${Math.round(tq.qnh)} hPa)`;
 
   return p;
 }
