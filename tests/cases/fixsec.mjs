@@ -42,10 +42,10 @@ export async function run(page, t) {
     el.setAttribute('data-onclick', "__pwnFn(); backupApply(null); teamLeave(); _teamOn()");
     document.body.appendChild(el); el.click(); el.remove();
     return { bad, pwn: window.__pwn, blocked: ['__pwnFn', 'backupApply', '_teamOn', 'fplCheckSharedHash', 'localStorage', 'eval', 'Function', 'setTimeout']
-      .filter(n => inlineResolve(n) !== null), list: typeof INLINE_FNS === 'object' && INLINE_FNS.size };
+      .filter(n => inlineResolve(n) !== null), oneList: typeof INLINE_FNS === 'undefined' };
   }, src);
   t.ok(src.length > 40 && ih.bad.length === 0, `소스의 data-onclick · data-onchange 가 부르는 함수 ${src.length}개가 모두 풀린다${ih.bad.length ? ' — 못 푸는 것: ' + ih.bad.join(', ') : ''}`);
-  t.ok(ih.pwn === 0 && ih.blocked.length === 0 && ih.list > 30, `허용 목록 밖의 전역 함수는 부르지 않는다${ih.blocked.length ? ' — 풀린 것: ' + ih.blocked.join(', ') : ''}`);
+  t.ok(ih.pwn === 0 && ih.blocked.length === 0 && ih.oneList, `등록(appRegister)하지 않은 전역 함수는 부르지 않는다 — 따로 둔 허용 목록 없이${ih.blocked.length ? ' — 풀린 것: ' + ih.blocked.join(', ') : ''}`);
 
   // 주요 화면을 열어 지금 DOM 에 있는 호출이 모두 풀리는지(단추가 죽지 않는지)
   const dom = await page.evaluate(async () => {

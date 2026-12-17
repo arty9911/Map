@@ -215,3 +215,4 @@ function _lyPanelSync() {
 }
 
 try { _ndbDraw(); _rwyDraw(); } catch (e) { _swallow(e); }
+appRegister({ ndbToggle, rwyToggle });   // 층 패널 줄(data-onchange)

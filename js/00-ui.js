@@ -71,6 +71,13 @@ document.addEventListener('DOMContentLoaded', () => document.body.classList.remo
   .ui-dlg-btns a.ui-dlg-ok{min-width:76px;padding:9px 14px;border-radius:6px;cursor:pointer;
     font-size:14px;font-family:inherit;border:1px solid #2f6fd0;text-align:center}
   .ui-dlg-btns button:active,.ui-dlg-btns a:active{filter:brightness(1.25)}
+  .ui-dlg-list{max-height:46vh;overflow-y:auto;margin:0 0 8px;border-top:1px solid #333;border-bottom:1px solid #333}
+  .ui-dlg-row{display:flex;align-items:center;gap:8px;min-height:36px;padding:6px 18px;font-size:12px;cursor:pointer;border-bottom:1px solid #222}
+  .ui-dlg-row input{width:18px;height:18px;flex-shrink:0}
+  .ui-dlg-row .nm{flex:1;min-width:0}
+  .ui-dlg-row .sz{color:#999;font-size:11px;white-space:nowrap}
+  .ui-dlg-sum{font-size:12px;color:#ccc;padding:0 18px 10px}
+  .ui-dlg-btns .ui-dlg-extra{margin-right:auto}
   .ui-toast-wrap{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 60px);transform:translateX(-50%);
     z-index:100001;display:flex;flex-direction:column;gap:8px;align-items:center;
     pointer-events:none;max-width:92vw}
@@ -98,6 +105,7 @@ function _uiDialog(opts) {
   const run = () => new Promise((resolve) => {
     const back = document.createElement('div');
     back.className = 'ui-dlg-back';
+    if (opts.id) back.id = opts.id;
     const dlg = document.createElement('div');
     dlg.className = 'ui-dlg';
     dlg.setAttribute('role', 'dialog');
@@ -120,6 +128,35 @@ function _uiDialog(opts) {
       input.value = opts.def == null ? '' : String(opts.def);
       dlg.appendChild(input);
     }
+    // 체크 목록(uiChecklist) — 줄마다 체크 칸 · 이름 · 덧말, 아래에 고른 것 요약
+    let checks = null;
+    if (opts.kind === 'check') {
+      const list = document.createElement('div');
+      list.className = 'ui-dlg-list';
+      const sum = document.createElement('div');
+      sum.className = 'ui-dlg-sum';
+      if (opts.sumId) sum.id = opts.sumId;
+      const upd = () => { if (opts.summary) sum.textContent = String(opts.summary(checks.map(c => c.checked)) || ''); };
+      checks = (opts.items || []).map(it => {
+        const row = document.createElement('label');
+        row.className = 'ui-dlg-row';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = !!it.checked;
+        if (it.key != null) cb.dataset.key = it.key;
+        const nm = document.createElement('span');
+        nm.className = 'nm';
+        nm.textContent = String(it.label == null ? '' : it.label);
+        row.append(cb, nm);
+        if (it.note) { const sz = document.createElement('span'); sz.className = 'sz'; sz.textContent = String(it.note); row.appendChild(sz); }
+        cb.addEventListener('change', upd);
+        list.appendChild(row);
+        return cb;
+      });
+      dlg.appendChild(list);
+      if (opts.summary) { dlg.appendChild(sum); upd(); }
+      checks.upd = upd;
+    }
 
     const btns = document.createElement('div');
     btns.className = 'ui-dlg-btns';
@@ -132,11 +169,21 @@ function _uiDialog(opts) {
       resolve(val);
     };
 
+    // 닫기(취소 · 배경 · Esc) 값 — 확인은 false, 알림은 undefined, 그 밖(입력 · 체크 목록)은 null
+    const nope = () => opts.kind === 'confirm' ? false : opts.kind === 'alert' ? undefined : null;
+    if (checks && opts.allText) {
+      const all = document.createElement('button');
+      all.type = 'button';
+      all.className = 'ui-dlg-extra';
+      all.textContent = opts.allText;
+      all.onclick = () => { const v = !checks.every(c => c.checked); checks.forEach(c => { c.checked = v; }); checks.upd(); };
+      btns.appendChild(all);
+    }
     if (opts.kind !== 'alert') {
       const cancel = document.createElement('button');
       cancel.type = 'button';
       cancel.textContent = opts.cancelText || '취소';
-      cancel.onclick = () => close(opts.kind === 'confirm' ? false : null);
+      cancel.onclick = () => close(nope());
       btns.appendChild(cancel);
     }
     // linkHref 가 있으면 확인 버튼을 <a target="_blank"> 로 만든다.
@@ -155,19 +202,20 @@ function _uiDialog(opts) {
     ok.className = 'ui-dlg-ok';
     ok.textContent = opts.okText || '확인';
     ok.onclick = () => close(opts.kind === 'confirm' ? true
-      : opts.kind === 'prompt' ? input.value : undefined);
+      : opts.kind === 'prompt' ? input.value
+      : checks ? checks.map(c => c.checked) : undefined);
     btns.appendChild(ok);
     dlg.appendChild(btns);
 
     // 배경 클릭 = 취소(알림은 확인과 같다)
     back.onclick = (ev) => {
       if (ev.target !== back) return;
-      close(opts.kind === 'confirm' ? false : opts.kind === 'prompt' ? null : undefined);
+      close(nope());
     };
     function onKey(ev) {
       if (ev.key === 'Escape') {
         ev.preventDefault(); ev.stopPropagation();
-        close(opts.kind === 'confirm' ? false : opts.kind === 'prompt' ? null : undefined);
+        close(nope());
       } else if (ev.key === 'Enter' && (opts.kind !== 'prompt' || ev.target === input)) {
         ev.preventDefault(); ev.stopPropagation();
         ok.onclick();
@@ -192,6 +240,11 @@ function uiConfirm(msg, opts) {
 }
 function uiPrompt(msg, def, opts) {
   return _uiDialog(Object.assign({ kind: 'prompt', msg, def }, opts || {}));
+}
+// 여럿 고르기 — items: [{ label, note, checked, key }] → 줄마다 체크했는지 [true/false …](취소면 null)
+// opts: okText · cancelText · allText(모두 고르기 / 풀기 단추) · summary(checked[] → 요약 글) · id(창) · sumId(요약 줄)
+function uiChecklist(msg, items, opts) {
+  return _uiDialog(Object.assign({ kind: 'check', msg, items }, opts || {}));
 }
 
 // 바깥 사이트를 여는 유일한 통로.

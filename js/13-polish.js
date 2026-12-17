@@ -5,7 +5,19 @@
 
 // ── 지도 기호 보기 ──────────────────────────────────────────────────
 const _lgSvg = (w, h, body) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block">${body}</svg>`;
+// 내 항공기 — 지도에 그리는 아이콘(04-map makeAircraftIcon)을 그대로 작게. 열 때 그린다.
+function _lgAircraft() {
+  try { const h = makeAircraftIcon(0).options.html; const m = h.match(/<svg[\s\S]*<\/svg>/); return m ? m[0].replace(/width="\d+" height="\d+"/, 'width="30" height="30"') : ''; }
+  catch (e) { return ''; }
+}
+// 기호표 한 장 — [칸 제목, [[기호(글 또는 그리는 함수), 설명] …]]. (예전에는 16-iconui 가 앞 칸을 더하고 경보 칸을 갈아 끼웠다)
 const LEGEND = [
+  ['내 위치 · 지도 가운데', [
+    [_lgAircraft, '내 항공기 — 흰 헬기 · 청록 점이 기수'],
+    [_lgSvg(46, 22, '<circle cx="23" cy="11" r="5" fill="none" stroke="#00e5ff" stroke-dasharray="2 2.5"/><circle cx="23" cy="11" r="10" fill="none" stroke="#00e5ff" stroke-dasharray="2 2.5"/><circle cx="33" cy="11" r="1.5" fill="#00e5ff"/>'), '거리 링 — 축척에 맞춰 반지름을 저절로 고른다(이름표가 반지름)'],
+    [_lgSvg(46, 22, '<path d="M23 3v16M15 11h16" stroke="#000" stroke-width="4"/><path d="M23 3v16M15 11h16" stroke="#fff" stroke-width="2"/>'), '지도 가운데(십자) — 지도를 손으로 옮겼을 때만 보인다'],
+    [_lgSvg(46, 14, '<line x1="4" y1="7" x2="42" y2="7" stroke="#ff1744" stroke-width="2.5"/><path d="M42 7l-6-4v8z" fill="#ff1744"/>'), '속도 벡터 — 1분 뒤 자리'],
+  ]],
   ['경로 · 항법', [
     [_lgSvg(46, 14, '<line x1="2" y1="7" x2="44" y2="7" stroke="#000" stroke-opacity=".35" stroke-width="4.5"/><line x1="2" y1="7" x2="44" y2="7" stroke="#ffee00" stroke-width="2.5" stroke-dasharray="8 5"/>'), '비행계획 경로(노랑 점선)'],
     [_lgSvg(46, 22, '<path d="M2 20 L18 20 Q30 20 30 8 L30 2" fill="none" stroke="#ffee00" stroke-width="2.5" stroke-dasharray="8 5"/>'), '선회 호 — 지금 속도의 선회 반경'],
@@ -24,16 +36,16 @@ const LEGEND = [
     ['<div class="heli-sym hosp lg">H</div>', '병원 헬리패드'],
     [_lgSvg(46, 16, '<circle cx="23" cy="8" r="6" fill="none" stroke="#c77dff" stroke-dasharray="1.5 2"/><circle cx="23" cy="8" r="2.5" fill="#c77dff"/>'), 'NDB'],
   ]],
-  ['경보 색', [
-    ['<span class="lg-al red">빨강</span>', '경고 — 지금 바로: 지형 · 장애물 · 공역 진입 · 위치 상실'],
-    ['<span class="lg-al amber">주황</span>', '주의 — 곧 문제: 공역 접근 · 여유 부족 · DR · GPS 정확도'],
-    ['<span class="lg-al cyan">청록</span>', '안내 — VNAV · 선회 예고 · 공역 위/아래 통과'],
+  ['경보 세 단계 — 색 · 모양 · 이름표', [
+    [() => `<span class="lg-al red">${icon('warn', 's')} 경고</span>`, '지금 바로: 지형 · 장애물 · 공역 진입 · 위치 상실 (깜빡임)'],
+    [() => `<span class="lg-al amber">${icon('caution', 's')} 주의</span>`, '곧 문제: 공역 접근 · 여유 부족 · DR · GPS 정확도'],
+    [() => `<span class="lg-al cyan">${icon('info', 's')} 안내</span>`, 'VNAV · 선회 예고 · 공역 위/아래 통과 — 누르면 확인(작게)'],
   ]],
 ];
 function legendHtml() {
   return `<div class="lg-head">지도 기호<span data-act="legendClose">✕</span></div>` +
     LEGEND.map(([h, rows]) => `<div class="lg-sec"><div class="lg-h">${h}</div>` +
-      rows.map(([sym, txt]) => `<div class="lg-row"><div class="lg-sym">${sym}</div><div class="lg-t">${txt}</div></div>`).join('') + `</div>`).join('') +
+      rows.map(([sym, txt]) => `<div class="lg-row"><div class="lg-sym">${typeof sym === 'function' ? sym() : sym}</div><div class="lg-t">${txt}</div></div>`).join('') + `</div>`).join('') +
     `<div class="lg-note">장애물 · 헬기장은 OpenStreetMap 자료(참고용)입니다.</div>`;
 }
 function legendOpen() {

@@ -134,7 +134,7 @@
 .fp-empty-btn {
   width: 100%; padding: 10px;
   background: linear-gradient(to bottom, #1a2a3a, #0a1520);
-  border: 1.5px solid #2a4a6a; border-radius: 5px;
+  border: 1.5px solid #2a4a6a;
   color: #8ac6ff; font-size: 10px; font-weight: bold;
   text-align: center; cursor: pointer; touch-action: manipulation;
   letter-spacing: 0.5px;
@@ -247,13 +247,11 @@
 .badge-dep { background: #0d280d; color: #00cc44; border: 1px solid #226622; }
 .badge-enr { background: #0d1a2e; color: #4488ff; border: 1px solid #224466; }
 .badge-app { background: #2e1a0d; color: #ff8844; border: 1px solid #664422; }
-.sim-btn.on { background: linear-gradient(to bottom, #0e2a0e, #050d05, #000); border-color: #00cc00; color: #00ee00; }
 .sim-btn {
-  flex: 1; min-width: 0; background: linear-gradient(to bottom, #333, #111, #000);
-  border: 1px solid #444; color: #fff;
-  padding: 6px 2px; font-size: 10px; cursor: pointer; border-radius: 4px;
+  flex: 1; min-width: 0;
+  color: #fff;
+  padding: 6px 2px; font-size: 10px; cursor: pointer;
   text-align: center; touch-action: manipulation; font-weight: bold;
-  font-family: 'Helvetica Neue', Arial, sans-serif;
   white-space: nowrap; overflow: hidden;
 }
 .sim-btn:active { background: linear-gradient(to bottom, #555, #222, #111); }
@@ -271,14 +269,13 @@
             width: 354px;
             height: 567px;
             box-sizing: border-box;
-            background-color: #111; padding: 8px; border-radius: 12px; border: 3px solid #000;
+            background-color: #111; padding: 8px;
             display: flex; flex-direction: column;
-            box-shadow: 0 13px 33px rgba(0,0,0,0.9);
-            font-family: 'Arial', sans-serif; color: white; touch-action: manipulation;
+            color: white; touch-action: manipulation;
         }
 
         .touch-display { background-color: var(--bg-dark);
-            flex: 1; display: flex; flex-direction: column; border: 1.5px solid #000; overflow: hidden;
+            flex: 1; display: flex; flex-direction: column; overflow: hidden;
         }
 
         /* Titles and Sub-headers */

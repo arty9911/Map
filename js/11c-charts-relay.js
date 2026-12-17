@@ -358,67 +358,28 @@ async function chartObstPick() {
   await chartRelayUpdate({ yes: true, only: true, index: d, pick: res.pick, drop: res.drop });
 }
 
-// 고르기 창 — 고른 것 [열쇠] · 풀어서 지울 것 [열쇠] 를 돌려준다(취소면 null)
-function _chartObstDialog(opt) {
-  return new Promise((resolve) => {
-    const back = document.createElement('div'); back.className = 'ui-dlg-back'; back.id = 'chart-obst-dlg';
-    const dlg = document.createElement('div'); dlg.className = 'ui-dlg';
-    dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true');
-    dlg.style.maxWidth = '440px'; dlg.style.width = 'calc(100vw - 32px)';
-    const head = document.createElement('div'); head.className = 'ui-dlg-msg';
-    head.textContent = '⛰ 장애물 차트 고르기\n\n장애물 차트(TYPE A · B)는 한 장에 수십 MB 라 기본으로 받지 않습니다. ' +
-      '필요한 것만 고르세요. 고른 차트는 다음 AIRAC 에도 함께 갱신되고, 체크를 풀면 기기에서 지웁니다.';
-    dlg.appendChild(head);
-    const list = document.createElement('div');
-    list.style.cssText = 'max-height:46vh;overflow-y:auto;margin:8px 0;border-top:1px solid #333;border-bottom:1px solid #333;text-align:left;';
-    const rows = opt.slice().sort((a, b) => a.m.key.localeCompare(b.m.key, undefined, { numeric: true }));
-    const boxes = rows.map(o => {
-      const row = document.createElement('label');
-      row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:6px 4px;font-size:12px;cursor:pointer;border-bottom:1px solid #222;';
-      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = o.chosen || o.have; cb.dataset.key = o.m.key;
-      cb.style.cssText = 'width:18px;height:18px;flex-shrink:0;';
-      const nm = document.createElement('span'); nm.style.cssText = 'flex:1;min-width:0;';
-      const short = String(o.c.name || o.m.chartName || '').replace(/^AD OBSTACLE CHART\s*/i, '').replace(/_\d{6,}$/, '') || '장애물';
-      nm.textContent = `${o.m.icao} (${o.m.num}) ${short}`;
-      const sz = document.createElement('span'); sz.style.cssText = 'color:#999;font-size:11px;white-space:nowrap;';
-      sz.textContent = `${_chartRelayMb(+o.c.size || 0)} MB` + (o.have ? ' · 받음' : '');
-      row.append(cb, nm, sz); list.appendChild(row);
-      cb.addEventListener('change', sumUp);
-      return { o, cb };
-    });
-    dlg.appendChild(list);
-    const foot = document.createElement('div'); foot.id = 'chart-obst-sum'; foot.style.cssText = 'font-size:12px;color:#ccc;margin-bottom:8px;';
-    dlg.appendChild(foot);
-    function sumUp() {
-      const on = boxes.filter(b => b.cb.checked);
-      const get = on.filter(b => !b.o.fresh), del = boxes.filter(b => !b.cb.checked && b.o.have);
-      foot.textContent = `고른 것 ${on.length}/${boxes.length}개 · 새로 받을 양 약 ${_chartRelayMb(get.reduce((s, b) => s + (+b.o.c.size || 0), 0))} MB` +
-        (del.length ? ` · 지울 것 ${del.length}개` : '');
-    }
-    sumUp();
-    const btns = document.createElement('div'); btns.className = 'ui-dlg-btns';
-    const all = document.createElement('button'); all.type = 'button'; all.className = 'ui-dlg-extra'; all.textContent = '모두 고르기 / 풀기';
-    all.onclick = () => { const v = !boxes.every(b => b.cb.checked); boxes.forEach(b => { b.cb.checked = v; }); sumUp(); };
-    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = '취소';
-    const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'ui-dlg-ok'; ok.textContent = '적용';
-    btns.append(all, cancel, ok); dlg.appendChild(btns);
-    let done = false;
-    const close = (v) => {
-      if (done) return; done = true;
-      document.removeEventListener('keydown', onKey, true);
-      try { back.remove(); } catch (e) { _swallow(e); }
-      resolve(v);
-    };
-    cancel.onclick = () => close(null);
-    ok.onclick = () => close({
-      pick: boxes.filter(b => b.cb.checked).map(b => b.o.m.key),
-      drop: boxes.filter(b => !b.cb.checked && (b.o.have || b.o.chosen)).map(b => b.o.m.key),
-    });
-    back.onclick = (ev) => { if (ev.target === back) close(null); };
-    function onKey(ev) { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); close(null); } }
-    document.addEventListener('keydown', onKey, true);
-    back.appendChild(dlg); document.body.appendChild(back);
+// 고르기 창 — 고른 것 [열쇠] · 풀어서 지울 것 [열쇠] 를 돌려준다(취소면 null). 창은 앱의 체크 목록(uiChecklist — 00-ui)
+async function _chartObstDialog(opt) {
+  const rows = opt.slice().sort((a, b) => a.m.key.localeCompare(b.m.key, undefined, { numeric: true }));
+  const items = rows.map(o => {
+    const short = String(o.c.name || o.m.chartName || '').replace(/^AD OBSTACLE CHART\s*/i, '').replace(/_\d{6,}$/, '') || '장애물';
+    return { key: o.m.key, checked: o.chosen || o.have, label: `${o.m.icao} (${o.m.num}) ${short}`,
+             note: `${_chartRelayMb(+o.c.size || 0)} MB` + (o.have ? ' · 받음' : '') };
   });
+  const on = await uiChecklist('⛰ 장애물 차트 고르기\n\n장애물 차트(TYPE A · B)는 한 장에 수십 MB 라 기본으로 받지 않습니다. ' +
+    '필요한 것만 고르세요. 고른 차트는 다음 AIRAC 에도 함께 갱신되고, 체크를 풀면 기기에서 지웁니다.', items, {
+    id: 'chart-obst-dlg', sumId: 'chart-obst-sum', okText: '적용', allText: '모두 고르기 / 풀기',
+    summary: (ck) => {
+      const get = rows.filter((o, i) => ck[i] && !o.fresh), del = rows.filter((o, i) => !ck[i] && o.have);
+      return `고른 것 ${ck.filter(Boolean).length}/${rows.length}개 · 새로 받을 양 약 ${_chartRelayMb(get.reduce((s, o) => s + (+o.c.size || 0), 0))} MB` +
+        (del.length ? ` · 지울 것 ${del.length}개` : '');
+    },
+  });
+  if (!on) return null;
+  return {
+    pick: rows.filter((o, i) => on[i]).map(o => o.m.key),
+    drop: rows.filter((o, i) => !on[i] && (o.have || o.chosen)).map(o => o.m.key),
+  };
 }
 
 appRegister({ chartRelayUpdate, chartObstPick });

@@ -208,7 +208,7 @@ function appVendor(name) {
 // onclick 대신 data-onclick="함수(인자…)" 를 적고, 여기서 그 글을 '읽어서' 부른다(eval 을 쓰지 않는다).
 //   · 알아듣는 모양: 이름(인자, …) 을 ; 로 이은 것. 인자는 '글' · 숫자 · true/false/null · this ·
 //     this.files[0] · this.checked · this.value · event. 그 밖에 event.stopPropagation() · this.value=''.
-//   · 부르는 함수: APP_ACT · CDU_ACT 에 등록한 것, 아니면 아래 INLINE_FNS 에 적은 전역 함수(브라우저 내장 함수는 안 부른다).
+//   · 부르는 함수: APP_ACT · CDU_ACT 에 등록(appRegister)한 것만(전역 함수 · 브라우저 내장 함수는 부르지 않는다).
 //   · window 의 캡처 단계에서 먼저 돈다 — 원래 인라인 처리기처럼 event.stopPropagation() 이 부모 쪽
 //     처리(data-act 위임 등)를 막을 수 있게.
 const _ihCache = new Map();
@@ -260,44 +260,18 @@ function _ihParse(code) {
   _ihCache.set(code, prog);
   return prog;
 }
-// 화면 글 속 호출로 부를 수 있는 전역 함수 — APP_ACT · CDU_ACT 에 등록하지 않은 것만 적는다.
+// 화면 글 속 호출로 부를 수 있는 함수 — APP_ACT · CDU_ACT 에 등록(appRegister)한 것뿐이다.
 // 바깥 자료(링크 · QR · 파일 · NOTAM 등)가 화면 글에 data-onclick 을 끼워 넣어도 아무 전역 함수나
-// 부르지 못하게, 앱이 실제로 쓰는 이름만 받는다. 새 data-onclick/data-onchange 를 만들면
-// 그 함수를 appRegister 로 등록하거나 여기에 더한다(tests/cases/fixsec.mjs 가 빠진 이름을 찾는다).
-const INLINE_FNS = new Set([
-  // index.html
-  'ppAddWaypoint', 'chAddWaypoint', 'openGeoSearch', 'togglePpMenu', 'loadNotamFile', 'handleZipFile',
-  // 06-nav(참조점 · 숫자판 · IFR 절차)
-  'fpGo', 'fpType', 'fpConfirmCoord', 'fpSetIfrPhase', 'fpHoldOpen', 'fpRefPick', 'fpRefChoose', 'fpRefSetCat', 'fpRefType',
-  'loadSids', 'loadStars', 'loadApproaches', 'loadAirwayFixes', 'onSidSelect', 'sidNewDelFix',
-  // CDU 화면 아래 '뒤로'(cduFooter 의 글)
-  'switchMode', 'utilOpen',
-  // 지도 설명창 단추(10-tools · 05-gps · 08-ifrdb · 10-mapinfo · 12-layers · 13-hazard · 13-trackpoint)
-  'mapDirectToPoint', 'fixCopyCoord', 'fixAddToPlan', 'mapTuneNav', 'mapAptWx', 'mapAptAtis', 'divertTo',
-  '_mapOpenAirfield', '_mapOpenWpt', '_mapSaveWptPt', 'tpMapHide', 'tpMapAddFpl', 'tpMapDirect',
-  // 층 패널 · 공역 · 항로
-  'toggleFixLayer', 'toggleAwyCat', '_awySetAll', '_aspcToggleGrp', '_aspcGroupSet', '_aspcTmaSet', 'toggleAspcItem',
-  'ndbToggle', 'rwyToggle', 'heliToggle', 'vfrToggle', 'ringsToggle', 'adsbToggle', 'droneToggle', 'elcLayerToggle',
-  'radarToggle', 'lightningToggle', 'sigmetToggle', 'lmToggle', 'routeHazToggle', 'aisToggle',
-  // NOTAM
-  '_notamShowFlat', 'loadNotamRelay', 'openNotamFile', 'toggleNotamLayer', 'closeNotamPanel',
-  // 차트
-  'triggerZipImport', 'triggerFolderImport', 'toggleExpand', 'deleteAirportCharts', 'deleteSavedChart', 'openChart', 'uiOpenExternal',
-]);
+// 부르지 못한다. 새 data-onclick/data-onchange 를 만들면 그 함수를 appRegister 로 등록한다
+// (tests/cases/fixsec.mjs 가 빠진 이름을 찾는다). 예전에는 등록 말고 허용 목록(INLINE_FNS)이 따로 있었다.
 let _ihWarned = null;
-// 이름 → 함수(등록 · 허용 목록에 없거나 브라우저 내장이면 null)
+// 이름 → 함수(등록하지 않은 이름이면 null)
 function inlineResolve(name) {
   const reg = [typeof APP_ACT === 'object' ? APP_ACT : null, typeof CDU_ACT === 'object' ? CDU_ACT : null];
   for (const r of reg) if (r && Object.prototype.hasOwnProperty.call(r, name) && typeof r[name] === 'function') return r[name];
-  if (!INLINE_FNS.has(name)) {
-    if (!_ihWarned) _ihWarned = new Set();
-    if (!_ihWarned.has(name)) { _ihWarned.add(name); console.warn('[inline] 허용 목록에 없는 함수:', name); }
-    return null;
-  }
-  const f = window[name];
-  if (typeof f !== 'function') return null;
-  try { if (/\{\s*\[native code\]\s*\}\s*$/.test(Function.prototype.toString.call(f))) return null; } catch (e) { return null; }
-  return f;
+  if (!_ihWarned) _ihWarned = new Set();
+  if (!_ihWarned.has(name)) { _ihWarned.add(name); console.warn('[inline] 등록되지 않은 함수:', name); }
+  return null;
 }
 // 글에 적힌 호출을 차례로 부른다. event.stopPropagation() 을 만나면 true 를 돌려준다.
 function inlineRun(code, el, ev) {

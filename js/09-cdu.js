@@ -1206,3 +1206,10 @@ switchMode('HOME');
       _afldUnlocked:  { get: () => _afldUnlocked,  configurable: true },
     });
 })();
+
+// ── 사용 안내 닫기 — 여는 것은 위 CDU_ACT.showHelpOverlay(설정 → 앱 → '도움말 — 사용 안내') ──
+// 켤 때 저절로 뜨지는 않는다. 보조 항법장치는 열자마자 위치가 보여야 하는 물건이라,
+// 첫 화면을 설명 창으로 가리지 않는다. (예전에는 IFR 자료 파일 08-ifrdb.js 에 있었다.)
+function closeHelp() {
+  document.getElementById('help-overlay').style.display = 'none';
+}

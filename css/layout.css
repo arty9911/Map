@@ -10,8 +10,6 @@
 #phone-bar {
   display: none;
   position: fixed; left: 0; right: 0; top: 0; z-index: 3200;
-  background: rgba(0,0,0,0.94);
-  border-bottom: 1px solid #2a2a2a;
   padding-top: env(safe-area-inset-top);
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
@@ -20,7 +18,7 @@ body.phone-mode #phone-bar { display: flex; }
 #phone-bar button {
   flex: 1; min-width: 0;
   background: transparent; border: none; border-right: 1px solid #1c1c1c;
-  color: #667; font-family: 'Helvetica Neue', Arial, sans-serif;
+  color: #667;
   /* 창을 고르는 네 글자(PLAN)가 가장 좁은 폰(320px)의 칸(45px) 안에서
      한 줄로 안 넘치는 최대 크기다 — 16px 부터는 3px 넘친다. 넷을 같은
      크기로 둔다(하나만 커지면 줄이 들쭉날쭉해 보인다). */
@@ -29,7 +27,6 @@ body.phone-mode #phone-bar { display: flex; }
   height: 50px; cursor: pointer; touch-action: manipulation;
 }
 #phone-bar button:last-child { border-right: none; }
-#phone-bar button:active { background: #131820; }
 #phone-bar button.active { color: #00e07a; background: #06140c; box-shadow: inset 0 -3px 0 #00e07a; }
 /* 일곱 칸을 똑같이 나눈다(위 #phone-bar button 의 flex:1). 폭이 제각각이면
    눌러야 할 자리를 눈으로 찾게 되는데, 손가락은 자리를 외워서 간다. */
