@@ -1,9 +1,9 @@
 // ════════════════════════════════════════════════════════════════
 // 11c-charts-relay.js — CHART 화면 '🔄 차트 갱신' : 단추 하나로 최신 AIRAC 차트를 받는다
 // ════════════════════════════════════════════════════════════════
-// NOTAM 과 같은 길이다. 공식 사이트(aim.koca.go.kr)는 수집기(개발판 Map 의
+// NOTAM 과 같은 길이다. 공식 사이트(aim.koca.go.kr)는 수집기(이 저장소의
 // scripts/chart_scrape.py · .github/workflows/chart.yml)만 하루 한 번 두드린다 — 이용자가
-// 늘어도 그쪽 부담은 그대로다. 앱은 relayFetch 로 이 저장소 → 개발판(Map) 가지 차례로 읽는다. 수집기는 비행장 페이지(AD 2.24) · ENR 6 에 걸린 PDF 를
+// 늘어도 그쪽 부담은 그대로다. 앱은 relayFetch(DATA_RELAY_REPOS)로 읽는다. 수집기는 비행장 페이지(AD 2.24) · ENR 6 에 걸린 PDF 를
 // AIRAC ZIP 과 같은 이름(AD/RKSS/(2-1) AD CHART.pdf)으로 'chart-data' 가지에 올리고,
 // 앱은 그 charts.json 을 raw.githubusercontent.com(CORS 허용 · relayFetch)에서 읽어
 // ① 기기에 없거나 ② 판(주소 · sha1)이 바뀐 차트만 받는다 → ZIP 가져오기와 같은 저장(IndexedDB)으로 넣는다.
@@ -54,11 +54,11 @@ async function chartRelayIndex() {
     catch (e) { throw _chartRelayErr(e); }
     const d = await r.json().catch(e => { appErr('차트 목록', e); throw e; });
     if (!d || d.format !== 1 || !Array.isArray(d.charts)) { const e = new Error('목록 형식이 다릅니다'); appErr('차트 목록', e); throw e; }
-    // 이 목록을 준 저장소 — PDF 도 그곳에서 받는다(두 저장소의 판이 섞이지 않게 · 파일마다 404 를 한 번씩 먼저 내지 않게).
+    // 이 목록을 준 저장소 — PDF 도 그곳에서 받는다(저장소가 둘 이상일 때 판이 섞이지 않게 · 파일마다 404 를 한 번씩 먼저 내지 않게).
     // 저장하지 않는 값이라 JSON 으로 옮겨지지 않게 숨겨 둔다.
     if (Number.isInteger(r.relayRepo)) Object.defineProperty(d, '_relayRepo', { value: r.relayRepo, enumerable: false });
     // 기기가 이미 받은 판보다 옛 목록이면 쓰지 않는다(aipUpdFetch 와 같은 '뒤로 가지 않기') — 수집기가
-    // 잘못 돌거나 개발판(Map)의 옛 가지를 읽어도, 옛 목록이 새 차트를 지우거나 옛 판으로 덮지 않게.
+    // 잘못 돌거나 옛 가지를 읽어도, 옛 목록이 새 차트를 지우거나 옛 판으로 덮지 않게.
     const had = _chartRelayLoad(CHART_RELAY_STATE_KEY);
     if (had && had.published && d.published && String(d.published) < String(had.published)) {
       const e = new Error(`옛 판 목록(${d.published})입니다 — 기기의 ${had.published} 판을 그대로 둡니다`);

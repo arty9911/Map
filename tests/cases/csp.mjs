@@ -8,10 +8,10 @@ export const name = '출시 준비(CSP · 중계 · 버전 · 설치형 앱)';
 
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
-// 이 저장소가 배포판인가 개발판인가 — 저장소마다 다른 sw.js 의 캐시 이름으로 가린다(검사 파일은 두 저장소가 같다)
 const SW = read('sw.js');
-const IS_MAP = /const CACHE = 'navaid-app-v\d+'/.test(SW);
-const OWN = IS_MAP ? 'Map' : 'sky-compass', OTHER = IS_MAP ? 'sky-compass' : 'Map';
+// 자료 중계 저장소는 이 저장소(Map) 하나다. 예비 저장소를 더했을 때의 차례(없으면 다음 저장소)는
+// 시험 안에서 잠깐 하나(OTHER — 실제로는 없는 이름) 더해 보고 곧바로 뺀다.
+const OWN = 'Map', OTHER = 'relay-test-backup';
 
 export async function run(filePage, t) {
   // ── 보안 정책 글 ──
@@ -87,8 +87,8 @@ export async function run(filePage, t) {
     t.ok(inlineViol <= 2, `앱이 켜지고 화면을 여는 동안 다른 스크립트 위반이 없다 (${r.cspAll.join(' | ') || '없음'})`);
     t.eq(app.page.errors.length, 0, `보안 정책 아래 페이지 오류 없음${app.page.errors.length ? ' — ' + app.page.errors.join(' | ') : ''}`);
 
-    // ── 자료 중계: 이 저장소 → Map ──
-    const relay = await page.evaluate(async (own) => {
+    // ── 자료 중계: 이 저장소(Map) — 예비 저장소를 더하면 차례로 ──
+    const relay = await page.evaluate(async ([own, other]) => {
       const seen = [];
       const real = window.fetch;
       let mode = 'first404';
@@ -101,6 +101,8 @@ export async function run(filePage, t) {
       };
       const out = {};
       try {
+        out.only = relayUrls('atis-data', 'atis.json');
+        DATA_RELAY_REPOS.push('thdenfl-source/' + other);
         out.urls = relayUrls('atis-data', 'atis.json');
         const r1 = await relayFetch('notam-data', 'notam.json', {});
         out.first = seen.slice(); out.r1 = (await r1.json()).ok === 1;
@@ -113,13 +115,20 @@ export async function run(filePage, t) {
         seen.length = 0; mode = 'bothBad';
         try { await relayFetch('wx-data', 'sigmet.json', {}); out.bad = 'none'; } catch (e) { out.bad = e.message; }
         out.badTries = seen.length;
-      } finally { window.fetch = real; }
+      } finally {
+        window.fetch = real;
+        if (DATA_RELAY_REPOS.length > 1) DATA_RELAY_REPOS.pop();
+        for (const k in _relayGood) delete _relayGood[k];
+      }
       out.prefix = APP_CACHE_PREFIX;
+      out.after = DATA_RELAY_REPOS.slice();
       return out;
-    }, OWN);
+    }, [OWN, OTHER]);
+    t.ok(relay.only.length === 1 && relay.only[0] === `https://raw.githubusercontent.com/thdenfl-source/${OWN}/atis-data/atis.json` &&
+         relay.after.join() === `thdenfl-source/${OWN}`, `중계 주소는 이 저장소(${OWN}) 하나 (${relay.only.join(' | ')})`);
     t.ok(relay.urls[0] === `https://raw.githubusercontent.com/thdenfl-source/${OWN}/atis-data/atis.json` &&
-         relay.urls[1] === `https://raw.githubusercontent.com/thdenfl-source/${OTHER}/atis-data/atis.json`, `중계 주소: 이 저장소(${OWN}) 먼저, 그다음 ${OTHER}`);
-    t.ok(relay.r1 && relay.first.length === 2 && relay.first[1].includes(`/${OTHER}/`), `이 저장소에 없으면(404) ${OTHER} 것을 받는다`);
+         relay.urls[1] === `https://raw.githubusercontent.com/thdenfl-source/${OTHER}/atis-data/atis.json`, `예비 저장소를 더하면 이 저장소(${OWN}) 먼저, 그다음 예비`);
+    t.ok(relay.r1 && relay.first.length === 2 && relay.first[1].includes(`/${OTHER}/`), '이 저장소에 없으면(404) 예비 저장소 것을 받는다');
     t.ok(relay.remember.length === 1 && relay.remember[0].includes(`/${OTHER}/`), '받아진 저장소를 기억해 다음엔 그것부터 본다');
     const swPrefix = (SW.match(/const APP_PREFIX = '([^']+)'/) || [])[1];
     t.ok(swPrefix && relay.prefix === swPrefix && (SW.match(/const CACHE = '([^']+)'/) || [])[1].startsWith(swPrefix),

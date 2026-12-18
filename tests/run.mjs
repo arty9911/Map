@@ -17,7 +17,7 @@ import { openApp, buildEnv } from './lib/env.mjs';
 import { pickChanged, suiteFiles } from './lib/changed.mjs';
 // 시험 묶음 — tests/cases/*.mjs 를 모두 읽는다(손으로 적는 목록이 없다 — 파일을 넣으면 저절로 돈다).
 // smoke 를 맨 앞에, 나머지는 파일 이름 차례. 나누기(--shard)는 차례가 아니라 걸린 시간(timings.json)으로 한다.
-// 설치형 앱(native/) 검사는 배포판에만 — 개발판(Map)에는 native/ 가 없다. 이 러너는 두 저장소가 같다.
+// 설치형 앱(native/) 검사는 native/ 폴더가 있을 때만(옛 배포판에만 있었다 — 이 저장소에는 없다).
 const CASE_DIR = new URL('./cases/', import.meta.url);
 const HAS_NATIVE = fs.existsSync(new URL('../native/', import.meta.url));
 const SUITES = [];
@@ -46,7 +46,7 @@ if (wantChanged) {
   CHANGED = r.names;
   if (!shardArg) {
     r.why.forEach(w => console.log('  · ' + w));
-    console.log(CHANGED ? `고친 곳과 이어진 묶음 ${CHANGED.size}/${SUITES.length}개만 돌립니다(머지 전 전체는 CI 가 두 저장소에서)` : '전체를 돌립니다');
+    console.log(CHANGED ? `고친 곳과 이어진 묶음 ${CHANGED.size}/${SUITES.length}개만 돌립니다(머지 전 전체는 CI 가)` : '전체를 돌립니다');
   }
 }
 const CHOSEN = SUITES.filter(s => (!filter.length || filter.some(f => s.name.includes(f))) && (!CHANGED || CHANGED.has(s.name)));
@@ -60,8 +60,8 @@ function shardPlan(list, n) {
   return plan;
 }
 const PLAN = shardPlan(CHOSEN, shardN);
-// 두 저장소 지문(scripts/fingerprint.mjs → tests/fingerprint.json) — 손으로 돌리면 새로 써 둔다.
-// CI 는 맞는지만 본다(.github/workflows/test.yml). 다른 저장소와 견주기: node scripts/fingerprint.mjs --compare ../Map
+// 앱 코드 지문(scripts/fingerprint.mjs → tests/fingerprint.json) — 손으로 돌리면 새로 써 둔다.
+// CI 는 맞는지만 본다(.github/workflows/test.yml).
 // 묶음(scripts/bundle.mjs → js/app.bundle.js)도 손으로 돌리면 먼저 다시 묶는다 — 시험은 묶음을 띄운다(APP_SPLIT=1 이면 파일마다).
 if (!shardArg && !process.env.CI) {
   for (const s of ['bundle.mjs', 'fingerprint.mjs'])

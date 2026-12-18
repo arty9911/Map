@@ -171,9 +171,11 @@ export async function run(page, t) {
   await runSw(t);
 
   // ── ③ 차트 PDF 는 charts.json 을 준 저장소에서 ──
+  // 중계 저장소는 지금 이 저장소 하나다 — 예비 저장소(실제로는 없는 이름)를 잠깐 더해 차례 · 기억 · 고정을 본다
   const rl = await page.evaluate(async () => {
     const real = window.fetch, keep = localStorage.getItem('chartRelayState'), seen = [];
     const out = {};
+    DATA_RELAY_REPOS.push('thdenfl-source/relay-test-backup');
     window.fetch = async u => {
       u = String(u);
       // 이 시험이 부른 것만 센다 — 그사이 앱이 따로 받는 자료(기상 · NOTAM …)가 끼면 셈이 흔들린다
@@ -201,6 +203,7 @@ export async function run(page, t) {
       out.pinTries = seen.join('');
     } finally {
       window.fetch = real;
+      DATA_RELAY_REPOS.pop();
       if (keep == null) localStorage.removeItem('chartRelayState'); else localStorage.setItem('chartRelayState', keep);
       for (const k in _relayGood) delete _relayGood[k];
     }

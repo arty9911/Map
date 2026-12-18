@@ -10,7 +10,7 @@
 //  · 활주로별 정풍 · 측풍, 밀도고도: METAR(13-route)에서 계산 — PLAN 기상 줄과 브리핑에.
 // 모두 참고용이다. 공식 기상 브리핑을 대신하지 않는다.
 
-const WXD_BRANCH = 'wx-data';   // 주소는 relayFetch(00-app.js)가 고른다(이 저장소 → 개발판 Map)
+const WXD_BRANCH = 'wx-data';   // 주소는 relayFetch(00-app.js)가 고른다(DATA_RELAY_REPOS)
 const _wxOn = (k, d) => appStore.flag(k, d);
 // 'https://…' 이면 그 주소를, 아니면 중계 가지(wx-data)의 파일 이름으로 받는다
 async function _wxJson(src, ms) {

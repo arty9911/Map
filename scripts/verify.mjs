@@ -1,10 +1,9 @@
 #!/usr/bin/env node
 // PR 전 빠른 점검 한 번에 — 브라우저 없이 몇 초.
 //   node scripts/verify.mjs                       문법 · 묶음 · 지문 · 캐시 버전(origin/main 기준)
-//   node scripts/verify.mjs --other=../Map        + 다른 저장소와 앱 코드(index.html · js · css · vendor · tests)가 같은지
+//   node scripts/verify.mjs --other=<폴더>        + 다른 사본과 앱 코드(index.html · js · css · vendor · tests)가 같은지
 //
-// 짝 저장소로 옮긴 쪽은 이것만 통과하면 로컬 전체 시험을 다시 돌리지 않는다 — 지문이 같다는 것은
-// 앱 코드와 시험이 글자까지 같다는 뜻이고, 머지 전 그쪽 전체 시험은 CI 가 돌린다(CLAUDE.md '시험 · 점검 절차').
+// 커밋 바로 전에 돌린다 — 전체 시험 뒤에 무엇이든 고쳤으면 지문 목록이 낡아 CI 가 떨어진다(CLAUDE.md '시험 · 점검 절차').
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 

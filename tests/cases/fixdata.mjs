@@ -361,9 +361,11 @@ export async function run(page, t) {
   await runSw(t);
 
   // ── ② 자료 중계: 가지/파일마다 · 10분만 기억 ──
+  // 중계 저장소는 지금 이 저장소 하나다 — 예비 저장소(실제로는 없는 이름)를 잠깐 더해 차례 · 기억을 본다
   const relay = await page.evaluate(async () => {
     const seen = [], real = window.fetch, realNow = Date.now;
     let off = 0;
+    DATA_RELAY_REPOS.push('thdenfl-source/relay-test-backup');
     Date.now = () => realNow() + off;
     window.fetch = async u => {
       seen.push(String(u));
@@ -371,14 +373,18 @@ export async function run(page, t) {
       return new Response('{"ok":1}', { status: 200 });
     };
     const out = {};
-    const go = async f => { seen.length = 0; await relayFetch('fix-data', f, {}); return seen.map(u => u.includes('/' + DATA_RELAY_REPOS[0] + '/') ? 'S' : 'M').join(''); };   // S = 이 저장소 · M = 다른 저장소
+    const go = async f => { seen.length = 0; await relayFetch('fix-data', f, {}); return seen.map(u => u.includes('/' + DATA_RELAY_REPOS[0] + '/') ? 'S' : 'M').join(''); };   // S = 이 저장소 · M = 예비 저장소
     try {
       out.a1 = await go('a.json');        // S(404) → M
       out.a2 = await go('a.json');        // 기억 — M 부터
       out.b1 = await go('b.json');        // 같은 가지의 다른 파일도 받아진 저장소(M)부터
       off = 11 * 60e3;
       out.a3 = await go('a.json');        // 10분 지나면 잊고 다시 이 저장소부터
-    } finally { window.fetch = real; Date.now = realNow; }
+    } finally {
+      window.fetch = real; Date.now = realNow;
+      DATA_RELAY_REPOS.pop();
+      for (const k in _relayGood) delete _relayGood[k];
+    }
     return out;
   });
   // 개선2: 같은 가지의 다른 파일도 받아진 저장소부터 본다(b1 = M) — 차트 PDF 마다 404 한 번씩 내지 않게

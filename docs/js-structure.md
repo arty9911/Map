@@ -1,6 +1,6 @@
 # 앱 스크립트(js/) · 꾸미기(css/) 길잡이
 
-두 저장소(배포판 sky-compass · 개발판 Map)가 같은 내용을 쓴다. 앱을 고치기 전에 한 번 읽어 두면 "어디에 넣을지 · 무엇을 부를 수 있는지"가 풀린다.
+앱 코드는 이 저장소(Map) 하나에만 있다(배포판 sky-compass 저장소는 2026-12 에 없앴다). 앱을 고치기 전에 한 번 읽어 두면 "어디에 넣을지 · 무엇을 부를 수 있는지"가 풀린다.
 
 ## 1. 읽는 차례
 
@@ -51,10 +51,9 @@
    - 3D 지도(maplibre) · PDF(pdf.js) · ZIP(JSZip) · QR 읽기(jsQR)는 `await appVendor('maplibre' | 'pdf' | 'jszip' | 'jsqr')`로 부른다.
    - 3D로 들어가는 단추는 `if (!need3d(다시 부를 함수)) return;`으로 시작한다. 다 읽히면 누른 차례대로 이어 간다.
    - 파일은 `sw.js` CORE에 있어 오프라인에서도 붙는다.
-6. **두 저장소의 차이는 `js/00-app.js` 맨 위 한 덩어리뿐이다.**
-   - `APP_CACHE_PREFIX` · `DATA_RELAY_REPOS`만 다르고, 나머지 `js/`는 글자 하나까지 같다.
-   - 옮길 때(`git diff | git apply`) 이 덩어리는 건드리지 않는다.
-   - 같은지는 지문으로 본다 — `node scripts/fingerprint.mjs --compare <다른 저장소>`(두 줄 · 배포판 전용 시험은 빼고 견준다).
+6. **저장소마다 정하는 값은 `js/00-app.js` 맨 위 한 덩어리에 모은다.**
+   - `APP_CACHE_PREFIX`(앱 캐시 이름 · `sw.js`의 `APP_PREFIX`와 같게) · `DATA_RELAY_REPOS`(자료 중계 저장소 — 지금은 Map 하나).
+   - 그 밖의 `js/`에는 캐시 이름 · 저장소 이름을 직접 쓰지 않는다('최적화 정리' 시험이 본다). 자료 주소는 `relayFetch(가지, 파일)`로 읽는다.
 7. **화면 글의 단추는 `data-act` / `data-onclick` / `data-onchange`로 잇는다.**
    - 보안 정책(CSP) 때문에 `onclick="…"`은 막힌다.
    - 셋 다 `appRegister`(또는 CDU 의 `CDU_ACT`)에 등록한 함수만 부른다 — 따로 둔 허용 목록은 없다(바깥 글이 끼워 넣은 호출이 아무 전역 함수나 부르지 못하게).
