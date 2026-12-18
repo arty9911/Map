@@ -9,9 +9,9 @@ export const name = '출시 준비(CSP · 중계 · 버전 · 설치형 앱)';
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 const SW = read('sw.js');
-// 자료 중계 저장소는 이 저장소(Map) 하나다. 예비 저장소를 더했을 때의 차례(없으면 다음 저장소)는
+// 자료 중계 저장소는 공개 저장소 skydata 하나다. 예비 저장소를 더했을 때의 차례(없으면 다음 저장소)는
 // 시험 안에서 잠깐 하나(OTHER — 실제로는 없는 이름) 더해 보고 곧바로 뺀다.
-const OWN = 'Map', OTHER = 'relay-test-backup';
+const OWN = 'skydata', OTHER = 'relay-test-backup';
 
 export async function run(filePage, t) {
   // ── 보안 정책 글 ──
@@ -87,7 +87,7 @@ export async function run(filePage, t) {
     t.ok(inlineViol <= 2, `앱이 켜지고 화면을 여는 동안 다른 스크립트 위반이 없다 (${r.cspAll.join(' | ') || '없음'})`);
     t.eq(app.page.errors.length, 0, `보안 정책 아래 페이지 오류 없음${app.page.errors.length ? ' — ' + app.page.errors.join(' | ') : ''}`);
 
-    // ── 자료 중계: 이 저장소(Map) — 예비 저장소를 더하면 차례로 ──
+    // ── 자료 중계: skydata — 예비 저장소를 더하면 차례로 ──
     const relay = await page.evaluate(async ([own, other]) => {
       const seen = [];
       const real = window.fetch;
@@ -125,10 +125,10 @@ export async function run(filePage, t) {
       return out;
     }, [OWN, OTHER]);
     t.ok(relay.only.length === 1 && relay.only[0] === `https://raw.githubusercontent.com/thdenfl-source/${OWN}/atis-data/atis.json` &&
-         relay.after.join() === `thdenfl-source/${OWN}`, `중계 주소는 이 저장소(${OWN}) 하나 (${relay.only.join(' | ')})`);
+         relay.after.join() === `thdenfl-source/${OWN}`, `중계 주소는 공개 자료 저장소(${OWN}) 하나 (${relay.only.join(' | ')})`);
     t.ok(relay.urls[0] === `https://raw.githubusercontent.com/thdenfl-source/${OWN}/atis-data/atis.json` &&
-         relay.urls[1] === `https://raw.githubusercontent.com/thdenfl-source/${OTHER}/atis-data/atis.json`, `예비 저장소를 더하면 이 저장소(${OWN}) 먼저, 그다음 예비`);
-    t.ok(relay.r1 && relay.first.length === 2 && relay.first[1].includes(`/${OTHER}/`), '이 저장소에 없으면(404) 예비 저장소 것을 받는다');
+         relay.urls[1] === `https://raw.githubusercontent.com/thdenfl-source/${OTHER}/atis-data/atis.json`, `예비 저장소를 더하면 ${OWN} 먼저, 그다음 예비`);
+    t.ok(relay.r1 && relay.first.length === 2 && relay.first[1].includes(`/${OTHER}/`), `${OWN} 에 없으면(404) 예비 저장소 것을 받는다`);
     t.ok(relay.remember.length === 1 && relay.remember[0].includes(`/${OTHER}/`), '받아진 저장소를 기억해 다음엔 그것부터 본다');
     const swPrefix = (SW.match(/const APP_PREFIX = '([^']+)'/) || [])[1];
     t.ok(swPrefix && relay.prefix === swPrefix && (SW.match(/const CACHE = '([^']+)'/) || [])[1].startsWith(swPrefix),
@@ -161,16 +161,16 @@ export async function run(filePage, t) {
   const jsAll = fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js') && f !== 'app.bundle.js').map(f => read('js/' + f)).join('\n');
   t.ok(!/cdnjs\.cloudflare\.com/.test(jsAll) && /workerSrc = 'vendor\/pdf\.worker\.min\.js'/.test(read('js/00-app.js')),
     'pdf.js 작업 파일은 앱 안의 사본(오프라인에서도 공항 정보를 읽는다)');
-  t.ok(!/raw\.githubusercontent\.com\/thdenfl-source\/Map\//.test(jsAll), '앱 코드에 Map 자료 주소를 직접 적지 않는다(relayFetch 를 쓴다)');
+  t.ok(!/raw\.githubusercontent\.com\/thdenfl-source\/(Map|skydata)\//.test(jsAll), '앱 코드에 자료 주소를 직접 적지 않는다(relayFetch 를 쓴다)');
   // onclick 속성을 data-onclick 으로 바꾼 뒤 옛 이름으로 찾는 코드가 남으면 조용히 기능이 빠진다(★ 차트 단추가 그랬다)
   const oldSel = (jsAll.match(/\[on(click|change)[\]^*=]|getAttribute\(['"]on(click|change)['"]\)/g) || []);
   t.eq(oldSel.length, 0, `옛 onclick 속성으로 찾는 코드 없음${oldSel.length ? ' — ' + oldSel.join(', ') : ''}`);
   t.ok(swHas('js/00-app.js') && /<script defer src="js\/00-app\.js"><\/script>\s*<script defer src="js\/00-splash\.js">/.test(html),
     'js/00-app.js 를 맨 먼저 읽고 오프라인 캐시에 넣는다');
-  for (const w of ['aip', 'atis', 'notam', 'wx']) {
-    const y = read(`.github/workflows/${w}.yml`);
-    t.ok(/contents: write/.test(y) && /schedule:/.test(y) && /workflow_dispatch/.test(y), `수집 워크플로 ${w}.yml(예약 · 손으로 · 가지 쓰기)`);
-  }
+  // 수집 작업은 공개 저장소 skydata 에서 돈다 — 이 저장소(비공개일 수 있다)에 예약 수집이 남으면 Actions 사용 시간을 다 쓴다
+  const wfLeft = ['aip', 'atis', 'notam', 'wx', 'chart'].filter(w => fs.existsSync(path.join(ROOT, `.github/workflows/${w}.yml`)));
+  const sched = fs.readdirSync(path.join(ROOT, '.github/workflows')).filter(f => /schedule:/.test(read('.github/workflows/' + f)));
+  t.ok(!wfLeft.length && !sched.length, `수집 · 예약 워크플로는 이 저장소에 없다(skydata 저장소에서 돈다)${wfLeft.concat(sched).length ? ' — ' + wfLeft.concat(sched).join(', ') : ''}`);
   // 설치형 앱(native/) · 안드로이드 빌드는 배포판(sky-compass)에만 있다 — 개발판은 웹앱만
   if (!fs.existsSync(path.join(ROOT, 'native'))) return;
   const pkg = JSON.parse(read('native/package.json'));

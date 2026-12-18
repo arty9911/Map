@@ -134,7 +134,7 @@ export async function run(page, t) {
   const block = app.slice(app.indexOf('// ── 저장소마다 정하는 값'), app.indexOf('// ── 앱 버전'));
   t.ok(/const APP_CACHE_PREFIX = '/.test(block) && /const DATA_RELAY_REPOS = \[/.test(block), '캐시 이름 · 중계 저장소는 00-app.js 맨 위 한 덩어리에 모여 있다');
   const stray = fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js') && f !== 'app.bundle.js')
-    .flatMap(f => { let s = read('js/' + f); if (f === '00-app.js') s = s.replace(block, ''); return /(skycompass|navaid)-app-|thdenfl-source\/(Map|sky-compass)/.test(s) ? [f] : []; });
+    .flatMap(f => { let s = read('js/' + f); if (f === '00-app.js') s = s.replace(block, ''); return /(skycompass|navaid)-app-|thdenfl-source\/(Map|sky-compass|skydata)/.test(s) ? [f] : []; });
   t.ok(stray.length === 0, `그 밖의 js 에는 캐시 이름 · 저장소 이름을 직접 쓰지 않는다${stray.length ? ' — ' + stray.join(', ') : ''}`);
 
   // ── 화면 꾸미기 — 기능별 css/ 파일 · 지형 단면 높이 한 값 ─────────────

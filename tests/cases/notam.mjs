@@ -1,6 +1,6 @@
 // NOTAM — 단추 하나로 국내 유효 고시보를 지도에 그린다
 //
-// 수집기(scripts/notam_scrape.py)가 'notam-data' 가지에 올린 notam.json 을 받아
+// 수집기(skydata/scripts/notam_scrape.py)가 'notam-data' 가지에 올린 notam.json 을 받아
 // 그린다. 바깥 서버를 실제로 부르면 검사가 남의 사정에 흔들리므로 fetch 를 가로챈다.
 // 요점: 누르면 그리고 · 다시 누르면 걷고 · 끝난 것은 거르고 · 시작 전은 점선 ·
 // 못 받으면 기기에 남은 자료로(그렇다고 알리고) · 그것도 없으면 알리고 파일 길을 연다 ·

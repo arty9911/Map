@@ -1,7 +1,7 @@
 // VFR 보고지점 · 회랑 · 초경량 비행구역(UA) · eAIP 자동 갱신(aip.json)
 //
 // 자료 파일(js/data/vfr-points.js)의 꼴, 지도 레이어 켜고 끄기, 통합 검색, 관제권 진입 전
-// '다음 보고지점 · 호출 주파수' 안내, 그리고 수집기(scripts/aip_scrape.py)가 'aip-data' 가지에
+// '다음 보고지점 · 호출 주파수' 안내, 그리고 수집기(skydata/scripts/aip_scrape.py)가 'aip-data' 가지에
 // 올린 aip.json 을 받아 내장 자료에 덧씌우는 것을 본다. 바깥 서버는 부르지 않는다 — fetch 를 가로챈다.
 export const name = 'VFR 보고지점 · 회랑 · UA · eAIP 갱신';
 

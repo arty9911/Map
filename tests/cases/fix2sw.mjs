@@ -279,7 +279,7 @@ export async function run(page, t) {
 
   // ── ④ TAF ──
   const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/wx/taf.json'), 'utf8'));
-  // 수집기(scripts/wx_relay.py parse_tafs)와 같은 꼴로 — 국내 공항 · 공항마다 가장 새 발표
+  // 수집기(skydata/scripts/wx_relay.py parse_tafs)와 같은 꼴로 — 국내 공항 · 공항마다 가장 새 발표
   const best = {};
   fx.forEach(o => { if (!/^RK[A-Z]{2}$/.test(o.icaoId)) return; const iss = Date.parse(o.issueTime); if (!best[o.icaoId] || iss > best[o.icaoId].iss) best[o.icaoId] = { iss, o }; });
   const fxList = Object.keys(best).sort().map(k => ({ icao: k, raw: best[k].o.rawTAF, issued: best[k].o.issueTime, from: new Date(best[k].o.validTimeFrom * 1000).toISOString(), to: new Date(best[k].o.validTimeTo * 1000).toISOString() }));

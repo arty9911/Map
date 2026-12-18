@@ -5,7 +5,7 @@
 //   ENR 5.4  항로 장애물(높이 100 m 이상) — ELEV/HGT(m)를 ft 로 바꿔 적었다
 //   AD 2.10  비행장 둘레 장애물(ft) — 자연 지형(Natural High Point)과 활주로 곁 시설(RVR · GP 쉼터 등)은 뺐다.
 //            ENR 5.4 와 같은 것(100 m 안 · 꼭대기 30 ft 안)은 ENR 쪽만 둔다.
-// 앱이 켜지면 scripts/aip_scrape.py 가 만든 aip.json('aip-data' 가지)의 replace.AIP_OBST 로 새 판을 덧씌운다.
+// 앱이 켜지면 skydata/scripts/aip_scrape.py 가 만든 aip.json('aip-data' 가지)의 replace.AIP_OBST 로 새 판을 덧씌운다.
 // "The Authority does not guarantee the details and completion of the obstacles." — 빠진 장애물이 있을 수 있다.
 //
 // 한 줄: [lat, lon, 꼭대기 ft AMSL(모르면 null), 높이 ft AGL(모르면 null), 종류, 이름, 등화, 출처]
