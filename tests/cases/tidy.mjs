@@ -1,4 +1,4 @@
-// 최적화 정리 — 세션 저장(바뀐 때만) · 주기 작업 한곳 · 두 저장소 차이 한 덩어리
+// 최적화 정리 — 세션 저장(바뀐 때만) · 주기 작업 한곳 · 저장소마다 정하는 값 한 덩어리
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from '../lib/env.mjs';
@@ -129,10 +129,10 @@ export async function run(page, t) {
     .flatMap(f => [...read('js/' + f).matchAll(/^(?:const|function) (_\w+(?:Get|Set|Save))\b.*try \{ (?:const v = )?localStorage\.(?:get|set)Item\(k/gm)].map(m => `${f}:${m[1]}`));
   t.ok(dupHelpers.length === 0, `모듈마다 따로 만든 저장 도우미가 없다(appStore 를 쓴다)${dupHelpers.length ? ' — ' + dupHelpers.join(', ') : ''}`);
 
-  // ── 두 저장소 차이 — js/ 는 00-app.js 맨 위 한 덩어리만 ──────────────
+  // ── 저장소마다 정하는 값 — js/ 는 00-app.js 맨 위 한 덩어리만 ──────────
   const app = read('js/00-app.js');
-  const block = app.slice(app.indexOf('// ── 배포판 · 개발판이 다른 곳'), app.indexOf('// ── 앱 버전'));
-  t.ok(/const APP_CACHE_PREFIX = '/.test(block) && /const DATA_RELAY_REPOS = \[/.test(block), '배포판 · 개발판이 다른 값은 00-app.js 맨 위 한 덩어리에 모여 있다');
+  const block = app.slice(app.indexOf('// ── 저장소마다 정하는 값'), app.indexOf('// ── 앱 버전'));
+  t.ok(/const APP_CACHE_PREFIX = '/.test(block) && /const DATA_RELAY_REPOS = \[/.test(block), '캐시 이름 · 중계 저장소는 00-app.js 맨 위 한 덩어리에 모여 있다');
   const stray = fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js') && f !== 'app.bundle.js')
     .flatMap(f => { let s = read('js/' + f); if (f === '00-app.js') s = s.replace(block, ''); return /(skycompass|navaid)-app-|thdenfl-source\/(Map|sky-compass)/.test(s) ? [f] : []; });
   t.ok(stray.length === 0, `그 밖의 js 에는 캐시 이름 · 저장소 이름을 직접 쓰지 않는다${stray.length ? ' — ' + stray.join(', ') : ''}`);

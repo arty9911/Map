@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// 두 저장소(배포판 sky-compass · 개발판 Map)가 같은지 — 파일 지문 목록(tests/fingerprint.json)
+// 앱 코드 지문 — 파일 지문 목록(tests/fingerprint.json)이 지금 파일과 맞는지
 //
-// 앱 코드(index.html · js/ · css/ · vendor/ · tests/)는 두 저장소에서 글자 하나까지 같아야 한다.
+// 앱 코드는 이 저장소(Map) 하나에만 있다(배포판 sky-compass 는 2026-12 에 없앴다). 지문 목록은 CI 가 '묶기 · 시험을
+// 돌린 뒤 커밋했는지'를 보는 데 쓰고, --compare 로 다른 사본(옛 저장소 · 다른 폴더)과 견줄 수도 있다.
 // 다를 수 있는 것은 정해져 있다 — 이것만 빼거나 다듬고 지문을 낸다.
-//   · js/00-app.js 의 APP_CACHE_PREFIX · DATA_RELAY_REPOS 두 줄(저장소마다 다르다) — 값을 지우고 지문을 낸다
-//   · tests/cases/native.mjs(배포판에만 있다 — 안드로이드 앱 검사)
+//   · js/00-app.js 의 APP_CACHE_PREFIX · DATA_RELAY_REPOS 두 줄(사본마다 다를 수 있다) — 값을 지우고 지문을 낸다
+//   · tests/cases/native.mjs(옛 배포판에만 있던 안드로이드 앱 검사)
 //   · tests/fingerprint.json 자신
 // sw.js · manifest.json · 수집기(scripts/) · 워크플로는 저장소마다 달라 넣지 않는다.
 //
@@ -66,7 +67,7 @@ if (isMain) {
   const now = fingerprint(ROOT);
   const outP = path.join(ROOT, OUT);
   if (arg[0] === '--write') {
-    const doc = { note: '두 저장소(sky-compass · Map)의 앱 코드 지문 — scripts/fingerprint.mjs --write 로 만든다. 두 저장소에서 같아야 한다.', ...now };
+    const doc = { note: '앱 코드 지문 — scripts/fingerprint.mjs --write 로 만든다(node tests/run.mjs 가 새로 써 둔다). CI 는 지금 파일과 맞는지 본다.', ...now };
     const txt = JSON.stringify(doc, null, 1) + '\n';
     const old = fs.existsSync(outP) ? fs.readFileSync(outP, 'utf8') : '';
     if (old !== txt) fs.writeFileSync(outP, txt);
@@ -75,7 +76,7 @@ if (isMain) {
     if (!arg[1]) { console.error('다른 저장소 폴더나 fingerprint.json 을 주세요'); process.exit(2); }
     const other = load(path.resolve(arg[1]));
     const d = diff(now, other);
-    if (!d.length) { console.log(`두 저장소가 같습니다 — 지문 ${now.all} · ${now.n}개 파일`); process.exit(0); }
+    if (!d.length) { console.log(`두 사본이 같습니다 — 지문 ${now.all} · ${now.n}개 파일`); process.exit(0); }
     console.log(`다른 파일 ${d.length}개 (+ 저쪽에만 · - 이쪽에만 · ≠ 내용이 다름)`);
     d.forEach(([k, f]) => console.log(`  ${k} ${f}`));
     process.exit(1);

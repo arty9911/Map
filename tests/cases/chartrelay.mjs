@@ -1,8 +1,7 @@
 // CHART '🔄 차트 갱신' — 단추 하나로 최신 AIRAC 차트를 받는다(js/11c-charts-relay.js)
 //
-// 수집기(개발판 Map 저장소 scripts/chart_scrape.py)가 'chart-data' 가지에 올린 charts.json · PDF 를 받는다.
-// 앱은 relayFetch 로 이 저장소(sky-compass) → Map 가지 차례로 본다 — 여기서는 이 저장소 가지가 없고(404)
-// Map 에만 있는 지금 모습으로 흉내 낸다. 바깥 서버를 실제로 부르지 않게 fetch 를 가로챈다.
+// 수집기(이 저장소 scripts/chart_scrape.py)가 'chart-data' 가지에 올린 charts.json · PDF 를 받는다.
+// 앱은 relayFetch 로 이 저장소(Map) 가지를 읽는다. 바깥 서버를 실제로 부르지 않게 fetch 를 가로챈다.
 // 요점: 처음엔 다 받고 · 다시 누르면 받을 것이 없고 · 판이 바뀐 것만 다시 받고 · 빠진 차트는 지우고 ·
 // 못 받으면 알리고 아무것도 지우지 않으며 · 공식 사이트(aim.koca.go.kr)는 앱이 두드리지 않는다.
 export const name = '차트 갱신 (한 번에 받기)';
@@ -26,16 +25,11 @@ const A = [
 // mode: 'ok' | 'offline' | 'badpdf' | '404'(목록 없음) | 'hang'(첫 PDF 에서 멈춤 — __crRelease() 로 푼다)
 // status: 수집기 진행(chart-status/status.json) — 없으면 404
 const mock = (page, body, mode = 'ok', status = null) => page.evaluate(([body, mode, PDF, status]) => {
-  window.__crHits = []; window.__crOther = []; window.__crRelease = null; window.__crSc = 0;
+  window.__crHits = []; window.__crOther = []; window.__crRelease = null;
   const RAW = 'https://raw.githubusercontent.com/thdenfl-source/';
   const BASE = RAW + 'Map/chart-data/';
   window.fetch = (u) => {
     u = String(u).replace(/\?t=\d+$/, '');
-    if (u.startsWith(RAW + 'sky-compass/chart-')) {             // 이 저장소에는 아직 차트 가지가 없다
-      window.__crSc++;
-      if (mode === 'offline') return Promise.reject(new TypeError('Failed to fetch'));
-      return Promise.resolve({ ok: false, status: 404 });
-    }
     if (u === RAW + 'Map/chart-status/status.json') {
       window.__crOther.push('status');
       if (mode === 'offline') return Promise.reject(new TypeError('Failed to fetch'));

@@ -5,9 +5,9 @@
 # 그것을 raw.githubusercontent.com 에서 읽어 곧바로 지도에 그린다(CORS 허용).
 # 자세한 사정은 scripts/notam_scrape.py.
 #
-# · 개발판(Map)은 6시간마다 한 차례만 돈다(RUN_SEC=0 — 반복하지 않는다). 비공개 저장소라 Actions 사용
-#   시간이 한 달 한도로 계산된다. 자료의 주인은 배포판(sky-compass)이고, 여기서는 그것을 옮겨 오거나
-#   배포판이 멈췄을 때만 스스로 받는다(scripts/partner_mirror.sh). 한 번에 요청 8번 남짓.
+# · 한 번 깨면 그 작업 안에서 2시간 간격으로 약 5시간 35분 동안 받는다
+#   (scripts/notam_loop.sh). 한 번에 요청 8번 남짓 — 사이트에 부담을 주지 않는다.
+# · 돌고 있는 동안 들어온 다음 예약은 대기열에서 기다렸다가 이어받는다(concurrency).
 # · 한 건도 못 받으면 올리지 않는다(멀쩡한 앞 자료를 덮지 않게).
 # · 'notam-data' 가지는 늘 커밋 하나만 둔다(매번 새로 만들어 덮어쓴다).
 #   main 과 Pages 배포는 건드리지 않는다.
@@ -15,8 +15,8 @@ name: NOTAM 수집
 
 on:
   schedule:
-    # 6시간마다 43분(정각 무렵 몰리는 자리를 비킨다)
-    - cron: '43 */6 * * *'
+    # 깨우기만 한다 — 3시간마다 43분(정각 무렵 몰리는 자리를 비킨다)
+    - cron: '43 */3 * * *'
   workflow_dispatch:
   # 수집기를 고쳐 올리면 곧바로 돈다(예약을 기다리지 않는다)
   push:
@@ -36,8 +36,8 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    # 한 차례(옮기기 몇 초 · 스스로 받기 10분 안쪽)만 하므로 짧게
-    timeout-minutes: 20
+    # 작업 한도는 6시간이다. 반복은 335분에 스스로 끝내고, 여유를 둔다.
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,13 +49,7 @@ jobs:
       - name: 수집기 단위 검사(사이트를 부르지 않는다)
         run: python3 -m unittest scripts/test_notam_scrape.py
 
-      - name: 한 차례 받아(또는 배포판 자료를 옮겨) notam-data 가지에 올리기
+      - name: 2시간 간격으로 받아 notam-data 가지에 올리기
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # 예약 실행이면 배포판(sky-compass)에 갓 받은 자료가 있을 때 그것을 옮겨 온다 — 같은 바깥 서버를
-          # 두 번 두드리지 않게. 배포판 수집이 멈췄으면 스스로 수집한다(예비). 손 실행 · 푸시는 늘 스스로(scripts/partner_mirror.sh)
-          PARTNER_REPO: ${{ github.event_name == 'schedule' && 'thdenfl-source/sky-compass' || '' }}
-          # 개발판(비공개 저장소)은 Actions 사용 시간이 한 달 한도로 계산된다 — 반복하지 않고 한 차례만 하고 끝낸다
-          # (자료의 주인은 배포판이고, 앱도 배포판 가지를 먼저 본다 — js/00-app.js DATA_RELAY_REPOS)
-          RUN_SEC: '0'
         run: bash scripts/notam_loop.sh

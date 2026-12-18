@@ -1015,7 +1015,7 @@ function _parseAtisGuru(body, icao) {
 // 한 장에 모든 공항이 들어 있으므로 한 번 받아 여러 공항에 쓴다(ATIS_RELAY_TTL_MS 캐시 —
 // 수집이 10분 간격이라 그보다 자주 받을 까닭이 없다. METAR 중계와 같은 5분).
 const ATIS_RELAY_TTL_MS = 5 * 60e3;
-// 'atis-data' 가지의 atis.json — 주소는 relayFetch(00-app.js)가 고른다(이 저장소 → 개발판 Map)
+// 'atis-data' 가지의 atis.json — 주소는 relayFetch(00-app.js)가 고른다(DATA_RELAY_REPOS)
 let _atisRelayCache = null;   // { ts, data }
 // 수집 상태(13-ops) — METAR · TAF 는 3시간, ATIS 는 1시간마다 모은다
 appOn('data:collect', () => [
