@@ -15,8 +15,8 @@
 //     "replace": { "UA_AREAS": [ … ] } }                                 ← 표를 통째로 바꾼다(빈 목록이면 그대로 둔다)
 // 고칠 수 있는 표: AIRFIELD_INFO · RUNWAYS · NAVAID_NDB · ENR_VORS · AIRSPACE_DB · VFR_POINTS · VFR_CORRIDORS · UA_AREAS · AIP_OBST(통째로만)
 //
-// eAIP 자동 갱신(aip.json) — scripts/aip_scrape.py 가 하루 한 번 eAIP(AD 2 · ENR 1.2 · ENR 5.5)를
-// 받아 같은 형식으로 'aip-data' 가지에 올린다(.github/workflows/aip.yml). 앱은 그것도 받아
+// eAIP 자동 갱신(aip.json) — skydata/scripts/aip_scrape.py 가 하루 한 번 eAIP(AD 2 · ENR 1.2 · ENR 5.5)를
+// 받아 같은 형식으로 'aip-data' 가지에 올린다(skydata/.github/workflows/aip.yml). 앱은 그것도 받아
 // 먼저 적용하고, 그 위에 data/updates.json(사람이 고친 것)을 다시 얹는다 — 손으로 고친 것이 이긴다.
 // 못 받거나 이상한 파일이면 기기에 받아 둔 앞 자료를 그대로 쓴다(덮지 않는다).
 
@@ -75,7 +75,7 @@ function dataUpdApply(u) {
   if (n) appEmit('data:updated', u);
   return n;
 }
-// ── 바뀜 감시 — 앱 내장 자료가 그림 · 큰 표에서 온 것(scripts/aip_scrape.py 의 watch) ───────────
+// ── 바뀜 감시 — 앱 내장 자료가 그림 · 큰 표에서 온 것(skydata/scripts/aip_scrape.py 의 watch) ───────────
 // 내장할 때(AIRAC 2026-11-25)의 지문 — 그림 파일 목록 + 글의 방사선 · 거리(광주). 받은 aip.json 의 지문이 다르면 그 자료를 '다시 확인' 으로 표시한다.
 const AIP_WATCH_BASE = {
   airac: '2026-11-25',

@@ -613,7 +613,7 @@ async function _metarTafScrape(icao, sig) {
 }
 
 // ── METAR 한 곳에서 받기 — 공식(aviationweather.gov) 먼저, 비공식은 갈음으로 ─────────────
-// 수집 작업(scripts/wx_relay.py · .github/workflows/wx.yml)이 10분마다 aviationweather.gov(각국 공식 관측을
+// 수집 작업(skydata/scripts/wx_relay.py · skydata/.github/workflows/wx.yml)이 10분마다 aviationweather.gov(각국 공식 관측을
 // 모은 미국 기상청 항공기상센터)의 국내 METAR 를 'wx-data' 가지 metar.json 으로 올린다. 그것을 먼저 본다.
 // 그 공항이 없거나 관측이 오래됐을 때만 IVAO · VATSIM(비행 시뮬레이터 망 — 비공식) · metar-taf.com 을 본다.
 // 관측 시각(DDHHMMZ)을 읽어 METAR_STALE_MS 넘게 묵은 것은 stale 로 표시한다 — 받은 시각이 아니라 관측 시각이다.
@@ -719,7 +719,7 @@ function metarSrcHtml(m) {
 }
 
 // ── TAF(공항 예보) — 공식(aviationweather.gov) 중계 ─────────────────────────────
-// 수집 작업(scripts/wx_relay.py)이 METAR 와 함께 'wx-data' 가지 taf.json 을 올린다:
+// 수집 작업(skydata/scripts/wx_relay.py)이 METAR 와 함께 'wx-data' 가지 taf.json 을 올린다:
 //   { generated, src, list: [{ icao, raw, issued(ISO), from(ISO), to(ISO) }] } — 공항마다 가장 새 발표 하나.
 // 10분 동안 같은 것을 쓰고, 못 받으면 1분은 다시 두드리지 않는다(METAR 와 같은 꼴).
 const TAF_RELAY_TTL_MS = 10 * 60e3;
@@ -1011,7 +1011,7 @@ function _parseAtisGuru(body, icao) {
   return out;
 }
 
-// ① GitHub Actions 가 모아 둔 국내 공항 ATIS (scripts/atis_scrape.py → atis-data 가지).
+// ① GitHub Actions 가 모아 둔 국내 공항 ATIS (skydata/scripts/atis_scrape.py → atis-data 가지).
 // 한 장에 모든 공항이 들어 있으므로 한 번 받아 여러 공항에 쓴다(ATIS_RELAY_TTL_MS 캐시 —
 // 수집이 10분 간격이라 그보다 자주 받을 까닭이 없다. METAR 중계와 같은 5분).
 const ATIS_RELAY_TTL_MS = 5 * 60e3;

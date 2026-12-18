@@ -1,17 +1,17 @@
 # Map — Claude 작업 지침
 
-이 저장소는 **SkyCompass 앱의 유일한 저장소**다. 배포판 `thdenfl-source/sky-compass` 저장소는 2026-12 에 없앴다 — 이제 이 저장소에서만 작업한다(짝 PR · 다른 저장소로 옮기기 없음).
+이 저장소는 **SkyCompass 앱 저장소**다. 배포판 `thdenfl-source/sky-compass` 저장소는 2026-12 에 없앴다 — 앱은 이 저장소에서만 고친다(짝 PR · 다른 저장소로 옮기기 없음).
+자료 수집기(ATIS · NOTAM · 기상 · eAIP · 차트)는 공개 저장소 **`thdenfl-source/skydata`**에 있다(그 저장소의 `CLAUDE.md`를 따른다).
 
 ## 항상 따를 규칙
 
 ### 저장소 하나로 작업하기
-- 앱 · 자료 수집 · 시험 모두 이 저장소에서 고치고 PR 하나로 올린다.
+- 앱 · 시험은 이 저장소에서 고치고 PR 하나로 올린다. 수집기를 고칠 때만 skydata 에 PR 을 낸다(가지 · 파일 이름 · JSON 형식을 바꾸면 두 저장소를 함께).
 - `js/` 파일을 고치면 묶음(`js/app.bundle.js`)도 함께 올린다(`node scripts/bundle.mjs` — `node tests/run.mjs`가 저절로 묶는다. CI 가 `--check`로 본다).
 - 지문 목록 `tests/fingerprint.json`은 `node tests/run.mjs`가 새로 써 둔다(손으로는 `node scripts/fingerprint.mjs --write`). CI 는 지금 파일과 맞는지 본다.
-- **이 저장소는 공개(public)로 둔다.**
-  - 앱이 자료(ATIS · NOTAM · 기상 · eAIP · 차트)를 `raw.githubusercontent.com`에서 읽는다 — 비공개면 404 가 나서 자료가 끊긴다.
-  - 공개 저장소는 Actions 가 무료다. 비공개면 한 달 무료 한도(2,000분)를 수집 반복이 며칠 만에 다 써 작업이 멈춘다(2026-12 에 그랬다).
-  - 화면(앱)은 Cloudflare(workers.dev)로도 낸다. GitHub Pages(`thdenfl-source.github.io/Map/`)도 켜 둔다.
+- **이 저장소는 비공개로 두어도 된다** — 자료는 공개 저장소 skydata 에서 읽는다(`raw.githubusercontent.com`은 공개 저장소만 열린다).
+  - 이 저장소에는 예약 · 수집 워크플로를 두지 않는다. 비공개면 Actions 사용 시간이 한 달 무료 한도(2,000분)로 계산된다 — PR 시험(한 번에 약 15분)만 쓴다. 수집 반복을 여기 두면 며칠 만에 한도를 다 써 작업이 멈춘다(2026-12 에 그랬다). 'CSP · 시험' 묶음이 본다.
+  - 화면(앱)은 Cloudflare(workers.dev)로 낸다. GitHub Pages(`thdenfl-source.github.io/Map/`)는 저장소가 공개일 때만 쓸 수 있다(무료 요금제).
 
 ### 작업 단위 완료 시 Push + PR 생성 + 머지
 **하나의 작업 단위(기능/수정 요청)가 끝났을 때** 아래 순서를 실행한다.
@@ -56,10 +56,12 @@
   - `sw.js`의 `STATIC_VER`(vendor · 아이콘 파일 지문)는 `node scripts/verify.mjs`가 새로 써 둔다. 손으로 고치지 않는다.
 - **남이 지운 캐시 다시 채우기**: 같은 주소의 시뮬레이터(shinesong) 워커는 새 판으로 올릴 때 제 것이 아닌 캐시를 모두 지운다(앱 · 라이브러리 · 지도 타일). `sw.js`의 `_heal`이 화면을 열 때와 앱이 알릴 때(`js/20-ops2.js`) 한 벌이 온전한지 보고 다시 받는다 — 없애지 않는다.
 - 앱 파일을 바꾸면 `sw.js`의 `CACHE` 번호를 올린다(늘 올리기만 한다).
-- **자료 수집**은 이 저장소의 워크플로(`.github/workflows/` atis · notam · wx · aip · chart)가 맡는다 — 이 저장소만 모은다.
-  - ATIS · 기상은 10분, NOTAM 은 2시간 간격으로 한 작업 안에서 약 5시간 35분 이어 돈다(`scripts/*_loop.sh` · 예약은 깨우기만). eAIP 는 하루 두 번, 차트는 하루 한 번.
-  - 앱은 `js/00-app.js`의 `relayFetch(가지, 파일)`로 `…-data` 가지를 읽는다. 자료 주소를 코드에 직접 적지 않는다.
-  - `DATA_RELAY_REPOS`(같은 파일 맨 위)는 이 저장소 하나다. 자료를 다른 저장소에도 두게 되면 뒤에 더한다(앞에 없으면 차례로 본다).
+- **자료 수집**은 공개 저장소 `thdenfl-source/skydata`의 워크플로(atis · notam · wx · aip · chart)가 맡는다.
+  - ATIS · 기상은 10분, NOTAM 은 2시간 간격(한 작업 안에서 약 5시간 35분 이어 돈다). eAIP 는 하루 두 번, 차트는 하루 한 번.
+  - 앱은 `js/00-app.js`의 `relayFetch(가지, 파일)`로 skydata 의 `…-data` 가지를 읽는다. 자료 주소를 코드에 직접 적지 않는다.
+  - `DATA_RELAY_REPOS`(같은 파일 맨 위)는 skydata 하나다. 자료를 다른 저장소에도 두게 되면 뒤에 더한다(앞에 없으면 차례로 본다).
+  - ATIS 를 모을 공항은 skydata 의 `data/airports_kr.json`이다 — `js/04-map.js`의 `AIRPORTS_KR`를 바꾸면 그것도 고친다.
+  - 앱 시험에 쓰는 자료 견본(`tests/fixtures/notam` · `wx` · `charts`)은 이 저장소에도 둔다. `scripts/maritime_build.py`(해상 경계 자료 만들기)는 이 저장소에 남는다.
 - **설치 ID**: `manifest.json`의 `"id"`는 `/Map/`이다. 스크린샷 항목은 두지 않는다.
 - **저장 공간**: 주소가 `/Map/`이면 `js/00-storage.js`가 `navaid-dev:` · IndexedDB 이름 `-dev`를 쓰고, 그 밖의 주소(Cloudflare 등)는 `navaid:` 그대로다(코드는 같음). 쓰던 자료를 잃지 않도록 이 이름을 바꾸지 않는다.
 - 안드로이드 앱(`native/`)은 두지 않는다 — 사용자가 따로 말하지 않으면 만들지 않는다.

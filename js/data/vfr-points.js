@@ -9,7 +9,7 @@
 //   UA_AREAS      ENR 5.5 초경량비행장치 비행구역 — 원은 24각형으로 편 것(circle 에 원래 중심 · 반경)
 //   VFR_APT_NOTE  AD 2 에 보고지점이 없거나 그림에만(좌표 · 방사선 없이) 있는 비행장 — INFO 창에 알림으로만
 //   approx        좌표 없이 VOR 방사선 · 거리로만 적힌 것(광주 · 서울)을 셈한 근사 위치 — 지도에 '≈'
-// 앱이 켜지면 scripts/aip_scrape.py 가 만든 aip.json('aip-data' 가지)으로 새 판을 덧씌운다
+// 앱이 켜지면 skydata/scripts/aip_scrape.py 가 만든 aip.json('aip-data' 가지)으로 새 판을 덧씌운다
 // (js/13-dataupd.js). 표 · 글로 된 것만 자동으로 풀리고, 그림에만 있는 것은 여기 적힌 값을 쓴다.
 // 클래식 스크립트라 전역을 공유한다.
 //

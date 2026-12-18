@@ -7,7 +7,7 @@
 //  NOTAM — 단추 하나로 '국내 유효 고시보' 를 지도에 그린다
 // ══════════════════════════════════════════════════════════════════
 // GitHub Actions 가 2시간마다 항공정보통합관리(aim.koca.go.kr)에서 국내 유효 NOTAM 과
-// 그 도형을 받아 notam.json 한 장으로 올려 둔다(scripts/notam_scrape.py → 'notam-data'
+// 그 도형을 받아 notam.json 한 장으로 올려 둔다(skydata/scripts/notam_scrape.py → 'notam-data'
 // 가지). 앱은 그것을 raw.githubusercontent.com(CORS 허용)에서 읽는다 — ATIS 와 같은 길.
 //
 //  · 누르면 받아서 곧바로 그리고, 다시 누르면 걷는다. 지도는 옮기지 않는다(비행 중).

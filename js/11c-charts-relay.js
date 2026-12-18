@@ -1,7 +1,7 @@
 // ════════════════════════════════════════════════════════════════
 // 11c-charts-relay.js — CHART 화면 '🔄 차트 갱신' : 단추 하나로 최신 AIRAC 차트를 받는다
 // ════════════════════════════════════════════════════════════════
-// NOTAM 과 같은 길이다. 공식 사이트(aim.koca.go.kr)는 수집기(이 저장소의
+// NOTAM 과 같은 길이다. 공식 사이트(aim.koca.go.kr)는 수집기(skydata 저장소의
 // scripts/chart_scrape.py · .github/workflows/chart.yml)만 하루 한 번 두드린다 — 이용자가
 // 늘어도 그쪽 부담은 그대로다. 앱은 relayFetch(DATA_RELAY_REPOS)로 읽는다. 수집기는 비행장 페이지(AD 2.24) · ENR 6 에 걸린 PDF 를
 // AIRAC ZIP 과 같은 이름(AD/RKSS/(2-1) AD CHART.pdf)으로 'chart-data' 가지에 올리고,
@@ -11,7 +11,7 @@
 // 수집기는 진행 상황을 'chart-status' 가지(status.json)에 30초마다 올린다 — 목록을 못 받으면 그것을 읽어
 // '서버가 모으는 중 44% · 약 6분' · '이번 수집 실패(사유)' · '아직 첫 수집 전' 을 알리고, 모이는 동안 단추에 진행을 띄운다.
 const CHART_RELAY_BRANCH = 'chart-data', CHART_RELAY_STATUS_BRANCH = 'chart-status';
-const CHART_RELAY_RUN_UTC = [1, 17];               // 수집기가 매일 깨는 때(.github/workflows/chart.yml '17 1 * * *')
+const CHART_RELAY_RUN_UTC = [1, 17];               // 수집기가 매일 깨는 때(skydata/.github/workflows/chart.yml '17 1 * * *')
 const CHART_RELAY_VER_KEY = 'chartRelayVer';       // { 'RKSS|2-1': sha1(없으면 원본 주소) }
 const CHART_RELAY_STATE_KEY = 'chartRelayState';   // { at, published, pending, bytes, total } — 마지막 확인
 const CHART_RELAY_RECHECK_MS = 3 * 3600e3;         // CHART 화면을 열 때 이만큼 지났으면 조용히 다시 확인

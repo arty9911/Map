@@ -5,12 +5,14 @@
 
 // ── 저장소마다 정하는 값 ─────────────────────────────────────────────
 // 앱 코드는 이 저장소(thdenfl-source/Map) 하나에만 있다(배포판 sky-compass 저장소는 2026-12 에 없앴다).
+// 자료 수집기(ATIS · NOTAM · 기상 · eAIP · 차트)는 공개 저장소 thdenfl-source/skydata 에 있다 — 이 저장소를
+// 비공개로 두어도 자료가 끊기지 않게(raw.githubusercontent.com 은 공개 저장소만 열린다).
 //   · APP_CACHE_PREFIX — 서비스 워커 앱 캐시 이름 앞부분. sw.js 의 APP_PREFIX 와 같아야 한다
 //     (같은 주소에 다른 앱이 있으면, 이름이 같을 때 서로의 오프라인 캐시를 지운다).
-//   · DATA_RELAY_REPOS — 자료 중계(아래 relayFetch)가 차례로 볼 저장소. 지금은 이 저장소 하나다 —
+//   · DATA_RELAY_REPOS — 자료 중계(아래 relayFetch)가 차례로 볼 저장소. 지금은 skydata 하나다 —
 //     자료를 다른 저장소에도 두게 되면 뒤에 더한다(앞 저장소에 없거나 안 받아질 때 차례로 본다).
 const APP_CACHE_PREFIX = 'navaid-app-';
-const DATA_RELAY_REPOS = ['thdenfl-source/Map'];
+const DATA_RELAY_REPOS = ['thdenfl-source/skydata'];
 
 // ── 앱 버전 ──────────────────────────────────────────────────────────
 // 스토어 버전(사람이 읽는 번호). 출시할 때마다 올린다.
@@ -36,7 +38,7 @@ async function appVersionLabel() {
 }
 
 // ── 자료 중계(ATIS · NOTAM · AIP · 기상) ───────────────────────────────
-// 수집 작업(.github/workflows/aip · atis · notam · wx)이 저장소의 '…-data' 가지에 올린
+// 수집 작업(skydata 저장소의 .github/workflows/aip · atis · notam · wx · chart)이 그 저장소의 '…-data' 가지에 올린
 // JSON 을 raw.githubusercontent.com 에서 읽는다(CORS 허용).
 // DATA_RELAY_REPOS(맨 위)의 첫 저장소 가지를 먼저 보고, 없거나 안 받아지면 다음 저장소의 것을 본다
 // (저장소가 둘 이상일 때 — 한쪽 수집 작업이 처음 돌기 전이나, 잠시 멈췄을 때도 자료가 끊기지 않게).
