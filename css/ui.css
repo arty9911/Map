@@ -249,7 +249,10 @@ body.sun-mode #phone-bar button[data-nav], body.sun-mode #phone-bar #phone-ahrs-
 /* ── CDU 도구(Utilities) — 글씨는 흰색 ── */
 #mainContentArea.util-white, #mainContentArea.util-white *:not(svg):not(path) { color: #fff !important; }
 /* ── 시작 화면(VFR Mate) ─────────────────────────────────────── */
-#splash { position: fixed; inset: 0; z-index: 10000; overflow: hidden; color: #fff;
+/* iPhone Safari — 시작 화면이 떠 있는 동안 문서 높이를 고정하고, 화면 상자는 주소창이 다 보일 때 높이(svh)로 둔다.
+   창 높이(--app-h)가 주소창에 따라 오가며 START 단추가 위아래로 튀던 것을 막는다 */
+html.splash-on, html.splash-on body { height: 100%; overscroll-behavior: none; }
+#splash { position: fixed; inset: 0; bottom: auto; height: 100vh; height: 100svh; z-index: 10000; overflow: hidden; color: #fff;
   background: radial-gradient(120% 80% at 50% 38%, #12345a 0%, #0a1d33 45%, #040b16 100%);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   transition: opacity .45s ease, transform .45s ease; }
