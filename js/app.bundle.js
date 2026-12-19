@@ -17314,7 +17314,7 @@ var VW_BASE='https://api.vworld.kr/req/';
 var VW_KEY_LS='vworldKey';
 
 
-var VW_DEFAULT_KEY='87A3DC1E-7F8C-4BCE-A2F6-1A76DE643D75';
+var VW_DEFAULT_KEY='0523C9A3-A915-45A9-980C-ED34245B1578';
 var GEO_TIMEOUT_MS=7000;
 var _geoCache=new Map();
 
@@ -17325,7 +17325,7 @@ try{return String(appStore.str(VW_KEY_LS)||'').trim();}catch(e){return'';}
 
 var VW_NATIVE_KEY='';
 
-var VW_SERVICE_DOMAIN='thdenfl-source.github.io';
+var VW_SERVICE_DOMAIN='arty9911.github.io';
 function _vwIsNative$$b(){
 try{return!!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==='function'&&window.Capacitor.isNativePlatform());}
 catch(e){return false;}

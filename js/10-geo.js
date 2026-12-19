@@ -25,9 +25,9 @@
 const GEO_URL = 'https://nominatim.openstreetmap.org/search';
 const VW_BASE = 'https://api.vworld.kr/req/';
 const VW_KEY_LS = 'vworldKey';
-// ↓ 기본 인증키 — VWorld 에서 발급받은 키를 따옴표 안에 넣는다(서비스 URL: thdenfl-source.github.io).
+// ↓ 기본 인증키 — VWorld 에서 발급받은 키를 따옴표 안에 넣는다(서비스 URL: arty9911.github.io).
 //   비워 두면 기기마다 검색창의 '정밀 검색(VWorld)' 버튼으로 키를 넣어 쓴다.
-let VW_DEFAULT_KEY = '87A3DC1E-7F8C-4BCE-A2F6-1A76DE643D75';
+let VW_DEFAULT_KEY = '0523C9A3-A915-45A9-980C-ED34245B1578';
 const GEO_TIMEOUT_MS = 7000;
 const _geoCache = new Map();
 
@@ -38,7 +38,7 @@ function _vwUserKey() {
 // 설치형 앱(Capacitor)용 기본 키 — 앱 전용으로 따로 받은 키가 있으면 넣는다. 비워 두면 위의 기본 키.
 let VW_NATIVE_KEY = '';
 // 기본 키를 받을 때 등록한 서비스 주소. VWorld 는 키를 이 주소에 묶는다.
-const VW_SERVICE_DOMAIN = 'thdenfl-source.github.io';
+const VW_SERVICE_DOMAIN = 'arty9911.github.io';
 function _vwIsNative() {
   try { return !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()); }
   catch (e) { return false; }

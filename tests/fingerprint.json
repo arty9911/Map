@@ -1,6 +1,6 @@
 {
  "note": "앱 코드 지문 — scripts/fingerprint.mjs --write 로 만든다(node tests/run.mjs 가 새로 써 둔다). CI 는 지금 파일과 맞는지 본다.",
- "all": "38337e75d10da151",
+ "all": "5c47b5eb121392f1",
  "n": 255,
  "files": {
   "css/base.css": "3b1890a7b316c507",
@@ -31,7 +31,7 @@
   "js/08-ifrdb.js": "c791ab448c20580a",
   "js/09-cdu.js": "2bc3f7815635dc2a",
   "js/09-session.js": "d6e0ecba6d63775f",
-  "js/10-geo.js": "c747bfc70b18290c",
+  "js/10-geo.js": "1dd2945af9821ddc",
   "js/10-mapinfo.js": "2be032738b16aa72",
   "js/10-mappanel.js": "8ca33fdc88e9b394",
   "js/10-notam.js": "31d6e8ff8498901c",
@@ -136,7 +136,7 @@
   "tests/cases/coordsys.mjs": "f18c25e73d3a4048",
   "tests/cases/credit.mjs": "50933b89ffdb3e32",
   "tests/cases/crssync.mjs": "a51c066111ddc31f",
-  "tests/cases/csp.mjs": "4a5c31ea80dfac8b",
+  "tests/cases/csp.mjs": "e4aa1e8efa5fe9fd",
   "tests/cases/design.mjs": "294860e536583b2c",
   "tests/cases/design2.mjs": "f99976c4480048ba",
   "tests/cases/dialog.mjs": "4bff8c5d8bd53064",
