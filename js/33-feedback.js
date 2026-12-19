@@ -1,24 +1,23 @@
 // ══════════════════════════════════════════════════════════════════
 //  33-feedback — 💡 건의사항: 누구나 프로그램 개선 의견을 적어 보내고, 관리자만 비밀번호로 모아 읽는다
 // ══════════════════════════════════════════════════════════════════
-// 여는 곳: 시작 화면(#splash-fb) · 설정 → 앱 · 사용 안내 아래 줄. (Flight Simulator 의 같은 기능과 짝이다)
+// 여는 곳: 시작 화면(#splash-fb) · 설정 → 앱 · 사용 안내 아래 줄. (Flight Simulator 의 같은 기능을 본떴다)
 //   · 정적 사이트라 서버가 없다 — 의견은 공개 인터넷 중계(MQTT · FB_RELAYS 셋 모두)에 '남겨 두는 글'(retained)로 둔다
-//     주제 skycompass/feedback/v1/m/<id> — 의견 · s/<id> — 관리자 상태(읽음 · 반영 · 정리)
-//     (Flight Simulator 는 shinesong/feedback/v1 — 두 앱의 의견은 섞이지 않는다)
+//     주제 skycompass-93089f9b/feedback/v1/m/<id> — 의견 · s/<id> — 관리자 상태(읽음 · 반영 · 정리)
+//     (이 포크 전용 주제 — 원본 SkyCompass · Flight Simulator 의 의견과 섞이지 않는다)
 //   · 의견은 관리자 공개 열쇠로 암호화한다(ECDH P-256 → SHA-256 → AES-256-GCM) — 중계에서 누가 받아도 관리자만 읽는다
 //   · 관리자 비밀번호는 어디에도 두지 않는다 — 비밀번호로 잠근 관리자 개인 열쇠만 둔다
-//     (PBKDF2-SHA-256 31만 번 → AES-256-GCM). FB_KEYS 는 Flight Simulator 의 것과 같다 — 같은 관리자 비밀번호로 열린다.
-//     열쇠 · 비밀번호를 바꿀 때는 Flight Simulator 저장소의 tools/fb-admin-key.mjs 로 만들어 두 앱에 같이 넣는다.
+//     (PBKDF2-SHA-256 31만 번 → AES-256-GCM). FB_KEYS 는 이 포크 관리자 전용 열쇠다(원본 · Flight Simulator 와 다르다).
 //     한글 자판으로 친 비밀번호도 같은 글쇠의 영문으로 바꿔 맞춘다(fbQwerty)
 //   · 관리자 상태에는 관리자 서명(ECDSA P-256)을 붙인다 — 보낸 기기는 서명이 맞는 상태만 믿는다
 //   · 공개 중계는 남겨 둔 글을 언젠가 지울 수 있다 — 보낸 기기가 제 의견을 기억해 두고(180일) 앱을 열 때 12시간에 한 번
 //     다시 남긴다(관리자가 정리하면 그친다) · 관리자 기기는 받은 의견을 암호 그대로 모아 둔다(fbAdmin)
 //   · 시험(tests/cases/feedback.mjs)은 웹소켓을 가짜 MQTT 중계로 바꿔 끼워(routeWebSocket) 이 코드를 그대로 돌린다
-const FB_T = 'skycompass/feedback/v1';
+const FB_T = 'skycompass-93089f9b/feedback/v1';
 const FB_KEYS = {
-  pub: 'BCNOKNGm41+Ia0z6WvNH3Ua/fpBB8oRy3y2ShML3YV9/B/+bg5zP+qbVI/E+UFzGdiTb+etWroRt7N5Iupx2fCU=',
-  sig: 'BD2hLA2nOOX8pB+U82Bjsm37Vx2TJYvs+Xee/HgnnQHS/gYQNk/b1CpzvShcjJdxoCSpXTPuKBXHCAEuO8jEeZY=',
-  lock: { s: 'Efz/vMI91N/9BppCS9YDcg==', i: 'Fo02tMxpzZWuMLIz', n: 310000, c: 'qUwHMdIGFHbjmR0HjYKj10FfQ2flglvZfz6FGbBRRFOdVWJFACzLckVpZDWDSG3gzYXvIr7wq+z4TFyjlcXChPpk/sTWd8gNgfkfugWvYlAN3pMuBi1PHXYkjSeo2dtytsWTIaQ3r92USqx1VqlBsZ70kJVU1AZVyb/Z5N3pGqBfTMNBxwLS0bZua5PA3668u80YXkMbYwniFikT6HhpNai5uo8cc00z2VRqdLF/2bRPciA+fHLbtwQbmhd8YCj6BtJKZ71T11qRkhHx8sGYI1apbMHfPs6gFB50YL6ET0mfAlG+UvE28EvyId56iyDmobMhekIWHId9jW18GdOfkFhKaFVv7cxCNzJY8RNBRTQqCOUjbjE/y3f0ne0pPLT/UuUo3LuotM0L0hmWqp9zGf5RqG4Jp2cROPp9airMfSrFjcK+AaKj+0mzk4gFzYR6A0Xte1oPxxnH6NtlSS9Wc6Fj8m/ZZ3F6z49LhK4iwAPHZSxPsBgdx/0i7eLO0UEVH4WemgZ8lXZHwJ6b0RPT' },
+  pub: 'BLXF03kKst41hNyLiJKxv4ki+LBeij6dYj/mClVDTuhgMLpNP5RhCYcPryj54YiboRdlRR6fDxzTFDvvZc3KgK8=',
+  sig: 'BPWLwGViKcQjxPQGuYbM5H7tBlC7/ikGucfwI72nu2sOOl78qfMRp9T5t71dsys1bxWs1TGz4r1XzOw5+TFou58=',
+  lock: { s: '2iniWxQZr67qkcQUFMIGfw==', i: 'dEZIp9tOPppRiG7X', n: 310000, c: 'iSR5jHB6WYZcTv+4XNF1/ly6EoSOE1wPiM5GIy+B7gIf19EDCcptMAeyqDo4T6AvKTs+fmV7YDEkOyzYtrTBPGsI5X8BvJ7IWefw/D/6o+A7avZFXBxzn7MzbLMOKF7LQrXXP+pZSf5YR4kfhNzJw6XUDOXGyJWMJh7oscrocBAGL3oP46sUzORFNOr42Jkh73OH9DvCm4vScQdihaFPI/J3SbWcfLht81exV1jsVuZ7SpqfIG9aKy5ISLJJXE5P8tFWZWyWWcXCAeJjGuybuG3GAKMrgB33GM3sYAJRGasmdK3xY5XnXwvE4BoYESmaMACXUoS3FGzNIYIMK17GNKgFDzXe6YIq/hBeYEuZMGU7uapnYlJnhe5K1o9+HJwMl6j7J2eC7PBuleAm0JsUXx6U/NanHHCl04f31fzcjjQZkph5Dwxh3TL7yQV8ekK2cv676W5hutOtKjOha8M9lI4A/tT6iUaT8GHjvsYF/wpTWYcKiYZV/JG0yZp2Iy06umT/Ee5PhY4oL2FV9cN2' },
 };
 const FB_RELAYS = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://test.mosquitto.org:8081'];
 const FB_CATS = ['기능 제안', '불편 · 개선', '오류 · 고장', '기타'];
