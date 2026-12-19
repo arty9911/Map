@@ -1,6 +1,6 @@
 # Map — Claude 작업 지침
 
-이 저장소는 **SkyCompass 앱 저장소**다. 배포판 `thdenfl-source/sky-compass` 저장소는 2026-12 에 없앴다 — 앱은 이 저장소에서만 고친다(짝 PR · 다른 저장소로 옮기기 없음).
+이 저장소는 **VFR Mate 앱 저장소**다(옛 이름 SkyCompass). 배포판 `thdenfl-source/sky-compass` 저장소는 2026-12 에 없앴다 — 앱은 이 저장소에서만 고친다(짝 PR · 다른 저장소로 옮기기 없음).
 자료 수집기(ATIS · NOTAM · 기상 · eAIP · 차트)는 공개 저장소 **`arty9911/skydata`**(원본 `thdenfl-source/skydata`의 포크)에 있다(그 저장소의 `CLAUDE.md`를 따른다).
 
 ## 항상 따를 규칙
