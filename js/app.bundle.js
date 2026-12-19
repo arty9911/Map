@@ -5115,7 +5115,7 @@ try { __g({ consentOk: consentOk$$b, consentAt: consentAt$$b, consentShow: conse
 
 
 
-var CONSENT_VER='2026-12-08';
+var CONSENT_VER='2026-12-19';
 function consentOk$$b(){
 try{return appStore.str('consentV')===CONSENT_VER;}catch(e){return true;}
 }
