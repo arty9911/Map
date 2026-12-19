@@ -152,7 +152,7 @@ export async function run(filePage, t) {
       return out;
     }).catch(e => ({ err: e.message }));
     t.ok(vw.webDom === '127.0.0.1' && vw.webTile === '', `웹: domain 은 지금 주소, 타일 주소엔 붙이지 않는다 (${vw.webDom})`);
-    t.ok(vw.natDom === 'thdenfl-source.github.io' && vw.natTile === '?domain=thdenfl-source.github.io' && !!vw.natKey,
+    t.ok(vw.natDom === 'arty9911.github.io' && vw.natTile === '?domain=arty9911.github.io' && !!vw.natKey,
       `설치형 앱: 등록 주소를 domain 으로 넘긴다 (${vw.natTile || vw.err})`);
   } finally { await app.close(); }
 
