@@ -4332,7 +4332,7 @@ window.addEventListener('load',_splashReady);
 window.addEventListener('load',()=>{
 try{
 SET_TOGGLES.splash=splashToggle;
-_SETTINGS_EXTRA.push({grp:'app',fn:(TOG)=>TOG('splash','시작 화면(SkyCompass)','앱을 열 때 시작 화면을 보이고 START 로 들어갑니다',!splashOffSet())});
+_SETTINGS_EXTRA.push({grp:'app',fn:(TOG)=>TOG('splash','시작 화면(VFR Mate)','앱을 열 때 시작 화면을 보이고 START 로 들어갑니다',!splashOffSet())});
 appRegister({splashStart,splashShow});
 }catch(e){}
 });
@@ -35351,7 +35351,7 @@ let n=0;
 for(const e of q){
 if(!_errDayOk())break;
 try{
-await fetchTo(errEndpoint(),{method:'POST',body:`SkyCompass ${ver||'?'} · ${plat} · ${e.kind}\n${e.msg}${e.at?'\n@ '+e.at:''}`,cache:'no-store'},10000);
+await fetchTo(errEndpoint(),{method:'POST',body:`VFR Mate ${ver||'?'} · ${plat} · ${e.kind}\n${e.msg}${e.at?'\n@ '+e.at:''}`,cache:'no-store'},10000);
 n++;
 }catch(err){}
 }
@@ -36561,7 +36561,7 @@ qrInto(document.querySelector('#ui-sheet .sy-qr'),teamUrl(),4);
 }
 function teamInviteShare$$b(){
 if(!TEAM.id)return;
-const t=`SkyCompass 위치 공유 — "${teamGroupName()}" 그룹\n`+(TEAM.code?`그룹 번호: ${teamCodeFmt(TEAM.code)}${TEAM.pw?' (비밀번호는 따로 알려 드립니다)':''}\n`:'')+teamUrl();
+const t=`VFR Mate 위치 공유 — "${teamGroupName()}" 그룹\n`+(TEAM.code?`그룹 번호: ${teamCodeFmt(TEAM.code)}${TEAM.pw?' (비밀번호는 따로 알려 드립니다)':''}\n`:'')+teamUrl();
 return shareText(t,'위치 공유 그룹 초대');
 }
 
@@ -36943,7 +36943,7 @@ const it=TEAM.msgs.find(x=>x.id===id&&x.ty==='img');
 const rec=await _teamImgGet(id);
 if(!it||!rec||!rec.data){uiToast(TEAM_IMG_ST.gone,'warn');return'none';}
 const d=new Date(it.t),p2=v=>String(v).padStart(2,'0');
-const name=`skycompass_${_teamClean(it.mine?teamCallsign():it.n,16).replace(/[^\w가-힣-]+/g,'_')||'photo'}_${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}.jpg`;
+const name=`vfrmate_${_teamClean(it.mine?teamCallsign():it.n,16).replace(/[^\w가-힣-]+/g,'_')||'photo'}_${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}.jpg`;
 try{return await shareFile(name,new Blob([rec.data],{type:'image/jpeg'}),'image/jpeg',name,`사진을 저장했습니다 — ${name}`);}
 catch(e){_swallow(e);uiToast('사진을 저장하지 못했습니다','warn');return'fail';}
 }
@@ -37127,7 +37127,7 @@ const add=(opts,cb)=>BG.addWatcher(opts,cb);
 geo.watchPosition=function(ok,err){
 const id=seq++;
 W.set(id,null);
-add({backgroundTitle:'SkyCompass — 위치 사용 중',backgroundMessage:'항법 · 비행 기록을 위해 위치를 씁니다. 앱에서 GPS 를 끄면 멈춥니다.',
+add({backgroundTitle:'VFR Mate — 위치 사용 중',backgroundMessage:'항법 · 비행 기록을 위해 위치를 씁니다. 앱에서 GPS 를 끄면 멈춥니다.',
 requestPermissions:true,stale:false,distanceFilter:0},
 (l,e)=>{if(e){if(err)err(_natErr(e));if(e.code==='NOT_AUTHORIZED')nativeAskSettings(BG);return;}if(l&&ok)ok(nativePos(l));})
 .then(wid=>{if(W.has(id))W.set(id,wid);else BG.removeWatcher({id:wid});})
@@ -39630,7 +39630,7 @@ function fbAdminExport$$b(){
 const L=_fbItems();if(!L.length)return false;
 const txt=L.map(x=>`[${_fbTime(x.t)}] ${x.cat} · ${x.ed} · ${x.dev} · ${x.ver}${x.nm?' · '+x.nm:''} · ${FB_ST[(fb.sts[x.id]||{}).st||''][0]}\n${x.text}\n`).join('\n---\n\n');
 const d=new Date();
-_trkDownload(`SkyCompass-건의사항-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.txt`,'﻿'+txt,'text/plain;charset=utf-8');
+_trkDownload(`VFR-Mate-건의사항-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.txt`,'﻿'+txt,'text/plain;charset=utf-8');
 return true;
 }
 
@@ -39715,7 +39715,7 @@ const body=fb.view==='admin'
 :`<div class="fb-note">관리자만 — 받은 의견은 관리자 비밀번호로만 풀립니다.</div>
           <div class="fb-row"><input type="password" data-fbv="apw" maxlength="64" autocomplete="off" spellcheck="false" placeholder="관리자 비밀번호"><button type="button" class="fb-btn fb-go" data-fb="ago">열기</button></div>
           <div class="fb-msg" data-fbv="amsg"></div>`)
-:`<div class="fb-note">SkyCompass 를 더 좋게 만들 의견을 적어 주십시오 — 불편한 점 · 고장 · 바라는 기능 무엇이든 좋습니다. 적은 글은 관리자만 읽을 수 있게 암호화해 공개 중계로 보냅니다(위치는 담지 않습니다).</div>
+:`<div class="fb-note">VFR Mate 를 더 좋게 만들 의견을 적어 주십시오 — 불편한 점 · 고장 · 바라는 기능 무엇이든 좋습니다. 적은 글은 관리자만 읽을 수 있게 암호화해 공개 중계로 보냅니다(위치는 담지 않습니다).</div>
         <div class="fb-row"><label>분류 <select data-fbv="cat">${FB_CATS.map(c=>`<option>${c}</option>`).join('')}</select></label><input type="text" data-fbv="nm" maxlength="40" value="${nm}" placeholder="이름 · 연락처(적지 않아도 됩니다)"></div>
         <textarea data-fbv="text" maxlength="${FB_MAX}" rows="7" placeholder="예) 지도에서 … 할 때 … 되면 좋겠습니다"></textarea>
         <div class="fb-row"><span class="fb-cnt" data-fbv="cnt">0 / ${FB_MAX}</span><span class="fb-sp"></span><button type="button" class="fb-btn fb-go" data-fb="send">📨 보내기</button></div>

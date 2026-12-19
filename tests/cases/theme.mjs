@@ -65,7 +65,7 @@ export async function run(page, t) {
   // 앱 이름 · 오프라인 캐시
   const man = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  t.ok(man.short_name === 'SkyCompass' && /SkyCompass/.test(man.name) && /<title>SkyCompass/.test(html) && /apple-mobile-web-app-title" content="SkyCompass"/.test(html), '앱 이름 — SkyCompass 로 통일');
+  t.ok(man.short_name === 'VFR Mate' && /VFR Mate/.test(man.name) && /<title>VFR Mate/.test(html) && /apple-mobile-web-app-title" content="VFR Mate"/.test(html), '앱 이름 — SkyCompass 로 통일');
   t.ok(sw.includes('./css/theme.css') && swHas('js/21-power.js') && html.indexOf('href="css/theme.css"') > html.lastIndexOf(' src="js/'), '테마는 맨 끝에 읽히고 오프라인 캐시에도');
   t.ok(page.errors.length === 0, '페이지 오류 없음' + (page.errors.length ? ': ' + page.errors.join(' | ') : ''));
 }

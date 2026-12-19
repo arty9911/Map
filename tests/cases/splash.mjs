@@ -1,4 +1,4 @@
-// 시작 화면(SkyCompass) — START 로 앱에 들어간다
+// 시작 화면(VFR Mate) — START 로 앱에 들어간다
 export const name = '시작 화면';
 
 export async function run(page, t) {
@@ -27,7 +27,7 @@ export async function run(page, t) {
   t.ok(go.off && !go.on && go.under, 'START 를 누르면 사라지고 앱 화면이 드러난다');
   const set = await page.evaluate(() => {
     navGo('cdu'); switchMode('SETTINGS');
-    const row = /시작 화면\(SkyCompass\)/.test(document.getElementById('mainContentArea').textContent);
+    const row = /시작 화면\(VFR Mate\)/.test(document.getElementById('mainContentArea').textContent);
     splashToggle(); const off = localStorage.getItem('splashOff'); splashToggle(); const on = localStorage.getItem('splashOff');
     return { row, off, on };
   });

@@ -287,7 +287,7 @@ function teamInviteOpen() {
 }
 function teamInviteShare() {
   if (!TEAM.id) return;
-  const t = `SkyCompass 위치 공유 — "${teamGroupName()}" 그룹\n` + (TEAM.code ? `그룹 번호: ${teamCodeFmt(TEAM.code)}${TEAM.pw ? ' (비밀번호는 따로 알려 드립니다)' : ''}\n` : '') + teamUrl();
+  const t = `VFR Mate 위치 공유 — "${teamGroupName()}" 그룹\n` + (TEAM.code ? `그룹 번호: ${teamCodeFmt(TEAM.code)}${TEAM.pw ? ' (비밀번호는 따로 알려 드립니다)' : ''}\n` : '') + teamUrl();
   return shareText(t, '위치 공유 그룹 초대');
 }
 
@@ -669,7 +669,7 @@ async function teamImgSave(id) {
   const rec = await _teamImgGet(id);
   if (!it || !rec || !rec.data) { uiToast(TEAM_IMG_ST.gone, 'warn'); return 'none'; }
   const d = new Date(it.t), p2 = v => String(v).padStart(2, '0');
-  const name = `skycompass_${_teamClean(it.mine ? teamCallsign() : it.n, 16).replace(/[^\w가-힣-]+/g, '_') || 'photo'}_${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}.jpg`;
+  const name = `vfrmate_${_teamClean(it.mine ? teamCallsign() : it.n, 16).replace(/[^\w가-힣-]+/g, '_') || 'photo'}_${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}.jpg`;
   try { return await shareFile(name, new Blob([rec.data], { type: 'image/jpeg' }), 'image/jpeg', name, `사진을 저장했습니다 — ${name}`); }
   catch (e) { _swallow(e); uiToast('사진을 저장하지 못했습니다', 'warn'); return 'fail'; }
 }

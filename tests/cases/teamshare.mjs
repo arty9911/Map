@@ -584,7 +584,7 @@ export async function run(page, t) {
       t.ok(gotImg && rcv.jpg && !rcv.exif && rcv.w === sent.w && rcv.h === sent.h && rcv.tx === '표류자 발견 — 남쪽' && rcv.thImg,
         `모니터링이 사진을 받아 풀어 대화에 보인다 (${rcv.w}×${rcv.h})`);
       t.ok(rcv.again, '받은 사진은 기기(IndexedDB)에 두어 다시 열어도 보인다');
-      t.ok(rcv.view && rcv.vImg && /HL9631/.test(rcv.vTxt) && /표류자/.test(rcv.vTxt) && rcv.save === 'download' && /skycompass_HL9631_\d{8}_\d{4}\.jpg/.test(rcv.saveToast),
+      t.ok(rcv.view && rcv.vImg && /HL9631/.test(rcv.vTxt) && /표류자/.test(rcv.vTxt) && rcv.save === 'download' && /vfrmate_HL9631_\d{8}_\d{4}\.jpg/.test(rcv.saveToast),
         `누르면 크게 · 저장 (${rcv.save} · ${rcv.saveToast})`);
       const acked = await until(B, id => { teamPoll(); const it = TEAM.msgs.find(x => x.id === id); return !!it && (it.acks || []).length > 0; }, sent.id, 10000);
       t.ok(acked, "받으면 보낸 항공기에 '받음'");

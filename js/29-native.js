@@ -30,7 +30,7 @@ function nativeGeoInstall(BG) {
   geo.watchPosition = function (ok, err) {
     const id = seq++;
     W.set(id, null);
-    add({ backgroundTitle: 'SkyCompass — 위치 사용 중', backgroundMessage: '항법 · 비행 기록을 위해 위치를 씁니다. 앱에서 GPS 를 끄면 멈춥니다.',
+    add({ backgroundTitle: 'VFR Mate — 위치 사용 중', backgroundMessage: '항법 · 비행 기록을 위해 위치를 씁니다. 앱에서 GPS 를 끄면 멈춥니다.',
           requestPermissions: true, stale: false, distanceFilter: 0 },
       (l, e) => { if (e) { if (err) err(_natErr(e)); if (e.code === 'NOT_AUTHORIZED') nativeAskSettings(BG); return; } if (l && ok) ok(nativePos(l)); })
       .then(wid => { if (W.has(id)) W.set(id, wid); else BG.removeWatcher({ id: wid }); })
