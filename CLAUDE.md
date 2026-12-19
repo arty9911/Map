@@ -1,7 +1,7 @@
 # Map — Claude 작업 지침
 
 이 저장소는 **SkyCompass 앱 저장소**다. 배포판 `thdenfl-source/sky-compass` 저장소는 2026-12 에 없앴다 — 앱은 이 저장소에서만 고친다(짝 PR · 다른 저장소로 옮기기 없음).
-자료 수집기(ATIS · NOTAM · 기상 · eAIP · 차트)는 공개 저장소 **`thdenfl-source/skydata`**에 있다(그 저장소의 `CLAUDE.md`를 따른다).
+자료 수집기(ATIS · NOTAM · 기상 · eAIP · 차트)는 공개 저장소 **`arty9911/skydata`**(원본 `thdenfl-source/skydata`의 포크)에 있다(그 저장소의 `CLAUDE.md`를 따른다).
 
 ## 항상 따를 규칙
 
@@ -56,7 +56,7 @@
   - `sw.js`의 `STATIC_VER`(vendor · 아이콘 파일 지문)는 `node scripts/verify.mjs`가 새로 써 둔다. 손으로 고치지 않는다.
 - **남이 지운 캐시 다시 채우기**: 같은 주소의 시뮬레이터(shinesong) 워커는 새 판으로 올릴 때 제 것이 아닌 캐시를 모두 지운다(앱 · 라이브러리 · 지도 타일). `sw.js`의 `_heal`이 화면을 열 때와 앱이 알릴 때(`js/20-ops2.js`) 한 벌이 온전한지 보고 다시 받는다 — 없애지 않는다.
 - 앱 파일을 바꾸면 `sw.js`의 `CACHE` 번호를 올린다(늘 올리기만 한다).
-- **자료 수집**은 공개 저장소 `thdenfl-source/skydata`의 워크플로(atis · notam · wx · aip · chart)가 맡는다.
+- **자료 수집**은 공개 저장소 `arty9911/skydata`의 워크플로(atis · notam · wx · aip · chart)가 맡는다.
   - ATIS · 기상은 10분, NOTAM 은 2시간 간격(한 작업 안에서 약 5시간 35분 이어 돈다). eAIP 는 하루 두 번, 차트는 하루 한 번.
   - 앱은 `js/00-app.js`의 `relayFetch(가지, 파일)`로 skydata 의 `…-data` 가지를 읽는다. 자료 주소를 코드에 직접 적지 않는다.
   - `DATA_RELAY_REPOS`(같은 파일 맨 위)는 skydata 하나다. 자료를 다른 저장소에도 두게 되면 뒤에 더한다(앞에 없으면 차례로 본다).
