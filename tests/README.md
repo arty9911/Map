@@ -43,7 +43,7 @@ VERBOSE=1 node tests/run.mjs      # 통과 항목까지 출력
 | `cases/bundle.mjs` | 한 파일로 묶기 — js/app.bundle.js 가 지금 파일과 같은지, 따로 읽을 때와 같은 뜻(앞 파일에서 뒤 파일 것은 없음 · 함수 끌어올림 · async 전역 · 한 파일 오류는 그 파일만 · 바꿔 끼운 함수), 오류 위치 '파일:줄' 되찾기, 묶지 않은 꼴(APP_SPLIT=1) |
 | `cases/aipobst.mjs` | AIP 장애물(ENR 5.4 · AD 2.10) — 자료 꼴, OSM 같은 것 빼기, 꼭대기 해발로 전방 여유 · MSA, 지도 기호(줌 · 등화 · 이름표) · 팝업, 브리핑, 자동 갱신(replace) |
 
-수집기와 그 단위 검사는 공개 저장소 `thdenfl-source/skydata`에 있다(`python3 -m unittest scripts/test_*.py`).
+수집기와 그 단위 검사는 공개 저장소 `arty9911/skydata`에 있다(`python3 -m unittest scripts/test_*.py`).
 
 ## 새 케이스 추가
 
