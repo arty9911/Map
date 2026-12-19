@@ -2,13 +2,13 @@
 //   새 문맥에 탭 둘(보낸 기기 · 관리자 기기 — 같은 localStorage)을 띄우고, 웹소켓을 가짜 MQTT 중계로 바꿔 낀다(routeWebSocket).
 //   앱의 MQTT 코드(이어 보고 · 구독 · 남겨 두는 글 · 와일드카드)를 그대로 돈다. 중계 셋 가운데 하나는 막혀 있다.
 //   관리자 비밀번호는 시험에 적지 않는다 — 시험이 그 자리에서 시험용 열쇠(시험 비밀번호)를 만들어 FB_KEYS 에 끼운다.
-//   진짜 FB_KEYS 는 Flight Simulator 의 열쇠와 같은지 · 모양이 맞는지 · 틀린 비밀번호로는 안 풀리는지만 본다.
+//   진짜 FB_KEYS 는 이 포크의 열쇠(FS_PUB · FS_SIG)와 같은지 · 모양이 맞는지 · 틀린 비밀번호로는 안 풀리는지만 본다.
 export const name = '💡 건의사항 — 암호화 의견 · 관리자 보기';
 
 const TPW = 'dkssud!7', TPW_KO = '안녕!7';   // 시험 비밀번호(진짜와 무관) — 한글 자판으로 친 같은 글쇠로도 풀려야 한다
-const T = 'skycompass/feedback/v1';
-const FS_PUB = 'BCNOKNGm41+Ia0z6WvNH3Ua/fpBB8oRy3y2ShML3YV9/B/+bg5zP+qbVI/E+UFzGdiTb+etWroRt7N5Iupx2fCU=';   // Flight Simulator js/73-feedback.js
-const FS_SIG = 'BD2hLA2nOOX8pB+U82Bjsm37Vx2TJYvs+Xee/HgnnQHS/gYQNk/b1CpzvShcjJdxoCSpXTPuKBXHCAEuO8jEeZY=';
+const T = 'skycompass-93089f9b/feedback/v1';
+const FS_PUB = 'BLXF03kKst41hNyLiJKxv4ki+LBeij6dYj/mClVDTuhgMLpNP5RhCYcPryj54YiboRdlRR6fDxzTFDvvZc3KgK8=';   // 이 포크의 관리자 열쇠(js/33-feedback.js)
+const FS_SIG = 'BPWLwGViKcQjxPQGuYbM5H7tBlC7/ikGucfwI72nu2sOOl78qfMRp9T5t71dsys1bxWs1TGz4r1XzOw5+TFou58=';
 const until = (p, f, arg, ms = 10000) => p.waitForFunction(f, arg, { timeout: ms, polling: 50 }).then(() => true).catch(() => false);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -165,7 +165,7 @@ export async function run(page, t) {
     const SP = fk.pubs.filter(x => x.t === `${T}/s/${id}`), sm = SP.length ? JSON.parse(SP[SP.length - 1].x) : {};
     t.ok(rd && SP.every(x => x.retain) && sm.st === 'read' && typeof sm.g === 'string' && sm.g.length > 40, `👀 읽음 — 서명한 상태를 남기고, 보낸 기기에 '관리자가 읽음' ${JSON.stringify({ n: SP.length, st: sm.st })}`);
     const forge = await a.evaluate(async ([id2, real]) => {
-      const T2 = `skycompass/feedback/v1/s/${id2}`;
+      const T2 = `skycompass-93089f9b/feedback/v1/s/${id2}`;
       _fbRx(T2, JSON.stringify({ v: 1, id: id2, st: 'done', t: Date.now() + 5000, g: real.g }));   // 서명은 진짜 · 글이 다르다
       _fbRx(T2, JSON.stringify({ v: 1, id: id2, st: 'del', t: Date.now() + 6000, g: 'AAAA' }));     // 서명 없음
       await new Promise(r => setTimeout(r, 400));
@@ -213,7 +213,7 @@ export async function run(page, t) {
     t.ok(es.hid && !es.adm && bk.r && bk.hid && !bk.open && bk.splash, `Esc · 뒤로 버튼으로 닫고(관리자는 잠김) 시작 화면은 그대로 ${JSON.stringify({ es, bk })}`);
     await sleep(100);
 
-    // ── 11 진짜 열쇠 — Flight Simulator 와 같은 열쇠(같은 관리자 비밀번호) · 암호화 · 서명 확인 · 틀린 비밀번호로는 안 풀린다 ──
+    // ── 11 진짜 열쇠 — 이 포크의 관리자 열쇠 · 암호화 · 서명 확인 · 틀린 비밀번호로는 안 풀린다 ──
     const real = await a.evaluate(async () => {
       Object.assign(FB_KEYS, window.__fbReal); fb.adm = null;
       const o = { pub: FB_KEYS.pub, sig: FB_KEYS.sig, n: FB_KEYS.lock.n };
@@ -223,7 +223,7 @@ export async function run(page, t) {
       return o;
     });
     t.ok(real.pub === FS_PUB && real.sig === FS_SIG && real.seal === true && real.ver === false && real.n >= 300000 && real.bad === false,
-      `진짜 관리자 열쇠 — Flight Simulator 와 같고, 암호화 · 서명 확인이 되며, PBKDF2 ${real.n}회 · 틀린 비밀번호로는 안 풀린다 ${JSON.stringify({ seal: real.seal, ver: real.ver, bad: real.bad })}`);
+      `진짜 관리자 열쇠 — 이 포크의 열쇠와 같고, 암호화 · 서명 확인이 되며, PBKDF2 ${real.n}회 · 틀린 비밀번호로는 안 풀린다 ${JSON.stringify({ seal: real.seal, ver: real.ver, bad: real.bad })}`);
 
     const errs = [...a.errs, ...b.errs];
     t.ok(errs.length === 0, `오류 없음 ${errs.slice(0, 3).join(' | ')}`);
