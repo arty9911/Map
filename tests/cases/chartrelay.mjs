@@ -26,7 +26,7 @@ const A = [
 // status: 수집기 진행(chart-status/status.json) — 없으면 404
 const mock = (page, body, mode = 'ok', status = null) => page.evaluate(([body, mode, PDF, status]) => {
   window.__crHits = []; window.__crOther = []; window.__crRelease = null;
-  const RAW = 'https://raw.githubusercontent.com/thdenfl-source/';
+  const RAW = 'https://raw.githubusercontent.com/arty9911/';
   const BASE = RAW + 'skydata/chart-data/';
   window.fetch = (u) => {
     u = String(u).replace(/\?t=\d+$/, '');

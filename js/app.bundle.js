@@ -3969,7 +3969,7 @@ try { __g({ appCacheVer: appCacheVer$$b, appVersionLabel: appVersionLabel$$b, re
 
 
 var APP_CACHE_PREFIX='navaid-app-';
-var DATA_RELAY_REPOS=['thdenfl-source/skydata'];
+var DATA_RELAY_REPOS=['arty9911/skydata'];
 
 
 
