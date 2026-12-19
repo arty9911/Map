@@ -1,5 +1,5 @@
 // ══════════════════════════════════════════════════════════════════
-//  00-splash — 시작 화면(SkyCompass)
+//  00-splash — 시작 화면(VFR Mate)
 // ══════════════════════════════════════════════════════════════════
 // 그림은 index.html 에 바로 들어 있다(스크립트를 기다리지 않고 곧바로 보이게).
 // 앱이 다 읽히면(load) START 가 켜지고, 누르면 사라지며 앱 화면이 드러난다.
@@ -66,7 +66,7 @@ function splashToggle() {
 window.addEventListener('load', () => {
   try {
     SET_TOGGLES.splash = splashToggle;
-    _SETTINGS_EXTRA.push({ grp: 'app', fn: (TOG) => TOG('splash', '시작 화면(SkyCompass)', '앱을 열 때 시작 화면을 보이고 START 로 들어갑니다', !splashOffSet()) });
+    _SETTINGS_EXTRA.push({ grp: 'app', fn: (TOG) => TOG('splash', '시작 화면(VFR Mate)', '앱을 열 때 시작 화면을 보이고 START 로 들어갑니다', !splashOffSet()) });
     appRegister({ splashStart, splashShow });
   } catch (e) { /* 설정 줄이 없어도 시작 화면은 돈다 */ }
 });

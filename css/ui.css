@@ -248,7 +248,7 @@ body.sun-mode #phone-bar button[data-nav], body.sun-mode #phone-bar #phone-ahrs-
 #phone-ahrs-btn.active .tab-t::before, #phone-gps-btn.active .tab-t::before { background: #00e07a; box-shadow: 0 0 6px #00e07a; }
 /* ── CDU 도구(Utilities) — 글씨는 흰색 ── */
 #mainContentArea.util-white, #mainContentArea.util-white *:not(svg):not(path) { color: #fff !important; }
-/* ── 시작 화면(SkyCompass) ─────────────────────────────────────── */
+/* ── 시작 화면(VFR Mate) ─────────────────────────────────────── */
 #splash { position: fixed; inset: 0; z-index: 10000; overflow: hidden; color: #fff;
   background: radial-gradient(120% 80% at 50% 38%, #12345a 0%, #0a1d33 45%, #040b16 100%);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;

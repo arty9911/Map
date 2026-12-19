@@ -4,7 +4,7 @@
 // 여는 곳: 시작 화면(#splash-fb) · 설정 → 앱 · 사용 안내 아래 줄. (Flight Simulator 의 같은 기능을 본떴다)
 //   · 정적 사이트라 서버가 없다 — 의견은 공개 인터넷 중계(MQTT · FB_RELAYS 셋 모두)에 '남겨 두는 글'(retained)로 둔다
 //     주제 skycompass-93089f9b/feedback/v1/m/<id> — 의견 · s/<id> — 관리자 상태(읽음 · 반영 · 정리)
-//     (이 포크 전용 주제 — 원본 SkyCompass · Flight Simulator 의 의견과 섞이지 않는다)
+//     (이 포크 전용 주제 — 원본 SkyCompass(옛 이름) · Flight Simulator 의 의견과 섞이지 않는다)
 //   · 의견은 관리자 공개 열쇠로 암호화한다(ECDH P-256 → SHA-256 → AES-256-GCM) — 중계에서 누가 받아도 관리자만 읽는다
 //   · 관리자 비밀번호는 어디에도 두지 않는다 — 비밀번호로 잠근 관리자 개인 열쇠만 둔다
 //     (PBKDF2-SHA-256 31만 번 → AES-256-GCM). FB_KEYS 는 이 포크 관리자 전용 열쇠다(원본 · Flight Simulator 와 다르다).
@@ -298,7 +298,7 @@ function fbAdminExport() {
   const L = _fbItems(); if (!L.length) return false;
   const txt = L.map(x => `[${_fbTime(x.t)}] ${x.cat} · ${x.ed} · ${x.dev} · ${x.ver}${x.nm ? ' · ' + x.nm : ''} · ${FB_ST[(fb.sts[x.id] || {}).st || ''][0]}\n${x.text}\n`).join('\n---\n\n');
   const d = new Date();
-  _trkDownload(`SkyCompass-건의사항-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.txt`, '﻿' + txt, 'text/plain;charset=utf-8');
+  _trkDownload(`VFR-Mate-건의사항-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.txt`, '﻿' + txt, 'text/plain;charset=utf-8');
   return true;
 }
 
@@ -383,7 +383,7 @@ function _fbRender() {
         : `<div class="fb-note">관리자만 — 받은 의견은 관리자 비밀번호로만 풀립니다.</div>
           <div class="fb-row"><input type="password" data-fbv="apw" maxlength="64" autocomplete="off" spellcheck="false" placeholder="관리자 비밀번호"><button type="button" class="fb-btn fb-go" data-fb="ago">열기</button></div>
           <div class="fb-msg" data-fbv="amsg"></div>`)
-      : `<div class="fb-note">SkyCompass 를 더 좋게 만들 의견을 적어 주십시오 — 불편한 점 · 고장 · 바라는 기능 무엇이든 좋습니다. 적은 글은 관리자만 읽을 수 있게 암호화해 공개 중계로 보냅니다(위치는 담지 않습니다).</div>
+      : `<div class="fb-note">VFR Mate 를 더 좋게 만들 의견을 적어 주십시오 — 불편한 점 · 고장 · 바라는 기능 무엇이든 좋습니다. 적은 글은 관리자만 읽을 수 있게 암호화해 공개 중계로 보냅니다(위치는 담지 않습니다).</div>
         <div class="fb-row"><label>분류 <select data-fbv="cat">${FB_CATS.map(c => `<option>${c}</option>`).join('')}</select></label><input type="text" data-fbv="nm" maxlength="40" value="${nm}" placeholder="이름 · 연락처(적지 않아도 됩니다)"></div>
         <textarea data-fbv="text" maxlength="${FB_MAX}" rows="7" placeholder="예) 지도에서 … 할 때 … 되면 좋겠습니다"></textarea>
         <div class="fb-row"><span class="fb-cnt" data-fbv="cnt">0 / ${FB_MAX}</span><span class="fb-sp"></span><button type="button" class="fb-btn fb-go" data-fb="send">📨 보내기</button></div>

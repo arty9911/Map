@@ -181,7 +181,7 @@ export async function run(page, t) {
     await b.click('#fb-wrap [data-fb="f:done"]');
     const fDone = await until(b, () => /XYZZY/.test(document.querySelector('#fb-wrap [data-fbv="alist"]').textContent));
     const ex = await b.evaluate(() => { let o = null; const d = window._trkDownload; window._trkDownload = (n, data) => { o = { n, data: String(data) }; }; document.querySelector('#fb-wrap [data-fb="aexp"]').click(); window._trkDownload = d; return o; });
-    t.ok(fNew && fDone && ex && /^SkyCompass-건의사항-\d{8}\.txt$/.test(ex.n) && /XYZZY/.test(ex.data) && /오류 · 고장/.test(ex.data) && /반영함/.test(ex.data), `분류(새 의견 · 반영) · ⬇ 내보내기(글 파일) ${ex && ex.n}`);
+    t.ok(fNew && fDone && ex && /^VFR-Mate-건의사항-\d{8}\.txt$/.test(ex.n) && /XYZZY/.test(ex.data) && /오류 · 고장/.test(ex.data) && /반영함/.test(ex.data), `분류(새 의견 · 반영) · ⬇ 내보내기(글 파일) ${ex && ex.n}`);
 
     // ── 8 관리자 기기에 모아 둔다(암호 그대로) — 잠갔다 다시 열면 중계에 없어도 보인다 ──
     await b.click('#fb-wrap [data-fb="alock"]');

@@ -53,7 +53,7 @@ export async function run(page, t) {
   t.eq(r.s1.at, 'at startGPS (05-gps.js:120:15)', '위치는 파일 이름 · 줄 번호만');
   t.ok(!r.offQueued && r.offSent === 0, '꺼져 있으면 아무것도 보내지 않는다(기본 꺼짐)');
   t.ok(r.on && r.dup === 1 && r.n === 1, '켜면 보낸다 · 같은 오류는 한 번');
-  t.ok(r.sent.length === 1 && r.sent[0].m === 'POST' && /^https:\/\/ntfy\.sh\//.test(r.sent[0].u) && /^SkyCompass .* · uncaught\nboom at #, #\n@ x\.js:3:4$/.test(r.sent[0].b), `보내는 내용 — ${JSON.stringify(r.sent[0] && r.sent[0].b)}`);
+  t.ok(r.sent.length === 1 && r.sent[0].m === 'POST' && /^https:\/\/ntfy\.sh\//.test(r.sent[0].u) && /^VFR Mate .* · uncaught\nboom at #, #\n@ x\.js:3:4$/.test(r.sent[0].b), `보내는 내용 — ${JSON.stringify(r.sent[0] && r.sent[0].b)}`);
   t.ok(r.nLimit === 4, `하루 5건까지 (${1 + r.nLimit}건)`);
   t.ok(/보내는 내용|위치/.test(r.pv) && r.off, '보내는 내용 미리 보기 · 다시 끄기');
   // 설정 → 앱 — 안드로이드 APK 받기 단추는 없다(공개 배포하지 않는다 — APK 는 PR 마다 파일로 건넨다)
