@@ -5,11 +5,11 @@
 
 // ── 저장소마다 정하는 값 ─────────────────────────────────────────────
 // 앱 코드는 이 저장소(thdenfl-source/Map) 하나에만 있다(배포판 sky-compass 저장소는 2026-12 에 없앴다).
-// 자료 수집기(ATIS · NOTAM · 기상 · eAIP · 차트)는 공개 저장소 arty9911/skydata(thdenfl-source/skydata 포크)에 있다 — 이 저장소를
+// 자료 수집기(ATIS · NOTAM · 기상 · eAIP · 차트)는 공개 저장소 skydata 에 있다(이 포크는 arty9911/skydata) — 이 저장소를
 // 비공개로 두어도 자료가 끊기지 않게(raw.githubusercontent.com 은 공개 저장소만 열린다).
 //   · APP_CACHE_PREFIX — 서비스 워커 앱 캐시 이름 앞부분. sw.js 의 APP_PREFIX 와 같아야 한다
 //     (같은 주소에 다른 앱이 있으면, 이름이 같을 때 서로의 오프라인 캐시를 지운다).
-//   · DATA_RELAY_REPOS — 자료 중계(아래 relayFetch)가 차례로 볼 저장소. 지금은 우리 포크 skydata(arty9911) 하나다 —
+//   · DATA_RELAY_REPOS — 자료 중계(아래 relayFetch)가 차례로 볼 저장소. 지금은 skydata 하나다 —
 //     자료를 다른 저장소에도 두게 되면 뒤에 더한다(앞 저장소에 없거나 안 받아질 때 차례로 본다).
 const APP_CACHE_PREFIX = 'navaid-app-';
 const DATA_RELAY_REPOS = ['arty9911/skydata'];
