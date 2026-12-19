@@ -146,7 +146,7 @@ export async function run(page, t) {
     const el = document.getElementById('obst-alert');
     const r = { lines: lines.length, obs: obs.filter(o => !o.aip).map(o => o.k + ':' + Math.round(o.h)).join(','), th: th.length, th0: th[0],
       cls: el.className, txt: el.textContent, drawnL: document.querySelectorAll('.hz-line').length,
-      masts: document.querySelectorAll('.hz-sym').length, heliSym: document.querySelectorAll('.heli-sym').length,
+      masts: document.querySelectorAll('.hz-sym').length, heliSym: document.querySelectorAll('.heli-sym:not(.kfs)').length, kfsSym: document.querySelectorAll('.heli-sym.kfs').length,
       q: window.__ov.length, h150: hzParseHeight('150 ft'), h45: hzParseHeight('45 m') };
     S.alt = 1000; obstAlertTick(); r.highCls = el.className;
     S.alt = 800; obstAlertTick(); r.midCls = el.className; r.midTxt = el.textContent;
@@ -168,14 +168,18 @@ export async function run(page, t) {
     const near = hzNearestHelis(3).map(h => `${h.name}:${h.d.toFixed(1)}`);
     setSolo('cdu'); switchMode('NRST');
     const area = document.getElementById('mainContentArea');
-    const r = { near, sec: /헬기장 · 헬리패드/.test(area.innerText), heliRows: area.querySelectorAll('.nrst-row.heli').length,
-      heliDiv: area.querySelectorAll('.nrst-row.heli [data-act="divertTo"]').length,
+    const r = { near, sec: /헬기장 · 헬리패드/.test(area.innerText), heliRows: [...area.querySelectorAll('.nrst-row.heli')].filter(e => !/산림항공/.test(e.textContent)).length,
+      kfsRow: [...area.querySelectorAll('.nrst-row.heli')].some(e => /서울산림항공관리소/.test(e.textContent)),
+      kfsN: hzHelis().filter(h => h.kfs).length, kfsId: (identIndex().find(x => x.ident === 'KFS-WJ') || {}).name,
+      heliDiv: [...area.querySelectorAll('.nrst-row.heli')].filter(e => !/산림항공/.test(e.textContent) && e.querySelector('[data-act="divertTo"]')).length,
       aptDiv: area.querySelectorAll('.nrst-row:not(.heli) [data-act="divertTo"]').length };
     gpsMode = false;
     return r;
   });
   t.ok(nr.near[0] === '테스트병원 헬리패드:1.3', `가장 가까운 헬기장 (${nr.near.join(', ')})`);
   t.ok(nr.sec && nr.heliRows === 2 && nr.heliDiv === 2, 'NRST 에 헬기장 묶음 · 회항 단추');
+  t.ok(nr.kfsN === 13 && nr.kfsRow && nr.kfsId === '산림항공본부', `산림항공 관리소 13곳 — NRST · 찾기(KFS-WJ)에 (${nr.kfsN}/${nr.kfsRow}/${nr.kfsId})`);
+  t.ok(hz.kfsSym >= 1, `지도에 산림항공 관리소 (${hz.kfsSym})`);
   t.ok(nr.aptDiv >= 5, `NRST 공항 줄에도 ↪ 회항 (${nr.aptDiv})`);
 
   // ── MSA 격자 ────────────────────────────────────────────────────
