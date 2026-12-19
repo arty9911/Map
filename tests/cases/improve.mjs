@@ -127,7 +127,8 @@ export async function run(page, t) {
     window.requestAnimationFrame = raf0;
     return { ...one, dark, stopped: a, left: appFrameOn('t-a') };
   });
-  t.ok(fr.a >= 15 && fr.a <= 34 && fr.raf <= 45, `화면 일은 고리 하나로 1초에 ${fr.a}번(화면 주사율 60~120번이 아니다 · rAF ${fr.raf}번)`);
+  // 상한 37 — _frKick 은 FRAME_MS(33ms)보다 6ms 일찍 깨고, 화면이 없는 CI 에서는 rAF 가 곧바로 와서 1초에 35~36번까지 나온다(실제 화면은 주사율에 맞춰 약 30번). 이 시험이 막는 것은 주사율(60~120번)대로 그리는 것이다.
+  t.ok(fr.a >= 15 && fr.a <= 37 && fr.raf <= 45, `화면 일은 고리 하나로 1초에 ${fr.a}번(화면 주사율 60~120번이 아니다 · rAF ${fr.raf}번)`);
   t.ok(fr.b === 3 && fr.bOff, 'false 를 돌려주면 빠진다');
   t.ok(fr.dark === 0 && fr.stopped === 0 && !fr.left, '화면을 끄면 그리지 않는다 · 멈추면 더 깨지 않는다');
 
