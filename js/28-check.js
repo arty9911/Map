@@ -125,9 +125,10 @@ async function devCheckCopy() {
 }
 
 // ── 오류 보고(켰을 때만) ─────────────────────────────────────────────
-// 수신처: 개발자가 구독하는 ntfy 주제. 바꾸려면 ERR_ENDPOINT_DEFAULT 를 고치거나 설정에서 주소를 넣는다
-// (자체 서버 · 다른 ntfy 주제). 공개 중계라 주제 이름을 아는 사람은 읽을 수 있다 — 그래서 내용을 다듬어 보낸다.
-const ERR_ENDPOINT_DEFAULT = 'https://ntfy.sh/skycompass-err-q7v3m9k2x4', ERR_DAY_MAX = 5;
+// 수신처: 이 포크는 받을 곳이 없어 꺼 둔다(원본 개발자의 ntfy 주제로 가지 않게) — 설정에도 켜는 줄을 보이지 않는다.
+// 받을 곳을 정하면 ERR_ENDPOINT_DEFAULT 에 주소(자체 서버 · 우리 ntfy 주제)를 넣는다 — 그러면 설정에 다시 보인다.
+// 공개 중계라 주제 이름을 아는 사람은 읽을 수 있다 — 그래서 내용을 다듬어 보낸다.
+const ERR_ENDPOINT_DEFAULT = '', ERR_DAY_MAX = 5;
 let errRepOn = (() => { try { return appStore.flag('errRep', false); } catch (e) { return false; } })();
 const _errSent = new Set();
 let _errQ = [], _errTm = 0;
@@ -153,7 +154,7 @@ function _errDayOk() {
   return true;
 }
 function errReport(kind, msg, at) {
-  if (!errRepOn) return false;
+  if (!errRepOn || !errEndpoint()) return false;   // 받을 곳이 없으면 켜져 있어도 보내지 않는다
   const s = errScrub(msg, appSrcAt(at)), key = s.msg + '|' + s.at;   // 묶음 줄 → 원본 파일:줄(01-state)
   if (_errSent.has(key)) return false;
   _errSent.add(key);
@@ -200,12 +201,14 @@ function errRepPreview() {
   const rows = log.map(r => errScrub(r.kind === 'data' ? `[${r.area}] ${r.msg}` : r.msg, r.at));
   uiSheetOpen('errrep', '오류 보고 — 보내는 내용', `<div class="sh-sub">오류가 나면 아래 모양으로 보냅니다(켜 둔 경우만). 위치 · 숫자는 # 로 지웁니다.</div>` +
     (rows.length ? rows.map(s => `<pre class="er-pre">${escHtml(s.msg)}${s.at ? '\n@ ' + escHtml(s.at) : ''}</pre>`).join('') : `<div class="sh-sub">기록된 오류가 없습니다.</div>`) +
-    `<div class="sh-sub">수신처: ${escHtml(errEndpoint().replace(/^https:\/\//, ''))} · 지금 ${errRepOn ? '<b>켜짐</b>' : '꺼짐'}</div>`);
+    `<div class="sh-sub">수신처: ${escHtml(errEndpoint().replace(/^https:\/\//, '') || '없음 — 보내지 않음')} · 지금 ${errRepOn ? '<b>켜짐</b>' : '꺼짐'}</div>`);
   return rows.length;
 }
 
+if (ERR_ENDPOINT_DEFAULT) {
 SET_TOGGLES.errRep = () => { errRepToggle().then(() => { try { if (window.currentMode === 'SETTINGS') switchMode('SETTINGS'); } catch (e) { _swallow(e); } }); return errRepOn; };
 _SETTINGS_EXTRA.push({ grp: 'app', fn: (TOG, ACT) =>
   TOG('errRep', '오류 보고 보내기(익명)', `앱 오류가 나면 오류 문장만 개발자에게 — 위치 · 숫자는 지우고, 하루 ${ERR_DAY_MAX}건까지. 기본 꺼짐`, errRepOn) +
   ACT(act('errRepPreview'), '오류 보고 — 보내는 내용 보기', '켜기 전에 무엇이 가는지 봅니다') });
+}
 appRegister({ devCheckOpen, devCheckGps, devCheckCopy, errRepPreview });

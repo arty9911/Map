@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/data/maritime.js"],[3958,"js/00-app.js"],[4267,"js/00-splash.js"],[4342,"js/00-storage.js"],[4759,"js/00-ui.js"],[5111,"js/00-consent.js"],[5196,"js/00-icons.js"],[5429,"js/01-state.js"],[6120,"js/01-events.js"],[6261,"js/02-math.js"],[6920,"js/03-pfd.js"],[7885,"js/04-map.js"],[8341,"js/05-gps.js"],[9162,"js/05-gps-map.js"],[10064,"js/06-nav.js"],[10877,"js/06-nav-wpt.js"],[11719,"js/07-loop.js"],[12242,"js/08-ifrdb.js"],[12872,"js/09-session.js"],[14080,"js/09-cdu.js"],[15298,"js/10-tools.js"],[15907,"js/10-mapinfo.js"],[16535,"js/10-notam.js"],[17288,"js/10-geo.js"],[17685,"js/10-mappanel.js"],[17865,"js/11-charts.js"],[18515,"js/11-chartcal.js"],[19404,"js/11-chartgeo.js"],[19833,"js/11-chartview.js"],[20627,"js/11c-charts-relay.js"],[21015,"js/12-assist.js"],[21346,"js/12-layers.js"],[21567,"js/12-design.js"],[22031,"js/12-flight.js"],[22449,"js/13-logbook.js"],[23191,"js/13-trackpoint.js"],[24231,"js/13-route.js"],[24518,"js/13-data.js"],[24856,"js/13-turn.js"],[25183,"js/13-hazard.js"],[25933,"js/13-ops.js"],[26770,"js/13-vsd.js"],[26958,"js/13-wind.js"],[27047,"js/13-gpsalt.js"],[27152,"js/13-search.js"],[27245,"js/13-dataupd.js"],[27505,"js/13-vfr.js"],[27944,"js/13-tips.js"],[28015,"js/13-polish.js"],[28107,"js/14-navaid.js"],[28449,"js/15-mapui.js"],[29153,"js/16-iconui.js"],[29273,"js/16-navauto.js"],[29386,"js/16-radio.js"],[29513,"js/17-ux.js"],[29842,"js/18-design.js"],[30255,"js/19-ptsym.js"],[30707,"js/20-wx.js"],[31154,"js/20-traffic.js"],[31650,"js/20-ops2.js"],[31989,"js/20-offline.js"],[32221,"js/21-power.js"],[32319,"js/21-share.js"],[32675,"js/22-qr.js"],[32984,"js/23-terrain.js"],[33321,"js/23-logpdf.js"],[33524,"js/23-help.js"],[33714,"js/24-route.js"],[34103,"js/24-sync.js"],[34384,"js/26-rx.js"],[34815,"js/26-dark.js"],[34925,"js/26-credit.js"],[34986,"js/27-tiles.js"],[35180,"js/28-check.js"],[35394,"js/29-fcst.js"],[35545,"js/29-team.js"],[36275,"js/29-team-ui.js"],[37098,"js/29-native.js"],[37206,"js/30-mapkind.js"],[37345,"js/31-view3d.js"],[37958,"js/32-mission.js"],[38287,"js/32-sea.js"],[38461,"js/32-maritime.js"],[38735,"js/32-drift.js"],[39013,"js/32-smooth.js"],[39110,"js/33-vflight.js"],[39333,"js/33-feedback.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/data/maritime.js"],[3958,"js/00-app.js"],[4267,"js/00-splash.js"],[4342,"js/00-storage.js"],[4759,"js/00-ui.js"],[5111,"js/00-consent.js"],[5196,"js/00-icons.js"],[5429,"js/01-state.js"],[6120,"js/01-events.js"],[6261,"js/02-math.js"],[6920,"js/03-pfd.js"],[7885,"js/04-map.js"],[8341,"js/05-gps.js"],[9162,"js/05-gps-map.js"],[10064,"js/06-nav.js"],[10877,"js/06-nav-wpt.js"],[11719,"js/07-loop.js"],[12242,"js/08-ifrdb.js"],[12872,"js/09-session.js"],[14080,"js/09-cdu.js"],[15298,"js/10-tools.js"],[15907,"js/10-mapinfo.js"],[16535,"js/10-notam.js"],[17288,"js/10-geo.js"],[17685,"js/10-mappanel.js"],[17865,"js/11-charts.js"],[18515,"js/11-chartcal.js"],[19404,"js/11-chartgeo.js"],[19833,"js/11-chartview.js"],[20627,"js/11c-charts-relay.js"],[21015,"js/12-assist.js"],[21346,"js/12-layers.js"],[21567,"js/12-design.js"],[22031,"js/12-flight.js"],[22449,"js/13-logbook.js"],[23191,"js/13-trackpoint.js"],[24231,"js/13-route.js"],[24518,"js/13-data.js"],[24856,"js/13-turn.js"],[25183,"js/13-hazard.js"],[25933,"js/13-ops.js"],[26770,"js/13-vsd.js"],[26958,"js/13-wind.js"],[27047,"js/13-gpsalt.js"],[27152,"js/13-search.js"],[27245,"js/13-dataupd.js"],[27505,"js/13-vfr.js"],[27944,"js/13-tips.js"],[28015,"js/13-polish.js"],[28107,"js/14-navaid.js"],[28449,"js/15-mapui.js"],[29153,"js/16-iconui.js"],[29273,"js/16-navauto.js"],[29386,"js/16-radio.js"],[29513,"js/17-ux.js"],[29842,"js/18-design.js"],[30255,"js/19-ptsym.js"],[30707,"js/20-wx.js"],[31154,"js/20-traffic.js"],[31650,"js/20-ops2.js"],[31989,"js/20-offline.js"],[32221,"js/21-power.js"],[32319,"js/21-share.js"],[32675,"js/22-qr.js"],[32984,"js/23-terrain.js"],[33321,"js/23-logpdf.js"],[33524,"js/23-help.js"],[33714,"js/24-route.js"],[34103,"js/24-sync.js"],[34384,"js/26-rx.js"],[34815,"js/26-dark.js"],[34925,"js/26-credit.js"],[34986,"js/27-tiles.js"],[35180,"js/28-check.js"],[35397,"js/29-fcst.js"],[35548,"js/29-team.js"],[36278,"js/29-team-ui.js"],[37101,"js/29-native.js"],[37209,"js/30-mapkind.js"],[37348,"js/31-view3d.js"],[37961,"js/32-mission.js"],[38290,"js/32-sea.js"],[38464,"js/32-maritime.js"],[38738,"js/32-drift.js"],[39016,"js/32-smooth.js"],[39113,"js/33-vflight.js"],[39336,"js/33-feedback.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -35306,7 +35306,8 @@ return ok;
 
 
 
-var ERR_ENDPOINT_DEFAULT='https://ntfy.sh/skycompass-err-q7v3m9k2x4',ERR_DAY_MAX=5;
+
+var ERR_ENDPOINT_DEFAULT='',ERR_DAY_MAX=5;
 var errRepOn=(()=>{try{return appStore.flag('errRep',false);}catch(e){return false;}})();
 var _errSent=new Set();
 var _errQ=[],_errTm=0;
@@ -35332,7 +35333,7 @@ c.n++;appStore.set('errRepDay',c);
 return true;
 }
 function errReport$$b(kind,msg,at){
-if(!errRepOn)return false;
+if(!errRepOn||!errEndpoint())return false;
 const s=errScrub(msg,appSrcAt(at)),key=s.msg+'|'+s.at;
 if(_errSent.has(key))return false;
 _errSent.add(key);
@@ -35379,14 +35380,16 @@ const log=_swallowed().filter(r=>r.kind==='uncaught'||r.kind==='promise'||r.kind
 const rows=log.map(r=>errScrub(r.kind==='data'?`[${r.area}] ${r.msg}`:r.msg,r.at));
 uiSheetOpen('errrep','오류 보고 — 보내는 내용',`<div class="sh-sub">오류가 나면 아래 모양으로 보냅니다(켜 둔 경우만). 위치 · 숫자는 # 로 지웁니다.</div>`+
 (rows.length?rows.map(s=>`<pre class="er-pre">${escHtml(s.msg)}${s.at?'\n@ '+escHtml(s.at):''}</pre>`).join(''):`<div class="sh-sub">기록된 오류가 없습니다.</div>`)+
-`<div class="sh-sub">수신처: ${escHtml(errEndpoint().replace(/^https:\/\//,''))} · 지금 ${errRepOn?'<b>켜짐</b>':'꺼짐'}</div>`);
+`<div class="sh-sub">수신처: ${escHtml(errEndpoint().replace(/^https:\/\//,'')||'없음 — 보내지 않음')} · 지금 ${errRepOn?'<b>켜짐</b>':'꺼짐'}</div>`);
 return rows.length;
 }
 
+if(ERR_ENDPOINT_DEFAULT){
 SET_TOGGLES.errRep=()=>{errRepToggle().then(()=>{try{if(window.currentMode==='SETTINGS')switchMode('SETTINGS');}catch(e){_swallow(e);}});return errRepOn;};
 _SETTINGS_EXTRA.push({grp:'app',fn:(TOG,ACT)=>
 TOG('errRep','오류 보고 보내기(익명)',`앱 오류가 나면 오류 문장만 개발자에게 — 위치 · 숫자는 지우고, 하루 ${ERR_DAY_MAX}건까지. 기본 꺼짐`,errRepOn)+
 ACT(act('errRepPreview'),'오류 보고 — 보내는 내용 보기','켜기 전에 무엇이 가는지 봅니다')});
+}
 appRegister({devCheckOpen,devCheckGps,devCheckCopy,errRepPreview});
 } catch (e) { __bundleErr(e); }
 // ── js/29-fcst.js
