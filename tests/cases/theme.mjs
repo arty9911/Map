@@ -1,4 +1,4 @@
-// 새 디자인(SkyCompass 테마) — css/theme.css · js/21-power.js(절전 중 흐림 끄기)
+// 새 디자인(VFR Mate 테마) — css/theme.css · js/21-power.js(절전 중 흐림 끄기)
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, swHas } from '../lib/env.mjs';

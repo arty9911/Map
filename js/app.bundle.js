@@ -5115,7 +5115,7 @@ try { __g({ consentOk: consentOk$$b, consentAt: consentAt$$b, consentShow: conse
 
 
 
-var CONSENT_VER='2026-12-08';
+var CONSENT_VER='2026-12-19';
 function consentOk$$b(){
 try{return appStore.str('consentV')===CONSENT_VER;}catch(e){return true;}
 }
@@ -39352,7 +39352,7 @@ var FB_T='skycompass-93089f9b/feedback/v1';
 var FB_KEYS={
 pub:'BLXF03kKst41hNyLiJKxv4ki+LBeij6dYj/mClVDTuhgMLpNP5RhCYcPryj54YiboRdlRR6fDxzTFDvvZc3KgK8=',
 sig:'BPWLwGViKcQjxPQGuYbM5H7tBlC7/ikGucfwI72nu2sOOl78qfMRp9T5t71dsys1bxWs1TGz4r1XzOw5+TFou58=',
-lock:{s:'2iniWxQZr67qkcQUFMIGfw==',i:'dEZIp9tOPppRiG7X',n:310000,c:'iSR5jHB6WYZcTv+4XNF1/ly6EoSOE1wPiM5GIy+B7gIf19EDCcptMAeyqDo4T6AvKTs+fmV7YDEkOyzYtrTBPGsI5X8BvJ7IWefw/D/6o+A7avZFXBxzn7MzbLMOKF7LQrXXP+pZSf5YR4kfhNzJw6XUDOXGyJWMJh7oscrocBAGL3oP46sUzORFNOr42Jkh73OH9DvCm4vScQdihaFPI/J3SbWcfLht81exV1jsVuZ7SpqfIG9aKy5ISLJJXE5P8tFWZWyWWcXCAeJjGuybuG3GAKMrgB33GM3sYAJRGasmdK3xY5XnXwvE4BoYESmaMACXUoS3FGzNIYIMK17GNKgFDzXe6YIq/hBeYEuZMGU7uapnYlJnhe5K1o9+HJwMl6j7J2eC7PBuleAm0JsUXx6U/NanHHCl04f31fzcjjQZkph5Dwxh3TL7yQV8ekK2cv676W5hutOtKjOha8M9lI4A/tT6iUaT8GHjvsYF/wpTWYcKiYZV/JG0yZp2Iy06umT/Ee5PhY4oL2FV9cN2'},
+lock:{s:'u7tkcwXQjQ4FLOaT+fMoDw==',i:'4LJF+PIR2G8Fe12O',n:310000,c:'jPJQvu/gs3u8JttUF1vl58C5croKILf4j/PMoVgAGpmJuxkbjOD6MQK06WRlIwmx8vRh3KHkJklINgD97Kdh79ol247hwnjcMUwQAnKcEV6IZuCNEHU4uDJbvcFND8hv/jo1cEKFTvskNarVB/PhOspWJ7+vp0NFfvNspAwY7XSBeeXMdn9TxQLp0COBqkwUZP5MoCqqrNvqLjc6IKuYbqjS3p1ASMdlt3bVLboQ86C6Kmbtqiu4xCWurmSGkr8d5To08R3fJqwpotA4ze/qiz+vroN9hjEimwNgqcQqcT3gjE74AxRrMXWmBbDUSoeoKug2yR/OMeugChr+H4+2r26M+DkfQkp1XyHqvQtd/6KUZPwTKA876gCo35++7iFhHR39nccm4gmy0QfRtEVs29Jqn/9shBHWHT9PYfxe9ZuN5wvbjYrQEPPxgkv/yyceF26/K0e7u93iiTgRbcF6xDhE8hjU1eIWI+1Rgkgs2zKfAfEaXBH3pUcBAQWYYdsFtJqclGXdBOWAXcJ6uFgd'},
 };
 var FB_RELAYS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081'];
 var FB_CATS=['기능 제안','불편 · 개선','오류 · 고장','기타'];
