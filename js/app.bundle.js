@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/data/maritime.js"],[3958,"js/00-app.js"],[4267,"js/00-splash.js"],[4342,"js/00-storage.js"],[4759,"js/00-ui.js"],[5111,"js/00-consent.js"],[5196,"js/00-icons.js"],[5429,"js/01-state.js"],[6120,"js/01-events.js"],[6261,"js/02-math.js"],[6920,"js/03-pfd.js"],[7885,"js/04-map.js"],[8341,"js/05-gps.js"],[9162,"js/05-gps-map.js"],[10064,"js/06-nav.js"],[10877,"js/06-nav-wpt.js"],[11719,"js/07-loop.js"],[12242,"js/08-ifrdb.js"],[12872,"js/09-session.js"],[14080,"js/09-cdu.js"],[15298,"js/10-tools.js"],[15907,"js/10-mapinfo.js"],[16535,"js/10-notam.js"],[17288,"js/10-geo.js"],[17685,"js/10-mappanel.js"],[17865,"js/11-charts.js"],[18515,"js/11-chartcal.js"],[19404,"js/11-chartgeo.js"],[19833,"js/11-chartview.js"],[20627,"js/11c-charts-relay.js"],[21015,"js/12-assist.js"],[21346,"js/12-layers.js"],[21567,"js/12-design.js"],[22031,"js/12-flight.js"],[22449,"js/13-logbook.js"],[23191,"js/13-trackpoint.js"],[24231,"js/13-route.js"],[24518,"js/13-data.js"],[24856,"js/13-turn.js"],[25183,"js/13-hazard.js"],[25933,"js/13-ops.js"],[26770,"js/13-vsd.js"],[26958,"js/13-wind.js"],[27047,"js/13-gpsalt.js"],[27152,"js/13-search.js"],[27245,"js/13-dataupd.js"],[27505,"js/13-vfr.js"],[27944,"js/13-tips.js"],[28015,"js/13-polish.js"],[28107,"js/14-navaid.js"],[28449,"js/15-mapui.js"],[29153,"js/16-iconui.js"],[29273,"js/16-navauto.js"],[29386,"js/16-radio.js"],[29513,"js/17-ux.js"],[29842,"js/18-design.js"],[30255,"js/19-ptsym.js"],[30707,"js/20-wx.js"],[31154,"js/20-traffic.js"],[31650,"js/20-ops2.js"],[31989,"js/20-offline.js"],[32221,"js/21-power.js"],[32319,"js/21-share.js"],[32675,"js/22-qr.js"],[32984,"js/23-terrain.js"],[33321,"js/23-logpdf.js"],[33524,"js/23-help.js"],[33714,"js/24-route.js"],[34103,"js/24-sync.js"],[34384,"js/26-rx.js"],[34815,"js/26-dark.js"],[34925,"js/26-credit.js"],[34986,"js/27-tiles.js"],[35180,"js/28-check.js"],[35397,"js/29-fcst.js"],[35548,"js/29-team.js"],[36278,"js/29-team-ui.js"],[37101,"js/29-native.js"],[37209,"js/30-mapkind.js"],[37348,"js/31-view3d.js"],[37961,"js/32-mission.js"],[38290,"js/32-sea.js"],[38464,"js/32-maritime.js"],[38738,"js/32-drift.js"],[39016,"js/32-smooth.js"],[39113,"js/33-vflight.js"],[39336,"js/33-feedback.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/data/maritime.js"],[3958,"js/00-app.js"],[4267,"js/00-splash.js"],[4342,"js/00-storage.js"],[4759,"js/00-ui.js"],[5111,"js/00-consent.js"],[5196,"js/00-icons.js"],[5429,"js/01-state.js"],[6120,"js/01-events.js"],[6261,"js/02-math.js"],[6920,"js/03-pfd.js"],[7885,"js/04-map.js"],[8341,"js/05-gps.js"],[9162,"js/05-gps-map.js"],[10064,"js/06-nav.js"],[10877,"js/06-nav-wpt.js"],[11719,"js/07-loop.js"],[12242,"js/08-ifrdb.js"],[12872,"js/09-session.js"],[14080,"js/09-cdu.js"],[15298,"js/10-tools.js"],[15907,"js/10-mapinfo.js"],[16535,"js/10-notam.js"],[17288,"js/10-geo.js"],[17685,"js/10-mappanel.js"],[17865,"js/11-charts.js"],[18515,"js/11-chartcal.js"],[19404,"js/11-chartgeo.js"],[19833,"js/11-chartview.js"],[20627,"js/11c-charts-relay.js"],[21015,"js/12-assist.js"],[21346,"js/12-layers.js"],[21567,"js/12-design.js"],[22031,"js/12-flight.js"],[22449,"js/13-logbook.js"],[23191,"js/13-trackpoint.js"],[24231,"js/13-route.js"],[24518,"js/13-data.js"],[24856,"js/13-turn.js"],[25183,"js/13-hazard.js"],[25945,"js/13-ops.js"],[26782,"js/13-vsd.js"],[26970,"js/13-wind.js"],[27059,"js/13-gpsalt.js"],[27164,"js/13-search.js"],[27257,"js/13-dataupd.js"],[27517,"js/13-vfr.js"],[27956,"js/13-tips.js"],[28027,"js/13-polish.js"],[28119,"js/14-navaid.js"],[28461,"js/15-mapui.js"],[29165,"js/16-iconui.js"],[29285,"js/16-navauto.js"],[29398,"js/16-radio.js"],[29525,"js/17-ux.js"],[29854,"js/18-design.js"],[30267,"js/19-ptsym.js"],[30719,"js/20-wx.js"],[31166,"js/20-traffic.js"],[31662,"js/20-ops2.js"],[32001,"js/20-offline.js"],[32233,"js/21-power.js"],[32331,"js/21-share.js"],[32687,"js/22-qr.js"],[32996,"js/23-terrain.js"],[33333,"js/23-logpdf.js"],[33536,"js/23-help.js"],[33726,"js/24-route.js"],[34115,"js/24-sync.js"],[34396,"js/26-rx.js"],[34827,"js/26-dark.js"],[34937,"js/26-credit.js"],[34998,"js/27-tiles.js"],[35192,"js/28-check.js"],[35409,"js/29-fcst.js"],[35560,"js/29-team.js"],[36290,"js/29-team-ui.js"],[37113,"js/29-native.js"],[37221,"js/30-mapkind.js"],[37360,"js/31-view3d.js"],[37973,"js/32-mission.js"],[38302,"js/32-sea.js"],[38476,"js/32-maritime.js"],[38750,"js/32-drift.js"],[39028,"js/32-smooth.js"],[39125,"js/33-vflight.js"],[39348,"js/33-feedback.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -25461,8 +25461,20 @@ aip.forEach(x=>obs.push(x));
 _hzObstMemo={n:HZ.cells.size,v:_hzVer,a:aip,r:{lines,obs}};
 return _hzObstMemo.r;
 }
+
+
+var KFS_BASES=[
+['KFS-WJ','산림항공본부',37.411170,127.799111],['KFS-IS','익산산림항공관리소',35.954490,127.103131],
+['KFS-YS','양산산림항공관리소',35.497087,129.093748],['KFS-YA','영암산림항공관리소',34.828751,126.701604],
+['KFS-AD','안동산림항공관리소',36.538270,128.728909],['KFS-GN','강릉산림항공관리소',37.763113,128.951721],
+['KFS-JC','진천산림항공관리소',36.793774,127.452933],['KFS-HY','함양산림항공관리소',35.483735,127.797662],
+['KFS-CY','청양산림항공관리소',36.385334,126.787281],['KFS-SL','서울산림항공관리소',37.554428,126.794031],
+['KFS-UJ','울진산림항공관리소',36.785560,129.453658],['KFS-JJ','제주산림항공관리소',33.430771,126.596404],
+['KFS-DMZ','비무장지대산림항공관리소',38.220687,127.378445],
+].map(([icao,name,lat,lon])=>({id:icao,icao,name,lat,lon,kind:'heliport',kfs:true,hosp:false,elevFt:null}));
+var HZ_KFS_Z=7;
 function hzHelis$$b(){
-const out=[],seen=new Set();
+const out=KFS_BASES.slice(),seen=new Set(out.map(h=>h.id));
 HZ.cells.forEach((c,k)=>{if(k[0]==='h')(c.helis||[]).forEach(h=>{if(!seen.has(h.id)){seen.add(h.id);out.push(h);}});});
 return out;
 }
@@ -25594,13 +25606,13 @@ _hzGroup.addLayer(mk);
 });
 _hzGroup.addTo(leafMap);
 }
-if(heliLayerOn&&z>=HZ_HELI_Z){
+if(heliLayerOn&&z>=HZ_KFS_Z){
 _heliGroup=L.layerGroup();
 hzHelis().forEach(h=>{
-if(!vb.contains([h.lat,h.lon]))return;
-const lbl=z>=HZ_HELI_LBL_Z&&h.name?`<span class="heli-lbl">${escHtml(h.name)}</span>`:'';
-const mk=L.marker([h.lat,h.lon],{keyboard:false,icon:L.divIcon({className:'',iconSize:[18,18],iconAnchor:[9,9],
-html:`<div class="heli-sym${h.hosp?' hosp':''}">H${lbl}</div>`})});
+if(!vb.contains([h.lat,h.lon])||(!h.kfs&&z<HZ_HELI_Z))return;
+const lbl=(z>=HZ_HELI_LBL_Z||h.kfs)&&h.name?`<span class="heli-lbl">${escHtml(h.name)}</span>`:'';
+const mk=L.marker([h.lat,h.lon],{keyboard:false,zIndexOffset:h.kfs?300:0,icon:L.divIcon({className:'',iconSize:[18,18],iconAnchor:[9,9],
+html:`<div class="heli-sym${h.hosp?' hosp':''}${h.kfs?' kfs':''}">H${lbl}</div>`})});
 mk.bindPopup(()=>heliPopupHtml(h),{maxWidth:280});
 mk._heli=h;
 _heliGroup.addLayer(mk);
@@ -25615,8 +25627,8 @@ const extra=[{label:'D→ Direct-To',onclick:`mapDirectToPoint('${ident}',${h.la
 if(typeof divertTo==='function')extra.push({label:'↪ 회항',onclick:`divertTo('${ident}',${h.lat},${h.lon})`,fg:'#c62828',bg:'#ffebee'});
 return _mapSymPopup({
 title:`Ⓗ ${escHtml(h.name||(h.kind==='heliport'?'헬리포트':'헬리패드'))}`,color:'#0277bd',name:ident,lat:h.lat,lon:h.lon,
-sub:`${h.kind==='heliport'?'헬리포트':'헬리패드'}${h.hosp?' · 병원':''}${h.elevFt!=null?` · 표고 ${uAltC(h.elevFt)}`:''}`,
-note:(_lyFromAc(h.lat,h.lon)||'')+' — OSM 자료: 사용 가능 여부·허가를 확인하십시오',extra,
+sub:h.kfs?'산림항공 관리소':`${h.kind==='heliport'?'헬리포트':'헬리패드'}${h.hosp?' · 병원':''}${h.elevFt!=null?` · 표고 ${uAltC(h.elevFt)}`:''}`,
+note:(_lyFromAc(h.lat,h.lon)||'')+(h.kfs?' — 도로명주소 기준 좌표: 헬기장 중심과 수십~수백 m 다를 수 있습니다':' — OSM 자료: 사용 가능 여부·허가를 확인하십시오'),extra,
 });
 }
 function _hzLayerToggle$$b(which){
@@ -25757,7 +25769,7 @@ const rows=hs.map(h=>{
 const ident=(h.icao||('H-'+(h.name||'헬기장').replace(/['"\\]/g,''))).slice(0,12);
 return`<div class="nrst-row heli">`+
 `<div class="nrst-main"><div class="nrst-id">Ⓗ <span>${escHtml(h.name||(h.kind==='heliport'?'헬리포트':'헬리패드'))}</span></div>`+
-`<div class="nrst-sub">${h.kind==='heliport'?'헬리포트':'헬리패드'}${h.hosp?' · 병원':''}${h.elevFt!=null?` · 표고 ${uAltC(h.elevFt)}`:''} · OSM</div></div>`+
+`<div class="nrst-sub">${h.kfs?'산림항공 관리소':`${h.kind==='heliport'?'헬리포트':'헬리패드'}${h.hosp?' · 병원':''}${h.elevFt!=null?` · 표고 ${uAltC(h.elevFt)}`:''} · OSM`}</div></div>`+
 `<div class="nrst-nav"><b>${brg3(h.brg)}°</b><span>${uDistC(h.d)}</span></div>`+
 `<div class="nrst-acts"><div ${act('divertTo',ident,h.lat,h.lon)} class="ui-btn danger sm" title="회항">↪</div>`+
 `<div ${act('mapDirectToPoint',ident,h.lat,h.lon)} class="ui-btn primary sm">D→</div></div></div>`;
@@ -25923,7 +25935,7 @@ try{leafMap.on('zoomend',()=>{try{msaDraw();}catch(e){_swallow(e);}});}catch(e){
 
 appOn('layers:rows',()=>
 `<label class="aspc-item"><input type="checkbox" ${heliLayerOn?'checked':''} data-onchange="heliToggle()">`+
-`<span style="color:#4fc3f7;">■</span> 헬기장 · 헬리패드 <span class="aspc-sub">OSM · 줌 ${HZ_HELI_Z}+</span></label>`);
+`<span style="color:#4fc3f7;">■</span> 헬기장 · 헬리패드 <span class="aspc-sub">산림항공 관리소 · OSM · 줌 ${HZ_HELI_Z}+</span></label>`);
 
 try{hzRequestTick();hzDraw();}catch(e){_swallow(e);}
 appRegister({obstToggle,heliToggle,msaToggle,obstWarnToggle,mapDirectToPoint});

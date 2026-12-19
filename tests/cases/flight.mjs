@@ -76,13 +76,13 @@ async function runOn(page, t) {
     S.lat = 37.5581; S.lon = 126.7911; S.alt = 1500;
     const L = nrstList(10);
     setSolo('cdu'); switchMode('NRST');
-    const rows = document.querySelectorAll('#mainContentArea .nrst-row').length;
+    const rows = document.querySelectorAll('#mainContentArea .nrst-row:not(.heli):not(.nrst-heli)').length;   // 헬기장 묶음(산림항공 관리소 등)은 따로
     const first = document.querySelector('#mainContentArea .nrst-row .nrst-id').textContent;
     return { first: L[0].icao, d: L[0].d, sorted: L.every((x, i) => !i || L[i - 1].d <= x.d), rows, firstTxt: first,
              rail: !!document.getElementById('nrst-btn') };
   });
   t.ok(nr.first === 'RKSS' && nr.d < 0.1 && nr.sorted, `가까운 순서로 (첫째 ${nr.first} ${nr.d.toFixed(2)}NM)`);
-  t.ok(nr.rows === 10 && /RKSS/.test(nr.firstTxt) && nr.rail, 'NRST 화면 10곳 · 지도 버튼 줄에 NRST');
+  t.ok(nr.rows === 10 && /RKSS/.test(nr.firstTxt) && nr.rail, `NRST 화면 10곳 · 지도 버튼 줄에 NRST (${nr.rows}/${nr.firstTxt}/${nr.rail})`);
   await page.click('#mainContentArea .nrst-row:nth-child(2) [data-act="nrstDirect"]');
   await page.waitForTimeout(200);
   const nd = await page.evaluate(() => ({ wp: S.wps[S.awp] && S.wps[S.awp].ident, live: S.dtoLive, solo: _soloCurrent }));

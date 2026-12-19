@@ -279,8 +279,20 @@ function hzObstacles() {
   _hzObstMemo = { n: HZ.cells.size, v: _hzVer, a: aip, r: { lines, obs } };
   return _hzObstMemo.r;
 }
+// 산림청 산림항공본부 · 관리소 13곳 — 늘 들고 있는 헬기장(받아 오지 않는다).
+// 좌표는 도로명주소 지오코딩값이라 실제 헬기장 중심과 수십~수백 m 다를 수 있다
+const KFS_BASES = [
+  ['KFS-WJ', '산림항공본부', 37.411170, 127.799111], ['KFS-IS', '익산산림항공관리소', 35.954490, 127.103131],
+  ['KFS-YS', '양산산림항공관리소', 35.497087, 129.093748], ['KFS-YA', '영암산림항공관리소', 34.828751, 126.701604],
+  ['KFS-AD', '안동산림항공관리소', 36.538270, 128.728909], ['KFS-GN', '강릉산림항공관리소', 37.763113, 128.951721],
+  ['KFS-JC', '진천산림항공관리소', 36.793774, 127.452933], ['KFS-HY', '함양산림항공관리소', 35.483735, 127.797662],
+  ['KFS-CY', '청양산림항공관리소', 36.385334, 126.787281], ['KFS-SL', '서울산림항공관리소', 37.554428, 126.794031],
+  ['KFS-UJ', '울진산림항공관리소', 36.785560, 129.453658], ['KFS-JJ', '제주산림항공관리소', 33.430771, 126.596404],
+  ['KFS-DMZ', '비무장지대산림항공관리소', 38.220687, 127.378445],
+].map(([icao, name, lat, lon]) => ({ id: icao, icao, name, lat, lon, kind: 'heliport', kfs: true, hosp: false, elevFt: null }));
+const HZ_KFS_Z = 7;   // 관리소는 넓게 본 지도에서도 보인다
 function hzHelis() {
-  const out = [], seen = new Set();
+  const out = KFS_BASES.slice(), seen = new Set(out.map(h => h.id));
   HZ.cells.forEach((c, k) => { if (k[0] === 'h') (c.helis || []).forEach(h => { if (!seen.has(h.id)) { seen.add(h.id); out.push(h); } }); });
   return out;
 }
@@ -412,13 +424,13 @@ function hzDraw(force) {
     });
     _hzGroup.addTo(leafMap);
   }
-  if (heliLayerOn && z >= HZ_HELI_Z) {
+  if (heliLayerOn && z >= HZ_KFS_Z) {
     _heliGroup = L.layerGroup();
     hzHelis().forEach(h => {
-      if (!vb.contains([h.lat, h.lon])) return;
-      const lbl = z >= HZ_HELI_LBL_Z && h.name ? `<span class="heli-lbl">${escHtml(h.name)}</span>` : '';
-      const mk = L.marker([h.lat, h.lon], { keyboard: false, icon: L.divIcon({ className: '', iconSize: [18, 18], iconAnchor: [9, 9],
-        html: `<div class="heli-sym${h.hosp ? ' hosp' : ''}">H${lbl}</div>` }) });
+      if (!vb.contains([h.lat, h.lon]) || (!h.kfs && z < HZ_HELI_Z)) return;
+      const lbl = (z >= HZ_HELI_LBL_Z || h.kfs) && h.name ? `<span class="heli-lbl">${escHtml(h.name)}</span>` : '';
+      const mk = L.marker([h.lat, h.lon], { keyboard: false, zIndexOffset: h.kfs ? 300 : 0, icon: L.divIcon({ className: '', iconSize: [18, 18], iconAnchor: [9, 9],
+        html: `<div class="heli-sym${h.hosp ? ' hosp' : ''}${h.kfs ? ' kfs' : ''}">H${lbl}</div>` }) });
       mk.bindPopup(() => heliPopupHtml(h), { maxWidth: 280 });
       mk._heli = h;
       _heliGroup.addLayer(mk);
@@ -433,8 +445,8 @@ function heliPopupHtml(h) {
   if (typeof divertTo === 'function') extra.push({ label: '↪ 회항', onclick: `divertTo('${ident}',${h.lat},${h.lon})`, fg: '#c62828', bg: '#ffebee' });
   return _mapSymPopup({
     title: `Ⓗ ${escHtml(h.name || (h.kind === 'heliport' ? '헬리포트' : '헬리패드'))}`, color: '#0277bd', name: ident, lat: h.lat, lon: h.lon,
-    sub: `${h.kind === 'heliport' ? '헬리포트' : '헬리패드'}${h.hosp ? ' · 병원' : ''}${h.elevFt != null ? ` · 표고 ${uAltC(h.elevFt)}` : ''}`,
-    note: (_lyFromAc(h.lat, h.lon) || '') + ' — OSM 자료: 사용 가능 여부·허가를 확인하십시오', extra,
+    sub: h.kfs ? '산림항공 관리소' : `${h.kind === 'heliport' ? '헬리포트' : '헬리패드'}${h.hosp ? ' · 병원' : ''}${h.elevFt != null ? ` · 표고 ${uAltC(h.elevFt)}` : ''}`,
+    note: (_lyFromAc(h.lat, h.lon) || '') + (h.kfs ? ' — 도로명주소 기준 좌표: 헬기장 중심과 수십~수백 m 다를 수 있습니다' : ' — OSM 자료: 사용 가능 여부·허가를 확인하십시오'), extra,
   });
 }
 function _hzLayerToggle(which) {
@@ -575,7 +587,7 @@ appOn('cdu:screen', (mode, container) => {
       const ident = (h.icao || ('H-' + (h.name || '헬기장').replace(/['"\\]/g, ''))).slice(0, 12);
       return `<div class="nrst-row heli">` +
         `<div class="nrst-main"><div class="nrst-id">Ⓗ <span>${escHtml(h.name || (h.kind === 'heliport' ? '헬리포트' : '헬리패드'))}</span></div>` +
-        `<div class="nrst-sub">${h.kind === 'heliport' ? '헬리포트' : '헬리패드'}${h.hosp ? ' · 병원' : ''}${h.elevFt != null ? ` · 표고 ${uAltC(h.elevFt)}` : ''} · OSM</div></div>` +
+        `<div class="nrst-sub">${h.kfs ? '산림항공 관리소' : `${h.kind === 'heliport' ? '헬리포트' : '헬리패드'}${h.hosp ? ' · 병원' : ''}${h.elevFt != null ? ` · 표고 ${uAltC(h.elevFt)}` : ''} · OSM`}</div></div>` +
         `<div class="nrst-nav"><b>${brg3(h.brg)}°</b><span>${uDistC(h.d)}</span></div>` +
         `<div class="nrst-acts"><div ${act('divertTo', ident, h.lat, h.lon)} class="ui-btn danger sm" title="회항">↪</div>` +
         `<div ${act('mapDirectToPoint', ident, h.lat, h.lon)} class="ui-btn primary sm">D→</div></div></div>`;
@@ -741,7 +753,7 @@ try { leafMap.on('zoomend', () => { try { msaDraw(); } catch (e) { _swallow(e); 
 // 장애물(고압선) · 안전고도 격자는 지도 버튼 줄의 Obstacle 단추에서 켠다(18-design) — 여기엔 헬기장만
 appOn('layers:rows', () =>
       `<label class="aspc-item"><input type="checkbox" ${heliLayerOn ? 'checked' : ''} data-onchange="heliToggle()">` +
-        `<span style="color:#4fc3f7;">■</span> 헬기장 · 헬리패드 <span class="aspc-sub">OSM · 줌 ${HZ_HELI_Z}+</span></label>`);
+        `<span style="color:#4fc3f7;">■</span> 헬기장 · 헬리패드 <span class="aspc-sub">산림항공 관리소 · OSM · 줌 ${HZ_HELI_Z}+</span></label>`);
 
 try { hzRequestTick(); hzDraw(); } catch (e) { _swallow(e); }
 appRegister({ obstToggle, heliToggle, msaToggle, obstWarnToggle, mapDirectToPoint });
