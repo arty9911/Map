@@ -25,6 +25,10 @@ export async function run(page, t) {
     // 꺼져 있으면 보내지 않는다
     const keepF = window.fetch, sent = []; window.fetch = async (u, o) => { sent.push({ u, b: o && o.body, m: o && o.method }); return { ok: true }; };
     errRepOn = false; out.offQueued = errReport('uncaught', 'x', '');
+    // 받을 곳이 없으면(이 포크의 기본) 켜져 있어도 보내지 않는다 · 설정에 켜는 줄도 없다
+    localStorage.removeItem('errRepUrl'); errRepOn = true; out.noDest = errReport('uncaught', 'nd', '') === false && !errEndpoint(); errRepOn = false;
+    out.noRow = !SET_TOGGLES.errRep;
+    localStorage.setItem('errRepUrl', 'https://ntfy.sh/test-topic');   // 아래는 받을 곳을 넣었을 때의 동작
     window.dispatchEvent(new ErrorEvent('error', { message: 'boom 1', filename: 'https://a.test/js/x.js', lineno: 3, colno: 4 }));
     out.offSent = sent.length;
     // 켜기(확인 창 → 예)
@@ -41,7 +45,7 @@ export async function run(page, t) {
     out.preview = errRepPreview(); out.pv = document.querySelector('#ui-sheet') ? document.querySelector('#ui-sheet').innerText : '';
     uiSheetClose('errrep');
     await errRepToggle(); out.off = !errRepOn;
-    uiConfirm = keepU; window.fetch = keepF; localStorage.removeItem('errRepDay');
+    uiConfirm = keepU; window.fetch = keepF; localStorage.removeItem('errRepDay'); localStorage.removeItem('errRepUrl');
     return out;
   });
   t.ok(['보안 연결(HTTPS)', '위치 권한', 'GPS 정확도', '나침반 · 자세 센서', '화면 꺼짐 막기', '저장 공간', '비행 기록 저장소(IndexedDB)', '카메라 QR 읽기', 'USB 수신기(ADS-B · AIS)', '주변 선박(Open Waters)'].every(n => r.names.includes(n)),
@@ -52,6 +56,7 @@ export async function run(page, t) {
   t.ok(!/37\.12|127\.98|example\.com|87A3DC1E|123456|github\.io/.test(r.s1.msg) && /<05-gps\.js>/.test(r.s1.msg) && /<이메일>/.test(r.s1.msg), `오류 문장 다듬기 — "${r.s1.msg}"`);
   t.eq(r.s1.at, 'at startGPS (05-gps.js:120:15)', '위치는 파일 이름 · 줄 번호만');
   t.ok(!r.offQueued && r.offSent === 0, '꺼져 있으면 아무것도 보내지 않는다(기본 꺼짐)');
+  t.ok(r.noDest && r.noRow, '받을 곳이 없으면(이 포크 기본) 켜져 있어도 보내지 않고, 설정에 켜는 줄이 없다');
   t.ok(r.on && r.dup === 1 && r.n === 1, '켜면 보낸다 · 같은 오류는 한 번');
   t.ok(r.sent.length === 1 && r.sent[0].m === 'POST' && /^https:\/\/ntfy\.sh\//.test(r.sent[0].u) && /^VFR Mate .* · uncaught\nboom at #, #\n@ x\.js:3:4$/.test(r.sent[0].b), `보내는 내용 — ${JSON.stringify(r.sent[0] && r.sent[0].b)}`);
   t.ok(r.nLimit === 4, `하루 5건까지 (${1 + r.nLimit}건)`);
