@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/data/maritime.js"],[3958,"js/00-app.js"],[4267,"js/00-splash.js"],[4342,"js/00-storage.js"],[4759,"js/00-ui.js"],[5111,"js/00-consent.js"],[5196,"js/00-icons.js"],[5429,"js/01-state.js"],[6120,"js/01-events.js"],[6261,"js/02-math.js"],[6920,"js/03-pfd.js"],[7885,"js/04-map.js"],[8341,"js/05-gps.js"],[9162,"js/05-gps-map.js"],[10064,"js/06-nav.js"],[10877,"js/06-nav-wpt.js"],[11719,"js/07-loop.js"],[12242,"js/08-ifrdb.js"],[12872,"js/09-session.js"],[14080,"js/09-cdu.js"],[15298,"js/10-tools.js"],[15907,"js/10-mapinfo.js"],[16535,"js/10-notam.js"],[17288,"js/10-geo.js"],[17685,"js/10-mappanel.js"],[17865,"js/11-charts.js"],[18515,"js/11-chartcal.js"],[19404,"js/11-chartgeo.js"],[19833,"js/11-chartview.js"],[20627,"js/11c-charts-relay.js"],[21015,"js/12-assist.js"],[21346,"js/12-layers.js"],[21567,"js/12-design.js"],[22031,"js/12-flight.js"],[22449,"js/13-logbook.js"],[23191,"js/13-trackpoint.js"],[24231,"js/13-route.js"],[24518,"js/13-data.js"],[24856,"js/13-turn.js"],[25183,"js/13-hazard.js"],[25945,"js/13-ops.js"],[26782,"js/13-vsd.js"],[26970,"js/13-wind.js"],[27059,"js/13-gpsalt.js"],[27164,"js/13-search.js"],[27259,"js/13-dataupd.js"],[27519,"js/13-vfr.js"],[27958,"js/13-tips.js"],[28029,"js/13-polish.js"],[28121,"js/14-navaid.js"],[28463,"js/15-mapui.js"],[29167,"js/16-iconui.js"],[29287,"js/16-navauto.js"],[29400,"js/16-radio.js"],[29527,"js/17-ux.js"],[29856,"js/18-design.js"],[30269,"js/19-ptsym.js"],[30721,"js/20-wx.js"],[31168,"js/20-traffic.js"],[31664,"js/20-ops2.js"],[32003,"js/20-offline.js"],[32235,"js/21-power.js"],[32333,"js/21-share.js"],[32689,"js/22-qr.js"],[32998,"js/23-terrain.js"],[33335,"js/23-logpdf.js"],[33538,"js/23-help.js"],[33728,"js/24-route.js"],[34117,"js/24-sync.js"],[34398,"js/26-rx.js"],[34829,"js/26-dark.js"],[34939,"js/26-credit.js"],[35000,"js/27-tiles.js"],[35194,"js/28-check.js"],[35411,"js/29-fcst.js"],[35562,"js/29-team.js"],[36292,"js/29-team-ui.js"],[37115,"js/29-native.js"],[37223,"js/30-mapkind.js"],[37362,"js/31-view3d.js"],[37975,"js/32-mission.js"],[38304,"js/32-sea.js"],[38478,"js/32-maritime.js"],[38752,"js/32-drift.js"],[39030,"js/32-smooth.js"],[39127,"js/33-vflight.js"],[39350,"js/33-feedback.js"],[39764,"js/34-world.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/data/maritime.js"],[3958,"js/00-app.js"],[4267,"js/00-splash.js"],[4342,"js/00-storage.js"],[4759,"js/00-ui.js"],[5111,"js/00-consent.js"],[5196,"js/00-icons.js"],[5429,"js/01-state.js"],[6120,"js/01-events.js"],[6261,"js/02-math.js"],[6920,"js/03-pfd.js"],[7885,"js/04-map.js"],[8341,"js/05-gps.js"],[9162,"js/05-gps-map.js"],[10064,"js/06-nav.js"],[10877,"js/06-nav-wpt.js"],[11719,"js/07-loop.js"],[12242,"js/08-ifrdb.js"],[12872,"js/09-session.js"],[14080,"js/09-cdu.js"],[15298,"js/10-tools.js"],[15907,"js/10-mapinfo.js"],[16535,"js/10-notam.js"],[17288,"js/10-geo.js"],[17685,"js/10-mappanel.js"],[17865,"js/11-charts.js"],[18515,"js/11-chartcal.js"],[19404,"js/11-chartgeo.js"],[19833,"js/11-chartview.js"],[20627,"js/11c-charts-relay.js"],[21015,"js/12-assist.js"],[21346,"js/12-layers.js"],[21567,"js/12-design.js"],[22031,"js/12-flight.js"],[22449,"js/13-logbook.js"],[23191,"js/13-trackpoint.js"],[24231,"js/13-route.js"],[24518,"js/13-data.js"],[24856,"js/13-turn.js"],[25183,"js/13-hazard.js"],[25945,"js/13-ops.js"],[26782,"js/13-vsd.js"],[26970,"js/13-wind.js"],[27059,"js/13-gpsalt.js"],[27164,"js/13-search.js"],[27259,"js/13-dataupd.js"],[27519,"js/13-vfr.js"],[27958,"js/13-tips.js"],[28029,"js/13-polish.js"],[28121,"js/14-navaid.js"],[28463,"js/15-mapui.js"],[29197,"js/16-iconui.js"],[29317,"js/16-navauto.js"],[29430,"js/16-radio.js"],[29557,"js/17-ux.js"],[29886,"js/18-design.js"],[30299,"js/19-ptsym.js"],[30751,"js/20-wx.js"],[31198,"js/20-traffic.js"],[31694,"js/20-ops2.js"],[32033,"js/20-offline.js"],[32265,"js/21-power.js"],[32363,"js/21-share.js"],[32719,"js/22-qr.js"],[33028,"js/23-terrain.js"],[33365,"js/23-logpdf.js"],[33568,"js/23-help.js"],[33758,"js/24-route.js"],[34147,"js/24-sync.js"],[34428,"js/26-rx.js"],[34859,"js/26-dark.js"],[34969,"js/26-credit.js"],[35030,"js/27-tiles.js"],[35224,"js/28-check.js"],[35441,"js/29-fcst.js"],[35592,"js/29-team.js"],[36322,"js/29-team-ui.js"],[37145,"js/29-native.js"],[37253,"js/30-mapkind.js"],[37392,"js/31-view3d.js"],[38005,"js/32-mission.js"],[38334,"js/32-sea.js"],[38508,"js/32-maritime.js"],[38782,"js/32-drift.js"],[39060,"js/32-smooth.js"],[39157,"js/33-vflight.js"],[39380,"js/33-feedback.js"],[39794,"js/34-world.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -28459,7 +28459,7 @@ setTimeout(()=>{try{navAutoGps();}catch(e){_swallow(e);}},800);
 appRegister({navGo,toggleSplitView});
 } catch (e) { __bundleErr(e); }
 // ── js/15-mapui.js
-try { __g({ _muAuto: _muAuto$$b, _muAwp: _muAwp$$b, routeRemainNM: routeRemainNM$$b, fmtEteMin: fmtEteMin$$b, phaseRaw: phaseRaw$$b, phaseAutoOn: phaseAutoOn$$b, phaseTick: phaseTick$$b, phaseAutoToggle: phaseAutoToggle$$b, databarSets: databarSets$$b, databarCount: databarCount$$b, _dbVal: _dbVal$$b, databarHtml: databarHtml$$b, databarRender: databarRender$$b, dbPhaseInfo: dbPhaseInfo$$b, databarPick: databarPick$$b, databarSet: databarSet$$b, databarReset: databarReset$$b, _longPress: _longPress$$b, nextWpHtml: nextWpHtml$$b, nextWpTap: nextWpTap$$b, mapPanned: mapPanned$$b, dockRender: dockRender$$b, uiSheetOpen: uiSheetOpen$$b, uiSheetClose: uiSheetClose$$b, uiSheetIsOpen: uiSheetIsOpen$$b, _sheetDrag: _sheetDrag$$b, mapSheetDock: mapSheetDock$$b, mapSheetUndock: mapSheetUndock$$b, mapMoreToggle: mapMoreToggle$$b, _moreRender: _moreRender$$b, orientBtnRender: orientBtnRender$$b, _dtoFrom: _dtoFrom$$b, _dtoRow: _dtoRow$$b, _dtoCoordRow: _dtoCoordRow$$b, dtoCoordPick: dtoCoordPick$$b, coordAsk: coordAsk$$b, dtoListHtml: dtoListHtml$$b, dtoOpen: dtoOpen$$b, dtoPick: dtoPick$$b, alertLogPush: alertLogPush$$b, alertLogHtml: alertLogHtml$$b, alertLogOpen: alertLogOpen$$b, alertLogClear: alertLogClear$$b, uiScaleGet: uiScaleGet$$b, uiScaleApply: uiScaleApply$$b, uiScaleSet: uiScaleSet$$b, uiStateNow: uiStateNow$$b, uiStateSave: uiStateSave$$b, uiStateRestore: uiStateRestore$$b, _tileWatch: _tileWatch$$b, _tileShow: _tileShow$$b, ringsToggle: ringsToggle$$b });
+try { __g({ _muAuto: _muAuto$$b, _muAwp: _muAwp$$b, routeRemainNM: routeRemainNM$$b, fmtEteMin: fmtEteMin$$b, phaseRaw: phaseRaw$$b, phaseAutoOn: phaseAutoOn$$b, phaseTick: phaseTick$$b, phaseAutoToggle: phaseAutoToggle$$b, databarSets: databarSets$$b, databarCount: databarCount$$b, _dbVal: _dbVal$$b, databarHtml: databarHtml$$b, databarRender: databarRender$$b, dbPhaseInfo: dbPhaseInfo$$b, databarPick: databarPick$$b, databarSet: databarSet$$b, databarReset: databarReset$$b, _longPress: _longPress$$b, nextWpHtml: nextWpHtml$$b, nextWpTap: nextWpTap$$b, mapPanned: mapPanned$$b, dockRender: dockRender$$b, uiSheetOpen: uiSheetOpen$$b, uiSheetClose: uiSheetClose$$b, uiSheetIsOpen: uiSheetIsOpen$$b, _sheetDrag: _sheetDrag$$b, mapSheetDock: mapSheetDock$$b, mapSheetUndock: mapSheetUndock$$b, mapMoreToggle: mapMoreToggle$$b, _moreRender: _moreRender$$b, orientBtnRender: orientBtnRender$$b, _dtoFrom: _dtoFrom$$b, _dtoRow: _dtoRow$$b, _dtoCoordRow: _dtoCoordRow$$b, dtoCoordPick: dtoCoordPick$$b, coordAsk: coordAsk$$b, dtoListHtml: dtoListHtml$$b, dtoOpen: dtoOpen$$b, dtoGeoSearch: dtoGeoSearch$$b, dtoGeoPick: dtoGeoPick$$b, dtoPick: dtoPick$$b, alertLogPush: alertLogPush$$b, alertLogHtml: alertLogHtml$$b, alertLogOpen: alertLogOpen$$b, alertLogClear: alertLogClear$$b, uiScaleGet: uiScaleGet$$b, uiScaleApply: uiScaleApply$$b, uiScaleSet: uiScaleSet$$b, uiStateNow: uiStateNow$$b, uiStateSave: uiStateSave$$b, uiStateRestore: uiStateRestore$$b, _tileWatch: _tileWatch$$b, _tileShow: _tileShow$$b, ringsToggle: ringsToggle$$b });
 
 
 
@@ -28910,14 +28910,14 @@ return`<div class="dto-row dto-coord" ${act('dtoCoordPick',c.lat,c.lon,c.ident||
 }
 
 
-function dtoCoordPick$$b(lat,lon,ident){
+function dtoCoordPick$$b(lat,lon,ident,name){
 lat=+lat;lon=+lon;
 if(!Number.isFinite(lat)||!Number.isFinite(lon))return;
 uiSheetClose();
 const snap={wps:JSON.parse(JSON.stringify(S.wps)),awp:S.awp,fwp:S.fwp,dtoLive:S.dtoLive,crs:S.crs};
 let id=String(ident||'').trim();
 if(!id)id=_reNextWpIdent();
-const wp={ident:id,name:coordFmt(lat,lon),lat:+lat.toFixed(6),lon:+lon.toFixed(6),dtoCoord:true};
+const wp={ident:id,name:name?String(name):coordFmt(lat,lon),lat:+lat.toFixed(6),lon:+lon.toFixed(6),dtoCoord:true};
 const at=S.awp>=0&&S.awp<S.wps.length?S.awp:S.wps.length;
 S.wps.splice(at,0,wp);
 if(S.fwp>=at)S.fwp++;
@@ -28945,8 +28945,10 @@ if(q){
 const r=identSearch(q,14);
 const c=coordParse(q);
 const top=c?_dtoCoordRow(c):'';
+
+const geo=c?'':`<div class="dto-row dto-geo" ${act('dtoGeoSearch')}><b>🔎 '${escHtml(q)}' 지명 · 주소로 찾기</b><span>산 · 마을 · 건물 · 주소 — 인터넷 필요</span></div>`;
 return top+(r.length?r.map(x=>_dtoRow(x.ident,x.lat,x.lon,[DTO_KIND[x.kind]||x.kind,x.name].filter(Boolean).join(' · '))).join('')
-:(c?'':`<div class="sh-note">'${escHtml(q)}' — 찾지 못했습니다</div>`));
+:(c?'':`<div class="sh-note">'${escHtml(q)}' — 항법 자료에서 찾지 못했습니다</div>`))+geo;
 }
 let h=appCollect('dto:top').join('');
 if(mapPanned()){
@@ -28965,10 +28967,38 @@ return h||`<div class="sh-note">비행계획이 비어 있습니다 — 위에�
 }
 function dtoOpen$$b(){
 const sh=uiSheetOpen('dto',`${icon('direct')} 바로 가기 (D→)`,
-`<input id="dto-q" type="search" placeholder="공항 · VOR · 픽스 · 좌표(${coordSysEg()}) · SEL 270 20" autocomplete="off" autocapitalize="characters" spellcheck="false">`+
+`<input id="dto-q" type="search" placeholder="공항 · VOR · 픽스 · 지명 · 좌표(${coordSysEg()}) · SEL 270 20" autocomplete="off" autocapitalize="characters" spellcheck="false">`+
 `<div id="dto-res">${dtoListHtml('')}</div>`);
 const inp=sh.querySelector('#dto-q');
 if(inp)inp.addEventListener('input',()=>{const r=document.getElementById('dto-res');if(r)r.innerHTML=dtoListHtml(inp.value);});
+
+if(inp)inp.addEventListener('keydown',e=>{
+if(e.key!=='Enter'||e.isComposing)return;
+e.preventDefault();
+if(document.querySelector('#dto-res .dto-geo')&&!document.querySelector('#dto-res .dto-row:not(.dto-geo)'))dtoGeoSearch();
+});
+}
+
+var _dtoGeo=[];
+async function dtoGeoSearch$$b(){
+const q=((document.getElementById('dto-q')||{}).value||'').trim();
+const res=document.getElementById('dto-res');
+if(!q||!res)return;
+res.innerHTML=`<div class="sh-note">'${escHtml(q)}' 찾는 중…</div>`;
+try{_dtoGeo=await geoSearch(q);}catch(e){_dtoGeo=null;}
+const el=document.getElementById('dto-res');
+if(!el)return;
+if(!_dtoGeo){el.innerHTML=`<div class="sh-note">찾지 못했습니다 — 연결을 확인하십시오(오프라인에서는 지명 검색이 안 됩니다)</div>`;return;}
+if(!_dtoGeo.length){el.innerHTML=`<div class="sh-note">'${escHtml(q)}' — 찾은 곳이 없습니다. 다른 말로 찾아보십시오</div>`;return;}
+el.innerHTML=geoNoticeHtml(_dtoGeo)+_dtoGeo.map((r,i)=>
+`<div class="dto-row dto-coord" ${act('dtoGeoPick',i)}><b>📍 ${escHtml(r.name)}${r.approx?' (대략)':''} — D→</b>`+
+`<span>${escHtml(r.detail||'')}</span><i>${_dtoFrom(r.lat,r.lon)}</i></div>`).join('')+
+`<div class="sh-note">지명 검색 결과는 항법 자료가 아닙니다 — 눈으로 확인하며 비행하십시오</div>`;
+}
+function dtoGeoPick$$b(i){
+const r=(_dtoGeo||[])[i];
+if(!r)return;
+dtoCoordPick(r.lat,r.lon,'',r.name);
 }
 function dtoPick$$b(ident,lat,lon){
 uiSheetClose();
@@ -29158,7 +29188,7 @@ if(typeof TIPS!=='undefined')TIPS.push(
 );
 
 appRegister({
-dbPhaseInfo,databarSet,databarReset,uiSheetClose,mapMoreToggle,dtoOpen,dtoPick,dtoCoordPick,
+dbPhaseInfo,databarSet,databarReset,uiSheetClose,mapMoreToggle,dtoOpen,dtoPick,dtoCoordPick,dtoGeoSearch,dtoGeoPick,
 alertLogOpen,alertLogClear,phaseAutoToggle,ringsToggle,
 });
 } catch (e) { __bundleErr(e); }

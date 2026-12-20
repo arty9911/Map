@@ -448,14 +448,14 @@ function _dtoCoordRow(c) {
 }
 // 좌표로 곧장 — 계획 끝에 붙이지 않는다. 지금 가는 지점 바로 앞에 끼워 넣어 그리로 곧장 가고,
 // 닿으면 원래 가던 지점으로 이어 간다(계획이 비었으면 그 한 점이 계획이 된다). 6초 안에 되돌릴 수 있다.
-function dtoCoordPick(lat, lon, ident) {
+function dtoCoordPick(lat, lon, ident, name) {
   lat = +lat; lon = +lon;
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
   uiSheetClose();
   const snap = { wps: JSON.parse(JSON.stringify(S.wps)), awp: S.awp, fwp: S.fwp, dtoLive: S.dtoLive, crs: S.crs };
   let id = String(ident || '').trim();
   if (!id) id = _reNextWpIdent();
-  const wp = { ident: id, name: coordFmt(lat, lon), lat: +lat.toFixed(6), lon: +lon.toFixed(6), dtoCoord: true };
+  const wp = { ident: id, name: name ? String(name) : coordFmt(lat, lon), lat: +lat.toFixed(6), lon: +lon.toFixed(6), dtoCoord: true };
   const at = S.awp >= 0 && S.awp < S.wps.length ? S.awp : S.wps.length;
   S.wps.splice(at, 0, wp);
   if (S.fwp >= at) S.fwp++;
@@ -483,8 +483,10 @@ function dtoListHtml(q) {
     const r = identSearch(q, 14);
     const c = coordParse(q);
     const top = c ? _dtoCoordRow(c) : '';
+    // 지명 · 주소 — 누를 때만 묻는다(10-geo geoSearch · 인터넷 필요)
+    const geo = c ? '' : `<div class="dto-row dto-geo" ${act('dtoGeoSearch')}><b>🔎 '${escHtml(q)}' 지명 · 주소로 찾기</b><span>산 · 마을 · 건물 · 주소 — 인터넷 필요</span></div>`;
     return top + (r.length ? r.map(x => _dtoRow(x.ident, x.lat, x.lon, [DTO_KIND[x.kind] || x.kind, x.name].filter(Boolean).join(' · '))).join('')
-      : (c ? '' : `<div class="sh-note">'${escHtml(q)}' — 찾지 못했습니다</div>`));
+      : (c ? '' : `<div class="sh-note">'${escHtml(q)}' — 항법 자료에서 찾지 못했습니다</div>`)) + geo;
   }
   let h = appCollect('dto:top').join('');   // 맨 위 — 자주 가는 곳(18-design)
   if (mapPanned()) {
@@ -503,10 +505,38 @@ function dtoListHtml(q) {
 }
 function dtoOpen() {
   const sh = uiSheetOpen('dto', `${icon('direct')} 바로 가기 (D→)`,
-    `<input id="dto-q" type="search" placeholder="공항 · VOR · 픽스 · 좌표(${coordSysEg()}) · SEL 270 20" autocomplete="off" autocapitalize="characters" spellcheck="false">` +
+    `<input id="dto-q" type="search" placeholder="공항 · VOR · 픽스 · 지명 · 좌표(${coordSysEg()}) · SEL 270 20" autocomplete="off" autocapitalize="characters" spellcheck="false">` +
     `<div id="dto-res">${dtoListHtml('')}</div>`);
   const inp = sh.querySelector('#dto-q');
   if (inp) inp.addEventListener('input', () => { const r = document.getElementById('dto-res'); if (r) r.innerHTML = dtoListHtml(inp.value); });
+  // 엔터 — 항법 자료에 없는 말이면 지명 · 주소로 찾는다
+  if (inp) inp.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    e.preventDefault();
+    if (document.querySelector('#dto-res .dto-geo') && !document.querySelector('#dto-res .dto-row:not(.dto-geo)')) dtoGeoSearch();
+  });
+}
+// 지명 · 주소로 찾아 곧장 — 찾은 자리는 좌표 D→(dtoCoordPick)와 같이 지금 가는 지점 앞에 끼운다
+let _dtoGeo = [];
+async function dtoGeoSearch() {
+  const q = ((document.getElementById('dto-q') || {}).value || '').trim();
+  const res = document.getElementById('dto-res');
+  if (!q || !res) return;
+  res.innerHTML = `<div class="sh-note">'${escHtml(q)}' 찾는 중…</div>`;
+  try { _dtoGeo = await geoSearch(q); } catch (e) { _dtoGeo = null; }
+  const el = document.getElementById('dto-res');
+  if (!el) return;
+  if (!_dtoGeo) { el.innerHTML = `<div class="sh-note">찾지 못했습니다 — 연결을 확인하십시오(오프라인에서는 지명 검색이 안 됩니다)</div>`; return; }
+  if (!_dtoGeo.length) { el.innerHTML = `<div class="sh-note">'${escHtml(q)}' — 찾은 곳이 없습니다. 다른 말로 찾아보십시오</div>`; return; }
+  el.innerHTML = geoNoticeHtml(_dtoGeo) + _dtoGeo.map((r, i) =>
+    `<div class="dto-row dto-coord" ${act('dtoGeoPick', i)}><b>📍 ${escHtml(r.name)}${r.approx ? ' (대략)' : ''} — D→</b>` +
+    `<span>${escHtml(r.detail || '')}</span><i>${_dtoFrom(r.lat, r.lon)}</i></div>`).join('') +
+    `<div class="sh-note">지명 검색 결과는 항법 자료가 아닙니다 — 눈으로 확인하며 비행하십시오</div>`;
+}
+function dtoGeoPick(i) {
+  const r = (_dtoGeo || [])[i];
+  if (!r) return;
+  dtoCoordPick(r.lat, r.lon, '', r.name);
 }
 function dtoPick(ident, lat, lon) {
   uiSheetClose();
@@ -696,6 +726,6 @@ if (typeof TIPS !== 'undefined') TIPS.push(
 );
 
 appRegister({
-  dbPhaseInfo, databarSet, databarReset, uiSheetClose, mapMoreToggle, dtoOpen, dtoPick, dtoCoordPick,
+  dbPhaseInfo, databarSet, databarReset, uiSheetClose, mapMoreToggle, dtoOpen, dtoPick, dtoCoordPick, dtoGeoSearch, dtoGeoPick,
   alertLogOpen, alertLogClear, phaseAutoToggle, ringsToggle,
 });
