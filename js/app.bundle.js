@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/data/maritime.js"],[3958,"js/00-app.js"],[4267,"js/00-splash.js"],[4342,"js/00-storage.js"],[4759,"js/00-ui.js"],[5111,"js/00-consent.js"],[5196,"js/00-icons.js"],[5429,"js/01-state.js"],[6120,"js/01-events.js"],[6261,"js/02-math.js"],[6920,"js/03-pfd.js"],[7885,"js/04-map.js"],[8341,"js/05-gps.js"],[9162,"js/05-gps-map.js"],[10064,"js/06-nav.js"],[10877,"js/06-nav-wpt.js"],[11719,"js/07-loop.js"],[12242,"js/08-ifrdb.js"],[12872,"js/09-session.js"],[14080,"js/09-cdu.js"],[15298,"js/10-tools.js"],[15907,"js/10-mapinfo.js"],[16535,"js/10-notam.js"],[17288,"js/10-geo.js"],[17685,"js/10-mappanel.js"],[17865,"js/11-charts.js"],[18515,"js/11-chartcal.js"],[19404,"js/11-chartgeo.js"],[19833,"js/11-chartview.js"],[20627,"js/11c-charts-relay.js"],[21015,"js/12-assist.js"],[21346,"js/12-layers.js"],[21567,"js/12-design.js"],[22031,"js/12-flight.js"],[22449,"js/13-logbook.js"],[23191,"js/13-trackpoint.js"],[24231,"js/13-route.js"],[24518,"js/13-data.js"],[24856,"js/13-turn.js"],[25183,"js/13-hazard.js"],[25945,"js/13-ops.js"],[26782,"js/13-vsd.js"],[26970,"js/13-wind.js"],[27059,"js/13-gpsalt.js"],[27164,"js/13-search.js"],[27259,"js/13-dataupd.js"],[27519,"js/13-vfr.js"],[27958,"js/13-tips.js"],[28029,"js/13-polish.js"],[28121,"js/14-navaid.js"],[28463,"js/15-mapui.js"],[29197,"js/16-iconui.js"],[29317,"js/16-navauto.js"],[29430,"js/16-radio.js"],[29557,"js/17-ux.js"],[29886,"js/18-design.js"],[30299,"js/19-ptsym.js"],[30751,"js/20-wx.js"],[31198,"js/20-traffic.js"],[31694,"js/20-ops2.js"],[32033,"js/20-offline.js"],[32265,"js/21-power.js"],[32363,"js/21-share.js"],[32719,"js/22-qr.js"],[33028,"js/23-terrain.js"],[33365,"js/23-logpdf.js"],[33568,"js/23-help.js"],[33758,"js/24-route.js"],[34147,"js/24-sync.js"],[34428,"js/26-rx.js"],[34859,"js/26-dark.js"],[34969,"js/26-credit.js"],[35030,"js/27-tiles.js"],[35224,"js/28-check.js"],[35441,"js/29-fcst.js"],[35592,"js/29-team.js"],[36322,"js/29-team-ui.js"],[37145,"js/29-native.js"],[37253,"js/30-mapkind.js"],[37392,"js/31-view3d.js"],[38005,"js/32-mission.js"],[38334,"js/32-sea.js"],[38508,"js/32-maritime.js"],[38782,"js/32-drift.js"],[39060,"js/32-smooth.js"],[39157,"js/33-vflight.js"],[39380,"js/33-feedback.js"],[39794,"js/34-world.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/data/maritime.js"],[3958,"js/00-app.js"],[4267,"js/00-splash.js"],[4342,"js/00-storage.js"],[4759,"js/00-ui.js"],[5111,"js/00-lock.js"],[5170,"js/00-consent.js"],[5255,"js/00-icons.js"],[5488,"js/01-state.js"],[6179,"js/01-events.js"],[6320,"js/02-math.js"],[6979,"js/03-pfd.js"],[7944,"js/04-map.js"],[8400,"js/05-gps.js"],[9221,"js/05-gps-map.js"],[10123,"js/06-nav.js"],[10936,"js/06-nav-wpt.js"],[11778,"js/07-loop.js"],[12301,"js/08-ifrdb.js"],[12931,"js/09-session.js"],[14139,"js/09-cdu.js"],[15357,"js/10-tools.js"],[15966,"js/10-mapinfo.js"],[16594,"js/10-notam.js"],[17347,"js/10-geo.js"],[17744,"js/10-mappanel.js"],[17924,"js/11-charts.js"],[18574,"js/11-chartcal.js"],[19463,"js/11-chartgeo.js"],[19892,"js/11-chartview.js"],[20686,"js/11c-charts-relay.js"],[21074,"js/12-assist.js"],[21405,"js/12-layers.js"],[21626,"js/12-design.js"],[22090,"js/12-flight.js"],[22508,"js/13-logbook.js"],[23250,"js/13-trackpoint.js"],[24290,"js/13-route.js"],[24577,"js/13-data.js"],[24915,"js/13-turn.js"],[25242,"js/13-hazard.js"],[26004,"js/13-ops.js"],[26841,"js/13-vsd.js"],[27029,"js/13-wind.js"],[27118,"js/13-gpsalt.js"],[27223,"js/13-search.js"],[27318,"js/13-dataupd.js"],[27578,"js/13-vfr.js"],[28017,"js/13-tips.js"],[28088,"js/13-polish.js"],[28180,"js/14-navaid.js"],[28522,"js/15-mapui.js"],[29256,"js/16-iconui.js"],[29376,"js/16-navauto.js"],[29489,"js/16-radio.js"],[29616,"js/17-ux.js"],[29945,"js/18-design.js"],[30358,"js/19-ptsym.js"],[30810,"js/20-wx.js"],[31257,"js/20-traffic.js"],[31753,"js/20-ops2.js"],[32092,"js/20-offline.js"],[32324,"js/21-power.js"],[32422,"js/21-share.js"],[32778,"js/22-qr.js"],[33087,"js/23-terrain.js"],[33424,"js/23-logpdf.js"],[33627,"js/23-help.js"],[33817,"js/24-route.js"],[34206,"js/24-sync.js"],[34487,"js/26-rx.js"],[34918,"js/26-dark.js"],[35028,"js/26-credit.js"],[35089,"js/27-tiles.js"],[35283,"js/28-check.js"],[35500,"js/29-fcst.js"],[35651,"js/29-team.js"],[36381,"js/29-team-ui.js"],[37204,"js/29-native.js"],[37312,"js/30-mapkind.js"],[37451,"js/31-view3d.js"],[38064,"js/32-mission.js"],[38393,"js/32-sea.js"],[38567,"js/32-maritime.js"],[38841,"js/32-drift.js"],[39119,"js/32-smooth.js"],[39216,"js/33-vflight.js"],[39439,"js/33-feedback.js"],[39853,"js/34-world.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -4511,7 +4511,7 @@ function _storeErr$$b(e){if(typeof appErr==='function')appErr('저장',e);else i
 
 
 
-var STORE_DEVICE=['trkRecBackup','flightSession','gpsDenied','consentV','consentAt','teamCfg','teamMsgs','teamGroups',
+var STORE_DEVICE=['trkRecBackup','flightSession','gpsDenied','consentV','consentAt','appLockV','teamCfg','teamMsgs','teamGroups',
 'errRepDay','debug','vwKeyCheck','fbMine','fbAdmin','fbName',
 'hzIndex','dataUpd','aipUpd','aipUpdChk','appErrLog',
 'keepStamp','keepBackupAt','swState',
@@ -5105,6 +5105,65 @@ return t;
 function uiUndoToast$$b(msg,undoFn){
 return uiToast(msg,'',6000,{action:{label:'↶ 되돌리기',fn:()=>{undoFn();uiToast('되돌렸습니다');}}});
 }
+} catch (e) { __bundleErr(e); }
+// ── js/00-lock.js
+try { __g({ lockOk: lockOk$$b, lockCheck: lockCheck$$b, lockShow: lockShow$$b, lockAccept: lockAccept$$b });
+
+
+
+
+
+
+
+var LOCK_SALT='7CF6a9+F8EbdgvshAjQpFw==',LOCK_ITER=200000,LOCK_HASH='0SUyndlqI397nnf+jGh8XjcoWPbgViLpvDueL3LCvDc=';
+function lockOk$$b(){
+try{return localStorage.getItem('appLockV')===LOCK_HASH.slice(0,12);}catch(e){return false;}
+}
+async function lockCheck$$b(pw){
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(String(pw)),'PBKDF2',false,['deriveBits']);
+const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64(LOCK_SALT),iterations:LOCK_ITER},key,256));
+const want=b64(LOCK_HASH);
+let d=bits.length^want.length;
+for(let i=0;i<want.length;i++)d|=bits[i]^want[i];
+return d===0;
+}
+function lockShow$$b(){
+if(document.getElementById('lock-ov'))return;
+const ov=document.createElement('div');
+ov.id='lock-ov';
+ov.setAttribute('role','dialog');
+ov.setAttribute('aria-modal','true');
+ov.setAttribute('aria-labelledby','lk-title');
+ov.innerHTML=`<form class="lk-box" id="lk-form" autocomplete="off">
+    <img class="lk-mark" src="splash-mark.png" alt="">
+    <h2 id="lk-title">VFR Mate</h2>
+    <p>암호를 넣어 주십시오. 이 기기에서 한 번 맞히면 다시 묻지 않습니다.</p>
+    <input id="lk-pw" type="password" inputmode="text" autocapitalize="off" autocomplete="current-password" spellcheck="false" placeholder="암호" aria-label="암호">
+    <div class="lk-msg" id="lk-msg" aria-live="polite"></div>
+    <button type="submit" id="lk-ok">열기</button>
+  </form>`;
+document.body.appendChild(ov);
+const pw=document.getElementById('lk-pw'),msg=document.getElementById('lk-msg'),ok=document.getElementById('lk-ok');
+document.getElementById('lk-form').addEventListener('submit',async e=>{
+e.preventDefault();
+if(!pw.value){msg.textContent='암호를 넣어 주십시오.';return;}
+ok.disabled=true;msg.textContent='확인 중…';
+let good=false;
+try{good=await lockCheck(pw.value.trim());}catch(err){msg.textContent='확인하지 못했습니다 — https 주소로 여십시오.';ok.disabled=false;return;}
+if(good){lockAccept();return;}
+await new Promise(r=>setTimeout(r,800));
+ok.disabled=false;pw.value='';pw.focus();
+msg.textContent='암호가 맞지 않습니다.';
+});
+setTimeout(()=>{try{pw.focus();}catch(e){}},50);
+}
+function lockAccept$$b(){
+try{localStorage.setItem('appLockV',LOCK_HASH.slice(0,12));}catch(e){}
+const ov=document.getElementById('lock-ov');if(ov)ov.remove();
+return true;
+}
+if(!lockOk()&&!navigator.webdriver)lockShow();
 } catch (e) { __bundleErr(e); }
 // ── js/00-consent.js
 try { __g({ consentOk: consentOk$$b, consentAt: consentAt$$b, consentShow: consentShow$$b, consentAccept: consentAccept$$b, consentWithdraw: consentWithdraw$$b, legalOpen: legalOpen$$b });

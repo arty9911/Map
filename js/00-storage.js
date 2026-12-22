@@ -170,7 +170,7 @@ function _storeErr(e) { if (typeof appErr === 'function') appErr('저장', e); e
 //   STORE_NO_SYNC — 백업에는 담되 설정 동기화로는 보내지 않는다: 큰 자료(폴더 · 계획은 따로 보낸다) · 기기마다 다른 화면 설정 · 캐시
 //   끝이 '*' 이면 그 앞부분으로 시작하는 모든 키
 // (위의 옮기기 목록 KEYS 는 예전 이름을 한 번 옮겨 오는 것 — 새 키를 넣지 않는다)
-const STORE_DEVICE = ['trkRecBackup', 'flightSession', 'gpsDenied', 'consentV', 'consentAt', 'teamCfg', 'teamMsgs', 'teamGroups',
+const STORE_DEVICE = ['trkRecBackup', 'flightSession', 'gpsDenied', 'consentV', 'consentAt', 'appLockV', 'teamCfg', 'teamMsgs', 'teamGroups',
   'errRepDay', 'debug', 'vwKeyCheck', 'fbMine', 'fbAdmin', 'fbName',
   'hzIndex', 'dataUpd', 'aipUpd', 'aipUpdChk', 'appErrLog',   // 기기 안 캐시 목록(자료는 다시 받는다)
   'keepStamp', 'keepBackupAt', 'swState',                  // 기기 자료 지키기 — 이 기기의 사본 · 백업 파일 기록

@@ -50,5 +50,29 @@ export async function run(page, t) {
     /arty991@gmail\.com/.test(priv) && /arty991@gmail\.com/.test(terms) && !/Bradely|thdenfl@/.test(priv + terms), '운영자 · 책임자 · 연락처를 채웠다(자리 표시 없음)');
   t.ok(/consentOk\(\) && !navigator\.webdriver\) \{ _gpsAutoTried = false; return; \}/.test(nav), '동의 전에는 GPS 를 저절로 붙이지 않는다');
   t.ok(/'\.\/privacy\.html'/.test(sw) && /'\.\/terms\.html'/.test(sw) && swHas('js/00-consent.js'), '오프라인에서도 약관 · 처리방침이 열린다(캐시 목록)');
+  // 앱 잠금(00-lock) — 암호 자체는 저장소에 없다. 틀린 암호 · 맞힌 뒤(lockAccept)만 본다
+  const lk = await page.evaluate(async () => {
+    const out = { auto: !!document.getElementById('lock-ov') };
+    localStorage.removeItem('appLockV');
+    out.ok0 = lockOk();
+    lockShow();
+    const ov = document.getElementById('lock-ov');
+    out.top = +getComputedStyle(ov).zIndex > 10000;
+    out.bad = await lockCheck('틀린-암호');
+    document.getElementById('lk-pw').value = 'wrong-pw';
+    document.getElementById('lk-form').requestSubmit();
+    await new Promise(r => setTimeout(r, 2500));
+    out.msg = document.getElementById('lk-msg').textContent;
+    out.still = !!document.getElementById('lock-ov');
+    lockAccept();
+    out.gone = !document.getElementById('lock-ov'); out.ok1 = lockOk();
+    out.dev = STORE_DEVICE.includes('appLockV');
+    return out;
+  });
+  t.ok(!lk.auto && !lk.ok0 && lk.top, '앱 잠금 — 자동 검사에서는 띄우지 않고, 띄우면 시작 화면 위');
+  t.ok(lk.bad === false && /맞지 않/.test(lk.msg) && lk.still, `틀린 암호는 들이지 않는다 (${lk.msg})`);
+  t.ok(lk.gone && lk.ok1 && lk.dev, '맞히면 닫히고 이 기기는 다시 묻지 않는다(기기마다)');
+  const lockSrc = fs.readFileSync(path.join(ROOT, 'js/00-lock.js'), 'utf8');
+  t.ok(/LOCK_ITER = 200000/.test(lockSrc) && /deriveBits/.test(lockSrc) && swHas('js/00-lock.js'), '암호는 PBKDF2 결과만 둔다 · 오프라인 캐시에');
   t.ok(page.errors.length === 0, '페이지 오류 없음' + (page.errors.length ? ': ' + page.errors.join(' | ') : ''));
 }
