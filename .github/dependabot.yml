@@ -1,0 +1,13 @@
+# 시험 워크플로가 쓰는 GitHub Actions(고유 번호 SHA 로 고정)와 npm 개발 의존성을 한 달에 한 번 살핀다.
+# 새 판이 나오면 Dependabot 이 SHA 를 바꾼 PR 을 낸다 — 시험이 통과하면 머지한다.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
