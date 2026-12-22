@@ -59,6 +59,9 @@ export async function run(page, t) {
     const ov = document.getElementById('lock-ov');
     out.top = +getComputedStyle(ov).zIndex > 10000;
     out.bad = await lockCheck('틀린-암호');
+    out.norm = lockNorm(' ａｂ＠１\u200B ') === 'ab@1';
+    const pwEl = document.getElementById('lk-pw'); document.getElementById('lk-show').click(); out.shown = pwEl.type === 'text';
+    document.getElementById('lk-show').click(); out.hidden = pwEl.type === 'password'; out.ac = pwEl.getAttribute('autocomplete');
     document.getElementById('lk-pw').value = 'wrong-pw';
     document.getElementById('lk-form').requestSubmit();
     await new Promise(r => setTimeout(r, 2500));
@@ -71,6 +74,7 @@ export async function run(page, t) {
   });
   t.ok(!lk.auto && !lk.ok0 && lk.top, '앱 잠금 — 자동 검사에서는 띄우지 않고, 띄우면 시작 화면 위');
   t.ok(lk.bad === false && /맞지 않/.test(lk.msg) && lk.still, `틀린 암호는 들이지 않는다 (${lk.msg})`);
+  t.ok(lk.norm && lk.shown && lk.hidden && lk.ac === 'off', '암호 다듬기(전각 · 빈칸) · 암호 보기 · 저장된 옛 암호 자동 채움 끔');
   t.ok(lk.gone && lk.ok1 && lk.dev, '맞히면 닫히고 이 기기는 다시 묻지 않는다(기기마다)');
   const lockSrc = fs.readFileSync(path.join(ROOT, 'js/00-lock.js'), 'utf8');
   t.ok(/LOCK_ITER = 200000/.test(lockSrc) && /deriveBits/.test(lockSrc) && swHas('js/00-lock.js'), '암호는 PBKDF2 결과만 둔다 · 오프라인 캐시에');

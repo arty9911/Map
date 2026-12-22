@@ -15,6 +15,9 @@
 #lock-ov p { margin:0; font-size:13px; color:#9fb3c8; word-break:keep-all; }
 #lock-ov input { width:100%; box-sizing:border-box; height:48px; border-radius:12px; border:1px solid rgba(159,216,255,.5); background:rgba(10,30,52,.8);
   color:#fff; font-size:18px; text-align:center; padding:0 12px; -webkit-user-select:text; user-select:text; }
+#lock-ov .lk-show { display:flex; gap:8px; align-items:center; font-size:13px; color:#9fb3c8; align-self:flex-start; }
+#lock-ov .lk-show input { width:18px; height:18px; accent-color:#3fd6f2; }
+#lock-ov .lk-ver { font-size:11px; color:#5f7489; }
 #lock-ov .lk-msg { min-height:18px; font-size:13px; color:#ffb4a8; }
 #lock-ov button { width:100%; height:48px; border-radius:24px; border:0; background:linear-gradient(180deg, #4fe3ff, #0aa2d6); color:#00121f; font-size:16px; font-weight:800; }
 #lock-ov button:disabled { opacity:.6; }
