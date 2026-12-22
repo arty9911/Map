@@ -207,7 +207,7 @@ path.re-leg { cursor: grab; }
   text-shadow: 0 0 2px #000, 0 0 2px #000; white-space: nowrap; pointer-events: none; }
 /* ── 장애물 · 헬기장 · MSA 격자 (13-hazard.js) ── */
 .hz-sym { position: relative; }
-.hz-lbl, .heli-lbl { position: absolute; left: 15px; top: 1px; white-space: nowrap; pointer-events: none;
+.hz-lbl, .heli-lbl, .wapt-lbl { position: absolute; left: 15px; top: 1px; white-space: nowrap; pointer-events: none;
   font: 700 10px/1.2 -apple-system, 'Segoe UI', Arial, sans-serif; padding: 0 3px; border-radius: 3px; }
 .hz-lbl { color: #ffccbc; background: rgba(60,15,0,.7); }
 .vfr-cor-btns { display: flex; gap: 5px; margin-top: 5px; }
@@ -218,6 +218,8 @@ path.re-leg { cursor: grab; }
   box-shadow: 0 0 3px rgba(0,0,0,.8); }
 .heli-sym.hosp { background: #c62828; border-color: #ffebee; }
 .heli-sym.kfs { background: #2e7d32; border-color: #e8f5e9; }   /* 산림항공 관리소 */
+.wapt-sym { position: relative; width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; background: #7e57c2; border: 1.5px solid #ede7f6; box-shadow: 0 0 3px rgba(0,0,0,.8); }   /* 세계 주요 공항 */
+.wapt-lbl { left: 13px; color: #ede7f6; background: rgba(40,20,80,.72); }
 .heli-lbl { left: 19px; color: #e1f5fe; background: rgba(1,40,70,.72); }
 .msa-lbl { position: absolute; transform: translate(-50%, -50%); color: rgba(230,238,246,.82); white-space: nowrap; pointer-events: none;
   font-family: -apple-system, 'Segoe UI', Arial, sans-serif; text-shadow: 0 0 2px #000, 0 0 3px #000; }

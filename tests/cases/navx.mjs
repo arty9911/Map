@@ -2,6 +2,9 @@
 // 개인 최저 기상 · 위치 오차 원 · 목적지 접근 카드 · 회항 · 방위거리 지점 · 측정 자 ·
 // 공역 주파수 · 이착륙 기록 · 브리핑 · 자료 기준일 · 수직 단면
 export const name = '항법 보조(선회·장애물·운용)';
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT } from '../lib/env.mjs';
 
 // 바깥 서버는 부르지 않는다 — 표고 타일(일정한 높이)과 Overpass 응답을 꾸며 준다
 const MOCK = `(() => {
@@ -180,6 +183,22 @@ export async function run(page, t) {
   t.ok(nr.sec && nr.heliRows === 2 && nr.heliDiv === 2, 'NRST 에 헬기장 묶음 · 회항 단추');
   t.ok(nr.kfsN === 13 && nr.kfsRow && nr.kfsId === '산림항공본부', `산림항공 관리소 13곳 — NRST · 찾기(KFS-WJ)에 (${nr.kfsN}/${nr.kfsRow}/${nr.kfsId})`);
   t.ok(hz.kfsSym >= 1, `지도에 산림항공 관리소 (${hz.kfsSym})`);
+  // 세계 주요 공항(34-world)
+  // 시험 사본(file://)에는 data/ 가 없다 — 받아 오기를 꾸며 저장소의 파일을 준다
+  const waTxt = fs.readFileSync(path.join(ROOT, 'data/world_airports.json'), 'utf8');
+  const wa = await page.evaluate(async txt => {
+    const f0 = window.fetch;
+    window.fetch = async u => /world_airports/.test(String(u)) ? new Response(txt, { status: 200 }) : f0(u);
+    const ok = await waLoad(); window.fetch = f0;
+    if (!ok) return { n: 0 };
+    setSolo('map'); leafMap.setView([35.55, 139.78], 8, { animate: false }); waDraw(true);
+    const hnd = identIndex().find(x => x.ident === 'RJTT');
+    return { n: WORLD_APTS.length, rk: WORLD_APTS.filter(a => /^RK/.test(a.icao)).length, hnd: hnd && hnd.kind, hndName: hnd && hnd.name,
+             sym: document.querySelectorAll('.wapt-sym').length, near: waNearest(1, 35.55, 139.78)[0].icao };
+  }, waTxt);
+  t.ok(wa.n > 1000 && wa.rk === 0, `세계 공항 자료를 읽는다 — 한국 공항은 뺀다 (${wa.n}곳 · RK ${wa.rk})`);
+  t.ok(wa.hnd === 'apt' && /Haneda|Tokyo/.test(wa.hndName), `찾기 · D→ 에 세계 공항(RJTT) (${wa.hndName})`);
+  t.ok(wa.sym >= 2 && wa.near === 'RJTT', `지도에 세계 공항 기호 · 가까운 순서 (${wa.sym} · ${wa.near})`);
   t.ok(nr.aptDiv >= 5, `NRST 공항 줄에도 ↪ 회항 (${nr.aptDiv})`);
 
   // ── MSA 격자 ────────────────────────────────────────────────────

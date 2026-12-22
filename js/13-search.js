@@ -23,6 +23,8 @@ function identIndex() {
     else if (ID_ORDER.indexOf(kind) < ID_ORDER.indexOf(out[i].kind)) out[i] = x;
   };
   try { AIRPORTS_KR.forEach(a => add('apt', a.icao, a.lat, a.lon, a.name)); } catch (e) { _swallow(e); }
+  // 세계 주요 공항(34-world) — 받아 온 뒤에 색인에 든다. 한국 공항이 앞이다(같은 이름이면 위의 것)
+  try { if (typeof WORLD_APTS !== 'undefined') WORLD_APTS.forEach(a => add('apt', a.icao, a.lat, a.lon, [a.name, a.iata, a.city, a.country_name].filter(Boolean).join(' · '))); } catch (e) { _swallow(e); }
   try { ENR_VORS.forEach(v => add('vor', v.id, v.lat, v.lon, v.name)); } catch (e) { _swallow(e); }
   try { Object.keys(IFR_FIXES).forEach(k => add('fix', k, IFR_FIXES[k].lat, IFR_FIXES[k].lon)); } catch (e) { _swallow(e); }
   try { Object.keys(TERMINAL_FIXES).forEach(k => add('tfix', k, TERMINAL_FIXES[k][0], TERMINAL_FIXES[k][1])); } catch (e) { _swallow(e); }

@@ -207,6 +207,29 @@ export async function run(page, t) {
   t.ok(dto.pop === 1 && dto.popBig, '지도 설명창의 D→ 는 큰 단추 하나');
   await page.evaluate(p => eval(p), PLAN);
 
+  // 지명 · 주소로 곧장 — 바깥 검색(geoSearch)은 꾸며 준다
+  const gd = await page.evaluate(async () => {
+    const g0 = geoSearch;
+    geoSearch = async q => [{ name: q + ' 대청봉', detail: '산 · OpenStreetMap', lat: 38.1194, lon: 128.4656, src: 'osm' }];
+    dtoOpen();
+    const q = document.getElementById('dto-q');
+    q.value = '설악산'; q.dispatchEvent(new Event('input'));
+    const btn = !!document.querySelector('#dto-res .dto-geo');
+    const awp0 = S.awp, n0 = S.wps.length;
+    q.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    await new Promise(r => setTimeout(r, 50));
+    const rows = [...document.querySelectorAll('#dto-res .dto-coord b')].map(b => b.textContent);
+    document.querySelector('#dto-res .dto-coord').click();
+    await new Promise(r => setTimeout(r, 50));
+    const w = S.wps[S.awp] || {};
+    geoSearch = g0;
+    return { btn, rows, n: S.wps.length - n0, at: S.awp === (awp0 >= 0 ? awp0 : 0), name: w.name, lat: w.lat, live: S.dtoLive, closed: !uiSheetIsOpen() };
+  });
+  t.ok(gd.btn && gd.rows.length === 1 && /설악산 대청봉/.test(gd.rows[0]), `D→ 에서 지명으로 찾는다 — 엔터 · 찾기 단추 (${gd.rows.join(',')})`);
+  t.ok(gd.n === 1 && gd.at && gd.name === '설악산 대청봉' && gd.lat === 38.1194 && gd.live && gd.closed,
+    `찾은 곳을 고르면 지금 가는 지점 앞에 끼워 곧장 (${gd.name})`);
+  await page.evaluate(p => eval(p), PLAN);
+
   // ── ⑪ 시트 ───────────────────────────────────────────────────────
   const sh = await page.evaluate(async () => {
     toggleAwyLayer();
