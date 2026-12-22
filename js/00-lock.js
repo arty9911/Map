@@ -29,24 +29,48 @@ function lockShow() {
     <img class="lk-mark" src="splash-mark.png" alt="">
     <h2 id="lk-title">VFR Mate</h2>
     <p>암호를 넣어 주십시오. 이 기기에서 한 번 맞히면 다시 묻지 않습니다.</p>
-    <input id="lk-pw" type="password" inputmode="text" autocapitalize="off" autocomplete="current-password" spellcheck="false" placeholder="암호" aria-label="암호">
+    <input id="lk-pw" type="password" inputmode="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="암호" aria-label="암호">
+    <label class="lk-show"><input type="checkbox" id="lk-show"> 암호 보기</label>
     <div class="lk-msg" id="lk-msg" aria-live="polite"></div>
     <button type="submit" id="lk-ok">열기</button>
+    <div class="lk-ver" id="lk-ver"></div>
   </form>`;
   document.body.appendChild(ov);
   const pw = document.getElementById('lk-pw'), msg = document.getElementById('lk-msg'), ok = document.getElementById('lk-ok');
+  document.getElementById('lk-show').addEventListener('change', e => { pw.type = e.target.checked ? 'text' : 'password'; });
+  try { appVersionLabel().then(v => { const el = document.getElementById('lk-ver'); if (el) el.textContent = '버전 ' + v; }).catch(() => {}); } catch (e) { /* 없어도 된다 */ }
+  lockSwUpdate();
   document.getElementById('lk-form').addEventListener('submit', async e => {
     e.preventDefault();
     if (!pw.value) { msg.textContent = '암호를 넣어 주십시오.'; return; }
     ok.disabled = true; msg.textContent = '확인 중…';
     let good = false;
-    try { good = await lockCheck(pw.value.trim()); } catch (err) { msg.textContent = '확인하지 못했습니다 — https 주소로 여십시오.'; ok.disabled = false; return; }
+    try { good = await lockCheck(lockNorm(pw.value)); } catch (err) { msg.textContent = '확인하지 못했습니다 — https 주소로 여십시오.'; ok.disabled = false; return; }
     if (good) { lockAccept(); return; }
     await new Promise(r => setTimeout(r, 800));   // 연달아 넣어 보기를 늦춘다
     ok.disabled = false; pw.value = ''; pw.focus();
     msg.textContent = '암호가 맞지 않습니다.';
+    lockSwUpdate();   // 옛 판(옛 암호)이 남아 있으면 새 판을 받아 다시 연다
   });
   setTimeout(() => { try { pw.focus(); } catch (e) { /* 손으로 누르면 된다 */ } }, 50);
+}
+// 넣은 말 다듬기 — 앞뒤 빈칸 · 전각 글자(＠ ０ 등) · 보이지 않는 글자를 걷어 낸다
+function lockNorm(v) {
+  return String(v || '').normalize('NFKC').replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
+}
+// 잠금 화면이 떠 있는 동안 새 판이 있는지 묻고, 받으면 바로 다시 연다
+// (잠금 화면에서는 비행 중일 수 없다 — 20-ops2 의 '새 버전' 띠는 이 화면에 가려 보이지 않는다)
+let _lkSwHooked = false;
+function lockSwUpdate() {
+  try {
+    if (!('serviceWorker' in navigator) || navigator.webdriver) return;
+    if (!_lkSwHooked) {
+      _lkSwHooked = true;
+      const had = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && document.getElementById('lock-ov')) location.reload(); });
+    }
+    navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {});
+  } catch (e) { /* 다음에 연다 */ }
 }
 function lockAccept() {
   try { localStorage.setItem('appLockV', LOCK_HASH.slice(0, 12)); } catch (e) { /* 이번엔 그대로 들어간다 */ }
