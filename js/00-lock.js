@@ -5,7 +5,7 @@
 // 공개 저장소의 정적 사이트라 이것은 '모르는 사람이 그냥 쓰지 못하게' 하는 문이다 — 코드 · 자료를 숨기지는 못한다.
 // 암호를 바꾸면(LOCK_HASH 가 바뀌면) 모든 기기에서 다시 묻는다. 맞힌 기록은 기기마다다(00-storage STORE_DEVICE).
 // 자동 검사(navigator.webdriver)에서는 띄우지 않는다 — 검사는 lockShow() 로 직접 본다.
-const LOCK_SALT = '7CF6a9+F8EbdgvshAjQpFw==', LOCK_ITER = 200000, LOCK_HASH = '0SUyndlqI397nnf+jGh8XjcoWPbgViLpvDueL3LCvDc=';
+const LOCK_SALT = 'buYhnME6kiLy4xgQZgqKPA==', LOCK_ITER = 200000, LOCK_HASH = 'hjT4kDI0/CGrVBUH9/safVNs8Yn6ZvmbOH1+eswrSnQ=';
 function lockOk() {
   try { return localStorage.getItem('appLockV') === LOCK_HASH.slice(0, 12); } catch (e) { return false; }
 }

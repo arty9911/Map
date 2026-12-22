@@ -1,6 +1,6 @@
 {
  "note": "앱 코드 지문 — scripts/fingerprint.mjs --write 로 만든다(node tests/run.mjs 가 새로 써 둔다). CI 는 지금 파일과 맞는지 본다.",
- "all": "a29f2e8deaac56b6",
+ "all": "b5b52e1017fe99ab",
  "n": 257,
  "files": {
   "css/base.css": "3b1890a7b316c507",
@@ -15,7 +15,7 @@
   "js/00-app.js": "63cade67fd792458",
   "js/00-consent.js": "cc6bccfcb00e29b3",
   "js/00-icons.js": "491bdd4669608b0d",
-  "js/00-lock.js": "63750116926ef0fa",
+  "js/00-lock.js": "3f3da88cf054cd65",
   "js/00-splash.js": "6c73434e8a8fc9e3",
   "js/00-storage.js": "342c03fdc1ceff9b",
   "js/00-ui.js": "bd5fd2908996fadb",
