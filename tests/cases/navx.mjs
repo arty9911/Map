@@ -176,6 +176,17 @@ export async function run(page, t) {
       kfsN: hzHelis().filter(h => h.kfs).length, kfsId: (identIndex().find(x => x.ident === 'KFS-WJ') || {}).name,
       heliDiv: [...area.querySelectorAll('.nrst-row.heli')].filter(e => !/산림항공/.test(e.textContent) && e.querySelector('[data-act="divertTo"]')).length,
       aptDiv: area.querySelectorAll('.nrst-row:not(.heli) [data-act="divertTo"]').length };
+    r.kfsSec = /산림항공 관리소/.test([...area.querySelectorAll('.nrst-sec')].map(e => e.textContent).join('|'));
+    // 관리소 · 헬기장은 따로 켜고 끈다(층 패널 두 줄)
+    r.rows = appCollect('layers:rows').join('');
+    kfsToggle(); switchMode('NRST'); hzDraw();
+    r.offSec = /산림항공 관리소/.test([...area.querySelectorAll('.nrst-sec')].map(e => e.textContent).join('|'));
+    r.offKfsRow = [...area.querySelectorAll('.nrst-row.heli')].some(e => /산림항공/.test(e.textContent));
+    r.offHeli = [...area.querySelectorAll('.nrst-row.heli')].length;
+    r.offKfsSym = document.querySelectorAll('.heli-sym.kfs').length; r.offHeliSym = document.querySelectorAll('.heli-sym:not(.kfs)').length;
+    r.flag = appStore.flag('kfsOn', true);
+    kfsToggle(); hzDraw();
+    r.back = document.querySelectorAll('.heli-sym.kfs').length;
     gpsMode = false;
     return r;
   });
@@ -183,6 +194,9 @@ export async function run(page, t) {
   t.ok(nr.sec && nr.heliRows === 2 && nr.heliDiv === 2, 'NRST 에 헬기장 묶음 · 회항 단추');
   t.ok(nr.kfsN === 13 && nr.kfsRow && nr.kfsId === '산림항공본부', `산림항공 관리소 13곳 — NRST · 찾기(KFS-WJ)에 (${nr.kfsN}/${nr.kfsRow}/${nr.kfsId})`);
   t.ok(hz.kfsSym >= 1, `지도에 산림항공 관리소 (${hz.kfsSym})`);
+  t.ok(nr.kfsSec && /kfsToggle\(\)/.test(nr.rows) && /heliToggle\(\)/.test(nr.rows), '산림항공 관리소는 NRST · 층 패널에서 헬기장과 따로');
+  t.ok(!nr.offSec && !nr.offKfsRow && nr.offHeli === 2 && nr.offKfsSym === 0 && nr.offHeliSym === 2 && nr.flag === false && nr.back >= 1,
+    `관리소만 끄면 헬기장은 그대로 (${nr.offHeli}/${nr.offKfsSym}/${nr.offHeliSym}/${nr.back})`);
   // 세계 주요 공항(34-world)
   // 시험 사본(file://)에는 data/ 가 없다 — 받아 오기를 꾸며 저장소의 파일을 준다
   const waTxt = fs.readFileSync(path.join(ROOT, 'data/world_airports.json'), 'utf8');
