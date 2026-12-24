@@ -18,7 +18,7 @@ const HZ_TTL_MS = 30 * 86400e3, HZ_RETRY_MS = 5 * 60e3;
 const HZ_OBST_Z = 10, HZ_OBST_LBL_Z = 12, HZ_HELI_Z = 9, HZ_HELI_LBL_Z = 11, HZ_TICK_Z = 11, HZ_AIP_Z = 9, HZ_AIP_LBL_Z = 11;
 const FT = 3.28084;
 let obstLayerOn = appStore.flag('obstOn', true), obstWarnOn = appStore.flag('obstWarn', true);
-let heliLayerOn = appStore.flag('heliOn', true), msaGridOn = appStore.flag('msaOn', false);
+let heliLayerOn = appStore.flag('heliOn', true), kfsLayerOn = appStore.flag('kfsOn', true), msaGridOn = appStore.flag('msaOn', false);
 
 const HZ = { cells: new Map(), pend: new Set(), fail: new Map(), queue: [], running: 0, gen: 0 };
 const HZ_FETCH_MS = 20000;   // 응답이 없으면 끊는다 — 걸린 요청이 줄(동시 2개)을 막지 않게
@@ -382,7 +382,7 @@ let _hzDrawn = null;
 function hzDraw(force) {
   if (typeof leafMap === 'undefined') return;
   const z = leafMap.getZoom(), view = leafMap.getBounds();
-  const sig = [z, obstLayerOn, heliLayerOn, HZ.cells.size, _hzVer, hzAipObst().length].join();
+  const sig = [z, obstLayerOn, heliLayerOn, kfsLayerOn, HZ.cells.size, _hzVer, hzAipObst().length].join();
   if (!force && _hzDrawn && _hzDrawn.sig === sig && _hzDrawn.b.contains(view)) return;
   if (_hzGroup) { leafMap.removeLayer(_hzGroup); _hzGroup = null; }
   if (_heliGroup) { leafMap.removeLayer(_heliGroup); _heliGroup = null; }
@@ -424,10 +424,11 @@ function hzDraw(force) {
     });
     _hzGroup.addTo(leafMap);
   }
-  if (heliLayerOn && z >= HZ_KFS_Z) {
+  if ((heliLayerOn || kfsLayerOn) && z >= HZ_KFS_Z) {
     _heliGroup = L.layerGroup();
     hzHelis().forEach(h => {
-      if (!vb.contains([h.lat, h.lon]) || (!h.kfs && z < HZ_HELI_Z)) return;
+      if (h.kfs ? !kfsLayerOn : (!heliLayerOn || z < HZ_HELI_Z)) return;   // 관리소 · 헬기장은 따로 켠다
+      if (!vb.contains([h.lat, h.lon])) return;
       const lbl = (z >= HZ_HELI_LBL_Z || h.kfs) && h.name ? `<span class="heli-lbl">${escHtml(h.name)}</span>` : '';
       const mk = L.marker([h.lat, h.lon], { keyboard: false, zIndexOffset: h.kfs ? 300 : 0, icon: L.divIcon({ className: '', iconSize: [18, 18], iconAnchor: [9, 9],
         html: `<div class="heli-sym${h.hosp ? ' hosp' : ''}${h.kfs ? ' kfs' : ''}">H${lbl}</div>` }) });
@@ -452,6 +453,7 @@ function heliPopupHtml(h) {
 function _hzLayerToggle(which) {
   if (which === 'obst') { obstLayerOn = !obstLayerOn; appStore.setFlag('obstOn', obstLayerOn); }
   else if (which === 'heli') { heliLayerOn = !heliLayerOn; appStore.setFlag('heliOn', heliLayerOn); }
+  else if (which === 'kfs') { kfsLayerOn = !kfsLayerOn; appStore.setFlag('kfsOn', kfsLayerOn); }
   else if (which === 'msa') { msaGridOn = !msaGridOn; appStore.setFlag('msaOn', msaGridOn); msaDraw(); }
   else if (which === 'warn') { obstWarnOn = !obstWarnOn; appStore.setFlag('obstWarn', obstWarnOn); obstAlertTick(); }
   hzRequestTick(); hzDraw();
@@ -459,6 +461,7 @@ function _hzLayerToggle(which) {
 }
 function obstToggle() { _hzLayerToggle('obst'); }
 function heliToggle() { _hzLayerToggle('heli'); }
+function kfsToggle() { _hzLayerToggle('kfs'); }
 function msaToggle() { _hzLayerToggle('msa'); }
 function obstWarnToggle() { _hzLayerToggle('warn'); }
 
@@ -580,10 +583,9 @@ appEvery('obstAlert', 2000, obstAlertTick, { flying: true });
 
 // ── NRST 에 헬기장 ───────────────────────────────────────────────
 appOn('cdu:screen', (mode, container) => {
-    if (mode !== 'NRST' || !heliLayerOn) return;
+    if (mode !== 'NRST' || !(heliLayerOn || kfsLayerOn)) return;
     try { hzRequestTick(); } catch (e) { _swallow(e); }
-    const hs = hzNearestHelis(5).filter(h => h.d <= 50);
-    const rows = hs.map(h => {
+    const row = h => {
       const ident = (h.icao || ('H-' + (h.name || '헬기장').replace(/['"\\]/g, ''))).slice(0, 12);
       return `<div class="nrst-row heli">` +
         `<div class="nrst-main"><div class="nrst-id">Ⓗ <span>${escHtml(h.name || (h.kind === 'heliport' ? '헬리포트' : '헬리패드'))}</span></div>` +
@@ -591,10 +593,18 @@ appOn('cdu:screen', (mode, container) => {
         `<div class="nrst-nav"><b>${brg3(h.brg)}°</b><span>${uDistC(h.d)}</span></div>` +
         `<div class="nrst-acts"><div ${act('divertTo', ident, h.lat, h.lon)} class="ui-btn danger sm" title="회항">↪</div>` +
         `<div ${act('mapDirectToPoint', ident, h.lat, h.lon)} class="ui-btn primary sm">D→</div></div></div>`;
-    }).join('');
-    container.insertAdjacentHTML('beforeend',
-      `<div class="nrst-sec">헬기장 · 헬리패드 <span>OpenStreetMap · 사용 전 허가 확인</span></div>` +
-      (rows ? `<div class="nrst-list">${rows}</div>` : `<div class="ui-empty-d" style="padding:6px 4px;">50NM 안에 받아 둔 헬기장 자료가 없습니다${navigator.onLine === false ? ' (오프라인)' : ' — 잠시 뒤 ↻ 새로'}</div>`));
+    };
+    // 산림항공 관리소(늘 들고 있음 — 가까운 3곳은 거리와 상관없이) · 헬기장 · 헬리패드(OSM, 50NM 안)를 따로 보인다
+    const near = hzNearestHelis(hzHelis().length);
+    if (kfsLayerOn) container.insertAdjacentHTML('beforeend',
+      `<div class="nrst-sec">산림항공 관리소 <span>도로명주소 기준 좌표</span></div>` +
+      `<div class="nrst-list">${near.filter(h => h.kfs).slice(0, 3).map(row).join('')}</div>`);
+    if (heliLayerOn) {
+      const rows = near.filter(h => !h.kfs && h.d <= 50).slice(0, 5).map(row).join('');
+      container.insertAdjacentHTML('beforeend',
+        `<div class="nrst-sec">헬기장 · 헬리패드 <span>OpenStreetMap · 사용 전 허가 확인</span></div>` +
+        (rows ? `<div class="nrst-list">${rows}</div>` : `<div class="ui-empty-d" style="padding:6px 4px;">50NM 안에 받아 둔 헬기장 자료가 없습니다${navigator.onLine === false ? ' (오프라인)' : ' — 잠시 뒤 ↻ 새로'}</div>`));
+    }
 });
 
 // ── 최저 안전 고도 격자(MSA) ─────────────────────────────────────
@@ -752,8 +762,10 @@ try { leafMap.on('zoomend', () => { try { msaDraw(); } catch (e) { _swallow(e); 
 // ── 레이어 패널 · 설정 ───────────────────────────────────────────
 // 장애물(고압선) · 안전고도 격자는 지도 버튼 줄의 Obstacle 단추에서 켠다(18-design) — 여기엔 헬기장만
 appOn('layers:rows', () =>
+      `<label class="aspc-item"><input type="checkbox" ${kfsLayerOn ? 'checked' : ''} data-onchange="kfsToggle()">` +
+        `<span style="color:#2e7d32;">■</span> 산림항공 관리소 <span class="aspc-sub">${KFS_BASES.length}곳 · 줌 ${HZ_KFS_Z}+</span></label>` +
       `<label class="aspc-item"><input type="checkbox" ${heliLayerOn ? 'checked' : ''} data-onchange="heliToggle()">` +
-        `<span style="color:#4fc3f7;">■</span> 헬기장 · 헬리패드 <span class="aspc-sub">산림항공 관리소 · OSM · 줌 ${HZ_HELI_Z}+</span></label>`);
+        `<span style="color:#4fc3f7;">■</span> 헬기장 · 헬리패드 <span class="aspc-sub">OSM · 줌 ${HZ_HELI_Z}+</span></label>`);
 
 try { hzRequestTick(); hzDraw(); } catch (e) { _swallow(e); }
-appRegister({ obstToggle, heliToggle, msaToggle, obstWarnToggle, mapDirectToPoint });
+appRegister({ obstToggle, heliToggle, kfsToggle, msaToggle, obstWarnToggle, mapDirectToPoint });
