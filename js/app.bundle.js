@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/data/maritime.js"],[3958,"js/00-app.js"],[4267,"js/00-splash.js"],[4342,"js/00-storage.js"],[4759,"js/00-ui.js"],[5111,"js/00-lock.js"],[5194,"js/00-consent.js"],[5279,"js/00-icons.js"],[5512,"js/01-state.js"],[6203,"js/01-events.js"],[6344,"js/02-math.js"],[7003,"js/03-pfd.js"],[7968,"js/04-map.js"],[8424,"js/05-gps.js"],[9245,"js/05-gps-map.js"],[10147,"js/06-nav.js"],[10960,"js/06-nav-wpt.js"],[11802,"js/07-loop.js"],[12325,"js/08-ifrdb.js"],[12955,"js/09-session.js"],[14163,"js/09-cdu.js"],[15381,"js/10-tools.js"],[15990,"js/10-mapinfo.js"],[16618,"js/10-notam.js"],[17371,"js/10-geo.js"],[17768,"js/10-mappanel.js"],[17948,"js/11-charts.js"],[18598,"js/11-chartcal.js"],[19487,"js/11-chartgeo.js"],[19916,"js/11-chartview.js"],[20710,"js/11c-charts-relay.js"],[21098,"js/12-assist.js"],[21429,"js/12-layers.js"],[21650,"js/12-design.js"],[22114,"js/12-flight.js"],[22532,"js/13-logbook.js"],[23274,"js/13-trackpoint.js"],[24314,"js/13-route.js"],[24601,"js/13-data.js"],[24939,"js/13-turn.js"],[25266,"js/13-hazard.js"],[26040,"js/13-ops.js"],[26877,"js/13-vsd.js"],[27065,"js/13-wind.js"],[27154,"js/13-gpsalt.js"],[27259,"js/13-search.js"],[27354,"js/13-dataupd.js"],[27614,"js/13-vfr.js"],[28053,"js/13-tips.js"],[28124,"js/13-polish.js"],[28216,"js/14-navaid.js"],[28558,"js/15-mapui.js"],[29292,"js/16-iconui.js"],[29412,"js/16-navauto.js"],[29525,"js/16-radio.js"],[29652,"js/17-ux.js"],[29981,"js/18-design.js"],[30394,"js/19-ptsym.js"],[30846,"js/20-wx.js"],[31293,"js/20-traffic.js"],[31789,"js/20-ops2.js"],[32128,"js/20-offline.js"],[32360,"js/21-power.js"],[32458,"js/21-share.js"],[32814,"js/22-qr.js"],[33123,"js/23-terrain.js"],[33460,"js/23-logpdf.js"],[33663,"js/23-help.js"],[33853,"js/24-route.js"],[34251,"js/24-sync.js"],[34532,"js/26-rx.js"],[34963,"js/26-dark.js"],[35073,"js/26-credit.js"],[35134,"js/27-tiles.js"],[35328,"js/28-check.js"],[35545,"js/29-fcst.js"],[35696,"js/29-team.js"],[36426,"js/29-team-ui.js"],[37249,"js/29-native.js"],[37357,"js/30-mapkind.js"],[37496,"js/31-view3d.js"],[38109,"js/32-mission.js"],[38438,"js/32-sea.js"],[38612,"js/32-maritime.js"],[38886,"js/32-drift.js"],[39164,"js/32-smooth.js"],[39261,"js/33-vflight.js"],[39484,"js/33-feedback.js"],[39898,"js/34-world.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/data/maritime.js"],[3958,"js/00-app.js"],[4267,"js/00-splash.js"],[4342,"js/00-storage.js"],[4759,"js/00-ui.js"],[5111,"js/00-lock.js"],[5194,"js/00-consent.js"],[5279,"js/00-icons.js"],[5512,"js/01-state.js"],[6203,"js/01-events.js"],[6344,"js/02-math.js"],[7003,"js/03-pfd.js"],[7968,"js/04-map.js"],[8424,"js/05-gps.js"],[9245,"js/05-gps-map.js"],[10147,"js/06-nav.js"],[10960,"js/06-nav-wpt.js"],[11802,"js/07-loop.js"],[12325,"js/08-ifrdb.js"],[12955,"js/09-session.js"],[14163,"js/09-cdu.js"],[15381,"js/10-tools.js"],[15990,"js/10-mapinfo.js"],[16618,"js/10-notam.js"],[17371,"js/10-geo.js"],[17768,"js/10-mappanel.js"],[17948,"js/11-charts.js"],[18598,"js/11-chartcal.js"],[19487,"js/11-chartgeo.js"],[19916,"js/11-chartview.js"],[20710,"js/11c-charts-relay.js"],[21098,"js/12-assist.js"],[21429,"js/12-layers.js"],[21650,"js/12-design.js"],[22114,"js/12-flight.js"],[22532,"js/13-logbook.js"],[23274,"js/13-trackpoint.js"],[24314,"js/13-route.js"],[24601,"js/13-data.js"],[24939,"js/13-turn.js"],[25266,"js/13-hazard.js"],[26047,"js/13-ops.js"],[26884,"js/13-vsd.js"],[27072,"js/13-wind.js"],[27161,"js/13-gpsalt.js"],[27266,"js/13-search.js"],[27361,"js/13-dataupd.js"],[27621,"js/13-vfr.js"],[28060,"js/13-tips.js"],[28131,"js/13-polish.js"],[28223,"js/14-navaid.js"],[28565,"js/15-mapui.js"],[29299,"js/16-iconui.js"],[29419,"js/16-navauto.js"],[29532,"js/16-radio.js"],[29659,"js/17-ux.js"],[29988,"js/18-design.js"],[30401,"js/19-ptsym.js"],[30853,"js/20-wx.js"],[31300,"js/20-traffic.js"],[31796,"js/20-ops2.js"],[32135,"js/20-offline.js"],[32367,"js/21-power.js"],[32465,"js/21-share.js"],[32821,"js/22-qr.js"],[33130,"js/23-terrain.js"],[33467,"js/23-logpdf.js"],[33670,"js/23-help.js"],[33860,"js/24-route.js"],[34258,"js/24-sync.js"],[34539,"js/26-rx.js"],[34970,"js/26-dark.js"],[35080,"js/26-credit.js"],[35141,"js/27-tiles.js"],[35335,"js/28-check.js"],[35552,"js/29-fcst.js"],[35703,"js/29-team.js"],[36433,"js/29-team-ui.js"],[37256,"js/29-native.js"],[37364,"js/30-mapkind.js"],[37503,"js/31-view3d.js"],[38116,"js/32-mission.js"],[38445,"js/32-sea.js"],[38619,"js/32-maritime.js"],[38893,"js/32-drift.js"],[39171,"js/32-smooth.js"],[39268,"js/33-vflight.js"],[39491,"js/33-feedback.js"],[39905,"js/34-world.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -25262,7 +25262,7 @@ appEvery('trendDraw',1000,trendRedraw,{visual:true});
 appRegister({routeTurnsToggle,trendToggle,wpFlyToggle});
 } catch (e) { __bundleErr(e); }
 // ── js/13-hazard.js
-try { __g({ hzParseHeight: hzParseHeight$$b, hzDefaultHeight: hzDefaultHeight$$b, hzAipObst: hzAipObst$$b, hzTopFt: hzTopFt$$b, _hzBbox: _hzBbox$$b, hzQuery: hzQuery$$b, hzParse: hzParse$$b, _hzOpen: _hzOpen$$b, _hzDbGet: _hzDbGet$$b, _hzIndex: _hzIndex$$b, _hzIndexSave: _hzIndexSave$$b, _hzTouch: _hzTouch$$b, hzStats: hzStats$$b, _hzEvict: _hzEvict$$b, _hzDbPut: _hzDbPut$$b, hzCellKey: hzCellKey$$b, hzWant: hzWant$$b, _hzPump: _hzPump$$b, hzReset: hzReset$$b, overpassFetch: overpassFetch$$b, _hzLoad: _hzLoad$$b, _hzChanged: _hzChanged$$b, _hzCellsAround: _hzCellsAround$$b, hzObstacles: hzObstacles$$b, hzHelis: hzHelis$$b, hzNearestHelis: hzNearestHelis$$b, hzRequestTick: hzRequestTick$$b, _hzMastIcon: _hzMastIcon$$b, _hzAipIcon: _hzAipIcon$$b, hzAipPopupHtml: hzAipPopupHtml$$b, hzPopupHtml: hzPopupHtml$$b, hzDraw: hzDraw$$b, heliPopupHtml: heliPopupHtml$$b, _hzLayerToggle: _hzLayerToggle$$b, obstToggle: obstToggle$$b, heliToggle: heliToggle$$b, kfsToggle: kfsToggle$$b, msaToggle: msaToggle$$b, obstWarnToggle: obstWarnToggle$$b, _hzXY: _hzXY$$b, obstThreats: obstThreats$$b, obstAlertTick: obstAlertTick$$b, _msaTileKeys: _msaTileKeys$$b, _msaTileMax: _msaTileMax$$b, msaTerrainFt: msaTerrainFt$$b, msaCell: msaCell$$b, msaLabelHtml: msaLabelHtml$$b, msaDraw: msaDraw$$b, msaHere: msaHere$$b });
+try { __g({ hzParseHeight: hzParseHeight$$b, hzDefaultHeight: hzDefaultHeight$$b, hzAipObst: hzAipObst$$b, hzTopFt: hzTopFt$$b, _hzBbox: _hzBbox$$b, hzQuery: hzQuery$$b, hzParse: hzParse$$b, _hzOpen: _hzOpen$$b, _hzDbGet: _hzDbGet$$b, _hzIndex: _hzIndex$$b, _hzIndexSave: _hzIndexSave$$b, _hzTouch: _hzTouch$$b, hzStats: hzStats$$b, _hzEvict: _hzEvict$$b, _hzDbPut: _hzDbPut$$b, hzCellKey: hzCellKey$$b, hzWant: hzWant$$b, _hzPump: _hzPump$$b, hzReset: hzReset$$b, overpassFetch: overpassFetch$$b, _hzLoad: _hzLoad$$b, _hzChanged: _hzChanged$$b, _hzCellsAround: _hzCellsAround$$b, hzObstacles: hzObstacles$$b, hzHelis: hzHelis$$b, hzNearestHelis: hzNearestHelis$$b, hzRequestTick: hzRequestTick$$b, _hzMastIcon: _hzMastIcon$$b, _hzAipIcon: _hzAipIcon$$b, hzAipPopupHtml: hzAipPopupHtml$$b, hzPopupHtml: hzPopupHtml$$b, hzDraw: hzDraw$$b, heliPopupHtml: heliPopupHtml$$b, _hzLayerToggle: _hzLayerToggle$$b, obstToggle: obstToggle$$b, heliToggle: heliToggle$$b, kfsToggle: kfsToggle$$b, padToggle: padToggle$$b, _hzOsmOn: _hzOsmOn$$b, msaToggle: msaToggle$$b, obstWarnToggle: obstWarnToggle$$b, _hzXY: _hzXY$$b, obstThreats: obstThreats$$b, obstAlertTick: obstAlertTick$$b, _msaTileKeys: _msaTileKeys$$b, _msaTileMax: _msaTileMax$$b, msaTerrainFt: msaTerrainFt$$b, msaCell: msaCell$$b, msaLabelHtml: msaLabelHtml$$b, msaDraw: msaDraw$$b, msaHere: msaHere$$b });
 
 
 
@@ -25283,7 +25283,7 @@ var HZ_TTL_MS=30*86400e3,HZ_RETRY_MS=5*60e3;
 var HZ_OBST_Z=10,HZ_OBST_LBL_Z=12,HZ_HELI_Z=9,HZ_HELI_LBL_Z=11,HZ_TICK_Z=11,HZ_AIP_Z=9,HZ_AIP_LBL_Z=11;
 var FT=3.28084;
 var obstLayerOn=appStore.flag('obstOn',true),obstWarnOn=appStore.flag('obstWarn',true);
-var heliLayerOn=appStore.flag('heliOn',true),kfsLayerOn=appStore.flag('kfsOn',true),msaGridOn=appStore.flag('msaOn',false);
+var heliLayerOn=appStore.flag('heliOn',true),padLayerOn=appStore.flag('padOn',heliLayerOn),kfsLayerOn=appStore.flag('kfsOn',true),msaGridOn=appStore.flag('msaOn',false);
 
 var HZ={cells:new Map(),pend:new Set(),fail:new Map(),queue:[],running:0,gen:0};
 var HZ_FETCH_MS=20000;
@@ -25568,11 +25568,11 @@ return hzHelis().map(h=>Object.assign({},h,{d:distance(lat,lon,h.lat,h.lon),brg:
 }
 
 function hzRequestTick$$b(){
-if(!(obstLayerOn||obstWarnOn||heliLayerOn||msaGridOn))return;
+if(!(obstLayerOn||obstWarnOn||heliLayerOn||padLayerOn||msaGridOn))return;
 const want=[];
 const ac=Number.isFinite(S.lat)&&Number.isFinite(S.lon);
 if(ac&&(obstWarnOn||obstLayerOn))_hzCellsAround('o',S.lat,S.lon,3).forEach(k=>want.push(k));
-if(ac&&heliLayerOn)_hzCellsAround('h',S.lat,S.lon,25).forEach(k=>want.push(k));
+if(ac&&(heliLayerOn||padLayerOn))_hzCellsAround('h',S.lat,S.lon,25).forEach(k=>want.push(k));
 try{
 const z=leafMap.getZoom(),b=leafMap.getBounds();
 const cells=(kind,cz)=>{
@@ -25582,7 +25582,7 @@ for(let d=Math.floor(b.getWest() / c);d<=Math.floor(b.getEast() / c);d++)out.pus
 return out.length<=cz?out:[];
 };
 if(z>=HZ_OBST_Z&&(obstLayerOn||msaGridOn))cells('o',12).forEach(k=>want.push(k));
-if(z>=HZ_HELI_Z-1&&heliLayerOn)cells('h',6).forEach(k=>want.push(k));
+if(z>=HZ_HELI_Z-1&&(heliLayerOn||padLayerOn))cells('h',6).forEach(k=>want.push(k));
 }catch(e){_swallow(e);}
 want.forEach(hzWant);
 }
@@ -25647,7 +25647,7 @@ var _hzDrawn=null;
 function hzDraw$$b(force){
 if(typeof leafMap==='undefined')return;
 const z=leafMap.getZoom(),view=leafMap.getBounds();
-const sig=[z,obstLayerOn,heliLayerOn,kfsLayerOn,HZ.cells.size,_hzVer,hzAipObst().length].join();
+const sig=[z,obstLayerOn,heliLayerOn,padLayerOn,kfsLayerOn,HZ.cells.size,_hzVer,hzAipObst().length].join();
 if(!force&&_hzDrawn&&_hzDrawn.sig===sig&&_hzDrawn.b.contains(view))return;
 if(_hzGroup){leafMap.removeLayer(_hzGroup);_hzGroup=null;}
 if(_heliGroup){leafMap.removeLayer(_heliGroup);_heliGroup=null;}
@@ -25689,10 +25689,10 @@ _hzGroup.addLayer(mk);
 });
 _hzGroup.addTo(leafMap);
 }
-if((heliLayerOn||kfsLayerOn)&&z>=HZ_KFS_Z){
+if((heliLayerOn||padLayerOn||kfsLayerOn)&&z>=HZ_KFS_Z){
 _heliGroup=L.layerGroup();
 hzHelis().forEach(h=>{
-if(h.kfs?!kfsLayerOn:(!heliLayerOn||z<HZ_HELI_Z))return;
+if(h.kfs?!kfsLayerOn:(!_hzOsmOn(h)||z<HZ_HELI_Z))return;
 if(!vb.contains([h.lat,h.lon]))return;
 const lbl=(z>=HZ_HELI_LBL_Z||h.kfs)&&h.name?`<span class="heli-lbl">${escHtml(h.name)}</span>`:'';
 const mk=L.marker([h.lat,h.lon],{keyboard:false,zIndexOffset:h.kfs?300:0,icon:L.divIcon({className:'',iconSize:[18,18],iconAnchor:[9,9],
@@ -25718,6 +25718,7 @@ note:(_lyFromAc(h.lat,h.lon)||'')+(h.kfs?' — 도로명주소 기준 좌표: �
 function _hzLayerToggle$$b(which){
 if(which==='obst'){obstLayerOn=!obstLayerOn;appStore.setFlag('obstOn',obstLayerOn);}
 else if(which==='heli'){heliLayerOn=!heliLayerOn;appStore.setFlag('heliOn',heliLayerOn);}
+else if(which==='pad'){padLayerOn=!padLayerOn;appStore.setFlag('padOn',padLayerOn);}
 else if(which==='kfs'){kfsLayerOn=!kfsLayerOn;appStore.setFlag('kfsOn',kfsLayerOn);}
 else if(which==='msa'){msaGridOn=!msaGridOn;appStore.setFlag('msaOn',msaGridOn);msaDraw();}
 else if(which==='warn'){obstWarnOn=!obstWarnOn;appStore.setFlag('obstWarn',obstWarnOn);obstAlertTick();}
@@ -25727,6 +25728,9 @@ try{_lyPanelSync();}catch(e){_swallow(e);}
 function obstToggle$$b(){_hzLayerToggle('obst');}
 function heliToggle$$b(){_hzLayerToggle('heli');}
 function kfsToggle$$b(){_hzLayerToggle('kfs');}
+function padToggle$$b(){_hzLayerToggle('pad');}
+
+function _hzOsmOn$$b(h){return h.kind==='heliport'?heliLayerOn:padLayerOn;}
 function msaToggle$$b(){_hzLayerToggle('msa');}
 function obstWarnToggle$$b(){_hzLayerToggle('warn');}
 
@@ -25848,7 +25852,7 @@ appEvery('obstAlert',2000,obstAlertTick,{flying:true});
 
 
 appOn('cdu:screen',(mode,container)=>{
-if(mode!=='NRST'||!(heliLayerOn||kfsLayerOn))return;
+if(mode!=='NRST'||!(heliLayerOn||padLayerOn||kfsLayerOn))return;
 try{hzRequestTick();}catch(e){_swallow(e);}
 const row=h=>{
 const ident=(h.icao||('H-'+(h.name||'헬기장').replace(/['"\\]/g,''))).slice(0,12);
@@ -25864,10 +25868,11 @@ const near=hzNearestHelis(hzHelis().length);
 if(kfsLayerOn)container.insertAdjacentHTML('beforeend',
 `<div class="nrst-sec">산림항공 관리소 <span>도로명주소 기준 좌표</span></div>`+
 `<div class="nrst-list">${near.filter(h=>h.kfs).slice(0,3).map(row).join('')}</div>`);
-if(heliLayerOn){
-const rows=near.filter(h=>!h.kfs&&h.d<=50).slice(0,5).map(row).join('');
+if(heliLayerOn||padLayerOn){
+const rows=near.filter(h=>!h.kfs&&_hzOsmOn(h)&&h.d<=50).slice(0,5).map(row).join('');
+const ttl=heliLayerOn&&padLayerOn?'헬기장 · 헬리패드':heliLayerOn?'헬기장':'헬리패드';
 container.insertAdjacentHTML('beforeend',
-`<div class="nrst-sec">헬기장 · 헬리패드 <span>OpenStreetMap · 사용 전 허가 확인</span></div>`+
+`<div class="nrst-sec">${ttl} <span>OpenStreetMap · 사용 전 허가 확인</span></div>`+
 (rows?`<div class="nrst-list">${rows}</div>`:`<div class="ui-empty-d" style="padding:6px 4px;">50NM 안에 받아 둔 헬기장 자료가 없습니다${navigator.onLine===false?' (오프라인)':' — 잠시 뒤 ↻ 새로'}</div>`));
 }
 });
@@ -26030,10 +26035,12 @@ appOn('layers:rows',()=>
 `<label class="aspc-item"><input type="checkbox" ${kfsLayerOn?'checked':''} data-onchange="kfsToggle()">`+
 `<span style="color:#2e7d32;">■</span> 산림항공 관리소 <span class="aspc-sub">${KFS_BASES.length}곳 · 줌 ${HZ_KFS_Z}+</span></label>`+
 `<label class="aspc-item"><input type="checkbox" ${heliLayerOn?'checked':''} data-onchange="heliToggle()">`+
-`<span style="color:#4fc3f7;">■</span> 헬기장 · 헬리패드 <span class="aspc-sub">OSM · 줌 ${HZ_HELI_Z}+</span></label>`);
+`<span style="color:#4fc3f7;">■</span> 헬기장 <span class="aspc-sub">OSM · 줌 ${HZ_HELI_Z}+</span></label>`+
+`<label class="aspc-item"><input type="checkbox" ${padLayerOn?'checked':''} data-onchange="padToggle()">`+
+`<span style="color:#4fc3f7;">■</span> 헬리패드 <span class="aspc-sub">병원 옥상 등 · OSM · 줌 ${HZ_HELI_Z}+</span></label>`);
 
 try{hzRequestTick();hzDraw();}catch(e){_swallow(e);}
-appRegister({obstToggle,heliToggle,kfsToggle,msaToggle,obstWarnToggle,mapDirectToPoint});
+appRegister({obstToggle,heliToggle,padToggle,kfsToggle,msaToggle,obstWarnToggle,mapDirectToPoint});
 } catch (e) { __bundleErr(e); }
 // ── js/13-ops.js
 try { __g({ settingsExtraRows: settingsExtraRows$$b, wxMins: wxMins$$b, wxMinsSet: wxMinsSet$$b, wxMinsStep: wxMinsStep$$b, metarWind: metarWind$$b, rwyHeadings: rwyHeadings$$b, rwyWind: rwyWind$$b, wxMinsCheck: wxMinsCheck$$b, renderMinsScreen: renderMinsScreen$$b, wxMinsReset: wxMinsReset$$b, gpsAccLevel: gpsAccLevel$$b, gpsAccTick: gpsAccTick$$b, apprAirport: apprAirport$$b, _aptFreqs: _aptFreqs$$b, apprInfo: apprInfo$$b, apprCardHtml: apprCardHtml$$b, apprShow: apprShow$$b, apprMini: apprMini$$b, apprExpand: apprExpand$$b, apprClose: apprClose$$b, apprPutCom: apprPutCom$$b, apprTick: apprTick$$b, divertTo: divertTo$$b, pbdParse: pbdParse$$b, pbdBase: pbdBase$$b, pbdResolve: pbdResolve$$b, rulerFromAc: rulerFromAc$$b, _vhf: _vhf$$b, _infoOk: _infoOk$$b, _appFreqByName: _appFreqByName$$b, aspcFreqFor: aspcFreqFor$$b, freqSuggestCalc: freqSuggestCalc$$b, freqTick: freqTick$$b, freqChipTap: freqChipTap$$b, ftLog: ftLog$$b, _ftSave: _ftSave$$b, ftCurrent: ftCurrent$$b, _ftSetCur: _ftSetCur$$b, ftPlace: ftPlace$$b, ftAglFt: ftAglFt$$b, ftTick: ftTick$$b, ftToggle: ftToggle$$b, ftToggleHere: ftToggleHere$$b, ftDelete: ftDelete$$b, ftCsv: ftCsv$$b, ftExportCsv: ftExportCsv$$b, renderFtimesScreen: renderFtimesScreen$$b, briefData: briefData$$b, _briefObstTop: _briefObstTop$$b, briefText: briefText$$b, renderBriefScreen: renderBriefScreen$$b, _briefMoonTxt: _briefMoonTxt$$b, briefStatus: briefStatus$$b, briefJump: briefJump$$b, briefOpen: briefOpen$$b, homeWxOpen: homeWxOpen$$b, homeWxBrief: homeWxBrief$$b, homeWxExt: homeWxExt$$b, briefRefresh: briefRefresh$$b, briefCopy: briefCopy$$b, briefShare: briefShare$$b, _ymAge: _ymAge$$b, dataValidity: dataValidity$$b, _dcAgo: _dcAgo$$b, dataCollect: dataCollect$$b, renderDataScreen: renderDataScreen$$b });

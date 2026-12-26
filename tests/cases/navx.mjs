@@ -186,6 +186,12 @@ export async function run(page, t) {
     r.offKfsSym = document.querySelectorAll('.heli-sym.kfs').length; r.offHeliSym = document.querySelectorAll('.heli-sym:not(.kfs)').length;
     r.flag = appStore.flag('kfsOn', true);
     kfsToggle(); hzDraw();
+    // 헬기장(heliport) · 헬리패드(helipad)도 따로 — 헬리패드만 끄면 성남 헬기장만 남는다
+    padToggle(); switchMode('NRST'); hzDraw();
+    r.padOffRows = [...area.querySelectorAll('.nrst-row.heli')].filter(e => !/산림항공/.test(e.textContent)).map(e => e.querySelector('.nrst-id span').textContent);
+    r.padOffSym = document.querySelectorAll('.heli-sym:not(.kfs)').length; r.padOffTtl = [...area.querySelectorAll('.nrst-sec')].map(e => e.firstChild.textContent.trim()).join('|');
+    r.padFlag = appStore.flag('padOn', true);
+    padToggle(); hzDraw();
     r.back = document.querySelectorAll('.heli-sym.kfs').length;
     gpsMode = false;
     return r;
@@ -194,6 +200,8 @@ export async function run(page, t) {
   t.ok(nr.sec && nr.heliRows === 2 && nr.heliDiv === 2, 'NRST 에 헬기장 묶음 · 회항 단추');
   t.ok(nr.kfsN === 13 && nr.kfsRow && nr.kfsId === '산림항공본부', `산림항공 관리소 13곳 — NRST · 찾기(KFS-WJ)에 (${nr.kfsN}/${nr.kfsRow}/${nr.kfsId})`);
   t.ok(hz.kfsSym >= 1, `지도에 산림항공 관리소 (${hz.kfsSym})`);
+  t.ok(/padToggle\(\)/.test(nr.rows) && nr.padOffRows.join() === '성남 헬기장' && nr.padOffSym === 1 && /\|헬기장/.test('|' + nr.padOffTtl) && nr.padFlag === false,
+    `헬리패드만 끄면 헬기장만 남는다 (${nr.padOffRows.join()} / ${nr.padOffSym} / ${nr.padOffTtl})`);
   t.ok(nr.kfsSec && /kfsToggle\(\)/.test(nr.rows) && /heliToggle\(\)/.test(nr.rows), '산림항공 관리소는 NRST · 층 패널에서 헬기장과 따로');
   t.ok(!nr.offSec && !nr.offKfsRow && nr.offHeli === 2 && nr.offKfsSym === 0 && nr.offHeliSym === 2 && nr.flag === false && nr.back >= 1,
     `관리소만 끄면 헬기장은 그대로 (${nr.offHeli}/${nr.offKfsSym}/${nr.offHeliSym}/${nr.back})`);
