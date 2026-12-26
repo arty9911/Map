@@ -284,12 +284,13 @@ html.splash-on, html.splash-on body { height: 100%; overscroll-behavior: none; }
 @keyframes spCardIn { from { transform: rotate(-40deg); opacity: 0; } to { transform: rotate(0); opacity: 1; } }
 @keyframes spFade { from { opacity: 0; } to { opacity: 1; } }
 #splash .sp-foot { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-#splash-start { width: min(240px, 62vw); height: 48px; border-radius: 24px; border: 1px solid rgba(159,216,255,.5);
+#splash-start { width: min(200px, 52vw); height: 44px; border-radius: 12px; border: 1px solid rgba(159,216,255,.5);
   background: rgba(10,30,52,.7); color: #9fb3c8; font: 800 16px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   letter-spacing: 6px; text-indent: 6px; cursor: pointer; transition: background .3s, color .3s, box-shadow .3s, transform .1s; }
-#splash-start.ready { background: linear-gradient(180deg, #4fe3ff, #0aa2d6); color: #00121f; border-color: #8ff0ff;
-  box-shadow: 0 0 0 1px rgba(143,240,255,.35), 0 8px 28px rgba(0,190,255,.35); }
+#splash-start.ready { background: linear-gradient(180deg, #ddd8a4, #b9b07a); color: #12261c; border-color: #e8e3b4;   /* 황토색(숲색 배경에 맞춤) */
+  box-shadow: 0 6px 20px rgba(0,0,0,.35); }
 #splash-start.ready:active { transform: scale(.97); }
+#splash-start:focus-visible { outline-color: #e8e3b4; }   /* 초점 테두리도 황토색 */
 #splash .sp-note { color: #6f8aa3; font-size: 11px; text-align: center; letter-spacing: .2px; }
 @media (prefers-reduced-motion: reduce) { #splash .sp-card, #splash .sp-course, #splash .sp-mark { animation: none; } }
 @media (orientation: landscape) and (max-height: 520px) {
