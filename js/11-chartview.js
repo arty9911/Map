@@ -783,6 +783,7 @@ appRegister({
   uiOpenExternal, ppAddWaypoint, chAddWaypoint,
   fpConfirmCoord, fpSetIfrPhase, sidNewDelFix, fpRefPick, fpRefChoose, fpRefSetCat, fpRefType,
   loadSids, loadStars, loadApproaches, loadAirwayFixes, onSidSelect,
+  starPreview, appPreview, starShowOnMap, appShowOnMap, aptProcOpen,
   fixCopyCoord, fixAddToPlan, mapTuneNav, mapAptWx, mapAptAtis, _mapOpenAirfield, _mapOpenWpt, _mapSaveWptPt,
   toggleFixLayer, toggleAwyCat, _awySetAll, _aspcToggleGrp, _aspcGroupSet, _aspcTmaSet, toggleAspcItem,
   loadNotamFile, _notamShowFlat, loadNotamRelay, openNotamFile, closeNotamPanel,

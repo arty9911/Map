@@ -463,12 +463,16 @@ function fpRenderIfr(area, title, footer) {
       <div class="fp-ifr-lbl">도착 공항</div>
       <select class="fp-ifr-sel" id="app-icao" data-onchange="loadStars();loadApproaches()"></select>
       <div class="fp-ifr-lbl">STAR 절차</div>
-      <select class="fp-ifr-sel" id="app-star"></select>
-      <button class="fp-ifr-add" data-act="addStarWps">＋ STAR 넣기</button>
+      <select class="fp-ifr-sel" id="app-star" data-onchange="starPreview()"></select>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:4px;">
+        <button class="fp-ifr-add" data-act="addStarWps">＋ STAR 넣기</button>
+        <div class="fp-ifr-add" style="font-size:10px;" data-act="starShowOnMap">🗺 지도</div></div>
       <div style="border-top:1px solid #152515;margin:5px 0;"></div>
       <div class="fp-ifr-lbl">접근 절차</div>
-      <select class="fp-ifr-sel" id="app-proc"></select>
-      <button class="fp-ifr-add" data-act="addAppWps">＋ 접근 넣기</button>`;
+      <select class="fp-ifr-sel" id="app-proc" data-onchange="appPreview()"></select>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:4px;">
+        <button class="fp-ifr-add" data-act="addAppWps">＋ 접근 넣기</button>
+        <div class="fp-ifr-add" style="font-size:10px;" data-act="appShowOnMap">🗺 지도</div></div>`;
   }
   area.innerHTML = `<div class="fp-ifr-tab-row">${tabsHtml}</div><div class="fp-panel-border" style="overflow-y:auto;">${panelHtml}</div>`;
   // Populate selects dynamically
@@ -482,6 +486,7 @@ function fpRenderIfr(area, title, footer) {
         o.textContent=a.icao+' – '+a.name+(has?'':' (절차 없음)');
         s.appendChild(o);
       });
+      _procPickIcao(s);
       loadSids();
     }
   } else if(fpIfrPhase==='enr'){
@@ -494,7 +499,7 @@ function fpRenderIfr(area, title, footer) {
     }
   } else {
     const s=document.getElementById('app-icao');
-    if(s&&s.options.length===0){Object.keys(IFR_DB).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k+' – '+IFR_DB[k].name;s.appendChild(o);});loadStars();loadApproaches();}
+    if(s&&s.options.length===0){Object.keys(IFR_DB).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k+' – '+IFR_DB[k].name;s.appendChild(o);});_procPickIcao(s);loadStars();loadApproaches();}
   }
   footer.innerHTML = `
     <div class="fp-nav-btn" data-act="fpGoCduHome"><span>🏠</span>홈</div>
