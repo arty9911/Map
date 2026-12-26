@@ -441,6 +441,25 @@ export async function run(page, t) {
   t.ok(sp.m[1] > 600 && sp.f[0] >= sp.m[0] + sp.m[1] - 2 && sp.f[1] > 350, `지도(왼쪽 ${sp.m[1]}px)와 PLAN(오른쪽 ${sp.f[1]}px)이 나란히`);
   t.eq(sp.act, 'cdu,map', '탭에는 두 창이 모두 켜져 보인다(PLAN 은 CDU 탭으로)');
   t.ok(sp.mapHidden && sp.p > 600 && sp.f2 > 350, 'PFD 를 고르면 왼쪽 칸만 PFD 로 바뀐다(오른쪽 PLAN 은 그대로)');
+  // PFD + 지도 조합(설정 → 화면) — 왼쪽 PFD 고정, 오른쪽에 지도 · CDU · PLAN
+  const sp2 = await page.evaluate(async () => {
+    SET_TOGGLES.splitpfd(); navGo('map');
+    await new Promise(r => setTimeout(r, 300));
+    const R = id => document.getElementById(id).getBoundingClientRect();
+    const p = R('pfd-wrap'), m = R('map-wrap');
+    const r = { p: [Math.round(p.left), Math.round(p.width)], m: [Math.round(m.left), Math.round(m.width)], cls: document.body.classList.contains('split-pfd'),
+                mapR: document.getElementById('map-wrap').parentElement.id, shown: mapShown(), combo: appStore.str('splitCombo'),
+                act: [...document.querySelectorAll('#phone-bar [data-nav].active')].map(b => b.dataset.nav).sort().join(',') };
+    navGo('cdu'); await new Promise(r => setTimeout(r, 200));
+    r.cduPfd = !document.getElementById('pfd-wrap').classList.contains('page-hidden') && document.getElementById('map-wrap').classList.contains('page-hidden') &&
+               !document.getElementById('cdu-wrap').classList.contains('page-hidden');
+    SET_TOGGLES.splitpfd(); navGo('map'); await new Promise(r => setTimeout(r, 200));
+    r.back = document.getElementById('map-wrap').parentElement.id === 'left-panel' && !document.body.classList.contains('split-pfd') && appStore.str('splitCombo') === 'std';
+    return r;
+  });
+  t.ok(sp2.cls && sp2.mapR === 'right-panel' && sp2.p[1] > 350 && sp2.m[0] >= sp2.p[0] + sp2.p[1] - 2 && sp2.m[1] > 500 && sp2.shown && sp2.act === 'map,pfd' && sp2.combo === 'pfd',
+    `PFD + 지도 — PFD(왼쪽 ${sp2.p[1]}px) · 지도(오른쪽 ${sp2.m[1]}px)가 나란히 (${sp2.act})`);
+  t.ok(sp2.cduPfd && sp2.back, 'PFD + 지도 조합에서 CDU 를 고르면 오른쪽만 바뀌고, 끄면 종전 조합으로');
   await page.setViewportSize({ width: 820, height: 1180 });
   await page.waitForTimeout(400);
   const portrait = await page.evaluate(() => ({ split: document.body.classList.contains('split-mode'),

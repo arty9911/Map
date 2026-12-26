@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/data/maritime.js"],[3958,"js/00-app.js"],[4267,"js/00-splash.js"],[4342,"js/00-storage.js"],[4759,"js/00-ui.js"],[5111,"js/00-lock.js"],[5194,"js/00-consent.js"],[5279,"js/00-icons.js"],[5512,"js/01-state.js"],[6203,"js/01-events.js"],[6344,"js/02-math.js"],[7003,"js/03-pfd.js"],[7968,"js/04-map.js"],[8424,"js/05-gps.js"],[9245,"js/05-gps-map.js"],[10147,"js/06-nav.js"],[10960,"js/06-nav-wpt.js"],[11802,"js/07-loop.js"],[12325,"js/08-ifrdb.js"],[12955,"js/09-session.js"],[14163,"js/09-cdu.js"],[15381,"js/10-tools.js"],[15990,"js/10-mapinfo.js"],[16618,"js/10-notam.js"],[17371,"js/10-geo.js"],[17768,"js/10-mappanel.js"],[17948,"js/11-charts.js"],[18598,"js/11-chartcal.js"],[19487,"js/11-chartgeo.js"],[19916,"js/11-chartview.js"],[20710,"js/11c-charts-relay.js"],[21098,"js/12-assist.js"],[21429,"js/12-layers.js"],[21650,"js/12-design.js"],[22114,"js/12-flight.js"],[22532,"js/13-logbook.js"],[23274,"js/13-trackpoint.js"],[24314,"js/13-route.js"],[24601,"js/13-data.js"],[24939,"js/13-turn.js"],[25266,"js/13-hazard.js"],[26047,"js/13-ops.js"],[26884,"js/13-vsd.js"],[27072,"js/13-wind.js"],[27161,"js/13-gpsalt.js"],[27266,"js/13-search.js"],[27361,"js/13-dataupd.js"],[27621,"js/13-vfr.js"],[28060,"js/13-tips.js"],[28131,"js/13-polish.js"],[28223,"js/14-navaid.js"],[28565,"js/15-mapui.js"],[29299,"js/16-iconui.js"],[29419,"js/16-navauto.js"],[29532,"js/16-radio.js"],[29659,"js/17-ux.js"],[29988,"js/18-design.js"],[30401,"js/19-ptsym.js"],[30853,"js/20-wx.js"],[31300,"js/20-traffic.js"],[31796,"js/20-ops2.js"],[32135,"js/20-offline.js"],[32367,"js/21-power.js"],[32465,"js/21-share.js"],[32821,"js/22-qr.js"],[33130,"js/23-terrain.js"],[33467,"js/23-logpdf.js"],[33670,"js/23-help.js"],[33860,"js/24-route.js"],[34258,"js/24-sync.js"],[34539,"js/26-rx.js"],[34970,"js/26-dark.js"],[35080,"js/26-credit.js"],[35141,"js/27-tiles.js"],[35335,"js/28-check.js"],[35552,"js/29-fcst.js"],[35703,"js/29-team.js"],[36433,"js/29-team-ui.js"],[37256,"js/29-native.js"],[37364,"js/30-mapkind.js"],[37503,"js/31-view3d.js"],[38116,"js/32-mission.js"],[38445,"js/32-sea.js"],[38619,"js/32-maritime.js"],[38893,"js/32-drift.js"],[39171,"js/32-smooth.js"],[39268,"js/33-vflight.js"],[39491,"js/33-feedback.js"],[39905,"js/34-world.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/data/maritime.js"],[3958,"js/00-app.js"],[4267,"js/00-splash.js"],[4342,"js/00-storage.js"],[4759,"js/00-ui.js"],[5111,"js/00-lock.js"],[5194,"js/00-consent.js"],[5279,"js/00-icons.js"],[5512,"js/01-state.js"],[6203,"js/01-events.js"],[6344,"js/02-math.js"],[7003,"js/03-pfd.js"],[7968,"js/04-map.js"],[8424,"js/05-gps.js"],[9245,"js/05-gps-map.js"],[10147,"js/06-nav.js"],[10960,"js/06-nav-wpt.js"],[11802,"js/07-loop.js"],[12339,"js/08-ifrdb.js"],[12969,"js/09-session.js"],[14177,"js/09-cdu.js"],[15395,"js/10-tools.js"],[16004,"js/10-mapinfo.js"],[16632,"js/10-notam.js"],[17385,"js/10-geo.js"],[17782,"js/10-mappanel.js"],[17962,"js/11-charts.js"],[18612,"js/11-chartcal.js"],[19501,"js/11-chartgeo.js"],[19930,"js/11-chartview.js"],[20724,"js/11c-charts-relay.js"],[21112,"js/12-assist.js"],[21443,"js/12-layers.js"],[21664,"js/12-design.js"],[22128,"js/12-flight.js"],[22546,"js/13-logbook.js"],[23288,"js/13-trackpoint.js"],[24328,"js/13-route.js"],[24615,"js/13-data.js"],[24953,"js/13-turn.js"],[25280,"js/13-hazard.js"],[26061,"js/13-ops.js"],[26898,"js/13-vsd.js"],[27086,"js/13-wind.js"],[27175,"js/13-gpsalt.js"],[27280,"js/13-search.js"],[27375,"js/13-dataupd.js"],[27635,"js/13-vfr.js"],[28074,"js/13-tips.js"],[28145,"js/13-polish.js"],[28237,"js/14-navaid.js"],[28585,"js/15-mapui.js"],[29319,"js/16-iconui.js"],[29439,"js/16-navauto.js"],[29552,"js/16-radio.js"],[29679,"js/17-ux.js"],[30008,"js/18-design.js"],[30421,"js/19-ptsym.js"],[30873,"js/20-wx.js"],[31320,"js/20-traffic.js"],[31816,"js/20-ops2.js"],[32155,"js/20-offline.js"],[32387,"js/21-power.js"],[32485,"js/21-share.js"],[32841,"js/22-qr.js"],[33150,"js/23-terrain.js"],[33487,"js/23-logpdf.js"],[33690,"js/23-help.js"],[33880,"js/24-route.js"],[34278,"js/24-sync.js"],[34559,"js/26-rx.js"],[34990,"js/26-dark.js"],[35100,"js/26-credit.js"],[35161,"js/27-tiles.js"],[35355,"js/28-check.js"],[35572,"js/29-fcst.js"],[35723,"js/29-team.js"],[36453,"js/29-team-ui.js"],[37276,"js/29-native.js"],[37384,"js/30-mapkind.js"],[37523,"js/31-view3d.js"],[38136,"js/32-mission.js"],[38465,"js/32-sea.js"],[38639,"js/32-maritime.js"],[38913,"js/32-drift.js"],[39191,"js/32-smooth.js"],[39288,"js/33-vflight.js"],[39511,"js/33-feedback.js"],[39925,"js/34-world.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -11798,7 +11798,7 @@ fpWptOpen(S.wps.length-1);
 appOn('coord:changed',()=>{try{fpRender();}catch(e){_swallow(e);}});
 } catch (e) { __bundleErr(e); }
 // ── js/07-loop.js
-try { __g({ applyDelta: applyDelta$$b, fcpSync: fcpSync$$b, crsAsk: crsAsk$$b, stopAllHolds: stopAllHolds$$b, pfdLive: pfdLive$$b, pfdFrameMs: pfdFrameMs$$b, _pfdSigNow: _pfdSigNow$$b, _frameFromRaf: _frameFromRaf$$b, frameWake: frameWake$$b, _frameSchedule: _frameSchedule$$b, frameStep: frameStep$$b, cduFrameRect: cduFrameRect$$b, _scaleFrame: _scaleFrame$$b, scaleCdu: scaleCdu$$b, applyPanels: applyPanels$$b, cduOpenMap: cduOpenMap$$b, toggleRuler: toggleRuler$$b, _rulerClick: _rulerClick$$b, _rulerUndo: _rulerUndo$$b, _rulerReset: _rulerReset$$b, _rulerClearAll: _rulerClearAll$$b, _rulerRender: _rulerRender$$b, updateSoloBtn: updateSoloBtn$$b, fpGoCduHome: fpGoCduHome$$b, openFlightPlan: openFlightPlan$$b, fpBackToCdu: fpBackToCdu$$b, cduFooter: cduFooter$$b, splitAvailable: splitAvailable$$b, splitActive: splitActive$$b, toggleSplitView: toggleSplitView$$b, setSolo: setSolo$$b, _refreshCduFooters: _refreshCduFooters$$b });
+try { __g({ applyDelta: applyDelta$$b, fcpSync: fcpSync$$b, crsAsk: crsAsk$$b, stopAllHolds: stopAllHolds$$b, pfdLive: pfdLive$$b, pfdFrameMs: pfdFrameMs$$b, _pfdSigNow: _pfdSigNow$$b, _frameFromRaf: _frameFromRaf$$b, frameWake: frameWake$$b, _frameSchedule: _frameSchedule$$b, frameStep: frameStep$$b, cduFrameRect: cduFrameRect$$b, _scaleFrame: _scaleFrame$$b, scaleCdu: scaleCdu$$b, applyPanels: applyPanels$$b, cduOpenMap: cduOpenMap$$b, toggleRuler: toggleRuler$$b, _rulerClick: _rulerClick$$b, _rulerUndo: _rulerUndo$$b, _rulerReset: _rulerReset$$b, _rulerClearAll: _rulerClearAll$$b, _rulerRender: _rulerRender$$b, updateSoloBtn: updateSoloBtn$$b, fpGoCduHome: fpGoCduHome$$b, openFlightPlan: openFlightPlan$$b, fpBackToCdu: fpBackToCdu$$b, cduFooter: cduFooter$$b, splitComboSet: splitComboSet$$b, splitAvailable: splitAvailable$$b, splitActive: splitActive$$b, toggleSplitView: toggleSplitView$$b, setSolo: setSolo$$b, _refreshCduFooters: _refreshCduFooters$$b });
 
 
 
@@ -12090,7 +12090,8 @@ const wrapIds={pfd:'pfd-wrap',map:'map-wrap',cdu:'cdu-wrap'};
 ['pfd','map','cdu'].forEach(k=>{
 const el=document.getElementById(wrapIds[k]);
 if(!el)return;
-const host=(k==='cdu')?R:L;
+
+const host=(k==='cdu'||(k==='map'&&split&&splitCombo==='pfd'))?R:L;
 if(el.parentElement!==host)host.appendChild(el);
 el.classList.toggle('page-hidden',!shown(k));
 });
@@ -12256,6 +12257,17 @@ var SPLIT_MIN_W=900;
 var splitOn=false;
 try{splitOn=appStore.flag('splitView',false);}catch(e){_swallow(e);}
 var _splitLeft='map',_splitRight='plan';
+
+var splitCombo='std';
+try{splitCombo=appStore.str('splitCombo')==='pfd'?'pfd':'std';}catch(e){_swallow(e);}
+function splitComboSet$$b(c){
+splitCombo=c==='pfd'?'pfd':'std';
+appStore.setStr('splitCombo',splitCombo);
+if(splitCombo==='pfd'){_splitLeft='pfd';_splitRight='map';}
+else{_splitLeft='map';_splitRight='plan';}
+setSolo(splitActive()?_splitRight:(_soloCurrent||'map'));
+try{if(typeof updateNavBar==='function')updateNavBar();}catch(e){_swallow(e);}
+}
 function splitAvailable$$b(){return window.innerWidth>=SPLIT_MIN_W&&window.innerWidth>window.innerHeight;}
 function splitActive$$b(){return splitOn&&splitAvailable();}
 function toggleSplitView$$b(force){
@@ -12267,12 +12279,14 @@ try{if(typeof fitAppViewport==='function')fitAppViewport();}catch(e){_swallow(e)
 
 function setSolo$$b(screen){
 _soloCurrent=screen;
-if(screen==='pfd'||screen==='map')_splitLeft=screen;else if(screen==='cdu'||screen==='plan')_splitRight=screen;
+if(splitCombo==='pfd'){_splitLeft='pfd';if(screen!=='pfd')_splitRight=screen;}
+else if(screen==='pfd'||screen==='map')_splitLeft=screen;else if(screen==='cdu'||screen==='plan')_splitRight=screen;
 const leftPanel=document.getElementById('left-panel');
 const rightPanel=document.getElementById('right-panel');
 if(!leftPanel||!rightPanel)return;
 const split=splitActive();
 document.body.classList.toggle('split-mode',split);
+document.body.classList.toggle('split-pfd',split&&splitCombo==='pfd');
 if(split){
 [leftPanel,rightPanel].forEach(p=>{p.style.display='';p.classList.add('solo-panel-visible');});
 document.body.classList.add('solo-mode');
@@ -21908,7 +21922,7 @@ try{alertStackPlace();}catch(er){_swallow(er);}
 
 
 function mapShown$$b(){
-try{return splitActive()?_splitLeft==='map':(_soloCurrent||'map')==='map';}catch(e){return true;}
+try{return splitActive()?(_splitLeft==='map'||_splitRight==='map'):(_soloCurrent||'map')==='map';}catch(e){return true;}
 }
 function mapTick$$b(){
 const fix=gpsFixState(),g={fix,st:gpsState(fix)};
@@ -28559,6 +28573,12 @@ setTimeout(()=>{try{navAutoGps();}catch(e){_swallow(e);}},800);
 })();
 
 appRegister({navGo,toggleSplitView});
+
+try{
+SET_TOGGLES.splitpfd=()=>splitComboSet(splitCombo==='pfd'?'std':'pfd');
+_SETTINGS_EXTRA.push({grp:'display',fn:(TOG)=>
+TOG('splitpfd','나눠 보기 — PFD + 지도',`켜면 왼쪽에 PFD 를 두고 오른쪽에 지도 · CDU · PLAN 을 갈아 끼웁니다(끄면 왼쪽 지도 · PFD | 오른쪽 PLAN · CDU). 폭 ${SPLIT_MIN_W}px 넘는 가로 화면에서 ◫`,splitCombo==='pfd')});
+}catch(e){_swallow(e);}
 } catch (e) { __bundleErr(e); }
 // ── js/15-mapui.js
 try { __g({ _muAuto: _muAuto$$b, _muAwp: _muAwp$$b, routeRemainNM: routeRemainNM$$b, fmtEteMin: fmtEteMin$$b, phaseRaw: phaseRaw$$b, phaseAutoOn: phaseAutoOn$$b, phaseTick: phaseTick$$b, phaseAutoToggle: phaseAutoToggle$$b, databarSets: databarSets$$b, databarCount: databarCount$$b, _dbVal: _dbVal$$b, databarHtml: databarHtml$$b, databarRender: databarRender$$b, dbPhaseInfo: dbPhaseInfo$$b, databarPick: databarPick$$b, databarSet: databarSet$$b, databarReset: databarReset$$b, _longPress: _longPress$$b, nextWpHtml: nextWpHtml$$b, nextWpTap: nextWpTap$$b, mapPanned: mapPanned$$b, dockRender: dockRender$$b, uiSheetOpen: uiSheetOpen$$b, uiSheetClose: uiSheetClose$$b, uiSheetIsOpen: uiSheetIsOpen$$b, _sheetDrag: _sheetDrag$$b, mapSheetDock: mapSheetDock$$b, mapSheetUndock: mapSheetUndock$$b, mapMoreToggle: mapMoreToggle$$b, _moreRender: _moreRender$$b, orientBtnRender: orientBtnRender$$b, _dtoFrom: _dtoFrom$$b, _dtoRow: _dtoRow$$b, _dtoCoordRow: _dtoCoordRow$$b, dtoCoordPick: dtoCoordPick$$b, coordAsk: coordAsk$$b, dtoListHtml: dtoListHtml$$b, dtoOpen: dtoOpen$$b, dtoGeoSearch: dtoGeoSearch$$b, dtoGeoPick: dtoGeoPick$$b, dtoPick: dtoPick$$b, alertLogPush: alertLogPush$$b, alertLogHtml: alertLogHtml$$b, alertLogOpen: alertLogOpen$$b, alertLogClear: alertLogClear$$b, uiScaleGet: uiScaleGet$$b, uiScaleApply: uiScaleApply$$b, uiScaleSet: uiScaleSet$$b, uiStateNow: uiStateNow$$b, uiStateSave: uiStateSave$$b, uiStateRestore: uiStateRestore$$b, _tileWatch: _tileWatch$$b, _tileShow: _tileShow$$b, ringsToggle: ringsToggle$$b });

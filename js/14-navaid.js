@@ -337,3 +337,9 @@ function _armCompassOnGesture() {
 })();
 
 appRegister({ navGo, toggleSplitView });
+// 설정 — 나눠 보기 조합(넓은 가로 화면에서 ◫ 를 켰을 때)
+try {
+  SET_TOGGLES.splitpfd = () => splitComboSet(splitCombo === 'pfd' ? 'std' : 'pfd');
+  _SETTINGS_EXTRA.push({ grp: 'display', fn: (TOG) =>
+    TOG('splitpfd', '나눠 보기 — PFD + 지도', `켜면 왼쪽에 PFD 를 두고 오른쪽에 지도 · CDU · PLAN 을 갈아 끼웁니다(끄면 왼쪽 지도 · PFD | 오른쪽 PLAN · CDU). 폭 ${SPLIT_MIN_W}px 넘는 가로 화면에서 ◫`, splitCombo === 'pfd') });
+} catch (e) { _swallow(e); }

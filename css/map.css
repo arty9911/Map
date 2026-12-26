@@ -74,6 +74,8 @@ body.solo-mode .solo-panel-visible {
 body.split-mode #app { flex-direction: row; }
 body.split-mode #left-panel.solo-panel-visible  { flex: 0 0 62% !important; width: 62% !important; }
 body.split-mode #right-panel.solo-panel-visible { flex: 1 1 0 !important; width: auto !important; border-left: 2px solid #1e2c3a; }
+/* PFD + 지도(07-loop splitCombo 'pfd') — 계기는 왼쪽 42%, 지도는 나머지 */
+body.split-mode.split-pfd #left-panel.solo-panel-visible { flex: 0 0 42% !important; width: 42% !important; }
 #phone-bar #phone-split-btn { flex: 0 0 56px; font-size: 18px; }
 #phone-bar #phone-split-btn.active { color: var(--c-accent); box-shadow: inset 0 -3px 0 var(--c-accent); }
 
