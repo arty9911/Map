@@ -218,6 +218,10 @@ body.sun-mode #phone-bar button { color: #cfd8e0; }
 body.phone-mode.tabs-bottom #phone-bar { top: auto; bottom: 0; padding-top: 0; padding-bottom: env(safe-area-inset-bottom); border-bottom: 0; border-top: 1px solid #2a2a2a; }
 body.phone-mode.tabs-bottom #app, body.phone-mode.tabs-bottom.solo-mode #app { top: env(safe-area-inset-top, 0px); bottom: var(--phone-bar-h, 50px); }
 body.phone-mode.tabs-bottom #phone-bar button.active { box-shadow: inset 0 3px 0 #00e07a; }
+/* 아래에서 올라오는 창(시트 · 기호표)은 아래 탭 줄 위에서 멈춘다 — 탭 줄(z 3200)이 창 아랫부분을 가려 글자가 잘렸다.
+   안전영역(홈 막대)은 탭 줄이 이미 비워 두므로 창 아래 여백은 뺀다. */
+body.phone-mode.tabs-bottom #ui-sheet-back, body.phone-mode.tabs-bottom #legend-back { bottom: var(--phone-bar-h, 50px); }
+body.phone-mode.tabs-bottom #ui-sheet { padding-bottom: 0; }
 /* 12. 넓은 화면(태블릿 · PC) — 지도 버튼 · 정보 줄 · 칩을 한 단계 크게 */
 @media (min-width: 900px) and (min-height: 600px) {
   #map-lsk button, #map-lsk .sim-btn { --lsk-btn-w: 74px; min-width: 74px; min-height: 46px; font-size: 13px; }

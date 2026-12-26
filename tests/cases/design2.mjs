@@ -215,6 +215,13 @@ export async function run(page, t) {
   }, flip);
   const bot = await tabsGeo(false);
   t.ok(bot.on && Math.abs(bot.barBottom - bot.vh) <= 1 && bot.appTop === 0 && bot.appBottom <= bot.barTop + 1, `탭 줄은 처음부터 아래 · 화면은 그 위에 (${JSON.stringify(bot)})`);
+  // 아래에서 올라오는 시트는 아래 탭 줄 위에서 멈춘다(탭 줄이 시트 아랫부분 글자를 가렸다)
+  const sh = await page.evaluate(async () => {
+    uiSheetOpen('t-tabs', '시험', '<div style="height:2000px">x</div>'); await new Promise(r => setTimeout(r, 400));
+    const s = document.getElementById('ui-sheet').getBoundingClientRect(), b = document.getElementById('phone-bar').getBoundingClientRect();
+    uiSheetClose(); return { sheetBottom: Math.round(s.bottom), barTop: Math.round(b.top) };
+  });
+  t.ok(sh.sheetBottom <= sh.barTop + 1, `시트가 아래 탭 줄에 가리지 않는다 (${JSON.stringify(sh)})`);
   const top = await tabsGeo(true);
   t.ok(!top.on && top.barTop === 0 && Math.abs(top.appTop - top.barBottom) <= 1, `끄면 탭 줄이 위로, 화면은 그 아래에 (${JSON.stringify(top)})`);
 
