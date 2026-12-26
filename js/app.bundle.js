@@ -15611,8 +15611,8 @@ _trkRec=true;
 _trkStartTimer();
 const gapMin=Math.round((Date.now()-lastT) / 60000);
 try{
-uiToast(`항적 기록을 이어갑니다 — ${pts.length}점`+
-(gapMin>=1?` (화면 밖 ${gapMin}분은 비어 있습니다)`:''),null,4000);
+uiToast(`항적 녹화를 이어갑니다 — 위치 ${pts.length}개 저장됨`+
+(gapMin>=1?` (앱이 꺼져 있던 ${gapMin}분은 기록되지 않았습니다)`:''),null,4000);
 }catch(e){_swallow(e);}
 return;
 }
@@ -15620,7 +15620,7 @@ if(pts.length<2){_trkClearBackup();return;}
 setTimeout(async()=>{
 const from=new Date(pts[0].t),p2=n=>String(n).padStart(2,'0');
 const resume=await uiConfirm(
-`이전 세션에서 녹화 중이던 항적 ${pts.length}점이 복구되었습니다.\n`+
+`지난번에 녹화 중이던 항적(위치 ${pts.length}개)을 되살렸습니다.\n`+
 `(시작: ${p2(from.getHours())}:${p2(from.getMinutes())})`,
 {okText:'이어서 녹화',cancelText:'저장하고 종료'}
 );

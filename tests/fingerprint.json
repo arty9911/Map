@@ -1,6 +1,6 @@
 {
  "note": "앱 코드 지문 — scripts/fingerprint.mjs --write 로 만든다(node tests/run.mjs 가 새로 써 둔다). CI 는 지금 파일과 맞는지 본다.",
- "all": "481856fa6a23d6ba",
+ "all": "00691d776bb5f7a9",
  "n": 250,
  "files": {
   "css/base.css": "3b1890a7b316c507",
@@ -36,7 +36,7 @@
   "js/10-mapinfo.js": "ab657de1d3d73879",
   "js/10-mappanel.js": "8ca33fdc88e9b394",
   "js/10-notam.js": "31d6e8ff8498901c",
-  "js/10-tools.js": "040c67f0b961a333",
+  "js/10-tools.js": "80794b927c9af707",
   "js/11-chartcal.js": "49e55ab504ba45ce",
   "js/11-chartgeo.js": "8dfe2cf049369c02",
   "js/11-charts.js": "118469576decacd5",
@@ -208,7 +208,7 @@
   "tests/cases/tiles.mjs": "cd0abffe22850f53",
   "tests/cases/topbox.mjs": "1a0d0531c8ab89cd",
   "tests/cases/trackpoint.mjs": "2adab46638625d70",
-  "tests/cases/trkrec.mjs": "e85c9d6ae222a260",
+  "tests/cases/trkrec.mjs": "5bfbd1abebf90d34",
   "tests/cases/ux.mjs": "191c157d39c34733",
   "tests/cases/vflight.mjs": "214f7a5322ec7059",
   "tests/cases/vfr.mjs": "9e09d013d5e4cb72",
