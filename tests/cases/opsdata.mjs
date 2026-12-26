@@ -87,7 +87,9 @@ export async function run(page, t) {
       switchMode('DATAV');
       const scr = (document.getElementById('mainContentArea') || document.body).textContent;
       // 멀쩡하면 조용하다
-      aipUpd = { format: 1, published: '2026-11-25', generated: new Date(now - 2 * 24 * H).toISOString(), status: { ad: 'ok 19/19', enr51: 'ok 120' }, patches: {} };
+      // 판 이름은 오늘의 AIRAC 발효일로 — 날짜를 박아 두면 다음 AIRAC 이 발효한 뒤 '새 판이 안 들어옴' 으로 떨어진다
+      const curPub = new Date(Math.max(_airacNow(now).start, Date.parse('2026-11-25'))).toISOString().slice(0, 10);
+      aipUpd = { format: 1, published: curPub, generated: new Date(now - 2 * 24 * H).toISOString(), status: { ad: 'ok 19/19', enr51: 'ok 120' }, patches: {} };
       localStorage.setItem('aipUpd', JSON.stringify({ at: now - H, u: aipUpd })); window._aipUpdErr = '';
       _notamData = { generated: new Date(now - 2 * H).toISOString(), notams: [] };
       const ok = aipCollectRow(Date.parse('2026-12-06T09:00:00Z')), V2 = dataValidity();

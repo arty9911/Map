@@ -1,6 +1,6 @@
 {
  "note": "앱 코드 지문 — scripts/fingerprint.mjs --write 로 만든다(node tests/run.mjs 가 새로 써 둔다). CI 는 지금 파일과 맞는지 본다.",
- "all": "8b99dc4aadf91620",
+ "all": "f4676f02c18984bd",
  "n": 257,
  "files": {
   "css/base.css": "3b1890a7b316c507",
@@ -186,10 +186,10 @@
   "tests/cases/moon.mjs": "2e56a9b6e0a4e163",
   "tests/cases/navaid.mjs": "631394f990f861b6",
   "tests/cases/navauto.mjs": "979cb6fb8c12c61b",
-  "tests/cases/navx.mjs": "3d97b87fcc03fde7",
+  "tests/cases/navx.mjs": "71c00bd5c401118b",
   "tests/cases/notam.mjs": "b9c9eae7927b29ce",
   "tests/cases/oat.mjs": "cb30bbe2cd09dba3",
-  "tests/cases/opsdata.mjs": "d29ecaecc0ea2da7",
+  "tests/cases/opsdata.mjs": "dd05c1b6a5842718",
   "tests/cases/polish.mjs": "284dec2c9740730c",
   "tests/cases/posrpt.mjs": "9bd7e3eda64e5726",
   "tests/cases/procdata.mjs": "80bc2a3afc918306",
