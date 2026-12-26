@@ -394,7 +394,7 @@ appOn('map:view', mapDeclutterSoon); leafMap.on('layeradd', mapDeclutterSoon);
 // WIND · NOTAM · INFO(픽스 · 항로 · 공역)를 '레이어' 하나로 접어 둔다.
 // 누르면 그 자리에서 펼쳐진다(하위 창은 종전처럼 자기 버튼에서 가지를 뻗는다).
 // 켜 둔 레이어가 있으면 '레이어' 단추에 그 수를 띄운다.
-const LYR_IDS = ['wind-btn', 'notam-btn', 'awy-btn'];
+const LYR_IDS = ['wind-btn', 'lowwx-btn', 'notam-btn', 'awy-btn'];
 let lyrGroupOpen = false;
 try { lyrGroupOpen = appStore.flag('lyrGroupOpen', false); } catch (e) { _swallow(e); }
 function _lyrRender() {
@@ -417,7 +417,7 @@ function toggleLayerGroup(force) {
   const btn = document.createElement('button');
   btn.id = 'lyr-btn';
   btn.setAttribute('data-act', 'toggleLayerGroup');
-  btn.title = '지도 레이어(바람 · NOTAM · INFO · Obstacle)';
+  btn.title = '지도 레이어(바람 · 저고도 기상 · NOTAM · INFO · Obstacle)';
   const g = document.createElement('div');
   g.id = 'lyr-group';
   const first = document.getElementById(LYR_IDS[0]);
