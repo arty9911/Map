@@ -198,7 +198,7 @@ body.sun-mode #phone-bar button { color: #cfd8e0; }
 .ds-line b { color: var(--c-accent); }
 .ds-set-ac { display: flex; align-items: center; gap: 6px; padding: 8px 10px; margin-bottom: 5px; border: 1px solid #1e2630; border-radius: 5px; background: #0a1116; color: #cdd6df; font-size: 12px; font-weight: bold; }
 /* 10. ＋/− 확대 단추 — 오른쪽 가운데(장갑 · 흔들림에도) */
-#ds-zoom { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); z-index: 1250; display: flex; flex-direction: column; gap: 6px; }
+#ds-zoom { position: absolute; right: 8px; top: 62%; transform: translateY(-50%);   /* 가운데(50%)보다 조금 아래 — 2026-12 사용자 요청 */ z-index: 1250; display: flex; flex-direction: column; gap: 6px; }
 #ds-zoom button { width: 44px; height: 44px; border: 1px solid #3a4653; color: #e6edf3; font-size: 22px; cursor: pointer; touch-action: manipulation; }
 /* 13. 내 비행기 기호 — 검은 테두리 · 크기 */
 .ac-marker { filter: drop-shadow(0 0 1.5px #000) drop-shadow(0 0 1.5px #000); scale: var(--ac-scale, 1); }
@@ -218,6 +218,10 @@ body.sun-mode #phone-bar button { color: #cfd8e0; }
 body.phone-mode.tabs-bottom #phone-bar { top: auto; bottom: 0; padding-top: 0; padding-bottom: env(safe-area-inset-bottom); border-bottom: 0; border-top: 1px solid #2a2a2a; }
 body.phone-mode.tabs-bottom #app, body.phone-mode.tabs-bottom.solo-mode #app { top: env(safe-area-inset-top, 0px); bottom: var(--phone-bar-h, 50px); }
 body.phone-mode.tabs-bottom #phone-bar button.active { box-shadow: inset 0 3px 0 #00e07a; }
+/* 아래에서 올라오는 창(시트 · 기호표)은 아래 탭 줄 위에서 멈춘다 — 탭 줄(z 3200)이 창 아랫부분을 가려 글자가 잘렸다.
+   안전영역(홈 막대)은 탭 줄이 이미 비워 두므로 창 아래 여백은 뺀다. */
+body.phone-mode.tabs-bottom #ui-sheet-back, body.phone-mode.tabs-bottom #legend-back { bottom: var(--phone-bar-h, 50px); }
+body.phone-mode.tabs-bottom #ui-sheet { padding-bottom: 0; }
 /* 12. 넓은 화면(태블릿 · PC) — 지도 버튼 · 정보 줄 · 칩을 한 단계 크게 */
 @media (min-width: 900px) and (min-height: 600px) {
   #map-lsk button, #map-lsk .sim-btn { --lsk-btn-w: 74px; min-width: 74px; min-height: 46px; font-size: 13px; }
