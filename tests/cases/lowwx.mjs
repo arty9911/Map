@@ -85,4 +85,19 @@ export async function run(page, t) {
   t.ok(/RKPK/.test(on.pop) && /IFR/.test(on.pop) && /VV002/.test(on.pop) && /기상청/.test(on.pop), '공항 점 — METAR 원문 · 갈래 · 출처');
   t.ok(/2,500ft 바람/.test(on.gp) && /Open-Meteo/.test(on.gp) && /공식 예보/.test(on.gp), '격자 점 — 바람 · 출처 · 공식 예보 안내');
   t.ok(on.flag === true && on.off.g === 0 && on.off.a === 0 && !on.off.tag && on.off.flag === false, '끄면 모두 걷고 상태 줄도 없앤다 · 켠 상태를 기억');
+
+  // ── 4 지도 버튼 줄 '레이어 ▾' — 바람 옆 '저고도' 단추 ──
+  const btn = await page.evaluate(async () => {
+    const keep = omGet; omGet = async () => [];
+    const b = document.getElementById('lowwx-btn'), g = document.getElementById('lyr-group');
+    const r = { inGroup: !!(b && g && g.contains(b)), afterWind: !!(b && b.previousElementSibling && b.previousElementSibling.id === 'wind-btn'),
+      txt: b ? b.textContent.trim() : '', ic: !!(b && b.querySelector('svg')), was: lowWxOn };
+    b.click(); await new Promise(q => setTimeout(q, 50));
+    r.on1 = lowWxOn; r.act1 = b.classList.contains('active'); r.cnt = /lyr-n/.test(document.getElementById('lyr-btn').innerHTML);
+    b.click(); await new Promise(q => setTimeout(q, 50));
+    r.on2 = lowWxOn; r.act2 = b.classList.contains('active');
+    omGet = keep; return r;
+  });
+  t.ok(btn.inGroup && btn.afterWind && btn.txt === '저고도' && btn.ic, `레이어 묶음의 바람 옆에 '저고도' 단추 (${btn.txt})`);
+  t.ok(btn.was === false && btn.on1 && btn.act1 && btn.cnt && !btn.on2 && !btn.act2, '누르면 켜지고(색 · 레이어 수) 다시 누르면 꺼진다');
 }

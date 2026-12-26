@@ -22129,7 +22129,7 @@ appOn('map:view',mapDeclutterSoon);leafMap.on('layeradd',mapDeclutterSoon);
 
 
 
-var LYR_IDS=['wind-btn','notam-btn','awy-btn'];
+var LYR_IDS=['wind-btn','lowwx-btn','notam-btn','awy-btn'];
 var lyrGroupOpen=false;
 try{lyrGroupOpen=appStore.flag('lyrGroupOpen',false);}catch(e){_swallow(e);}
 function _lyrRender$$b(){
@@ -22152,7 +22152,7 @@ if(!bar)return;
 const btn=document.createElement('button');
 btn.id='lyr-btn';
 btn.setAttribute('data-act','toggleLayerGroup');
-btn.title='지도 레이어(바람 · NOTAM · INFO · Obstacle)';
+btn.title='지도 레이어(바람 · 저고도 기상 · NOTAM · INFO · Obstacle)';
 const g=document.createElement('div');
 g.id='lyr-group';
 const first=document.getElementById(LYR_IDS[0]);
@@ -30194,7 +30194,7 @@ b.innerHTML=`${icon('sun')}<span>화면</span>`;
 more.appendChild(b);
 }
 
-const LB={'wind-btn':['wind','바람'],'notam-btn':['warn','NOTAM'],'awy-btn':['info','INFO']};
+const LB={'wind-btn':['wind','바람'],'lowwx-btn':['lowwx','저고도'],'notam-btn':['warn','NOTAM'],'awy-btn':['info','INFO']};
 Object.keys(LB).forEach(id=>{const b=document.getElementById(id);if(b){b.innerHTML=`${icon(LB[id][0])}<span>${LB[id][1]}</span>`;b.classList.add('ds-lyr');}});
 const g=document.getElementById('lyr-group');
 if(g&&!document.getElementById('ds-obst')){
@@ -38950,7 +38950,7 @@ appRegister({armyToggle,armyUnlockOpen,armyForget});
 ARMY=_armyLoad(appStore.get('armyData',null));
 } catch (e) { __bundleErr(e); }
 // ── js/35-lowwx.js
-try { __g({ lowWxCat: lowWxCat$$b, lowWxGrid: lowWxGrid$$b, lowWxUrl: lowWxUrl$$b, lowWxFetch: lowWxFetch$$b, _lwPopup: _lwPopup$$b, _lwGridIcon: _lwGridIcon$$b, _lwAptIcon: _lwAptIcon$$b, _lwAptPopup: _lwAptPopup$$b, lowWxDrawApts: lowWxDrawApts$$b, lowWxDrawGrid: lowWxDrawGrid$$b, lowWxRefresh: lowWxRefresh$$b, _lwMoved: _lwMoved$$b, lowWxTagHtml: lowWxTagHtml$$b, _lwTag: _lwTag$$b, lowWxStep: lowWxStep$$b, lowWxToggle: lowWxToggle$$b });
+try { __g({ lowWxCat: lowWxCat$$b, lowWxGrid: lowWxGrid$$b, lowWxUrl: lowWxUrl$$b, lowWxFetch: lowWxFetch$$b, _lwPopup: _lwPopup$$b, _lwGridIcon: _lwGridIcon$$b, _lwAptIcon: _lwAptIcon$$b, _lwAptPopup: _lwAptPopup$$b, lowWxDrawApts: lowWxDrawApts$$b, lowWxDrawGrid: lowWxDrawGrid$$b, lowWxRefresh: lowWxRefresh$$b, _lwMoved: _lwMoved$$b, lowWxTagHtml: lowWxTagHtml$$b, _lwTag: _lwTag$$b, lowWxStep: lowWxStep$$b, lowWxToggle: lowWxToggle$$b, _lwBtn: _lwBtn$$b });
 
 
 
@@ -39108,9 +39108,11 @@ if(lowWxOn){leafMap.on('moveend',_lwMoved);lowWxRefresh();lowWxDrawApts();}
 else{clearTimeout(_lw.tmo);_lw.gen++;_lw.busy=false;lowWxDrawGrid();lowWxDrawApts();}
 }
 try{mapCredit('lowwx',lowWxOn?`저고도 예보 <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>`:null);}catch(e){_swallow(e);}
-_lwTag();
+_lwTag();_lwBtn();
 try{_lyPanelSync();}catch(e){_swallow(e);}
 }
+
+function _lwBtn$$b(){const b=document.getElementById('lowwx-btn');if(b)b.classList.toggle('active',lowWxOn);}
 
 if(lowWxOn)setTimeout(()=>{lowWxOn=false;lowWxToggle(true);},0);
 appEvery('lowWx',10*60e3,()=>{if(lowWxOn&&navigator.onLine!==false){lowWxRefresh();lowWxDrawApts();}},{visual:true});

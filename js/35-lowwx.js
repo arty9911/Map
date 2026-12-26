@@ -155,9 +155,11 @@ function lowWxToggle(on) {
     else { clearTimeout(_lw.tmo); _lw.gen++; _lw.busy = false; lowWxDrawGrid(); lowWxDrawApts(); }
   }
   try { mapCredit('lowwx', lowWxOn ? `저고도 예보 <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>` : null); } catch (e) { _swallow(e); }
-  _lwTag();
+  _lwTag(); _lwBtn();
   try { _lyPanelSync(); } catch (e) { _swallow(e); }
 }
+// 지도 버튼 줄 '레이어 ▾' 의 '저고도' 단추(바람 옆) — 켜지면 색이 들어온다
+function _lwBtn() { const b = document.getElementById('lowwx-btn'); if (b) b.classList.toggle('active', lowWxOn); }
 // 켜 둔 채 다시 열면 이어서 — 10분마다 관측 · 예보를 새로
 if (lowWxOn) setTimeout(() => { lowWxOn = false; lowWxToggle(true); }, 0);
 appEvery('lowWx', 10 * 60e3, () => { if (lowWxOn && navigator.onLine !== false) { lowWxRefresh(); lowWxDrawApts(); } }, { visual: true });
