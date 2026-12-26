@@ -16106,7 +16106,7 @@ pointElevM(lat,lon).then(m=>{
 if(!elEl.isConnected)return;
 if(m===null){elEl.textContent='표고를 받지 못했습니다(연결 확인)';elEl.style.color='#b26a00';return;}
 const ft=Math.round(m*3.28084);
-elEl.innerHTML=`표고 <b style="color:#111;">${ft.toLocaleString()} ft</b> `+
+elEl.innerHTML=`표고 <b class="map-lp-ft">${ft.toLocaleString()} ft</b> `+
 `<span style="color:#777;">(${Math.round(m).toLocaleString()} m)</span>`+
 `<div style="color:#999;font-size:10px;">지형 자료(DEM) — 건물·장애물 높이는 들어 있지 않습니다</div>`;
 div.dataset.elevFt=String(ft);
