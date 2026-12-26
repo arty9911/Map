@@ -576,3 +576,21 @@ svg.ic { width: 1.15em; height: 1.15em; vertical-align: -0.2em; flex: 0 0 auto; 
 /* 글자 크기 배율 — 지도 화면 위에 뜨는 것들(--ui-z, Setting) */
 #map-lsk, #map-more, #map-status, #map-databar, #map-dock, #alert-stack, #map-scale, #map-north, #map-loading,
 #ui-sheet, .as-sheet, #inhib-menu, #legend-sheet, .ui-toast-wrap { zoom: var(--ui-z, 1); }
+
+/* 가로 나눠 보기 — PFD 칸이 좁아(폭 280~400px) 조작부가 네 줄로 쌓여 계기 자리를 다 먹었다.
+   글자 · 단추를 줄여 두 줄 안팎에 넣고, 남는 높이를 자세계 · HSI 에 준다(누르는 자리는 ::after 로 44px 그대로). */
+body.split-mode:not(.split-vert) .ctrl-bar { --ctrl-btn-h: 28px; }
+body.split-mode:not(.split-vert) .ctrl-bar .ctrl-sub-row { padding: 2px 3px; gap: 3px; flex-wrap: wrap; }
+body.split-mode:not(.split-vert) .ctrl-bar .ctrl-lbl-btn,
+body.split-mode:not(.split-vert) .ctrl-bar .cbtn,
+body.split-mode:not(.split-vert) .ctrl-bar .obs-btn,
+body.split-mode:not(.split-vert) .ctrl-bar .brg-tog-btn,
+body.split-mode:not(.split-vert) .ctrl-bar .susp-btn,
+body.split-mode:not(.split-vert) .ctrl-bar .sw-btn,
+body.split-mode:not(.split-vert) .ctrl-bar .rnp-btn,
+body.split-mode:not(.split-vert) .ctrl-bar .sw-display {
+  min-height: 28px; height: 28px; min-width: 28px; padding: 0 4px; font-size: 12px; letter-spacing: 0;
+}
+body.split-mode:not(.split-vert) .ctrl-bar .cbtn { width: 26px; }
+body.split-mode:not(.split-vert) .ctrl-bar .sw-group { padding: 1px 2px; gap: 2px; }
+body.split-mode:not(.split-vert) .ctrl-bar .nav-src-group .rnp-lbl { display: none; }

@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/00-app.js"],[4248,"js/00-splash.js"],[4323,"js/00-storage.js"],[4740,"js/00-ui.js"],[5092,"js/00-lock.js"],[5175,"js/00-consent.js"],[5260,"js/00-icons.js"],[5493,"js/01-state.js"],[6184,"js/01-events.js"],[6325,"js/02-math.js"],[6984,"js/03-pfd.js"],[7949,"js/04-map.js"],[8405,"js/05-gps.js"],[9226,"js/05-gps-map.js"],[10128,"js/06-nav.js"],[10941,"js/06-nav-wpt.js"],[11788,"js/07-loop.js"],[12333,"js/08-ifrdb.js"],[12994,"js/09-session.js"],[14202,"js/09-cdu.js"],[15420,"js/10-tools.js"],[16027,"js/10-mapinfo.js"],[16643,"js/10-notam.js"],[17396,"js/10-geo.js"],[17793,"js/10-mappanel.js"],[17973,"js/11-charts.js"],[18623,"js/11-chartcal.js"],[19512,"js/11-chartgeo.js"],[19941,"js/11-chartview.js"],[20736,"js/11c-charts-relay.js"],[21124,"js/12-assist.js"],[21455,"js/12-layers.js"],[21728,"js/12-design.js"],[22192,"js/12-flight.js"],[22615,"js/13-logbook.js"],[23357,"js/13-trackpoint.js"],[24397,"js/13-route.js"],[24684,"js/13-data.js"],[25022,"js/13-turn.js"],[25349,"js/13-hazard.js"],[26130,"js/13-ops.js"],[26967,"js/13-vsd.js"],[27155,"js/13-wind.js"],[27244,"js/13-gpsalt.js"],[27349,"js/13-search.js"],[27445,"js/13-dataupd.js"],[27705,"js/13-vfr.js"],[28144,"js/13-tips.js"],[28215,"js/13-polish.js"],[28308,"js/14-navaid.js"],[28676,"js/15-mapui.js"],[29410,"js/16-iconui.js"],[29530,"js/16-navauto.js"],[29643,"js/16-radio.js"],[29770,"js/17-ux.js"],[30102,"js/18-design.js"],[30515,"js/19-ptsym.js"],[30967,"js/20-wx.js"],[31417,"js/20-traffic.js"],[31911,"js/20-ops2.js"],[32250,"js/20-offline.js"],[32482,"js/21-power.js"],[32580,"js/21-share.js"],[32936,"js/22-qr.js"],[33245,"js/23-terrain.js"],[33582,"js/23-logpdf.js"],[33785,"js/23-help.js"],[33975,"js/24-route.js"],[34373,"js/24-sync.js"],[34654,"js/26-rx.js"],[34829,"js/26-dark.js"],[34939,"js/26-credit.js"],[34993,"js/27-tiles.js"],[35187,"js/28-check.js"],[35396,"js/29-fcst.js"],[35547,"js/29-team.js"],[36277,"js/29-team-ui.js"],[37100,"js/29-native.js"],[37208,"js/30-mapkind.js"],[37347,"js/31-view3d.js"],[37960,"js/32-smooth.js"],[38057,"js/33-vflight.js"],[38280,"js/33-feedback.js"],[38694,"js/34-world.js"],[38780,"js/34-army.js"],[38946,"js/35-lowwx.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/00-app.js"],[4248,"js/00-splash.js"],[4323,"js/00-storage.js"],[4740,"js/00-ui.js"],[5092,"js/00-lock.js"],[5175,"js/00-consent.js"],[5260,"js/00-icons.js"],[5493,"js/01-state.js"],[6184,"js/01-events.js"],[6325,"js/02-math.js"],[6984,"js/03-pfd.js"],[7957,"js/04-map.js"],[8413,"js/05-gps.js"],[9234,"js/05-gps-map.js"],[10136,"js/06-nav.js"],[10949,"js/06-nav-wpt.js"],[11796,"js/07-loop.js"],[12341,"js/08-ifrdb.js"],[13002,"js/09-session.js"],[14210,"js/09-cdu.js"],[15428,"js/10-tools.js"],[16035,"js/10-mapinfo.js"],[16651,"js/10-notam.js"],[17404,"js/10-geo.js"],[17801,"js/10-mappanel.js"],[17981,"js/11-charts.js"],[18631,"js/11-chartcal.js"],[19520,"js/11-chartgeo.js"],[19949,"js/11-chartview.js"],[20744,"js/11c-charts-relay.js"],[21132,"js/12-assist.js"],[21463,"js/12-layers.js"],[21736,"js/12-design.js"],[22200,"js/12-flight.js"],[22623,"js/13-logbook.js"],[23365,"js/13-trackpoint.js"],[24405,"js/13-route.js"],[24692,"js/13-data.js"],[25030,"js/13-turn.js"],[25357,"js/13-hazard.js"],[26138,"js/13-ops.js"],[26975,"js/13-vsd.js"],[27163,"js/13-wind.js"],[27252,"js/13-gpsalt.js"],[27357,"js/13-search.js"],[27453,"js/13-dataupd.js"],[27713,"js/13-vfr.js"],[28152,"js/13-tips.js"],[28223,"js/13-polish.js"],[28316,"js/14-navaid.js"],[28684,"js/15-mapui.js"],[29418,"js/16-iconui.js"],[29538,"js/16-navauto.js"],[29651,"js/16-radio.js"],[29778,"js/17-ux.js"],[30110,"js/18-design.js"],[30523,"js/19-ptsym.js"],[30975,"js/20-wx.js"],[31425,"js/20-traffic.js"],[31919,"js/20-ops2.js"],[32258,"js/20-offline.js"],[32490,"js/21-power.js"],[32588,"js/21-share.js"],[32944,"js/22-qr.js"],[33253,"js/23-terrain.js"],[33590,"js/23-logpdf.js"],[33793,"js/23-help.js"],[33983,"js/24-route.js"],[34381,"js/24-sync.js"],[34662,"js/26-rx.js"],[34837,"js/26-dark.js"],[34947,"js/26-credit.js"],[35001,"js/27-tiles.js"],[35195,"js/28-check.js"],[35404,"js/29-fcst.js"],[35555,"js/29-team.js"],[36285,"js/29-team-ui.js"],[37108,"js/29-native.js"],[37216,"js/30-mapkind.js"],[37355,"js/31-view3d.js"],[37968,"js/32-smooth.js"],[38065,"js/33-vflight.js"],[38288,"js/33-feedback.js"],[38702,"js/34-world.js"],[38788,"js/34-army.js"],[38954,"js/35-lowwx.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -7118,7 +7118,9 @@ var pfdLastLayout=null;
 
 var PFD_SIDE_MIN_AI=120;
 function pfdSideBySide$$b(W,usableH,aiH,hsiH){
-if(!(W>=usableH*1.3))return false;
+
+const k=document.body.classList.contains('split-mode')&&!document.body.classList.contains('split-vert')?1.2:1.3;
+if(!(W>=usableH*k))return false;
 const aiContent=aiH-(FMA_MARGIN+fmaStripH());
 const navNeed=2*(navCornerBoxSize().h+HSI_BOX_PAD*2+HSI_PAD)+6;
 return aiContent<PFD_SIDE_MIN_AI||hsiH<navNeed;
@@ -7196,14 +7198,16 @@ const h=Math.round(NAV_LEAD*lblPx+3*NAV_LEAD*valPx);
 return{w,h};
 }
 
+var HSI_NARROW_W=320;
+var _hsiOatK=1;
 function oatCornerBoxSize$$b(){
 const FONT='Helvetica Neue, Arial, sans-serif';
-const lblFs=Math.round(11*1.3),valFs=Math.round(16*1.3);
+const lblFs=Math.round(11*1.3*_hsiOatK),valFs=Math.round(16*1.3*_hsiOatK);
 ctx.font=`bold ${lblFs}px ${FONT}`;
 const oatLbl=ctx.measureText('OAT').width,crsLbl=ctx.measureText('CRS').width;
 ctx.font=`bold ${valFs}px ${FONT}`;
 const oatVal=ctx.measureText('-99°C').width,crsVal=ctx.measureText('349°').width;
-return{w:Math.max(oatLbl+5+oatVal,crsLbl+5+crsVal),h:hsiBandH()};
+return{w:Math.max(oatLbl+5+oatVal,crsLbl+5+crsVal),h:Math.round(hsiBandH()*_hsiOatK)};
 }
 
 
@@ -7525,6 +7529,10 @@ const nh=navCornerBoxSize().h;
 if(nh>avail)_hsiK=Math.max(0.7,avail / nh);
 }
 
+
+_hsiOatK=_hsiFit&&w<HSI_NARROW_W?Math.max(0.6,w / HSI_NARROW_W):1;
+_hsiK=Math.min(_hsiK,_hsiOatK);
+
 let r=hsiRadius(w,h);
 
 
@@ -7714,7 +7722,7 @@ ctx.restore();
 
 
 ctx.restore();
-_hsiK=1;
+_hsiK=1;_hsiOatK=1;
 }
 
 
@@ -7908,7 +7916,7 @@ else navBlock(rows[2],navBx.right-boxOuterW-6,navByTop,'right');
 
 
 
-const oatLblFs=Math.round(11*1.3),oatValFs=Math.round(16*1.3);
+const oatLblFs=Math.round(11*1.3*_hsiOatK),oatValFs=Math.round(16*1.3*_hsiOatK);
 const l1=oatB.h*0.40,l2=oatB.h*0.82;
 ctx.textAlign='left';ctx.textBaseline='alphabetic';
 let by=y+h-HSI_PAD-oatB.h,bx=x+HSI_PAD;
