@@ -462,9 +462,30 @@ export async function run(page, t) {
   t.ok(sp2.cduPfd && sp2.back, 'PFD + 지도 조합에서 CDU 를 고르면 오른쪽만 바뀌고, 끄면 종전 조합으로');
   await page.setViewportSize({ width: 820, height: 1180 });
   await page.waitForTimeout(400);
-  const portrait = await page.evaluate(() => ({ split: document.body.classList.contains('split-mode'),
-    btn: getComputedStyle(document.getElementById('phone-split-btn')).display }));
-  t.ok(!portrait.split && portrait.btn === 'none', '세로로 돌리면 저절로 한 창으로 돌아가고 단추도 숨는다');
+  const portrait = await page.evaluate(() => { const R = id => document.getElementById(id).getBoundingClientRect(), L = R('left-panel'), P = R('right-panel');
+    return { split: document.body.classList.contains('split-mode'), vert: document.body.classList.contains('split-vert'),
+      btn: getComputedStyle(document.getElementById('phone-split-btn')).display, L: [Math.round(L.top), Math.round(L.width), Math.round(L.height)], P: [Math.round(P.top), Math.round(P.width)] }; });
+  t.ok(portrait.split && portrait.vert && portrait.btn !== 'none' && portrait.P[0] >= portrait.L[0] + portrait.L[2] - 2 && portrait.L[1] > 800 && portrait.P[1] > 800,
+    `세로로 돌리면 위 · 아래로 나뉜다 (${JSON.stringify(portrait)})`);
+  // 폰 — 세로(위 PFD · 아래 지도) · 가로(나란히) 모두
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(400);
+  const ph = await page.evaluate(async () => {
+    splitComboSet('pfd'); navGo('map'); await new Promise(r => setTimeout(r, 200));
+    const R = id => document.getElementById(id).getBoundingClientRect(), p = R('pfd-wrap'), m = R('map-wrap');
+    const r = { btn: getComputedStyle(document.getElementById('phone-split-btn')).display, vert: document.body.classList.contains('split-vert'),
+      p: [Math.round(p.top), Math.round(p.height)], m: [Math.round(m.top), Math.round(m.height)] };
+    splitComboSet('std'); return r;
+  });
+  t.ok(ph.btn !== 'none' && ph.vert && ph.p[1] > 250 && ph.m[0] >= ph.p[0] + ph.p[1] - 2 && ph.m[1] > 300, `폰 세로 — 위 PFD · 아래 지도 (${JSON.stringify(ph)})`);
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.waitForTimeout(400);
+  const pl = await page.evaluate(() => ({ split: document.body.classList.contains('split-mode'), vert: document.body.classList.contains('split-vert') }));
+  t.ok(pl.split && !pl.vert, '폰 가로 — 나란히');
+  await page.setViewportSize({ width: 500, height: 320 });
+  await page.waitForTimeout(400);
+  const tiny = await page.evaluate(() => ({ split: document.body.classList.contains('split-mode'), btn: getComputedStyle(document.getElementById('phone-split-btn')).display }));
+  t.ok(!tiny.split && tiny.btn === 'none', '아주 작은 창(긴 변 560px 미만)은 한 창 · 단추도 숨는다');
   await page.evaluate(() => { toggleSplitView(false); navGo('map'); });
   await page.setViewportSize({ width: 1400, height: 900 });
 }
