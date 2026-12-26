@@ -310,7 +310,7 @@ function _tmItemBody(it) {
       `<div class="tm-iacts"><span class="ui-btn sm" ${act('teamItemShow', it.id)}>지도에서 보기</span>${it.saved ? `<small>'${escHtml(it.saved)}' 폴더에 넣음</small>` : ''}</div>`;
   }
   let d = 0; for (let k = 1; k < it.pts.length; k++) d += distance(it.pts[k - 1][0], it.pts[k - 1][1], it.pts[k][0], it.pts[k][1]);
-  return `<div class="tm-tx">〰 <b>${escHtml(it.nm)}</b> — 트랙 ${it.pts.length}점 · ${d.toFixed(1)}NM</div>` +
+  return `<div class="tm-tx">〰 <b>${escHtml(it.nm)}</b> — 트랙 위치 ${it.pts.length}개 · ${d.toFixed(1)}NM</div>` +
     `<div class="tm-iacts"><span class="ui-btn sm" ${act('teamItemShow', it.id)}>지도에서 보기</span>${it.saved ? `<small>'${escHtml(it.saved)}' 폴더에 넣음</small>` : ''}</div>`;
 }
 function _tmItemHtml(it) {
@@ -732,7 +732,7 @@ function _tmPushRender() {
       rows += `<div class="sh-sec">${escHtml(fd.name)}</div>`;
       fd.trks.forEach((t, ti) => {
         const k = `${fi}:${ti}`;
-        rows += `<div class="sh-row tm-pick" ${act('teamPushPickTrk', k)}><span class="rm-chk${_tmPush.trk === k ? ' on' : ''}"></span><span><b>${escHtml(t.name)}</b><small>${(t.pts || []).length}점</small></span></div>`;
+        rows += `<div class="sh-row tm-pick" ${act('teamPushPickTrk', k)}><span class="rm-chk${_tmPush.trk === k ? ' on' : ''}"></span><span><b>${escHtml(t.name)}</b><small>위치 ${(t.pts || []).length}개</small></span></div>`;
       });
     });
     body = `<div class="ui-btns"><div class="ui-btn block sm" ${act('teamPushFile', 'trk')}>파일에서(GPX · KML)</div></div>` +
@@ -794,7 +794,7 @@ function teamPushFile(kind) {
     } else {
       let pts = []; try { pts = _parseTrackFile(text); } catch (e) { _swallow(e); }
       if (pts.length < 2) { uiAlert('파일에서 트랙(경로)을 찾지 못했습니다.\n(GPX rte/trk / KML LineString 지원)'); return; }
-      if (!(await uiConfirm(`"${base}" 트랙(${pts.length}점)을 ${_tmPush.to.length ? `${_tmPush.to.length}대에` : '그룹 전체에'} 보낼까요?`, { okText: '보내기' }))) return;
+      if (!(await uiConfirm(`"${base}" 트랙(위치 ${pts.length}개)을 ${_tmPush.to.length ? `${_tmPush.to.length}대에` : '그룹 전체에'} 보낼까요?`, { okText: '보내기' }))) return;
       _tmPushed(await teamPushTrack({ name: base, pts }, _tmPush.to), `트랙 "${base}"`);
     }
   });

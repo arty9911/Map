@@ -244,7 +244,8 @@ async function runOn(page, t) {
   const stop = await page.evaluate(async () => {
     const keepC = uiConfirm, keepA = uiAlert, asked = [];
     let answer = true;
-    uiConfirm = async m => { asked.push(String(m)); return answer; }; uiAlert = async () => {};
+    const alerts = [];
+    uiConfirm = async m => { asked.push(String(m)); return answer; }; uiAlert = async m => { alerts.push(String(m)); };
     const btn = () => [...document.querySelectorAll('#flight-start-btn, .flight-start-btn')].map(b => b.textContent.trim()).join(' / ');
     if (!autoRecOn) await autoRecToggle();
     uxFlightOn = false;
@@ -252,7 +253,7 @@ async function runOn(page, t) {
     toggleTrackRec(); _arStartedByMe = true;
     const lbl1 = btn(), flying1 = uxFlightOn;
     await flightToggle();
-    const r1 = _trkRec, lbl2 = btn(), q1 = asked.length;
+    const r1 = _trkRec, lbl2 = btn(), q1 = asked.length, noTrk = alerts.join(' ');
     // 녹화 중에 '자동 녹화' 끄기 — 멈출지 묻는다(계속을 고르면 그대로)
     toggleTrackRec(); answer = false; asked.length = 0;
     await autoRecToggle();
@@ -263,10 +264,11 @@ async function runOn(page, t) {
     // 녹화가 없으면 묻지 않는다
     asked.length = 0; await autoRecToggle(); const noAsk = asked.length === 0 && autoRecOn;
     uiConfirm = keepC; uiAlert = keepA;
-    return { lbl1, flying1, r1, lbl2, q1, keep, r2, off, noAsk };
+    return { lbl1, flying1, r1, lbl2, q1, keep, r2, off, noAsk, noTrk };
   });
   t.ok(/비행 종료/.test(stop.lbl1) && !/시작/.test(stop.lbl1) && !stop.flying1, `자동 녹화 중에는 단추가 '비행 종료' ("${stop.lbl1.trim()}")`);
   t.ok(!stop.r1 && /비행 시작/.test(stop.lbl2) && !/종료/.test(stop.lbl2) && stop.q1 === 1, '눌러 확인하면 녹화를 멈추고 단추는 다시 \'비행 시작\'');
+  t.ok(/저장할 항적이 없습니다 — 녹화된 위치가 2개보다 적습니다/.test(stop.noTrk) && !/\d점/.test(stop.noTrk), `점이 모자라면 점수로 읽히지 않는 글로 알린다 (${stop.noTrk})`);
   t.ok(stop.keep && !stop.r2 && stop.off && stop.noAsk, '녹화 중 자동 녹화를 끄면 지금 멈출지 묻는다(계속 · 멈춤) · 녹화가 없으면 묻지 않는다');
 
   // ── 12. 지도에서 경로 고치기 ──────────────────────────────────────

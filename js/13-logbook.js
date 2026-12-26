@@ -422,7 +422,7 @@ function renderFlightLogScreen(container, footer, title) {
       return `<div style="border:1px solid #1e2c3a;border-radius:5px;padding:7px 8px;margin-bottom:6px;background:#0a1116;">` +
         `<div style="color:#cdd6df;font-size:12px;font-weight:bold;">${escHtml(f.name)}</div>` +
         `<div style="color:#7f8c99;font-size:10px;margin:2px 0 5px;">${_lbDateTime(f.start)} · ${dur} · ${uDist(f.distNM)}` +
-          `${f.maxAltFt != null ? ` · 최고 ${uAlt(f.maxAltFt)}` : ''} · ${f.n}점</div>` +
+          `${f.maxAltFt != null ? ` · 최고 ${uAlt(f.maxAltFt)}` : ''} · 위치 ${f.n}개</div>` +
         `<div style="display:flex;gap:4px;">` +
           btn(act('replayOpen', f.id), '▶ 다시 보기', '#00e5ff') +
           btn(act('flogExport', f.id), 'GPX', '#8bc34a') +
@@ -469,7 +469,7 @@ function flogImport() {
     if (pts.length < 2) { uiAlert('시각이 담긴 항적(GPX trkpt + time)을 찾지 못했습니다.'); return; }
     const f = flogMake(pts, String(fname || '').replace(/\.[^.]+$/, '') || undefined);
     await flogPut(f);
-    uiToast(`✈ 비행 기록 가져옴 (${f.n}점)`);
+    uiToast(`✈ 비행 기록 가져옴 (위치 ${f.n}개)`);
     switchMode('FLIGHTLOG');
   });
 }
