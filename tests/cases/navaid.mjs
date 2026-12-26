@@ -18,7 +18,8 @@ async function open(browser, url, viewport, init) {
   // 자동 GPS 연결은 여기서 끈다 — 검사 환경엔 위치 권한이 없어 언제 거부 오류가
   // 돌아올지 알 수 없고, 그것이 gpsMode 를 뒤집으면 DR 검사가 흔들린다.
   // DR 은 GPS 가 붙은 직후와 같은 상태를 손으로 만들어 확인한다.
-  await p.addInitScript(() => { try { localStorage.setItem('gpsDenied', '1'); } catch (e) {} });
+  // 탭 줄 자리 검사는 '위' 배치로 한다(처음 값은 아래 — 아래 배치는 design2 · layout 이 본다)
+  await p.addInitScript(() => { try { localStorage.setItem('gpsDenied', '1'); localStorage.setItem('navaid:dsTabsBottom', 'false'); } catch (e) {} });
   if (init) await p.addInitScript(init);
   await p.goto(url);
   await p.waitForFunction(() => typeof S === 'object' && typeof navGo === 'function',
