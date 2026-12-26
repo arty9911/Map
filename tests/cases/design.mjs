@@ -513,6 +513,24 @@ export async function run(page, t) {
   });
   t.eq(ph.zHit.join(','), '', '세로 나눠 보기 — +− 단추가 왼쪽 단추 줄과 겹치지 않는다');
   t.ok(ph.lp.join(',') === 'map+,pfd+,std+' && ph.tap === false, `◫ 길게 누르면 조합이 지도 + PFD → PFD + 지도 → 기본, 짧게 누르면 끄기 (${ph.lp.join(',')} · ${ph.tap})`);
+  // 가로 폰 나눠 보기(지도 + PFD) — 조작부 글자를 줄여 두 줄로, 자세계 · HSI 는 옆으로 나란히 크게
+  await page.setViewportSize({ width: 932, height: 430 });
+  await page.waitForTimeout(300);
+  const lsp = await page.evaluate(async () => {
+    splitComboSet('map'); navGo('pfd'); await new Promise(r => setTimeout(r, 300)); drawPFD();
+    const cb = document.querySelector('.ctrl-bar'), btn = document.getElementById('crs-lbl-btn');
+    const r = { ctrl: Math.round(cb.getBoundingClientRect().height), fs: parseFloat(getComputedStyle(btn).fontSize), L: pfdLastLayout,
+      hit: (() => { const a = btn.getBoundingClientRect(), af = getComputedStyle(btn, '::after'); return [Math.round(a.height), af.height]; })() };
+    splitComboSet('std'); toggleSplitView(false); navGo('pfd'); await new Promise(r => setTimeout(r, 200));
+    r.soloFs = parseFloat(getComputedStyle(btn).fontSize); r.soloK = document.body.classList.contains('split-mode');
+    toggleSplitView(true); navGo('map');
+    return r;
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(300);
+  t.ok(lsp.ctrl <= 80 && lsp.fs <= 12 && lsp.L.mode === 'side' && lsp.L.ai.h >= 280 && lsp.L.hsi.w >= 200,
+    `가로 나눠 보기 PFD — 조작부 ${lsp.ctrl}px(글자 ${lsp.fs}px) · 자세계 ${lsp.L.ai.w}×${lsp.L.ai.h} · HSI ${lsp.L.hsi.w}×${lsp.L.hsi.h} 나란히`);
+  t.ok(lsp.hit[1] === '44px' && lsp.soloFs >= 16 && !lsp.soloK, `작아진 단추도 누르는 자리는 44px (${lsp.hit.join(' · ')}) · 나눠 보기가 아니면 글자 그대로`);
   t.ok(ph.mp.mw >= 380 && ph.mp.pw >= 380 && ph.mp.pt >= ph.mp.mb - 2 && ph.mp.mh > 300, `폰 세로 — 지도 + PFD 는 위 지도 · 아래 PFD, 둘 다 폭을 다 쓴다 (${JSON.stringify(ph.mp)})`);
   t.ok(ph.btn !== 'none' && ph.vert && ph.p[1] > 250 && ph.m[0] >= ph.p[0] + ph.p[1] - 2 && ph.m[1] > 300, `폰 세로 — 위 PFD · 아래 지도 (${JSON.stringify(ph)})`);
   await page.setViewportSize({ width: 844, height: 390 });

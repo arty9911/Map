@@ -135,7 +135,9 @@ let pfdLastLayout = null;
 // 자세계 그림이 120px 아래로 눌리거나 나침반 칸에 NAV 상자 둘이 위아래로 안 들어갈 때.
 const PFD_SIDE_MIN_AI = 120;
 function pfdSideBySide(W, usableH, aiH, hsiH) {
-  if (!(W >= usableH * 1.3)) return false;
+  // 가로 나눠 보기의 PFD 칸(약 390×300)은 1.3 에 조금 못 미쳐 위아래로 쌓였다 — 자세계가 납작해져 옆으로 둔다
+  const k = document.body.classList.contains('split-mode') && !document.body.classList.contains('split-vert') ? 1.2 : 1.3;
+  if (!(W >= usableH * k)) return false;
   const aiContent = aiH - (FMA_MARGIN + fmaStripH());
   const navNeed = 2 * (navCornerBoxSize().h + HSI_BOX_PAD * 2 + HSI_PAD) + 6;
   return aiContent < PFD_SIDE_MIN_AI || hsiH < navNeed;
@@ -213,14 +215,16 @@ function navCornerBoxSize() {
   return { w, h };
 }
 // OAT·CRS 상자 폭·높이(종전 그대로 — 이름표+값을 한 줄에 나란히 적는다).
+const HSI_NARROW_W = 320;
+let _hsiOatK = 1;   // OAT · CRS 글자 — 좁은 좌우 배치에서만 1 아래(drawHSI)
 function oatCornerBoxSize() {
   const FONT = 'Helvetica Neue, Arial, sans-serif';
-  const lblFs = Math.round(11 * 1.3), valFs = Math.round(16 * 1.3);
+  const lblFs = Math.round(11 * 1.3 * _hsiOatK), valFs = Math.round(16 * 1.3 * _hsiOatK);
   ctx.font = `bold ${lblFs}px ${FONT}`;
   const oatLbl = ctx.measureText('OAT').width, crsLbl = ctx.measureText('CRS').width;
   ctx.font = `bold ${valFs}px ${FONT}`;
   const oatVal = ctx.measureText('-99°C').width, crsVal = ctx.measureText('349°').width;
-  return { w: Math.max(oatLbl + 5 + oatVal, crsLbl + 5 + crsVal), h: hsiBandH() };
+  return { w: Math.max(oatLbl + 5 + oatVal, crsLbl + 5 + crsVal), h: Math.round(hsiBandH() * _hsiOatK) };
 }
 
 // ── 나침반 반지름 — 네 귀퉁이 글자 상자를 건드리지 않는 최대값 ───────
@@ -541,6 +545,10 @@ function drawHSI(x, y, w, h) {
     const nh = navCornerBoxSize().h;
     if (nh > avail) _hsiK = Math.max(0.7, avail / nh);
   }
+  // 좌우 배치(가로 폰 · 나눠 보기)에서 나침반 칸이 좁으면(폭 320px 아래) 모서리 글자도 폭에 맞춰 줄인다(0.6배까지) —
+  // 나침반 자리가 커지고 OAT · NAV 글자가 서로 겹치지 않게. 위아래로 쌓는 세로 폰은 종전 그대로다.
+  _hsiOatK = _hsiFit && w < HSI_NARROW_W ? Math.max(0.6, w / HSI_NARROW_W) : 1;
+  _hsiK = Math.min(_hsiK, _hsiOatK);
   // 네 모서리 글자 상자가 건드리지 않는 최대 반지름 — hsiRadius() 가 잰다.
   let r = hsiRadius(w, h);
 
@@ -731,7 +739,7 @@ function drawHSI(x, y, w, h) {
   // CRS 는 나침반 왼쪽 아래(OAT 아래)로 내렸다 — drawHsiCorners().
   // 그만큼 나침반이 위아래로 넓어진다.
   ctx.restore();  // outer restore — matches save at function entry
-  _hsiK = 1;
+  _hsiK = 1; _hsiOatK = 1;
 }
 
 // ══════════════════════════════════════════════════════
@@ -925,7 +933,7 @@ function drawHsiCorners(x, y, w, h) {
   //
   // CRS 는 나침반 위 검은 상자에서 이리로 내려왔다. 바탕은 깔지 않는다 —
   // 검은 바탕은 이제 '고른 NAV 소스' 하나만 쓰는 표시다.
-  const oatLblFs = Math.round(11 * 1.3), oatValFs = Math.round(16 * 1.3);
+  const oatLblFs = Math.round(11 * 1.3 * _hsiOatK), oatValFs = Math.round(16 * 1.3 * _hsiOatK);
   const l1 = oatB.h * 0.40, l2 = oatB.h * 0.82;
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   let by = y + h - HSI_PAD - oatB.h, bx = x + HSI_PAD;
