@@ -386,10 +386,15 @@ appEvery('sunAlert', 30000, sunAlertTick);
 let autoRecOn = true;
 try { autoRecOn = appStore.str('autoRec') !== '0'; } catch (e) { _swallow(e); }
 let _arStartedByMe = false, _arOff = 0;   // _arOff — 이미 다룬 비행(이륙 때). 비행 중 손으로 끄면 다시 켜지 않는다
-function autoRecToggle() {
+async function autoRecToggle() {
   autoRecOn = !autoRecOn;
   appStore.setFlag('autoRec', autoRecOn);
   uiToast(autoRecOn ? '● 자동 녹화 켬' : '자동 녹화 끔');
+  // 녹화 중에 끄면 — 착륙해도 저절로 끝나지 않으니 지금 멈출지 묻는다(멈추면 저장)
+  if (!autoRecOn && _trkRec && await uiConfirm('지금 녹화도 멈출까요?\n멈추면 비행 기록에 저장합니다. 계속하면 \'비행 종료\' 단추로 멈출 수 있습니다.', { okText: '녹화 멈춤', cancelText: '계속 녹화' })) {
+    _arStartedByMe = false;
+    await _trkStop();
+  }
 }
 function autoRecTick() {
   if (!autoRecOn || typeof gpsMode === 'undefined' || !gpsMode) return;

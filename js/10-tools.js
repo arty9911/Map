@@ -91,6 +91,7 @@ function _trkStartTimer() {
   _trkSaveBackup();     // 켜자마자 '녹화 중' 을 남긴다 — 첫 점 전에 내려가도 이어 간다
   _trkRedraw();
   _trkTimer = setInterval(_trkCapture, 2000);   // 2초 간격 기록
+  try { if (typeof flightBtnRender === 'function') flightBtnRender(); } catch (e) { _swallow(e); }   // 17-ux: '비행 종료' 단추
 }
 
 function toggleTrackRec() {
@@ -134,6 +135,7 @@ async function _trkStop(opts) {
   _trkRec = false;
   if (_trkTimer) { clearInterval(_trkTimer); _trkTimer = null; }
   _trkRedraw();        // 녹화를 끝내면 지도 위 녹화선도 걷는다
+  try { if (typeof flightBtnRender === 'function') flightBtnRender(); } catch (e) { _swallow(e); }
   _trkClearBackup();   // 정상 종료 → 백업 불필요
   if (_trkPts.length < 2) { if (!(opts && opts.quiet)) uiAlert('기록된 항적이 없습니다 (2점 미만).'); return; }
   // 비행 기록(기기 안 IndexedDB)에 먼저 담는다 — Track & Point → ✈ 비행 기록 에서

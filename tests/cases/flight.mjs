@@ -240,6 +240,35 @@ async function runOn(page, t) {
   t.ok(ar.hover, '공중에서 오래 호버링해도 녹화는 그대로');
   t.ok(ar.r3 && !ar.r4, '착륙하면 저절로 끈다(비행 기록에 저장)');
 
+  // ── 9-2. 자동 녹화를 비행 중에 멈추기 ─────────────────────────────
+  const stop = await page.evaluate(async () => {
+    const keepC = uiConfirm, keepA = uiAlert, asked = [];
+    let answer = true;
+    uiConfirm = async m => { asked.push(String(m)); return answer; }; uiAlert = async () => {};
+    const btn = () => [...document.querySelectorAll('#flight-start-btn, .flight-start-btn')].map(b => b.textContent.trim()).join(' / ');
+    if (!autoRecOn) await autoRecToggle();
+    uxFlightOn = false;
+    // 자동 녹화로 켜진 녹화 — 단추가 '비행 종료'로 바뀌고, 누르면 멈춘다
+    toggleTrackRec(); _arStartedByMe = true;
+    const lbl1 = btn(), flying1 = uxFlightOn;
+    await flightToggle();
+    const r1 = _trkRec, lbl2 = btn(), q1 = asked.length;
+    // 녹화 중에 '자동 녹화' 끄기 — 멈출지 묻는다(계속을 고르면 그대로)
+    toggleTrackRec(); answer = false; asked.length = 0;
+    await autoRecToggle();
+    const keep = _trkRec && !autoRecOn && /지금 녹화도 멈출까요/.test(asked[0] || '');
+    await autoRecToggle(); answer = true; asked.length = 0;
+    await autoRecToggle();
+    const r2 = _trkRec, off = !autoRecOn;
+    // 녹화가 없으면 묻지 않는다
+    asked.length = 0; await autoRecToggle(); const noAsk = asked.length === 0 && autoRecOn;
+    uiConfirm = keepC; uiAlert = keepA;
+    return { lbl1, flying1, r1, lbl2, q1, keep, r2, off, noAsk };
+  });
+  t.ok(/비행 종료/.test(stop.lbl1) && !/시작/.test(stop.lbl1) && !stop.flying1, `자동 녹화 중에는 단추가 '비행 종료' ("${stop.lbl1.trim()}")`);
+  t.ok(!stop.r1 && /비행 시작/.test(stop.lbl2) && !/종료/.test(stop.lbl2) && stop.q1 === 1, '눌러 확인하면 녹화를 멈추고 단추는 다시 \'비행 시작\'');
+  t.ok(stop.keep && !stop.r2 && stop.off && stop.noAsk, '녹화 중 자동 녹화를 끄면 지금 멈출지 묻는다(계속 · 멈춤) · 녹화가 없으면 묻지 않는다');
+
   // ── 12. 지도에서 경로 고치기 ──────────────────────────────────────
   await page.evaluate(() => {
     setSolo('map'); S.wps = [{ ident: 'AAA', lat: 37.40, lon: 126.90 }, { ident: 'BBB', lat: 37.40, lon: 127.10 }];
