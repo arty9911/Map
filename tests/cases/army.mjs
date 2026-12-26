@@ -38,8 +38,11 @@ export async function run(page, t) {
     Object.assign(FB_KEYS, { pub: b64(await S2.exportKey('raw', e.publicKey)), sig: b64(await S2.exportKey('raw', g2.publicKey)), lock: { s: b64(salt), i: b64(iv), n: 2000, c: b64(c) } });
     return { sealed: await fbSeal(sample), had: armyHas(), row: appCollect('layers:rows').join('') };
   }, [TPW, SAMPLE]);
-  let served = 0;
-  await page.route('**/data/army.sealed.json', r => { served++; r.fulfill({ contentType: 'application/json', body: JSON.stringify(K.sealed) }); });
+  // 봉한 파일 받기는 페이지의 fetch 를 바꿔 낀다(서비스 워커가 받으면 page.route 가 보지 못한다)
+  await page.evaluate(sealed => {
+    const f0 = window.fetch; window.__armyServed = 0; window.__armyFetch0 = f0;
+    window.fetch = (u, o) => /data\/army\.sealed\.json$/.test(String(u)) ? (window.__armyServed++, Promise.resolve(new Response(JSON.stringify(sealed), { headers: { 'Content-Type': 'application/json' } }))) : f0(u, o);
+  }, K.sealed);
   t.ok(!K.had && /armyUnlockOpen/.test(K.row) && /육군 비행장 켜기/.test(K.row), '켜기 전 — 층 패널에 "🔒 육군 비행장 켜기"만');
 
   // ── 2 틀린 비밀번호 · 맞는 비밀번호 ──
@@ -47,11 +50,11 @@ export async function run(page, t) {
     fb.adm = null;
     const bad = await armyUnlock('wrong-pass');
     const ok = await armyUnlock(pw);
-    return { bad, ok, adm: fb.adm, n: ARMY && ARMY.b.length, stored: !!appStore.get('armyData', null),
+    return { served: window.__armyServed, bad, ok, adm: fb.adm, n: ARMY && ARMY.b.length, stored: !!appStore.get('armyData', null),
       dev: _storeKeyRe(STORE_DEVICE).test('armyData'), preset: LY_PRESET_KEYS.includes('armyOn'), row: appCollect('layers:rows').join('') };
   }, TPW);
-  t.ok(u.bad === 'pw' && u.ok === 'ok' && u.n === 2 && u.stored && u.adm === null && served === 1,
-    `틀린 비밀번호는 'pw', 맞으면 풀어 이 기기에 둔다 — 건의사항 관리자 상태는 그대로 (${JSON.stringify({ bad: u.bad, ok: u.ok, n: u.n, served })})`);
+  t.ok(u.bad === 'pw' && u.ok === 'ok' && u.n === 2 && u.stored && u.adm === null && u.served === 1,
+    `틀린 비밀번호는 'pw', 맞으면 풀어 이 기기에 둔다 — 건의사항 관리자 상태는 그대로 (${JSON.stringify({ bad: u.bad, ok: u.ok, n: u.n, served: u.served })})`);
   t.ok(u.dev && u.preset && /armyToggle/.test(u.row) && /armyForget/.test(u.row) && /2곳/.test(u.row),
     '푼 자료는 백업 · 동기화에서 뺀다 · 켜고 끄기는 레이어 묶음에 든다 · 층 패널에 켜기 칸과 지우기');
 
@@ -85,7 +88,7 @@ export async function run(page, t) {
     try { await armyForget(); } finally { uiConfirm = kc; }
     _idIdx = null;
     const r = { hidden, gone: !armyHas() && appStore.get('armyData', null) === null && !_armyGroup, find: identFind('RKZZ') };
-    Object.assign(FB_KEYS, window.__fbReal);
+    Object.assign(FB_KEYS, window.__fbReal); window.fetch = window.__armyFetch0;
     return r;
   });
   t.ok(off.hidden && off.gone && !off.find, '끄면 지도에서 빠지고, 지우면 자료 · 찾기에서 모두 빠진다');
