@@ -205,14 +205,15 @@ export async function run(page, t) {
     window.fetch = async u => /world_airports/.test(String(u)) ? new Response(txt, { status: 200 }) : f0(u);
     const ok = await waLoad(); window.fetch = f0;
     if (!ok) return { n: 0 };
-    setSolo('map'); leafMap.setView([35.55, 139.78], 8, { animate: false }); waDraw(true);
+    // 앞 검사가 CDU 화면으로 두고 가면 지도 크기가 0 일 수 있다 — 지도 화면으로 바꾸고 크기를 다시 잰다
+    navGo('map'); leafMap.invalidateSize(false); leafMap.setView([35.55, 139.78], 8, { animate: false }); waDraw(true);
     const hnd = identIndex().find(x => x.ident === 'RJTT');
     return { n: WORLD_APTS.length, rk: WORLD_APTS.filter(a => /^RK/.test(a.icao)).length, hnd: hnd && hnd.kind, hndName: hnd && hnd.name,
-             sym: document.querySelectorAll('.wapt-sym').length, near: waNearest(1, 35.55, 139.78)[0].icao };
+             sym: document.querySelectorAll('.wapt-sym').length, near: waNearest(1, 35.55, 139.78)[0].icao, dbg: [worldAptOn, leafMap.getZoom(), leafMap.getBounds().toBBoxString(), leafMap.getSize().toString()].join('|') };
   }, waTxt);
   t.ok(wa.n > 1000 && wa.rk === 0, `세계 공항 자료를 읽는다 — 한국 공항은 뺀다 (${wa.n}곳 · RK ${wa.rk})`);
   t.ok(wa.hnd === 'apt' && /Haneda|Tokyo/.test(wa.hndName), `찾기 · D→ 에 세계 공항(RJTT) (${wa.hndName})`);
-  t.ok(wa.sym >= 2 && wa.near === 'RJTT', `지도에 세계 공항 기호 · 가까운 순서 (${wa.sym} · ${wa.near})`);
+  t.ok(wa.sym >= 2 && wa.near === 'RJTT', `지도에 세계 공항 기호 · 가까운 순서 (${wa.sym} · ${wa.near} · ${wa.dbg})`);
   t.ok(nr.aptDiv >= 5, `NRST 공항 줄에도 ↪ 회항 (${nr.aptDiv})`);
 
   // ── MSA 격자 ────────────────────────────────────────────────────

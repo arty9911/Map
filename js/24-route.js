@@ -313,6 +313,9 @@ appOn('fp:screen', (mode, area) => {
 // 기기에 두고(60일), 줌 9(도시) · 10(나머지) 부터 이름표로 크게 보인다.
 const LM_CELL = 0.5, LM_TTL = 60 * 86400e3, LM_Z = 10, LM_TOWN_Z = 9;
 let lmOn = appStore.get('lmOn', true) !== false, _lmLayer = null, _lmBusy = false;
+// 종류마다 따로 켜고 끈다(층 패널 '랜드마크' 아래 줄). 끈 종류만 적어 둔다 — 새 종류는 켜진 채로 시작
+const LM_KINDS = [['ic', '나들목 · 분기점', 'IC · JC'], ['dam', '댐 · 보', ''], ['water', '저수지 · 호수', ''], ['bridge', '다리', ''], ['town', '도시 · 읍', '줌 9+']];
+const _lmOff = new Set((appStore.get('lmKindOff', []) || []).filter(k => typeof k === 'string'));
 const _lmMem = new Map(), _lmFail = new Map();   // 못 받은 칸은 5분 뒤에 다시
 // 기기에 둔 칸은 60일이 지나면 지우고 LM_KEEP 칸을 넘으면 오래된 것부터(켜진 뒤 한가할 때 한 번)
 const LM_KEEP = 200;
@@ -371,16 +374,22 @@ function lmDraw() {
   for (let i = Math.floor(b.getSouth() / LM_CELL); i <= Math.floor(b.getNorth() / LM_CELL); i++)
     for (let j = Math.floor(b.getWest() / LM_CELL); j <= Math.floor(b.getEast() / LM_CELL); j++)
       (_lmGet(_lmKey(i, j)) || []).forEach(p => {
-        if ((p[2] !== 'town' && z < LM_Z) || !b.contains([p[0], p[1]])) return;
+        if (_lmOff.has(p[2]) || (p[2] !== 'town' && z < LM_Z) || !b.contains([p[0], p[1]])) return;
         const key = p[2] + p[3]; if (seen.has(key) && p[2] !== 'ic') return; seen.add(key);
         L.marker([p[0], p[1]], { interactive: false, keyboard: false,
           icon: L.divIcon({ className: `lm-ic lm-k-${p[2]}`, iconSize: [0, 0], html: `<span>${p[2] === 'ic' ? '⇆ ' : p[2] === 'dam' ? '▬ ' : p[2] === 'water' ? '≈ ' : p[2] === 'bridge' ? '⌒ ' : ''}${escHtml(p[3])}</span>` }) }).addTo(_lmLayer);
       });
 }
 function lmToggle() { lmOn = !lmOn; appStore.set('lmOn', lmOn); lmDraw(); if (lmOn) lmTick(); _lyPanelSync(); }
+function lmKindToggle(k) {
+  if (!LM_KINDS.some(x => x[0] === k)) return;
+  if (_lmOff.has(k)) _lmOff.delete(k); else _lmOff.add(k);
+  appStore.set('lmKindOff', [..._lmOff]); lmDraw(); _lyPanelSync();
+}
 appOn('map:view', () => { lmDraw(); setTimeout(lmTick, 400); });
 appOn('layers:rows', () =>
-  `<label class="aspc-item"><input type="checkbox" ${lmOn ? 'checked' : ''} data-onchange="lmToggle()"><span style="color:#ffd54f;">■</span> 랜드마크 <span class="aspc-sub">IC · 댐 · 저수지 · 다리 · 도시(OSM)</span></label>` +
+  `<label class="aspc-item"><input type="checkbox" ${lmOn ? 'checked' : ''} data-onchange="lmToggle()"><span style="color:#ffd54f;">■</span> 랜드마크 <span class="aspc-sub">OSM · 줌 ${LM_Z}+</span></label>` +
+  (lmOn ? LM_KINDS.map(([k, nm, sub]) => `<label class="aspc-item lm-kind"><input type="checkbox" ${_lmOff.has(k) ? '' : 'checked'} data-onchange="lmKindToggle('${k}')">${nm}${sub ? ` <span class="aspc-sub">${sub}</span>` : ''}</label>`).join('') : '') +
   `<label class="aspc-item"><input type="checkbox" ${routeHazOn ? 'checked' : ''} data-onchange="routeHazToggle()"><span style="color:#ff1744;">■</span> 경로 위험 <span class="aspc-sub">송전선 횡단 · 저고도 구간</span></label>`);
 
-appRegister({ routeHazToggle, planAltSet, folOpen, folFind, folPick, lmToggle });
+appRegister({ routeHazToggle, planAltSet, folOpen, folFind, folPick, lmToggle, lmKindToggle });

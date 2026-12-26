@@ -140,12 +140,23 @@ export async function run(page, t) {
     leafMap.setView([37.52, 127.01], 9, { animate: false }); lmDraw();
     const z9 = [...document.querySelectorAll('.lm-ic span')].map(s => s.textContent);
     lmToggle(); const off = document.querySelectorAll('.lm-ic').length; lmToggle();
+    // 종류마다 따로 — 다리만 끄면 다리 이름표만 빠지고, 기기에 남는다
+    leafMap.setView([37.52, 127.01], 11, { animate: false }); lmDraw();
+    const rows = appCollect('layers:rows').join('');
+    lmKindToggle('bridge');
+    const noBridge = [...document.querySelectorAll('.lm-ic span')].map(s => s.textContent);
+    const kept = JSON.stringify(appStore.get('lmKindOff', []));
+    lmKindToggle('bridge');
+    const back = document.querySelectorAll('.lm-ic').length;
     const skip = SYNC_SKIP.test('lm:74:254');
-    return { labels, kinds, cached, z9, off, skip };
+    return { labels, kinds, cached, z9, off, skip, rows, noBridge, kept, back };
   });
   t.ok(lmr.labels.length === 5 && lmr.labels.includes('⇆ 서초IC') && lmr.labels.includes('≈ 석촌호수') && lmr.labels.includes('⌒ 반포대교') && lmr.labels.includes('▬ 잠실수중보') && lmr.labels.includes('서울') && lmr.kinds.includes('lm-k-ic'),
     `랜드마크 이름표 — ${lmr.labels.join(' · ')} (마을 · 이름 없는 것은 뺀다)`);
   t.ok(lmr.cached && lmr.z9.join() === '서울' && lmr.off === 0 && lmr.skip, '기기에 받아 둔다 · 줌 9 에서는 도시만 · 레이어에서 끄기 · 동기화로 보내지 않는다');
+  t.ok(['나들목', '댐', '저수지', '다리', '도시'].every(k => lmr.rows.includes(k)) && (lmr.rows.match(/lmKindToggle/g) || []).length === 5, '랜드마크 종류 다섯 줄을 따로 켜고 끈다');
+  t.ok(lmr.noBridge.length === 4 && !lmr.noBridge.some(x => x.startsWith('⌒')) && lmr.kept === '["bridge"]' && lmr.back === 5,
+    `다리만 끄면 다리만 빠지고 기기에 남는다 (${lmr.noBridge.join(' · ')} / ${lmr.kept})`);
   t.ok(overpass >= 2, `OSM 을 거쳐 받았다(${overpass}번)`);
 
   // ── Overpass 묻기 한 곳 · 칸 캐시 덜기 ──────────────────────────────
