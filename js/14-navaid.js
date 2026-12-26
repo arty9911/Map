@@ -337,6 +337,24 @@ function _armCompassOnGesture() {
 })();
 
 appRegister({ navGo, toggleSplitView });
+// ◫ 길게 누르기 — 조합을 기본 → 지도 + PFD → PFD + 지도 차례로 바꾸고 나눠 보기를 켠다.
+// 손을 뗄 때 오는 click 은 삼킨다(눌렀다 뗀 것으로 나눠 보기가 꺼지지 않게).
+const SPLIT_COMBO_NAME = { std: '기본(지도 · PFD | CDU · PLAN)', map: '지도 + PFD', pfd: 'PFD + 지도' };
+function splitComboNext() {
+  const next = { std: 'map', map: 'pfd', pfd: 'std' }[splitCombo] || 'std';
+  if (!splitOn) toggleSplitView(true);
+  splitComboSet(next);
+  try { uiToast(`나눠 보기 — ${SPLIT_COMBO_NAME[next]}`, null, 2000); } catch (e) { _swallow(e); }
+  return next;
+}
+setTimeout(function _splitLongPress() {   // _longPress 는 15-mapui — 모두 읽힌 뒤에
+  const sb = document.getElementById('phone-split-btn');
+  if (!sb) return;
+  let eat = false;
+  _longPress(sb, '#phone-split-btn', () => { eat = true; splitComboNext(); });
+  sb.addEventListener('pointerdown', () => { eat = false; });
+  sb.addEventListener('click', e => { if (eat) { eat = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+}, 0);
 // 설정 — 나눠 보기 조합(넓은 가로 화면에서 ◫ 를 켰을 때)
 try {
   SET_TOGGLES.splitpfd = () => splitComboSet(splitCombo === 'pfd' ? 'std' : 'pfd');

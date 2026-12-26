@@ -498,8 +498,21 @@ export async function run(page, t) {
     splitComboSet('map'); navGo('pfd'); await new Promise(r => setTimeout(r, 200));
     const m2 = R('map-wrap'), p2 = R('pfd-wrap');
     r.mp = { mw: Math.round(m2.width), mh: Math.round(m2.height), pt: Math.round(p2.top), pw: Math.round(p2.width), mb: Math.round(m2.bottom) };
+    // +− 단추가 왼쪽 단추 줄과 겹치지 않는다(지도 칸이 낮은 세로 나눠 보기)
+    const zb = [...document.querySelectorAll('#ds-zoom button')].map(b => b.getBoundingClientRect());
+    const rail = [...document.querySelectorAll('#map-wrap button, #map-wrap .map-lsk-btn')].filter(b => !b.closest('#ds-zoom') && b.offsetParent && getComputedStyle(b).visibility !== 'hidden')
+      .map(b => [b, b.getBoundingClientRect()]).filter(([, q]) => q.width && q.height);
+    r.zHit = rail.filter(([, q]) => zb.some(z => z.left < q.right - 1 && z.right > q.left + 1 && z.top < q.bottom - 1 && z.bottom > q.top + 1)).map(([b]) => b.id || b.className || b.textContent.trim()).slice(0, 4);
+    // ◫ 길게 누르기 — 조합이 차례로 바뀌고, 손을 떼도 나눠 보기는 그대로
+    splitComboSet('std');
+    const sb = document.getElementById('phone-split-btn'), o = { bubbles: true, clientX: 5, clientY: 5, pointerId: 1 };
+    const hold = async () => { sb.dispatchEvent(new PointerEvent('pointerdown', o)); await new Promise(q => setTimeout(q, 700)); sb.dispatchEvent(new PointerEvent('pointerup', o)); sb.click(); await new Promise(q => setTimeout(q, 100)); return splitCombo + (splitActive() ? '+' : '-'); };
+    r.lp = [await hold(), await hold(), await hold()];
+    sb.click(); await new Promise(q => setTimeout(q, 100)); r.tap = splitActive(); toggleSplitView(true);
     splitComboSet('std'); return r;
   });
+  t.eq(ph.zHit.join(','), '', '세로 나눠 보기 — +− 단추가 왼쪽 단추 줄과 겹치지 않는다');
+  t.ok(ph.lp.join(',') === 'map+,pfd+,std+' && ph.tap === false, `◫ 길게 누르면 조합이 지도 + PFD → PFD + 지도 → 기본, 짧게 누르면 끄기 (${ph.lp.join(',')} · ${ph.tap})`);
   t.ok(ph.mp.mw >= 380 && ph.mp.pw >= 380 && ph.mp.pt >= ph.mp.mb - 2 && ph.mp.mh > 300, `폰 세로 — 지도 + PFD 는 위 지도 · 아래 PFD, 둘 다 폭을 다 쓴다 (${JSON.stringify(ph.mp)})`);
   t.ok(ph.btn !== 'none' && ph.vert && ph.p[1] > 250 && ph.m[0] >= ph.p[0] + ph.p[1] - 2 && ph.m[1] > 300, `폰 세로 — 위 PFD · 아래 지도 (${JSON.stringify(ph)})`);
   await page.setViewportSize({ width: 844, height: 390 });

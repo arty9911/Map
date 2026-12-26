@@ -202,6 +202,8 @@ body.sun-mode #phone-bar button { color: #cfd8e0; }
 #ds-zoom button { width: 44px; height: 44px; border: 1px solid #3a4653; color: #e6edf3; font-size: 22px; cursor: pointer; touch-action: manipulation; }
 /* 낮은 가로 화면 — 왼쪽 단추 줄과 겹치지 않게 ＋ − 를 옆으로 눕힌다 */
 @media (orientation: landscape) and (max-height: 500px) { #ds-zoom { flex-direction: row; } }
+/* 세로 나눠 보기 — 지도 칸이 낮아 세로로 쌓으면 왼쪽 단추 줄(더보기)과 겹친다 */
+body.split-mode.split-vert #ds-zoom { flex-direction: row; }
 /* 13. 내 비행기 기호 — 검은 테두리 · 크기 */
 .ac-marker { filter: drop-shadow(0 0 1.5px #000) drop-shadow(0 0 1.5px #000); scale: var(--ac-scale, 1); }
 /* 15. 즐겨찾기 · 최근 */
