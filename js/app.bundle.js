@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/data/maritime.js"],[3958,"js/00-app.js"],[4267,"js/00-splash.js"],[4342,"js/00-storage.js"],[4759,"js/00-ui.js"],[5111,"js/00-lock.js"],[5194,"js/00-consent.js"],[5279,"js/00-icons.js"],[5512,"js/01-state.js"],[6203,"js/01-events.js"],[6344,"js/02-math.js"],[7003,"js/03-pfd.js"],[7968,"js/04-map.js"],[8424,"js/05-gps.js"],[9245,"js/05-gps-map.js"],[10147,"js/06-nav.js"],[10960,"js/06-nav-wpt.js"],[11802,"js/07-loop.js"],[12325,"js/08-ifrdb.js"],[12955,"js/09-session.js"],[14163,"js/09-cdu.js"],[15381,"js/10-tools.js"],[15990,"js/10-mapinfo.js"],[16618,"js/10-notam.js"],[17371,"js/10-geo.js"],[17768,"js/10-mappanel.js"],[17948,"js/11-charts.js"],[18598,"js/11-chartcal.js"],[19487,"js/11-chartgeo.js"],[19916,"js/11-chartview.js"],[20710,"js/11c-charts-relay.js"],[21098,"js/12-assist.js"],[21429,"js/12-layers.js"],[21650,"js/12-design.js"],[22114,"js/12-flight.js"],[22532,"js/13-logbook.js"],[23274,"js/13-trackpoint.js"],[24314,"js/13-route.js"],[24601,"js/13-data.js"],[24939,"js/13-turn.js"],[25266,"js/13-hazard.js"],[26040,"js/13-ops.js"],[26877,"js/13-vsd.js"],[27065,"js/13-wind.js"],[27154,"js/13-gpsalt.js"],[27259,"js/13-search.js"],[27354,"js/13-dataupd.js"],[27614,"js/13-vfr.js"],[28053,"js/13-tips.js"],[28124,"js/13-polish.js"],[28216,"js/14-navaid.js"],[28558,"js/15-mapui.js"],[29292,"js/16-iconui.js"],[29412,"js/16-navauto.js"],[29525,"js/16-radio.js"],[29652,"js/17-ux.js"],[29981,"js/18-design.js"],[30394,"js/19-ptsym.js"],[30846,"js/20-wx.js"],[31293,"js/20-traffic.js"],[31789,"js/20-ops2.js"],[32128,"js/20-offline.js"],[32360,"js/21-power.js"],[32458,"js/21-share.js"],[32814,"js/22-qr.js"],[33123,"js/23-terrain.js"],[33460,"js/23-logpdf.js"],[33663,"js/23-help.js"],[33853,"js/24-route.js"],[34242,"js/24-sync.js"],[34523,"js/26-rx.js"],[34954,"js/26-dark.js"],[35064,"js/26-credit.js"],[35125,"js/27-tiles.js"],[35319,"js/28-check.js"],[35536,"js/29-fcst.js"],[35687,"js/29-team.js"],[36417,"js/29-team-ui.js"],[37240,"js/29-native.js"],[37348,"js/30-mapkind.js"],[37487,"js/31-view3d.js"],[38100,"js/32-mission.js"],[38429,"js/32-sea.js"],[38603,"js/32-maritime.js"],[38877,"js/32-drift.js"],[39155,"js/32-smooth.js"],[39252,"js/33-vflight.js"],[39475,"js/33-feedback.js"],[39889,"js/34-world.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/data/maritime.js"],[3958,"js/00-app.js"],[4267,"js/00-splash.js"],[4342,"js/00-storage.js"],[4759,"js/00-ui.js"],[5111,"js/00-lock.js"],[5194,"js/00-consent.js"],[5279,"js/00-icons.js"],[5512,"js/01-state.js"],[6203,"js/01-events.js"],[6344,"js/02-math.js"],[7003,"js/03-pfd.js"],[7968,"js/04-map.js"],[8424,"js/05-gps.js"],[9245,"js/05-gps-map.js"],[10147,"js/06-nav.js"],[10960,"js/06-nav-wpt.js"],[11802,"js/07-loop.js"],[12325,"js/08-ifrdb.js"],[12955,"js/09-session.js"],[14163,"js/09-cdu.js"],[15381,"js/10-tools.js"],[15990,"js/10-mapinfo.js"],[16618,"js/10-notam.js"],[17371,"js/10-geo.js"],[17768,"js/10-mappanel.js"],[17948,"js/11-charts.js"],[18598,"js/11-chartcal.js"],[19487,"js/11-chartgeo.js"],[19916,"js/11-chartview.js"],[20710,"js/11c-charts-relay.js"],[21098,"js/12-assist.js"],[21429,"js/12-layers.js"],[21650,"js/12-design.js"],[22114,"js/12-flight.js"],[22532,"js/13-logbook.js"],[23274,"js/13-trackpoint.js"],[24314,"js/13-route.js"],[24601,"js/13-data.js"],[24939,"js/13-turn.js"],[25266,"js/13-hazard.js"],[26040,"js/13-ops.js"],[26877,"js/13-vsd.js"],[27065,"js/13-wind.js"],[27154,"js/13-gpsalt.js"],[27259,"js/13-search.js"],[27354,"js/13-dataupd.js"],[27614,"js/13-vfr.js"],[28053,"js/13-tips.js"],[28124,"js/13-polish.js"],[28216,"js/14-navaid.js"],[28558,"js/15-mapui.js"],[29292,"js/16-iconui.js"],[29412,"js/16-navauto.js"],[29525,"js/16-radio.js"],[29652,"js/17-ux.js"],[29981,"js/18-design.js"],[30394,"js/19-ptsym.js"],[30846,"js/20-wx.js"],[31293,"js/20-traffic.js"],[31789,"js/20-ops2.js"],[32128,"js/20-offline.js"],[32360,"js/21-power.js"],[32458,"js/21-share.js"],[32814,"js/22-qr.js"],[33123,"js/23-terrain.js"],[33460,"js/23-logpdf.js"],[33663,"js/23-help.js"],[33853,"js/24-route.js"],[34251,"js/24-sync.js"],[34532,"js/26-rx.js"],[34963,"js/26-dark.js"],[35073,"js/26-credit.js"],[35134,"js/27-tiles.js"],[35328,"js/28-check.js"],[35545,"js/29-fcst.js"],[35696,"js/29-team.js"],[36426,"js/29-team-ui.js"],[37249,"js/29-native.js"],[37357,"js/30-mapkind.js"],[37496,"js/31-view3d.js"],[38109,"js/32-mission.js"],[38438,"js/32-sea.js"],[38612,"js/32-maritime.js"],[38886,"js/32-drift.js"],[39164,"js/32-smooth.js"],[39261,"js/33-vflight.js"],[39484,"js/33-feedback.js"],[39898,"js/34-world.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -33849,7 +33849,7 @@ appOn('fp:screen',(mode,area)=>{if(mode==='LIST'||mode==='LIB')_btnRowsTwo(area)
 appRegister({perfOpen,perfGo,perfStop,perfCopy,txtPresetSet,txtBoldToggle,tourStart,tourNext,tourEnd});
 } catch (e) { __bundleErr(e); }
 // ── js/24-route.js
-try { __g({ _rtSegX: _rtSegX$$b, turnTerrainPredict: turnTerrainPredict$$b, turnTerrainTick: turnTerrainTick$$b, legAltFt: legAltFt$$b, _rhCellsWanted: _rhCellsWanted$$b, routeHazards: routeHazards$$b, _rhDraw: _rhDraw$$b, routeHazToggle: routeHazToggle$$b, planAltSet: planAltSet$$b, routeHazHtml: routeHazHtml$$b, windShiftCheck: windShiftCheck$$b, folQuery: folQuery$$b, folCandidates: folCandidates$$b, folWps: folWps$$b, folOpen: folOpen$$b, folFind: folFind$$b, folPick: folPick$$b, folApply: folApply$$b, lmQuery: lmQuery$$b, lmParse: lmParse$$b, _lmKey: _lmKey$$b, _lmGet: _lmGet$$b, lmLoad: lmLoad$$b, lmTick: lmTick$$b, lmDraw: lmDraw$$b, lmToggle: lmToggle$$b });
+try { __g({ _rtSegX: _rtSegX$$b, turnTerrainPredict: turnTerrainPredict$$b, turnTerrainTick: turnTerrainTick$$b, legAltFt: legAltFt$$b, _rhCellsWanted: _rhCellsWanted$$b, routeHazards: routeHazards$$b, _rhDraw: _rhDraw$$b, routeHazToggle: routeHazToggle$$b, planAltSet: planAltSet$$b, routeHazHtml: routeHazHtml$$b, windShiftCheck: windShiftCheck$$b, folQuery: folQuery$$b, folCandidates: folCandidates$$b, folWps: folWps$$b, folOpen: folOpen$$b, folFind: folFind$$b, folPick: folPick$$b, folApply: folApply$$b, lmQuery: lmQuery$$b, lmParse: lmParse$$b, _lmKey: _lmKey$$b, _lmGet: _lmGet$$b, lmLoad: lmLoad$$b, lmTick: lmTick$$b, lmDraw: lmDraw$$b, lmToggle: lmToggle$$b, lmKindToggle: lmKindToggle$$b });
 
 
 
@@ -34165,6 +34165,9 @@ try{_btnRowsTwo(area);}catch(e){_swallow(e);}
 
 var LM_CELL=0.5,LM_TTL=60*86400e3,LM_Z=10,LM_TOWN_Z=9;
 var lmOn=appStore.get('lmOn',true)!==false,_lmLayer=null,_lmBusy=false;
+
+var LM_KINDS=[['ic','나들목 · 분기점','IC · JC'],['dam','댐 · 보',''],['water','저수지 · 호수',''],['bridge','다리',''],['town','도시 · 읍','줌 9+']];
+var _lmOff=new Set((appStore.get('lmKindOff',[])||[]).filter(k=>typeof k==='string'));
 var _lmMem=new Map(),_lmFail=new Map();
 
 var LM_KEEP=200;
@@ -34223,19 +34226,25 @@ const seen=new Set();
 for(let i=Math.floor(b.getSouth() / LM_CELL);i<=Math.floor(b.getNorth() / LM_CELL);i++)
 for(let j=Math.floor(b.getWest() / LM_CELL);j<=Math.floor(b.getEast() / LM_CELL);j++)
 (_lmGet(_lmKey(i,j))||[]).forEach(p=>{
-if((p[2]!=='town'&&z<LM_Z)||!b.contains([p[0],p[1]]))return;
+if(_lmOff.has(p[2])||(p[2]!=='town'&&z<LM_Z)||!b.contains([p[0],p[1]]))return;
 const key=p[2]+p[3];if(seen.has(key)&&p[2]!=='ic')return;seen.add(key);
 L.marker([p[0],p[1]],{interactive:false,keyboard:false,
 icon:L.divIcon({className:`lm-ic lm-k-${p[2]}`,iconSize:[0,0],html:`<span>${p[2]==='ic'?'⇆ ':p[2]==='dam'?'▬ ':p[2]==='water'?'≈ ':p[2]==='bridge'?'⌒ ':''}${escHtml(p[3])}</span>`})}).addTo(_lmLayer);
 });
 }
 function lmToggle$$b(){lmOn=!lmOn;appStore.set('lmOn',lmOn);lmDraw();if(lmOn)lmTick();_lyPanelSync();}
+function lmKindToggle$$b(k){
+if(!LM_KINDS.some(x=>x[0]===k))return;
+if(_lmOff.has(k))_lmOff.delete(k);else _lmOff.add(k);
+appStore.set('lmKindOff',[..._lmOff]);lmDraw();_lyPanelSync();
+}
 appOn('map:view',()=>{lmDraw();setTimeout(lmTick,400);});
 appOn('layers:rows',()=>
-`<label class="aspc-item"><input type="checkbox" ${lmOn?'checked':''} data-onchange="lmToggle()"><span style="color:#ffd54f;">■</span> 랜드마크 <span class="aspc-sub">IC · 댐 · 저수지 · 다리 · 도시(OSM)</span></label>`+
+`<label class="aspc-item"><input type="checkbox" ${lmOn?'checked':''} data-onchange="lmToggle()"><span style="color:#ffd54f;">■</span> 랜드마크 <span class="aspc-sub">OSM · 줌 ${LM_Z}+</span></label>`+
+(lmOn?LM_KINDS.map(([k,nm,sub])=>`<label class="aspc-item lm-kind"><input type="checkbox" ${_lmOff.has(k)?'':'checked'} data-onchange="lmKindToggle('${k}')">${nm}${sub?` <span class="aspc-sub">${sub}</span>`:''}</label>`).join(''):'')+
 `<label class="aspc-item"><input type="checkbox" ${routeHazOn?'checked':''} data-onchange="routeHazToggle()"><span style="color:#ff1744;">■</span> 경로 위험 <span class="aspc-sub">송전선 횡단 · 저고도 구간</span></label>`);
 
-appRegister({routeHazToggle,planAltSet,folOpen,folFind,folPick,lmToggle});
+appRegister({routeHazToggle,planAltSet,folOpen,folFind,folPick,lmToggle,lmKindToggle});
 } catch (e) { __bundleErr(e); }
 // ── js/24-sync.js
 try { __g({ _syKey: _syKey$$b, ntfyPoll: ntfyPoll$$b, ntfyPost: ntfyPost$$b, syncSeal: syncSeal$$b, syncOpen: syncOpen$$b, syncCollect: syncCollect$$b, syncSummary: syncSummary$$b, syncApply: syncApply$$b, syncRequestOpen: syncRequestOpen$$b, syncWantToggle: syncWantToggle$$b, syncRequestUrl: syncRequestUrl$$b, syncRequestStart: syncRequestStart$$b, syncRequestStop: syncRequestStop$$b, _syStatus: _syStatus$$b, syncPoll: syncPoll$$b, syncPart: syncPart$$b, syncReceived: syncReceived$$b, syncPreview: syncPreview$$b, syncPickToggle: syncPickToggle$$b, syncModeSet: syncModeSet$$b, syncApplyNow: syncApplyNow$$b, syncFileImport: syncFileImport$$b, syncAcceptOpen: syncAcceptOpen$$b, syncAccept: syncAccept$$b, syncSendPick: syncSendPick$$b, syncSendToggle: syncSendToggle$$b, _sySealed: _sySealed$$b, syncSend: syncSend$$b, syncSendQr: syncSendQr$$b, syncSendFile: syncSendFile$$b, syncCheckHash: syncCheckHash$$b });
