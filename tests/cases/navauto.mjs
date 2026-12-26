@@ -107,7 +107,7 @@ export async function run(page, t) {
     const order = comMemo.map(m => m.f).join(',');
     const bad = comMemoAdd('abc');
     const stored = JSON.parse(localStorage.getItem('comMemo') || '[]').length;
-    const keepP = uiPrompt; uiPrompt = async () => '2345'; await squawkSet(); uiPrompt = async () => '8888'; await squawkSet(); uiPrompt = keepP;
+    const keepP = uiPrompt; uiPrompt = async () => '2345'; await squawkSet(); uiPrompt = async () => '12<b>'; await squawkSet(); const sq1 = squawkMemo; uiPrompt = async () => '2026-8891'; await squawkSet(); uiPrompt = keepP;
     const t2 = document.getElementById('mainContentArea').textContent;
     // 비행장 정보의 초록(COM) 주파수 → 메모
     switchMode('AIRFIELD'); CDU_ACT.openAirfield(0); CDU_ACT.afldPick('121.9', 'COM');
@@ -115,14 +115,14 @@ export async function run(page, t) {
     // 없어진 옛 화면 이름(AUDIO 등)은 빈 화면 대신 홈으로
     switchMode('AUDIO'); const audio = window.currentMode;
     const gone = ['PERF', 'INTERCOM', 'XPDR_MODE', 'SELCAL_INPUT', 'HF_CONTROL'].map(m => { switchMode(m); return (document.getElementById('mainContentArea').textContent || '').trim().length; });
-    return { home, header, t1, order, bad, stored, t2, afld, audio, gone, sq: squawkMemo,
+    return { home, header, t1, order, bad, stored, t2, afld, audio, gone, sq: squawkMemo, sq1,
              noPerf: typeof calculatePerformance === 'undefined' && !home.includes('perf') };
   });
   t.ok(!rd.header, 'CDU 맨 위 무선 칸(COM · MIC · XPDR)이 없다');
   t.ok(rd.home.includes('navradio') && rd.home.includes('proc') && rd.noPerf, `홈: NAV 무선 칸 · PROC 유지 · 성능(PERF) 없음 (${rd.home.join(',')})`);
-  t.ok(/NAV AUTO TUNE/.test(rd.t1) && /NAV1/.test(rd.t1) && /NAV2/.test(rd.t1) && /주파수 메모/.test(rd.t1) && /스쿼크/.test(rd.t1), 'NAV 무선 화면 — 자동 튜닝 · NAV1/2 · 주파수 메모 · 스쿼크 메모');
+  t.ok(/NAV AUTO TUNE/.test(rd.t1) && /NAV1/.test(rd.t1) && /NAV2/.test(rd.t1) && /주파수 메모/.test(rd.t1) && /인가번호/.test(rd.t1), 'NAV 무선 화면 — 자동 튜닝 · NAV1/2 · 주파수 메모 · 인가번호');
   t.ok(rd.order === '118.1,119.1' && rd.bad === false && rd.stored === 2, `주파수 메모 — 같은 주파수는 앞으로 · 잘못된 값은 안 받는다 (${rd.order})`);
-  t.ok(rd.sq === '2345' && /2345/.test(rd.t2), '스쿼크 메모 — 0~7 네 자리만(8888 은 안 받는다)');
+  t.ok(rd.sq1 === '2345' && rd.sq === '2026-8891' && /2026-8891/.test(rd.t2) && /인가번호/.test(rd.t2) && !/스쿼크 메모/.test(rd.t2), '인가번호 메모 — 숫자 · 영문 · - 만(꺾쇠 글은 안 받는다)');
   t.eq(rd.afld, '121.9', '비행장 정보의 COM 주파수를 누르면 주파수 메모에');
   t.eq(rd.audio, 'HOME', '없어진 옛 화면 이름(AUDIO)은 빈 화면 대신 홈으로');
 

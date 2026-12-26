@@ -29691,10 +29691,10 @@ if(!m){uiAlert('주파수를 118.1 처럼 넣어 주세요.');return;}
 comMemoAdd(m[1],m[2]);
 }
 async function squawkSet$$b(){
-const v=await uiPrompt('스쿼크 코드 — 관제가 준 트랜스폰더 코드(0~7 네 자리)',squawkMemo||'',{numeric:true});
+const v=await uiPrompt('인가번호',squawkMemo||'',{numeric:true});
 if(v==null)return;
 const c=String(v).trim();
-if(c&&!/^[0-7]{4}$/.test(c)){uiAlert('0~7 숫자 네 자리로 넣어 주세요.');return;}
+if(c&&!/^[0-9A-Za-z-]{1,20}$/.test(c)){uiAlert('숫자(와 영문 · -)로 20자 안에서 넣어 주세요.');return;}
 squawkMemo=c;
 appStore.setStr('squawkMemo',squawkMemo);
 switchMode('NAVRADIO');
@@ -29760,8 +29760,8 @@ _radioNavCard('NAV1')+_radioNavCard('NAV2')+
 `<div class="rd-hint">NAV 칸을 누르면 국을 고르거나 주파수를 직접 넣습니다(손으로 맞추면 자동 튜닝은 꺼집니다).</div>`+
 _radioAtcHtml()+
 `<div class="rd-h">주파수 메모 <span ${act('comMemoPrompt')}>＋ 넣기</span></div>`+memo+
-`<div class="rd-h">스쿼크 메모</div>`+
-`<div class="rd-sq" ${act('squawkSet')}><b>${squawkMemo||'----'}</b><span>관제가 준 코드를 적어 두기 · 누르면 바꾸기</span></div>`+
+`<div class="rd-h">인가번호</div>`+
+`<div class="rd-sq" ${act('squawkSet')}><b>${escHtml(squawkMemo)||'----'}</b><span>누르면 바꾸기</span></div>`+
 `<div class="rd-hint">비상 7700 · 무선 두절 7600 · 불법 간섭 7500</div>`+
 `</div>`;
 footer.innerHTML=cduFooter("switchMode('HOME')");
