@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/data/maritime.js"],[3958,"js/00-app.js"],[4267,"js/00-splash.js"],[4342,"js/00-storage.js"],[4759,"js/00-ui.js"],[5111,"js/00-lock.js"],[5194,"js/00-consent.js"],[5279,"js/00-icons.js"],[5512,"js/01-state.js"],[6203,"js/01-events.js"],[6344,"js/02-math.js"],[7003,"js/03-pfd.js"],[7968,"js/04-map.js"],[8424,"js/05-gps.js"],[9245,"js/05-gps-map.js"],[10147,"js/06-nav.js"],[10960,"js/06-nav-wpt.js"],[11807,"js/07-loop.js"],[12344,"js/08-ifrdb.js"],[13005,"js/09-session.js"],[14213,"js/09-cdu.js"],[15431,"js/10-tools.js"],[16040,"js/10-mapinfo.js"],[16668,"js/10-notam.js"],[17421,"js/10-geo.js"],[17818,"js/10-mappanel.js"],[17998,"js/11-charts.js"],[18648,"js/11-chartcal.js"],[19537,"js/11-chartgeo.js"],[19966,"js/11-chartview.js"],[20761,"js/11c-charts-relay.js"],[21149,"js/12-assist.js"],[21480,"js/12-layers.js"],[21753,"js/12-design.js"],[22217,"js/12-flight.js"],[22635,"js/13-logbook.js"],[23377,"js/13-trackpoint.js"],[24417,"js/13-route.js"],[24704,"js/13-data.js"],[25042,"js/13-turn.js"],[25369,"js/13-hazard.js"],[26150,"js/13-ops.js"],[26987,"js/13-vsd.js"],[27175,"js/13-wind.js"],[27264,"js/13-gpsalt.js"],[27369,"js/13-search.js"],[27464,"js/13-dataupd.js"],[27724,"js/13-vfr.js"],[28163,"js/13-tips.js"],[28234,"js/13-polish.js"],[28326,"js/14-navaid.js"],[28674,"js/15-mapui.js"],[29408,"js/16-iconui.js"],[29528,"js/16-navauto.js"],[29641,"js/16-radio.js"],[29768,"js/17-ux.js"],[30097,"js/18-design.js"],[30510,"js/19-ptsym.js"],[30962,"js/20-wx.js"],[31409,"js/20-traffic.js"],[31905,"js/20-ops2.js"],[32244,"js/20-offline.js"],[32476,"js/21-power.js"],[32574,"js/21-share.js"],[32930,"js/22-qr.js"],[33239,"js/23-terrain.js"],[33576,"js/23-logpdf.js"],[33779,"js/23-help.js"],[33969,"js/24-route.js"],[34367,"js/24-sync.js"],[34648,"js/26-rx.js"],[35079,"js/26-dark.js"],[35189,"js/26-credit.js"],[35250,"js/27-tiles.js"],[35444,"js/28-check.js"],[35661,"js/29-fcst.js"],[35812,"js/29-team.js"],[36542,"js/29-team-ui.js"],[37365,"js/29-native.js"],[37473,"js/30-mapkind.js"],[37612,"js/31-view3d.js"],[38225,"js/32-mission.js"],[38554,"js/32-sea.js"],[38728,"js/32-maritime.js"],[39002,"js/32-drift.js"],[39280,"js/32-smooth.js"],[39377,"js/33-vflight.js"],[39600,"js/33-feedback.js"],[40014,"js/34-world.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/data/maritime.js"],[3958,"js/00-app.js"],[4267,"js/00-splash.js"],[4342,"js/00-storage.js"],[4759,"js/00-ui.js"],[5111,"js/00-lock.js"],[5194,"js/00-consent.js"],[5279,"js/00-icons.js"],[5512,"js/01-state.js"],[6203,"js/01-events.js"],[6344,"js/02-math.js"],[7003,"js/03-pfd.js"],[7968,"js/04-map.js"],[8424,"js/05-gps.js"],[9245,"js/05-gps-map.js"],[10147,"js/06-nav.js"],[10960,"js/06-nav-wpt.js"],[11807,"js/07-loop.js"],[12344,"js/08-ifrdb.js"],[13005,"js/09-session.js"],[14213,"js/09-cdu.js"],[15431,"js/10-tools.js"],[16040,"js/10-mapinfo.js"],[16668,"js/10-notam.js"],[17421,"js/10-geo.js"],[17818,"js/10-mappanel.js"],[17998,"js/11-charts.js"],[18648,"js/11-chartcal.js"],[19537,"js/11-chartgeo.js"],[19966,"js/11-chartview.js"],[20761,"js/11c-charts-relay.js"],[21149,"js/12-assist.js"],[21480,"js/12-layers.js"],[21753,"js/12-design.js"],[22217,"js/12-flight.js"],[22635,"js/13-logbook.js"],[23377,"js/13-trackpoint.js"],[24417,"js/13-route.js"],[24704,"js/13-data.js"],[25042,"js/13-turn.js"],[25369,"js/13-hazard.js"],[26150,"js/13-ops.js"],[26987,"js/13-vsd.js"],[27175,"js/13-wind.js"],[27264,"js/13-gpsalt.js"],[27369,"js/13-search.js"],[27465,"js/13-dataupd.js"],[27725,"js/13-vfr.js"],[28164,"js/13-tips.js"],[28235,"js/13-polish.js"],[28327,"js/14-navaid.js"],[28675,"js/15-mapui.js"],[29409,"js/16-iconui.js"],[29529,"js/16-navauto.js"],[29642,"js/16-radio.js"],[29769,"js/17-ux.js"],[30098,"js/18-design.js"],[30511,"js/19-ptsym.js"],[30963,"js/20-wx.js"],[31410,"js/20-traffic.js"],[31906,"js/20-ops2.js"],[32245,"js/20-offline.js"],[32477,"js/21-power.js"],[32575,"js/21-share.js"],[32931,"js/22-qr.js"],[33240,"js/23-terrain.js"],[33577,"js/23-logpdf.js"],[33780,"js/23-help.js"],[33970,"js/24-route.js"],[34368,"js/24-sync.js"],[34649,"js/26-rx.js"],[35080,"js/26-dark.js"],[35190,"js/26-credit.js"],[35251,"js/27-tiles.js"],[35445,"js/28-check.js"],[35662,"js/29-fcst.js"],[35813,"js/29-team.js"],[36543,"js/29-team-ui.js"],[37366,"js/29-native.js"],[37474,"js/30-mapkind.js"],[37613,"js/31-view3d.js"],[38226,"js/32-mission.js"],[38555,"js/32-sea.js"],[38729,"js/32-maritime.js"],[39003,"js/32-drift.js"],[39281,"js/32-smooth.js"],[39378,"js/33-vflight.js"],[39601,"js/33-feedback.js"],[40015,"js/34-world.js"],[40101,"js/34-army.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -4512,7 +4512,7 @@ function _storeErr$$b(e){if(typeof appErr==='function')appErr('저장',e);else i
 
 
 var STORE_DEVICE=['trkRecBackup','flightSession','gpsDenied','consentV','consentAt','appLockV','teamCfg','teamMsgs','teamGroups',
-'errRepDay','debug','vwKeyCheck','fbMine','fbAdmin','fbName',
+'errRepDay','debug','vwKeyCheck','fbMine','fbAdmin','fbName','armyData',
 'hzIndex','dataUpd','aipUpd','aipUpdChk','appErrLog',
 'keepStamp','keepBackupAt','swState',
 'migStep'];
@@ -21699,7 +21699,7 @@ appRegister({ndbToggle,rwyToggle});
 
 
 
-var LY_PRESET_KEYS=['mapKind','aspcOn','awyCat','fixLayerOn','ndbOn','rwyOn','kfsOn','heliOn','padOn','obstOn','obstWarn','msaOn',
+var LY_PRESET_KEYS=['mapKind','aspcOn','awyCat','fixLayerOn','ndbOn','rwyOn','kfsOn','armyOn','heliOn','padOn','obstOn','obstWarn','msaOn',
 'lmOn','lmKindOff','routeHazOn','worldAptOn','vfrOn','vfrHide','droneOn','adsbOn','radarOn','sigmetOn','lgtOn','elcOn',
 'seaWaveOn','mtLayerOn','tawsMode'];
 var LY_PRESET_MAX=10;
@@ -27400,6 +27400,7 @@ try{NAVAID_NDB.forEach(n=>add('ndb',n.id,n.lat,n.lon,n.name));}catch(e){_swallow
 
 try{if(typeof VFR_POINTS!=='undefined')VFR_POINTS.forEach(p=>add('vrp',p.id,p.lat,p.lon,[p.name,p.apt,p.grp,p.unit&&p.freq?`${p.unit} ${p.freq}`:''].filter(Boolean).join(' · ')));}catch(e){_swallow(e);}
 try{hzHelis().forEach(h=>add('heli',h.icao||('H-'+(h.name||'').replace(/\s+/g,'')).slice(0,12),h.lat,h.lon,h.name));}catch(e){_swallow(e);}
+try{if(typeof armyIndex==='function')armyIndex(add);}catch(e){_swallow(e);}
 try{tpFolders().forEach(fd=>(fd.pts||[]).forEach(p=>add('user',p.name,p.lat,p.lon,fd.name)));}catch(e){_swallow(e);}
 _idMap=new Map();
 out.forEach(x=>{const l=_idMap.get(x.ident);if(l)l.push(x);else _idMap.set(x.ident,[x]);});
@@ -40094,4 +40095,170 @@ if(rows)container.insertAdjacentHTML('beforeend',
 
 appRegister({worldAptToggle});
 waLoad();
+} catch (e) { __bundleErr(e); }
+// ── js/34-army.js
+try { __g({ _armyLoad: _armyLoad$$b, armyHas: armyHas$$b, armyUnlock: armyUnlock$$b, armyUnlockOpen: armyUnlockOpen$$b, armyForget: armyForget$$b, armyToggle: armyToggle$$b, _armyChanged: _armyChanged$$b, _armyBasePopup: _armyBasePopup$$b, _armyRpPopup: _armyRpPopup$$b, armyDraw: armyDraw$$b, armyNearest: armyNearest$$b, armyIndex: armyIndex$$b });
+
+
+
+
+
+
+var ARMY_URL='data/army.sealed.json',ARMY_Z=7,ARMY_DET_Z=9,ARMY_RP_LBL_Z=11,ARMY_NRST_NM=50;
+var ARMY_LINE={
+ring:{color:'#ab47bc',weight:1.4,dashArray:'6 5',opacity:0.9,label:'반경'},
+pat:{color:'#7e57c2',weight:2.4,opacity:0.95,label:'장주'},
+rt:{color:'#43a047',weight:2,dashArray:'8 4',opacity:0.95,label:'진입 · 출입로'},
+area:{color:'#e53935',weight:1.5,opacity:0.9,fill:true,fillOpacity:0.12,label:'구역'},
+x:{color:'#00acc1',weight:1.8,opacity:0.9,label:''},
+};
+var ARMY=null;
+var armyOn=appStore.flag('armyOn',true);
+var _armyGroup=null,_armyDrawn=null;
+
+
+function _armyLoad$$b(d){
+if(!d||d.v!==1||!Array.isArray(d.b))return null;
+return{
+src:d.src||'',t:d.t||'',
+b:d.b.map(([id,name,icao,lat,lon,note])=>({id,name,icao,lat,lon,note:note||'',ident:(icao||id).slice(0,12)})),
+r:(d.r||[]).map(([name,lat,lon,note])=>({name,lat,lon,note:note||'',ident:String(name).replace(/["\s]+/g,'').slice(0,12)})),
+l:(d.l||[]).map(([k,name,pts])=>({k:ARMY_LINE[k]?k:'x',name,pts})),
+};
+}
+function armyHas$$b(){return!!(ARMY&&ARMY.b.length);}
+
+
+async function armyUnlock$$b(pw){
+if(!(window.crypto&&crypto.subtle))return'bad';
+const prev=fb.adm;
+let key=null;
+try{if(await fbAdminUnlock(pw))key=fb.adm.e;}finally{fb.adm=prev;}
+if(!key)return'pw';
+let box;
+try{const r=await fetch(ARMY_URL,{cache:'no-cache'});if(!r.ok)return'net';box=await r.json();}
+catch(e){_swallow(e);return'net';}
+let d;
+try{d=await fbUnseal(box,key);}catch(e){_swallow(e);return'bad';}
+const a=_armyLoad(d);
+if(!a)return'bad';
+appStore.set('armyData',d);
+ARMY=a;armyOn=true;appStore.setFlag('armyOn',true);
+_armyChanged();
+return'ok';
+}
+async function armyUnlockOpen$$b(){
+const pw=await uiPrompt('육군 비행장 자료 켜기\n관리자 비밀번호를 넣으십시오(💡 건의사항 관리자와 같은 비밀번호)','',{password:true,okText:'켜기'});
+if(!pw)return;
+if(typeof uiToast==='function')uiToast('푸는 중…');
+const r=await armyUnlock(pw);
+const say={ok:`육군 비행장 ${ARMY&&ARMY.b.length}곳을 켰습니다 — 이 기기에만 둡니다`,pw:'비밀번호가 다릅니다',
+net:'자료 파일을 받지 못했습니다 — 인터넷에 이어진 곳에서 다시 하십시오',bad:'자료를 풀지 못했습니다'}[r];
+if(r==='ok'){if(typeof uiToast==='function')uiToast(say);}else uiAlert(say);
+}
+async function armyForget$$b(){
+if(!(await uiConfirm('이 기기에서 육군 비행장 자료를 지울까요?\n다시 켜려면 관리자 비밀번호가 필요합니다.',{okText:'지우기',danger:true})))return;
+appStore.del('armyData');ARMY=null;
+_armyChanged();
+}
+function armyToggle$$b(){
+armyOn=!armyOn;appStore.setFlag('armyOn',armyOn);
+_armyChanged();
+}
+function _armyChanged$$b(){
+try{if(typeof _idIdx!=='undefined')_idIdx=null;}catch(e){_swallow(e);}
+armyDraw(true);
+try{_lyPanelSync();}catch(e){_swallow(e);}
+}
+
+
+function _armyBasePopup$$b(h){
+const nm=escHtml(h.name),ident=h.ident.replace(/['"\\]/g,'');
+const extra=typeof divertTo==='function'?[{label:'↪ 회항',onclick:`divertTo('${ident}',${h.lat},${h.lon})`,fg:'#c62828',bg:'#ffebee'}]:[];
+return _mapSymPopup({
+title:`Ⓗ ${nm}${h.name!==h.id?` <span style="font-weight:normal">${escHtml(h.id)}</span>`:''}`,color:'#558b2f',name:ident,lat:h.lat,lon:h.lon,
+sub:`육군 비행장${h.icao&&h.icao!==h.id?` · ${escHtml(h.icao)}`:''}${h.note?` · ${escHtml(h.note)}`:''}`,
+note:(_lyFromAc(h.lat,h.lon)||'')+' — 관리자 자료: 사용 전 해당 부대 허가 · 관제를 확인하십시오',extra,
+});
+}
+function _armyRpPopup$$b(p){
+return _mapSymPopup({
+title:`◆ ${escHtml(p.name)}`,color:'#558b2f',name:p.ident.replace(/['"\\]/g,''),lat:p.lat,lon:p.lon,
+sub:`육군 비행장 보고 지점${p.note?` · ${escHtml(p.note)}`:''}`,note:_lyFromAc(p.lat,p.lon)||'',
+});
+}
+function armyDraw$$b(force){
+if(typeof leafMap==='undefined'||!leafMap)return;
+const z=leafMap.getZoom(),view=leafMap.getBounds();
+const sig=[z,armyOn,ARMY?ARMY.b.length+ARMY.l.length:0].join();
+if(!force&&_armyDrawn&&_armyDrawn.sig===sig&&_armyDrawn.b.contains(view))return;
+if(_armyGroup){leafMap.removeLayer(_armyGroup);_armyGroup=null;}
+const vb=view.pad(0.5);
+_armyDrawn={sig,b:vb};
+if(!armyOn||!armyHas()||z<ARMY_Z)return;
+_armyGroup=L.layerGroup();
+if(z>=ARMY_DET_Z){
+ARMY.l.forEach(l=>{
+if(!l.pts.some(p=>vb.contains(p)))return;
+const st=ARMY_LINE[l.k],o={color:st.color,weight:st.weight,opacity:st.opacity,dashArray:st.dashArray,interactive:true,className:'army-line'};
+const g=st.fill?L.polygon(l.pts,Object.assign(o,{fillColor:st.color,fillOpacity:st.fillOpacity})):L.polyline(l.pts,o);
+g.bindTooltip(escHtml(l.name||st.label),{sticky:true,direction:'top',className:'army-tip'});
+g._army=l;
+_armyGroup.addLayer(g);
+});
+ARMY.r.forEach(p=>{
+if(!vb.contains([p.lat,p.lon]))return;
+const lbl=z>=ARMY_RP_LBL_Z?`<span class="army-rp-lbl">${escHtml(p.name)}</span>`:'';
+const mk=L.marker([p.lat,p.lon],{keyboard:false,icon:L.divIcon({className:'',iconSize:[12,12],iconAnchor:[6,6],html:`<div class="army-rp">${lbl}</div>`})});
+mk.bindPopup(()=>_armyRpPopup(p),{maxWidth:280});
+mk._armyRp=p;
+_armyGroup.addLayer(mk);
+});
+}
+ARMY.b.forEach(h=>{
+if(!vb.contains([h.lat,h.lon]))return;
+const lbl=`<span class="heli-lbl">${escHtml(h.name===h.id?h.id:`${h.name} ${h.id}`)}</span>`;
+const mk=L.marker([h.lat,h.lon],{keyboard:false,zIndexOffset:300,icon:L.divIcon({className:'',iconSize:[18,18],iconAnchor:[9,9],
+html:`<div class="heli-sym army">H${lbl}</div>`})});
+mk.bindPopup(()=>_armyBasePopup(h),{maxWidth:280});
+mk._army=h;
+_armyGroup.addLayer(mk);
+});
+_armyGroup.addTo(leafMap);
+}
+function armyNearest$$b(n,lat,lon){
+if(!armyHas())return[];
+lat=lat==null?S.lat:lat;lon=lon==null?S.lon:lon;
+return ARMY.b.map(h=>Object.assign({},h,{d:distance(lat,lon,h.lat,h.lon),brg:toMag(bearing(lat,lon,h.lat,h.lon))}))
+.sort((a,b)=>a.d-b.d).slice(0,n||5);
+}
+
+function armyIndex$$b(add){
+if(!armyOn||!armyHas())return;
+ARMY.b.forEach(h=>add('heli',h.ident,h.lat,h.lon,`육군 ${h.name} ${h.id}${h.icao&&h.icao!==h.id?' '+h.icao:''}`));
+ARMY.r.forEach(p=>add('vrp',p.ident,p.lat,p.lon,`육군 보고 지점 ${p.name}`));
+}
+
+appOn('map:view',()=>armyDraw());
+appOn('layers:rows',()=>armyHas()
+?`<label class="aspc-item"><input type="checkbox" ${armyOn?'checked':''} data-onchange="armyToggle()">`+
+`<span style="color:#558b2f;">■</span> 육군 비행장 <span class="aspc-sub">관리자 자료 · ${ARMY.b.length}곳 · 줌 ${ARMY_Z}+ · 장주 · 보고 지점 줌 ${ARMY_DET_Z}+</span></label>`+
+`<div class="aspc-item lm-kind"><span ${act('armyForget')} class="ui-btn sm">이 기기에서 지우기</span></div>`
+:`<div class="aspc-item"><span ${act('armyUnlockOpen')} class="ui-btn sm">🔒 육군 비행장 켜기 (관리자 비밀번호)</span></div>`);
+appOn('cdu:screen',(mode,container)=>{
+if(mode!=='NRST'||!armyOn||!armyHas())return;
+const rows=armyNearest(5).filter(h=>h.d<=ARMY_NRST_NM).map(h=>
+`<div class="nrst-row heli">`+
+`<div class="nrst-main"><div class="nrst-id">Ⓗ <span>${escHtml(h.name===h.id?h.id:`${h.name} ${h.id}`)}</span></div>`+
+`<div class="nrst-sub">육군 비행장${h.icao&&h.icao!==h.id?` · ${escHtml(h.icao)}`:''}${h.note?` · ${escHtml(h.note)}`:''}</div></div>`+
+`<div class="nrst-nav"><b>${brg3(h.brg)}°</b><span>${uDistC(h.d)}</span></div>`+
+`<div class="nrst-acts"><div ${act('divertTo',h.ident,h.lat,h.lon)} class="ui-btn danger sm" title="회항">↪</div>`+
+`<div ${act('mapDirectToPoint',h.ident,h.lat,h.lon)} class="ui-btn primary sm">D→</div></div></div>`).join('');
+container.insertAdjacentHTML('beforeend',
+`<div class="nrst-sec">육군 비행장 <span>관리자 자료 · ${ARMY_NRST_NM}NM 안</span></div>`+
+(rows?`<div class="nrst-list">${rows}</div>`:`<div class="ui-empty-d" style="padding:6px 4px;">${ARMY_NRST_NM}NM 안에 육군 비행장이 없습니다</div>`));
+});
+
+appRegister({armyToggle,armyUnlockOpen,armyForget});
+ARMY=_armyLoad(appStore.get('armyData',null));
 } catch (e) { __bundleErr(e); }

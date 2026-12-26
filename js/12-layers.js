@@ -220,7 +220,7 @@ appRegister({ ndbToggle, rwyToggle });   // 층 패널 줄(data-onchange)
 // ── 레이어 묶음 — 지금 켜고 끈 층을 이름 붙여 두고 한 번에 되돌린다(VFR Mate 1차 의견 8) ──
 // 층 스위치는 저마다 기기에 남지만(다시 열어도 그대로), '산불 진화용' · '이동 비행용' 처럼 여러 벌을 갈아 쓰려면 묶음이 있어야 한다.
 // 묶음 = 아래 열쇠들의 저장 값 그대로. 불러오면 값을 되쓰고 앱을 다시 연다(층마다 켤 때 하는 일을 다시 하지 않아도 되게).
-const LY_PRESET_KEYS = ['mapKind', 'aspcOn', 'awyCat', 'fixLayerOn', 'ndbOn', 'rwyOn', 'kfsOn', 'heliOn', 'padOn', 'obstOn', 'obstWarn', 'msaOn',
+const LY_PRESET_KEYS = ['mapKind', 'aspcOn', 'awyCat', 'fixLayerOn', 'ndbOn', 'rwyOn', 'kfsOn', 'armyOn', 'heliOn', 'padOn', 'obstOn', 'obstWarn', 'msaOn',
   'lmOn', 'lmKindOff', 'routeHazOn', 'worldAptOn', 'vfrOn', 'vfrHide', 'droneOn', 'adsbOn', 'radarOn', 'sigmetOn', 'lgtOn', 'elcOn',
   'seaWaveOn', 'mtLayerOn', 'tawsMode'];
 const LY_PRESET_MAX = 10;
