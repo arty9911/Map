@@ -81,6 +81,9 @@ body.split-mode.split-vert #app { flex-direction: column; }
 body.split-mode.split-vert #left-panel.solo-panel-visible { flex: 0 0 50% !important; width: 100% !important; height: 50% !important; }
 body.split-mode.split-vert #right-panel.solo-panel-visible { flex: 1 1 0 !important; width: 100% !important; height: auto !important; min-height: 0; border-left: 0; border-top: 2px solid #1e2c3a; }
 body.split-mode.split-vert.split-pfd #left-panel.solo-panel-visible { flex: 0 0 42% !important; height: 42% !important; }
+/* 지도 + PFD(splitCombo 'map') — 지도 왼쪽 58%, 계기는 오른쪽 나머지(세로 화면은 위 지도 58%) */
+body.split-mode.split-mappfd #left-panel.solo-panel-visible { flex: 0 0 58% !important; width: 58% !important; }
+body.split-mode.split-vert.split-mappfd #left-panel.solo-panel-visible { flex: 0 0 58% !important; width: 100% !important; height: 58% !important; }
 #phone-bar #phone-split-btn { flex: 0 0 56px; font-size: 18px; }
 #phone-bar #phone-split-btn.active { color: var(--c-accent); box-shadow: inset 0 -3px 0 var(--c-accent); }
 

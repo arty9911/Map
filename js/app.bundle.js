@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/00-app.js"],[4248,"js/00-splash.js"],[4323,"js/00-storage.js"],[4740,"js/00-ui.js"],[5092,"js/00-lock.js"],[5175,"js/00-consent.js"],[5260,"js/00-icons.js"],[5493,"js/01-state.js"],[6184,"js/01-events.js"],[6325,"js/02-math.js"],[6984,"js/03-pfd.js"],[7949,"js/04-map.js"],[8405,"js/05-gps.js"],[9226,"js/05-gps-map.js"],[10128,"js/06-nav.js"],[10941,"js/06-nav-wpt.js"],[11788,"js/07-loop.js"],[12327,"js/08-ifrdb.js"],[12988,"js/09-session.js"],[14196,"js/09-cdu.js"],[15414,"js/10-tools.js"],[16021,"js/10-mapinfo.js"],[16637,"js/10-notam.js"],[17390,"js/10-geo.js"],[17787,"js/10-mappanel.js"],[17967,"js/11-charts.js"],[18617,"js/11-chartcal.js"],[19506,"js/11-chartgeo.js"],[19935,"js/11-chartview.js"],[20730,"js/11c-charts-relay.js"],[21118,"js/12-assist.js"],[21449,"js/12-layers.js"],[21722,"js/12-design.js"],[22186,"js/12-flight.js"],[22609,"js/13-logbook.js"],[23351,"js/13-trackpoint.js"],[24391,"js/13-route.js"],[24678,"js/13-data.js"],[25016,"js/13-turn.js"],[25343,"js/13-hazard.js"],[26124,"js/13-ops.js"],[26961,"js/13-vsd.js"],[27149,"js/13-wind.js"],[27238,"js/13-gpsalt.js"],[27343,"js/13-search.js"],[27439,"js/13-dataupd.js"],[27699,"js/13-vfr.js"],[28138,"js/13-tips.js"],[28209,"js/13-polish.js"],[28302,"js/14-navaid.js"],[28650,"js/15-mapui.js"],[29384,"js/16-iconui.js"],[29504,"js/16-navauto.js"],[29617,"js/16-radio.js"],[29744,"js/17-ux.js"],[30076,"js/18-design.js"],[30489,"js/19-ptsym.js"],[30941,"js/20-wx.js"],[31391,"js/20-traffic.js"],[31885,"js/20-ops2.js"],[32224,"js/20-offline.js"],[32456,"js/21-power.js"],[32554,"js/21-share.js"],[32910,"js/22-qr.js"],[33219,"js/23-terrain.js"],[33556,"js/23-logpdf.js"],[33759,"js/23-help.js"],[33949,"js/24-route.js"],[34347,"js/24-sync.js"],[34628,"js/26-rx.js"],[34803,"js/26-dark.js"],[34913,"js/26-credit.js"],[34967,"js/27-tiles.js"],[35161,"js/28-check.js"],[35370,"js/29-fcst.js"],[35521,"js/29-team.js"],[36251,"js/29-team-ui.js"],[37074,"js/29-native.js"],[37182,"js/30-mapkind.js"],[37321,"js/31-view3d.js"],[37934,"js/32-smooth.js"],[38031,"js/33-vflight.js"],[38254,"js/33-feedback.js"],[38668,"js/34-world.js"],[38754,"js/34-army.js"],[38920,"js/35-lowwx.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/00-app.js"],[4248,"js/00-splash.js"],[4323,"js/00-storage.js"],[4740,"js/00-ui.js"],[5092,"js/00-lock.js"],[5175,"js/00-consent.js"],[5260,"js/00-icons.js"],[5493,"js/01-state.js"],[6184,"js/01-events.js"],[6325,"js/02-math.js"],[6984,"js/03-pfd.js"],[7949,"js/04-map.js"],[8405,"js/05-gps.js"],[9226,"js/05-gps-map.js"],[10128,"js/06-nav.js"],[10941,"js/06-nav-wpt.js"],[11788,"js/07-loop.js"],[12333,"js/08-ifrdb.js"],[12994,"js/09-session.js"],[14202,"js/09-cdu.js"],[15420,"js/10-tools.js"],[16027,"js/10-mapinfo.js"],[16643,"js/10-notam.js"],[17396,"js/10-geo.js"],[17793,"js/10-mappanel.js"],[17973,"js/11-charts.js"],[18623,"js/11-chartcal.js"],[19512,"js/11-chartgeo.js"],[19941,"js/11-chartview.js"],[20736,"js/11c-charts-relay.js"],[21124,"js/12-assist.js"],[21455,"js/12-layers.js"],[21728,"js/12-design.js"],[22192,"js/12-flight.js"],[22615,"js/13-logbook.js"],[23357,"js/13-trackpoint.js"],[24397,"js/13-route.js"],[24684,"js/13-data.js"],[25022,"js/13-turn.js"],[25349,"js/13-hazard.js"],[26130,"js/13-ops.js"],[26967,"js/13-vsd.js"],[27155,"js/13-wind.js"],[27244,"js/13-gpsalt.js"],[27349,"js/13-search.js"],[27445,"js/13-dataupd.js"],[27705,"js/13-vfr.js"],[28144,"js/13-tips.js"],[28215,"js/13-polish.js"],[28308,"js/14-navaid.js"],[28658,"js/15-mapui.js"],[29392,"js/16-iconui.js"],[29512,"js/16-navauto.js"],[29625,"js/16-radio.js"],[29752,"js/17-ux.js"],[30084,"js/18-design.js"],[30497,"js/19-ptsym.js"],[30949,"js/20-wx.js"],[31399,"js/20-traffic.js"],[31893,"js/20-ops2.js"],[32232,"js/20-offline.js"],[32464,"js/21-power.js"],[32562,"js/21-share.js"],[32918,"js/22-qr.js"],[33227,"js/23-terrain.js"],[33564,"js/23-logpdf.js"],[33767,"js/23-help.js"],[33957,"js/24-route.js"],[34355,"js/24-sync.js"],[34636,"js/26-rx.js"],[34811,"js/26-dark.js"],[34921,"js/26-credit.js"],[34975,"js/27-tiles.js"],[35169,"js/28-check.js"],[35378,"js/29-fcst.js"],[35529,"js/29-team.js"],[36259,"js/29-team-ui.js"],[37082,"js/29-native.js"],[37190,"js/30-mapkind.js"],[37329,"js/31-view3d.js"],[37942,"js/32-smooth.js"],[38039,"js/33-vflight.js"],[38262,"js/33-feedback.js"],[38676,"js/34-world.js"],[38762,"js/34-army.js"],[38928,"js/35-lowwx.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -12077,7 +12077,7 @@ const wrapIds={pfd:'pfd-wrap',map:'map-wrap',cdu:'cdu-wrap'};
 const el=document.getElementById(wrapIds[k]);
 if(!el)return;
 
-const host=(k==='cdu'||(k==='map'&&split&&splitCombo==='pfd'))?R:L;
+const host=(k==='cdu'||(k==='map'&&split&&splitCombo==='pfd')||(k==='pfd'&&split&&splitCombo==='map'))?R:L;
 if(el.parentElement!==host)host.appendChild(el);
 el.classList.toggle('page-hidden',!shown(k));
 });
@@ -12244,12 +12244,16 @@ var splitOn=false;
 try{splitOn=appStore.flag('splitView',false);}catch(e){_swallow(e);}
 var _splitLeft='map',_splitRight='plan';
 
+
+var _splitCombos=['std','pfd','map'];
 var splitCombo='std';
-try{splitCombo=appStore.str('splitCombo')==='pfd'?'pfd':'std';}catch(e){_swallow(e);}
+try{const c=appStore.str('splitCombo');splitCombo=_splitCombos.includes(c)?c:'std';}catch(e){_swallow(e);}
+if(splitCombo==='map')_splitRight='pfd';
 function splitComboSet$$b(c){
-splitCombo=c==='pfd'?'pfd':'std';
+splitCombo=_splitCombos.includes(c)?c:'std';
 appStore.setStr('splitCombo',splitCombo);
 if(splitCombo==='pfd'){_splitLeft='pfd';_splitRight='map';}
+else if(splitCombo==='map'){_splitLeft='map';_splitRight='pfd';}
 else{_splitLeft='map';_splitRight='plan';}
 setSolo(splitActive()?_splitRight:(_soloCurrent||'map'));
 try{if(typeof updateNavBar==='function')updateNavBar();}catch(e){_swallow(e);}
@@ -12267,6 +12271,7 @@ try{if(typeof fitAppViewport==='function')fitAppViewport();}catch(e){_swallow(e)
 function setSolo$$b(screen){
 _soloCurrent=screen;
 if(splitCombo==='pfd'){_splitLeft='pfd';if(screen!=='pfd')_splitRight=screen;}
+else if(splitCombo==='map'){_splitLeft='map';if(screen!=='map')_splitRight=screen;}
 else if(screen==='pfd'||screen==='map')_splitLeft=screen;else if(screen==='cdu'||screen==='plan')_splitRight=screen;
 const leftPanel=document.getElementById('left-panel');
 const rightPanel=document.getElementById('right-panel');
@@ -12274,6 +12279,7 @@ if(!leftPanel||!rightPanel)return;
 const split=splitActive();
 document.body.classList.toggle('split-mode',split);
 document.body.classList.toggle('split-pfd',split&&splitCombo==='pfd');
+document.body.classList.toggle('split-mappfd',split&&splitCombo==='map');
 document.body.classList.toggle('split-vert',split&&splitVert());
 if(split){
 [leftPanel,rightPanel].forEach(p=>{p.style.display='';p.classList.add('solo-panel-visible');});
@@ -28641,8 +28647,10 @@ appRegister({navGo,toggleSplitView});
 
 try{
 SET_TOGGLES.splitpfd=()=>splitComboSet(splitCombo==='pfd'?'std':'pfd');
+SET_TOGGLES.splitmap=()=>splitComboSet(splitCombo==='map'?'std':'map');
 _SETTINGS_EXTRA.push({grp:'display',fn:(TOG)=>
-TOG('splitpfd','나눠 보기 — PFD + 지도',`켜면 왼쪽에 PFD 를 두고 오른쪽에 지도 · CDU · PLAN 을 갈아 끼웁니다(끄면 왼쪽 지도 · PFD | 오른쪽 PLAN · CDU). 탭 줄의 ◫ 로 켭니다 — 폰을 세로로 들면 위 · 아래로 나뉩니다`,splitCombo==='pfd')});
+TOG('splitpfd','나눠 보기 — PFD + 지도',`켜면 왼쪽에 PFD 를 두고 오른쪽에 지도 · CDU · PLAN 을 갈아 끼웁니다(끄면 왼쪽 지도 · PFD | 오른쪽 PLAN · CDU). 탭 줄의 ◫ 로 켭니다 — 폰을 세로로 들면 위 · 아래로 나뉩니다`,splitCombo==='pfd')+
+TOG('splitmap','나눠 보기 — 지도 + PFD',`켜면 왼쪽에 지도를 두고 오른쪽에 PFD · CDU · PLAN 을 갈아 끼웁니다(PFD + 지도와 둘 중 하나만). 폰을 세로로 들면 위 지도 · 아래 PFD`,splitCombo==='map')});
 }catch(e){_swallow(e);}
 } catch (e) { __bundleErr(e); }
 // ── js/15-mapui.js
