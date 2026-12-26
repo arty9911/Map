@@ -292,6 +292,8 @@ function initAirportLayer() {
                        { label: '📻 ATIS',
                          onclick: `mapAptAtis('${icao}',${latlng[0]},${latlng[1]})`,
                          fg: '#6a4a00', bg: '#fdf0d5' }];
+        if (IFR_DB[icao] || (customSids()[icao] || []).length)
+          extra.push({ label: '✈ SID · STAR · APP', onclick: `aptProcOpen('${icao}')`, fg: '#1b5e20', bg: '#e8f5e9' });
         if (_aptInfoAvailable(icao))
           extra.push({ label: 'ℹ 공항 정보', onclick: `_mapOpenAirfield('${icao}')`,
                        fg: '#7a5b00', bg: '#fff6e0' });
@@ -526,6 +528,7 @@ function loadStars() {
     opt.value = i; opt.textContent = s.name + ' (' + s.rwy + ')';
     sel.appendChild(opt);
   });
+  starPreview();
 }
 
 function addStarWps() {
@@ -551,12 +554,40 @@ function loadApproaches() {
   if (!sel) return;
   sel.innerHTML = '';
   const db = IFR_DB[icao];
-  if (!db) return;
+  if (!db || !(db.approaches || []).length) {
+    // 내장 AIP 자료에 접근 절차가 있는 공항은 아직 몇 곳뿐이다(김해 · 양양)
+    const opt = document.createElement('option');
+    opt.value = ''; opt.textContent = '(이 공항은 접근 절차 자료 없음)';
+    sel.appendChild(opt);
+    return;
+  }
   db.approaches.forEach((ap, i) => {
     const opt = document.createElement('option');
     opt.value = i; opt.textContent = ap.name;
     sel.appendChild(opt);
   });
+}
+// STAR · 접근 절차도 SID 처럼 고르면 지도에 미리 그린다(🗺 지도 로 지도 화면에서 본다)
+function _appSel(id, key) {
+  const icao = (document.getElementById('app-icao') || {}).value, idx = parseInt((document.getElementById(id) || {}).value);
+  const db = IFR_DB[icao];
+  return db && !isNaN(idx) ? (db[key] || [])[idx] : null;
+}
+function starPreview() { const p = _appSel('app-star', 'stars'); if (p) procPreview((p.wps || []).map(_resolveWp)); else clearProcPreview(); }
+function appPreview() { const p = _appSel('app-proc', 'approaches'); if (p) procPreview((p.wps || []).map(_resolveWp)); else clearProcPreview(); }
+function starShowOnMap() { starPreview(); if (_procPreviewLayer) sidShowOnMap(); else uiToast('지도에 그릴 STAR 가 없습니다'); }
+function appShowOnMap() { appPreview(); if (_procPreviewLayer) sidShowOnMap(); else uiToast('지도에 그릴 접근 절차가 없습니다'); }
+// 지도에서 공항을 누르면 — PROC 를 그 공항으로 연다(DEP · APP 탭 모두 그 공항을 고른 채)
+let _procWantIcao = '';
+function aptProcOpen(icao) {
+  _procWantIcao = icao;
+  try { leafMap.closePopup(); } catch (e) { _swallow(e); }
+  fpIfrPhase = (IFR_DB[icao] && (IFR_DB[icao].sids || []).length) || (customSids()[icao] || []).length ? 'dep' : 'app';
+  setSolo('plan'); fpGo('IFR');
+}
+function _procPickIcao(sel) {
+  if (!_procWantIcao || !sel) return;
+  if ([...sel.options].some(o => o.value === _procWantIcao)) sel.value = _procWantIcao;
 }
 
 function addAppWps() {

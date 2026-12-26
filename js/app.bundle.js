@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/data/maritime.js"],[3958,"js/00-app.js"],[4267,"js/00-splash.js"],[4342,"js/00-storage.js"],[4759,"js/00-ui.js"],[5111,"js/00-lock.js"],[5194,"js/00-consent.js"],[5279,"js/00-icons.js"],[5512,"js/01-state.js"],[6203,"js/01-events.js"],[6344,"js/02-math.js"],[7003,"js/03-pfd.js"],[7968,"js/04-map.js"],[8424,"js/05-gps.js"],[9245,"js/05-gps-map.js"],[10147,"js/06-nav.js"],[10960,"js/06-nav-wpt.js"],[11802,"js/07-loop.js"],[12339,"js/08-ifrdb.js"],[12969,"js/09-session.js"],[14177,"js/09-cdu.js"],[15395,"js/10-tools.js"],[16004,"js/10-mapinfo.js"],[16632,"js/10-notam.js"],[17385,"js/10-geo.js"],[17782,"js/10-mappanel.js"],[17962,"js/11-charts.js"],[18612,"js/11-chartcal.js"],[19501,"js/11-chartgeo.js"],[19930,"js/11-chartview.js"],[20724,"js/11c-charts-relay.js"],[21112,"js/12-assist.js"],[21443,"js/12-layers.js"],[21664,"js/12-design.js"],[22128,"js/12-flight.js"],[22546,"js/13-logbook.js"],[23288,"js/13-trackpoint.js"],[24328,"js/13-route.js"],[24615,"js/13-data.js"],[24953,"js/13-turn.js"],[25280,"js/13-hazard.js"],[26061,"js/13-ops.js"],[26898,"js/13-vsd.js"],[27086,"js/13-wind.js"],[27175,"js/13-gpsalt.js"],[27280,"js/13-search.js"],[27375,"js/13-dataupd.js"],[27635,"js/13-vfr.js"],[28074,"js/13-tips.js"],[28145,"js/13-polish.js"],[28237,"js/14-navaid.js"],[28585,"js/15-mapui.js"],[29319,"js/16-iconui.js"],[29439,"js/16-navauto.js"],[29552,"js/16-radio.js"],[29679,"js/17-ux.js"],[30008,"js/18-design.js"],[30421,"js/19-ptsym.js"],[30873,"js/20-wx.js"],[31320,"js/20-traffic.js"],[31816,"js/20-ops2.js"],[32155,"js/20-offline.js"],[32387,"js/21-power.js"],[32485,"js/21-share.js"],[32841,"js/22-qr.js"],[33150,"js/23-terrain.js"],[33487,"js/23-logpdf.js"],[33690,"js/23-help.js"],[33880,"js/24-route.js"],[34278,"js/24-sync.js"],[34559,"js/26-rx.js"],[34990,"js/26-dark.js"],[35100,"js/26-credit.js"],[35161,"js/27-tiles.js"],[35355,"js/28-check.js"],[35572,"js/29-fcst.js"],[35723,"js/29-team.js"],[36453,"js/29-team-ui.js"],[37276,"js/29-native.js"],[37384,"js/30-mapkind.js"],[37523,"js/31-view3d.js"],[38136,"js/32-mission.js"],[38465,"js/32-sea.js"],[38639,"js/32-maritime.js"],[38913,"js/32-drift.js"],[39191,"js/32-smooth.js"],[39288,"js/33-vflight.js"],[39511,"js/33-feedback.js"],[39925,"js/34-world.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/data/maritime.js"],[3958,"js/00-app.js"],[4267,"js/00-splash.js"],[4342,"js/00-storage.js"],[4759,"js/00-ui.js"],[5111,"js/00-lock.js"],[5194,"js/00-consent.js"],[5279,"js/00-icons.js"],[5512,"js/01-state.js"],[6203,"js/01-events.js"],[6344,"js/02-math.js"],[7003,"js/03-pfd.js"],[7968,"js/04-map.js"],[8424,"js/05-gps.js"],[9245,"js/05-gps-map.js"],[10147,"js/06-nav.js"],[10960,"js/06-nav-wpt.js"],[11807,"js/07-loop.js"],[12344,"js/08-ifrdb.js"],[13005,"js/09-session.js"],[14213,"js/09-cdu.js"],[15431,"js/10-tools.js"],[16040,"js/10-mapinfo.js"],[16668,"js/10-notam.js"],[17421,"js/10-geo.js"],[17818,"js/10-mappanel.js"],[17998,"js/11-charts.js"],[18648,"js/11-chartcal.js"],[19537,"js/11-chartgeo.js"],[19966,"js/11-chartview.js"],[20761,"js/11c-charts-relay.js"],[21149,"js/12-assist.js"],[21480,"js/12-layers.js"],[21701,"js/12-design.js"],[22165,"js/12-flight.js"],[22583,"js/13-logbook.js"],[23325,"js/13-trackpoint.js"],[24365,"js/13-route.js"],[24652,"js/13-data.js"],[24990,"js/13-turn.js"],[25317,"js/13-hazard.js"],[26098,"js/13-ops.js"],[26935,"js/13-vsd.js"],[27123,"js/13-wind.js"],[27212,"js/13-gpsalt.js"],[27317,"js/13-search.js"],[27412,"js/13-dataupd.js"],[27672,"js/13-vfr.js"],[28111,"js/13-tips.js"],[28182,"js/13-polish.js"],[28274,"js/14-navaid.js"],[28622,"js/15-mapui.js"],[29356,"js/16-iconui.js"],[29476,"js/16-navauto.js"],[29589,"js/16-radio.js"],[29716,"js/17-ux.js"],[30045,"js/18-design.js"],[30458,"js/19-ptsym.js"],[30910,"js/20-wx.js"],[31357,"js/20-traffic.js"],[31853,"js/20-ops2.js"],[32192,"js/20-offline.js"],[32424,"js/21-power.js"],[32522,"js/21-share.js"],[32878,"js/22-qr.js"],[33187,"js/23-terrain.js"],[33524,"js/23-logpdf.js"],[33727,"js/23-help.js"],[33917,"js/24-route.js"],[34315,"js/24-sync.js"],[34596,"js/26-rx.js"],[35027,"js/26-dark.js"],[35137,"js/26-credit.js"],[35198,"js/27-tiles.js"],[35392,"js/28-check.js"],[35609,"js/29-fcst.js"],[35760,"js/29-team.js"],[36490,"js/29-team-ui.js"],[37313,"js/29-native.js"],[37421,"js/30-mapkind.js"],[37560,"js/31-view3d.js"],[38173,"js/32-mission.js"],[38502,"js/32-sea.js"],[38676,"js/32-maritime.js"],[38950,"js/32-drift.js"],[39228,"js/32-smooth.js"],[39325,"js/33-vflight.js"],[39548,"js/33-feedback.js"],[39962,"js/34-world.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -11422,12 +11422,16 @@ panelHtml=`
       <div class="fp-ifr-lbl">도착 공항</div>
       <select class="fp-ifr-sel" id="app-icao" data-onchange="loadStars();loadApproaches()"></select>
       <div class="fp-ifr-lbl">STAR 절차</div>
-      <select class="fp-ifr-sel" id="app-star"></select>
-      <button class="fp-ifr-add" data-act="addStarWps">＋ STAR 넣기</button>
+      <select class="fp-ifr-sel" id="app-star" data-onchange="starPreview()"></select>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:4px;">
+        <button class="fp-ifr-add" data-act="addStarWps">＋ STAR 넣기</button>
+        <div class="fp-ifr-add" style="font-size:10px;" data-act="starShowOnMap">🗺 지도</div></div>
       <div style="border-top:1px solid #152515;margin:5px 0;"></div>
       <div class="fp-ifr-lbl">접근 절차</div>
-      <select class="fp-ifr-sel" id="app-proc"></select>
-      <button class="fp-ifr-add" data-act="addAppWps">＋ 접근 넣기</button>`;
+      <select class="fp-ifr-sel" id="app-proc" data-onchange="appPreview()"></select>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:4px;">
+        <button class="fp-ifr-add" data-act="addAppWps">＋ 접근 넣기</button>
+        <div class="fp-ifr-add" style="font-size:10px;" data-act="appShowOnMap">🗺 지도</div></div>`;
 }
 area.innerHTML=`<div class="fp-ifr-tab-row">${tabsHtml}</div><div class="fp-panel-border" style="overflow-y:auto;">${panelHtml}</div>`;
 
@@ -11441,6 +11445,7 @@ const o=document.createElement('option');o.value=a.icao;
 o.textContent=a.icao+' – '+a.name+(has?'':' (절차 없음)');
 s.appendChild(o);
 });
+_procPickIcao(s);
 loadSids();
 }
 }else if(fpIfrPhase==='enr'){
@@ -11453,7 +11458,7 @@ loadAirwayFixes();
 }
 }else{
 const s=document.getElementById('app-icao');
-if(s&&s.options.length===0){Object.keys(IFR_DB).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k+' – '+IFR_DB[k].name;s.appendChild(o);});loadStars();loadApproaches();}
+if(s&&s.options.length===0){Object.keys(IFR_DB).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k+' – '+IFR_DB[k].name;s.appendChild(o);});_procPickIcao(s);loadStars();loadApproaches();}
 }
 footer.innerHTML=`
     <div class="fp-nav-btn" data-act="fpGoCduHome"><span>🏠</span>홈</div>
@@ -12335,7 +12340,7 @@ try{fpRender();}catch(e){_swallow(e);}
 }
 } catch (e) { __bundleErr(e); }
 // ── js/08-ifrdb.js
-try { __g({ _getAptInfo: _getAptInfo$$b, _aptInfoHtml: _aptInfoHtml$$b, showAptWx: showAptWx$$b, _atisAgeTxt: _atisAgeTxt$$b, _atisBlock: _atisBlock$$b, showAptAtis: showAptAtis$$b, initAirportLayer: initAirportLayer$$b, customSids: customSids$$b, saveCustomSids: saveCustomSids$$b, allSids: allSids$$b, aipAirportList: aipAirportList$$b, procUnresolved: procUnresolved$$b, _resolveWp: _resolveWp$$b, loadSids: loadSids$$b, onSidSelect: onSidSelect$$b, clearProcPreview: clearProcPreview$$b, procPreview: procPreview$$b, sidShowOnMap: sidShowOnMap$$b, addSidWps: addSidWps$$b, deleteUserSid: deleteUserSid$$b, loadAirwayFixes: loadAirwayFixes$$b, addAirwaySegment: addAirwaySegment$$b, addSingleFix: addSingleFix$$b, loadStars: loadStars$$b, addStarWps: addStarWps$$b, loadApproaches: loadApproaches$$b, addAppWps: addAppWps$$b, appTuneTargets: appTuneTargets$$b, appAutoTune: appAutoTune$$b });
+try { __g({ _getAptInfo: _getAptInfo$$b, _aptInfoHtml: _aptInfoHtml$$b, showAptWx: showAptWx$$b, _atisAgeTxt: _atisAgeTxt$$b, _atisBlock: _atisBlock$$b, showAptAtis: showAptAtis$$b, initAirportLayer: initAirportLayer$$b, customSids: customSids$$b, saveCustomSids: saveCustomSids$$b, allSids: allSids$$b, aipAirportList: aipAirportList$$b, procUnresolved: procUnresolved$$b, _resolveWp: _resolveWp$$b, loadSids: loadSids$$b, onSidSelect: onSidSelect$$b, clearProcPreview: clearProcPreview$$b, procPreview: procPreview$$b, sidShowOnMap: sidShowOnMap$$b, addSidWps: addSidWps$$b, deleteUserSid: deleteUserSid$$b, loadAirwayFixes: loadAirwayFixes$$b, addAirwaySegment: addAirwaySegment$$b, addSingleFix: addSingleFix$$b, loadStars: loadStars$$b, addStarWps: addStarWps$$b, loadApproaches: loadApproaches$$b, _appSel: _appSel$$b, starPreview: starPreview$$b, appPreview: appPreview$$b, starShowOnMap: starShowOnMap$$b, appShowOnMap: appShowOnMap$$b, aptProcOpen: aptProcOpen$$b, _procPickIcao: _procPickIcao$$b, addAppWps: addAppWps$$b, appTuneTargets: appTuneTargets$$b, appAutoTune: appAutoTune$$b });
 
 
 
@@ -12630,6 +12635,8 @@ fg:'#0b6b8a',bg:'#e6f4f9'},
 {label:'📻 ATIS',
 onclick:`mapAptAtis('${icao}',${latlng[0]},${latlng[1]})`,
 fg:'#6a4a00',bg:'#fdf0d5'}];
+if(IFR_DB[icao]||(customSids()[icao]||[]).length)
+extra.push({label:'✈ SID · STAR · APP',onclick:`aptProcOpen('${icao}')`,fg:'#1b5e20',bg:'#e8f5e9'});
 if(_aptInfoAvailable(icao))
 extra.push({label:'ℹ 공항 정보',onclick:`_mapOpenAirfield('${icao}')`,
 fg:'#7a5b00',bg:'#fff6e0'});
@@ -12864,6 +12871,7 @@ const opt=document.createElement('option');
 opt.value=i;opt.textContent=s.name+' ('+s.rwy+')';
 sel.appendChild(opt);
 });
+starPreview();
 }
 
 function addStarWps$$b(){
@@ -12889,12 +12897,40 @@ const sel=document.getElementById('app-proc');
 if(!sel)return;
 sel.innerHTML='';
 const db=IFR_DB[icao];
-if(!db)return;
+if(!db||!(db.approaches||[]).length){
+
+const opt=document.createElement('option');
+opt.value='';opt.textContent='(이 공항은 접근 절차 자료 없음)';
+sel.appendChild(opt);
+return;
+}
 db.approaches.forEach((ap,i)=>{
 const opt=document.createElement('option');
 opt.value=i;opt.textContent=ap.name;
 sel.appendChild(opt);
 });
+}
+
+function _appSel$$b(id,key){
+const icao=(document.getElementById('app-icao')||{}).value,idx=parseInt((document.getElementById(id)||{}).value);
+const db=IFR_DB[icao];
+return db&&!isNaN(idx)?(db[key]||[])[idx]:null;
+}
+function starPreview$$b(){const p=_appSel('app-star','stars');if(p)procPreview((p.wps||[]).map(_resolveWp));else clearProcPreview();}
+function appPreview$$b(){const p=_appSel('app-proc','approaches');if(p)procPreview((p.wps||[]).map(_resolveWp));else clearProcPreview();}
+function starShowOnMap$$b(){starPreview();if(_procPreviewLayer)sidShowOnMap();else uiToast('지도에 그릴 STAR 가 없습니다');}
+function appShowOnMap$$b(){appPreview();if(_procPreviewLayer)sidShowOnMap();else uiToast('지도에 그릴 접근 절차가 없습니다');}
+
+var _procWantIcao='';
+function aptProcOpen$$b(icao){
+_procWantIcao=icao;
+try{leafMap.closePopup();}catch(e){_swallow(e);}
+fpIfrPhase=(IFR_DB[icao]&&(IFR_DB[icao].sids||[]).length)||(customSids()[icao]||[]).length?'dep':'app';
+setSolo('plan');fpGo('IFR');
+}
+function _procPickIcao$$b(sel){
+if(!_procWantIcao||!sel)return;
+if([...sel.options].some(o=>o.value===_procWantIcao))sel.value=_procWantIcao;
 }
 
 function addAppWps$$b(){
@@ -20712,6 +20748,7 @@ toggleWind,
 uiOpenExternal,ppAddWaypoint,chAddWaypoint,
 fpConfirmCoord,fpSetIfrPhase,sidNewDelFix,fpRefPick,fpRefChoose,fpRefSetCat,fpRefType,
 loadSids,loadStars,loadApproaches,loadAirwayFixes,onSidSelect,
+starPreview,appPreview,starShowOnMap,appShowOnMap,aptProcOpen,
 fixCopyCoord,fixAddToPlan,mapTuneNav,mapAptWx,mapAptAtis,_mapOpenAirfield,_mapOpenWpt,_mapSaveWptPt,
 toggleFixLayer,toggleAwyCat,_awySetAll,_aspcToggleGrp,_aspcGroupSet,_aspcTmaSet,toggleAspcItem,
 loadNotamFile,_notamShowFlat,loadNotamRelay,openNotamFile,closeNotamPanel,

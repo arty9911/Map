@@ -201,6 +201,37 @@ export async function run(page, t) {
   t.eq(added.join('→'), 'KAMIT→JB751→JB752→JB753→JB754→AYEON',
     `STAR 을 고르면 비행계획에 순서대로 들어간다 (${added.join('→')})`);
 
+  // ── 공항을 누르면 SID · STAR · APP 를 고르고 지도에 그린다(VFR Mate 1차 의견 9) ──
+  const pm = await page.evaluate(() => {
+    const r = {};
+    // 지도 공항 팝업의 '✈ SID · STAR · APP' → PROC 를 그 공항으로
+    aptProcOpen('RKPK');
+    r.depIcao = (document.getElementById('dep-icao') || {}).value;
+    fpSetIfrPhase('app');
+    r.appIcao = document.getElementById('app-icao').value;
+    // STAR 를 고르면 미리 그린다
+    r.starPrev = !!_procPreviewLayer;
+    const ap = document.getElementById('app-proc');
+    r.appN = [...ap.options].filter(o => o.value !== '').length;
+    ap.value = '0'; appPreview();
+    let pts = 0; _procPreviewLayer && _procPreviewLayer.eachLayer(l => { if (l instanceof L.CircleMarker) pts++; });
+    r.appPts = pts; r.appWps = IFR_DB.RKPK.approaches[0].wps.length;
+    appShowOnMap();
+    r.solo = _soloCurrent;
+    // 접근 절차가 없는 공항은 빈 목록이 아니라 '자료 없음' 으로
+    setSolo('plan'); fpIfrPhase = 'app'; fpGo('IFR');
+    document.getElementById('app-icao').value = 'RKSS'; loadStars(); loadApproaches();
+    r.noApp = document.getElementById('app-proc').options[0].textContent;
+    r.popup = (() => { const m = []; leafMap.eachLayer(l => { if (l.options && l.options.title && /^RKPK\b/.test(l.options.title)) m.push(l); }); if (!m[0]) return ''; m[0].openPopup(); const h = document.querySelector('.leaflet-popup-content'); const t = h ? h.innerHTML : ''; leafMap.closePopup(); return t; })();
+    clearProcPreview(); setSolo('map');
+    return r;
+  });
+  t.ok(pm.depIcao === 'RKPK' && pm.appIcao === 'RKPK', `공항에서 PROC 를 열면 DEP · APP 모두 그 공항 (${pm.depIcao}/${pm.appIcao})`);
+  t.ok(pm.starPrev && pm.appN === 9 && pm.appPts > 0 && pm.appPts <= pm.appWps && pm.solo === 'map',
+    `STAR · 접근 절차를 고르면 지도에 그리고 🗺 지도 로 연다 (접근 ${pm.appN}개 · 점 ${pm.appPts}/${pm.appWps})`);
+  t.ok(/자료 없음/.test(pm.noApp), `접근 절차 자료가 없는 공항은 '자료 없음' (${pm.noApp})`);
+  t.ok(/aptProcOpen\('RKPK'\)/.test(pm.popup), '지도 공항 팝업에 SID · STAR · APP 단추');
+
   // ── 사천 VOR(SAC 115.1) — 공표 좌표 35°05.867'N 128°04.580'E ──
   // 종전에는 공항 기준점 근사값(ARP)이라 약 1.1km 어긋나 있었다.
   const sac = await page.evaluate(() => {
