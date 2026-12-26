@@ -12,7 +12,7 @@ export async function run(page, t) {
       S.lat = 37.0; S.lon = 126.5;
       // ① 길게 누른 자리 — D→ 단추 · 포인트 저장 단추
       mapLongPressAt(37.2, 126.7);
-      out.lpBtns = ['.map-lp-dto', '.map-lp-save', '.map-lp-add', '.map-lp-copy', '.map-lp-sar'].map(s => !!document.querySelector('.map-lp-pop ' + s));
+      out.lpBtns = ['.map-lp-dto', '.map-lp-save', '.map-lp-add', '.map-lp-copy'].map(s => !!document.querySelector('.map-lp-pop ' + s));
       document.querySelector('.map-lp-pop .map-lp-dto').click();
       const w = S.wps[S.awp];
       out.lpDto = !!(S.dtoLive && w && /^WP\d+$/.test(w.ident) && Math.abs(w.lat - 37.2) < 1e-6);
@@ -127,7 +127,7 @@ export async function run(page, t) {
     return out;
   });
 
-  t.ok(r.lpBtns.every(Boolean), `길게 누른 자리 창 — D→ · 포인트 저장 · PLAN · 복사 · 수색 (${r.lpBtns})`);
+  t.ok(r.lpBtns.every(Boolean), `길게 누른 자리 창 — D→ · 포인트 저장 · PLAN · 복사 (${r.lpBtns})`);
   t.ok(r.lpDto, '길게 누른 자리로 곧장 D→ (WPn · D→ 중)');
   t.ok(r.lpSave && r.lpCancel, '길게 누른 자리를 포인트로 저장(이름 묻기 · 취소하면 넣지 않는다)');
   t.ok(r.tpDto, '포인트에서 D→ 는 참 Direct-To — 같은 점은 계획에 두 번 넣지 않는다');

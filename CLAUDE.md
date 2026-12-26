@@ -61,7 +61,7 @@
   - 앱은 `js/00-app.js`의 `relayFetch(가지, 파일)`로 skydata 의 `…-data` 가지를 읽는다. 자료 주소를 코드에 직접 적지 않는다.
   - `DATA_RELAY_REPOS`(같은 파일 맨 위)는 skydata 하나다. 자료를 다른 저장소에도 두게 되면 뒤에 더한다(앞에 없으면 차례로 본다).
   - ATIS 를 모을 공항은 skydata 의 `data/airports_kr.json`이다 — `js/04-map.js`의 `AIRPORTS_KR`를 바꾸면 그것도 고친다.
-  - 앱 시험에 쓰는 자료 견본(`tests/fixtures/notam` · `wx` · `charts`)은 이 저장소에도 둔다. `scripts/maritime_build.py`(해상 경계 자료 만들기)는 이 저장소에 남는다.
+  - 앱 시험에 쓰는 자료 견본(`tests/fixtures/notam` · `wx` · `charts`)은 이 저장소에도 둔다. 해상 기능(경계선 · 표류 · 파고 · 수색 패턴 · PNR)은 2026-12 에 없앴다.
 - **설치 ID**: `manifest.json`의 `"id"`는 `/Map/`이다. 스크린샷 항목은 두지 않는다.
 - **저장 공간**: 주소가 `/Map/`이면 `js/00-storage.js`가 `navaid-dev:` · IndexedDB 이름 `-dev`를 쓰고, 그 밖의 주소(Cloudflare 등)는 `navaid:` 그대로다(코드는 같음). 쓰던 자료를 잃지 않도록 이 이름을 바꾸지 않는다.
 - 안드로이드 앱(`native/`)은 두지 않는다 — 사용자가 따로 말하지 않으면 만들지 않는다.

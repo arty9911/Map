@@ -54,7 +54,7 @@ function updateNavBar() {
   const tab = s => s === 'plan' ? 'cdu' : s;
   bar.querySelectorAll('[data-nav]').forEach(b =>
     b.classList.toggle('active', split ? (b.dataset.nav === tab(_splitLeft) || b.dataset.nav === tab(_splitRight)) : tab(_soloCurrent) === b.dataset.nav));
-  // 나눠 보기 단추 — 넓은 가로 화면에서만 보인다
+  // 나눠 보기 단추 — 긴 변이 SPLIT_MIN_W 이상인 화면(폰 · 태블릿)
   const sb = document.getElementById('phone-split-btn');
   if (sb) {
     const can = splitAvailable();
@@ -66,7 +66,7 @@ function updateNavBar() {
 window.addEventListener('resize', () => {
   try {
     const want = splitActive();
-    if (want !== document.body.classList.contains('split-mode')) setSolo(_soloCurrent || 'map');
+    if (want !== document.body.classList.contains('split-mode') || (want && splitVert() !== document.body.classList.contains('split-vert'))) setSolo(_soloCurrent || 'map');
     updateNavBar();
   } catch (e) { _swallow(e); }
 });
@@ -341,5 +341,5 @@ appRegister({ navGo, toggleSplitView });
 try {
   SET_TOGGLES.splitpfd = () => splitComboSet(splitCombo === 'pfd' ? 'std' : 'pfd');
   _SETTINGS_EXTRA.push({ grp: 'display', fn: (TOG) =>
-    TOG('splitpfd', '나눠 보기 — PFD + 지도', `켜면 왼쪽에 PFD 를 두고 오른쪽에 지도 · CDU · PLAN 을 갈아 끼웁니다(끄면 왼쪽 지도 · PFD | 오른쪽 PLAN · CDU). 폭 ${SPLIT_MIN_W}px 넘는 가로 화면에서 ◫`, splitCombo === 'pfd') });
+    TOG('splitpfd', '나눠 보기 — PFD + 지도', `켜면 왼쪽에 PFD 를 두고 오른쪽에 지도 · CDU · PLAN 을 갈아 끼웁니다(끄면 왼쪽 지도 · PFD | 오른쪽 PLAN · CDU). 탭 줄의 ◫ 로 켭니다 — 폰을 세로로 들면 위 · 아래로 나뉩니다`, splitCombo === 'pfd') });
 } catch (e) { _swallow(e); }

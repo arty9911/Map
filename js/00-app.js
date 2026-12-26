@@ -144,7 +144,7 @@ function relayJson(branch, file, opt = {}) {
   return sigWrap(p, opt.sig);
 }
 
-// ── Open-Meteo 받기(바람 층 · 공항 바람 · 경로 예보 · 표류 · 바깥 기온) ───────────────
+// ── Open-Meteo 받기(바람 층 · 공항 바람 · 경로 예보 · 바깥 기온) ───────────────
 // 여러 지점은 latitude=a,b&longitude=x,y 로 묶어 한 번에 부른다(지점 차례대로 배열이 온다 — omLatLon).
 // 같은 주소는 opt.ttl(기본 OM_TTL_MS) 동안 다시 받지 않고, 동시에 부르면 한 번만 받는다. 실패는 기억하지 않는다.
 // opt.ttl 0 — 기억하지 않는다(부르는 쪽이 다시 받는 때를 스스로 정할 때). opt.ms — 기다리는 한도(기본 10초).

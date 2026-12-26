@@ -107,7 +107,7 @@ export async function run(page, t) {
   t.ok(eaip && eaip.warn && /수집이 멈춘 것 같습니다 — 10일 넘게/.test(eaip.note) && /12일 전에 만듦/.test(eaip.when), `eAIP 가 10일 넘게 그대로면 멈춘 것 (${eaip && eaip.when})`);
   t.ok(notam && notam.warn && /12시간 넘게/.test(notam.note) && metarR && !metarR.warn && /1시간 전에 만듦/.test(metarR.when), `NOTAM 20시간 전 → 멈춤 · METAR 1시간 전 → 괜찮음`);
   t.ok(taf && !taf.warn && /아직 받지 않음/.test(taf.when), '받아 보지 않은 것은 알리지 않는다');
-  t.ok(c.rows.some(r => /해상특보/.test(r.name)) && c.rows.some(r => r.name === 'ATIS 중계'), '해상특보 · ATIS 도 함께');
+  t.ok(!c.rows.some(r => /해상특보/.test(r.name)) && c.rows.some(r => r.name === 'ATIS 중계'), 'ATIS 도 함께(해상특보는 없앴다)');
   t.ok(c.warnN >= 2 && /수집 상태 ⚠/.test(c.scr) && /수집이 멈춘 것 같습니다/.test(c.scr), `자료 화면에 '수집 상태 ⚠' (경고 ${c.warnN}) ${/수집 상태/.test(c.scr) ? '' : c.scr.slice(0, 300)}`);
   t.ok(!c.ok.warn && c.ok.note === '' && c.ok2.length === 0, `멀쩡하면 조용하다 (${c.ok2.join(', ')})`);
 

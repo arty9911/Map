@@ -255,7 +255,7 @@ document.addEventListener('pointerdown', e => {
 // ── 7 · 8. 숨은 손짓 안내(새 기능 말풍선에 보탠다 — 13-tips.js) ──────────
 if (typeof TIPS !== 'undefined') {
   TIPS.unshift(
-    { key: 'maplp', sel: '#map-wrap .leaflet-container', text: '지도를 길게 누르면 그 자리로 D→ · 포인트 저장 · PLAN 추가 · 수색 패턴을 할 수 있습니다.' },
+    { key: 'maplp', sel: '#map-wrap .leaflet-container', text: '지도를 길게 누르면 그 자리로 D→ · 포인트 저장 · PLAN 추가를 할 수 있습니다.' },
     { key: 'dbcell', sel: '#map-databar .db-cell', text: '위 정보 칸을 길게 누르면 다른 값(ETA · XTK · 목적지 거리 …)으로 바꿉니다.' });
   TIPS.push({ key: 'flight', sel: '#flight-start-btn, .flight-start-btn', text: '✈ 비행 시작 — GPS · 항적 기록 · 따라가기를 한 번에 켭니다. 끝나면 비행 종료.' });
 }

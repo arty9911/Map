@@ -109,6 +109,7 @@ async function runOn(page, t) {
   const stop = await page.evaluate(async () => {
     const all0 = (await flogAll()).length;
     setSolo('map');
+    const dl0 = window._trkDownload, dls = []; window._trkDownload = (n, txt) => dls.push([n, txt.length]);
     const fix = (lat, lon) => { gpsMode = true; S.lat = lat; S.lon = lon; S.alt = 1500; _gpsPrev = { lat, lon, ms: Date.now(), alt: S.alt }; };
     fix(37.50, 126.80);
     toggleTrackRec();
@@ -117,12 +118,13 @@ async function runOn(page, t) {
     await new Promise(r => setTimeout(r, 400));
     const dlg = document.querySelector('.ui-dlg-back')?.innerText || '';
     // 지우지 말고 '닫기' 를 누른다 — 창을 떼어 내면 다음 창들이 줄에서 영영 기다린다
-    document.querySelector('.ui-dlg-back button:not(.ui-dlg-ok)').click();
-    gpsMode = false;
-    return { all0, all1: (await flogAll()).length, dlg };
+    document.querySelector('.ui-dlg-back .ui-dlg-ok').click();
+    gpsMode = false; window._trkDownload = dl0;
+    return { all0, all1: (await flogAll()).length, dlg, dls };
   });
   t.eq(stop.all1, stop.all0 + 1, 'REC 를 끝내면 비행 기록에 저장된다');
-  t.ok(/비행 기록에 저장했습니다/.test(stop.dlg) && /GPX 로도 내보내기/.test(stop.dlg), `저장했다고 알리고 GPX 는 고를 수 있게 한다`);
+  t.ok(/비행 기록에 저장했습니다/.test(stop.dlg) && /다운로드 폴더에 track_\d{8}_\d{4}\.gpx/.test(stop.dlg) && stop.dls.length === 1 && /^track_\d{8}_\d{4}\.gpx$/.test(stop.dls[0][0]),
+    `REC 를 끝내면 GPX 를 다운로드 폴더에 저절로 저장하고 알린다 (${JSON.stringify(stop.dls)})`);
 
   // ── ③ 다시 보기 ─────────────────────────────────────────────────
   // 정북으로 120kt · 1,000ft, 2초 간격 61점(2분) → 10분 끊김 → 30점 더

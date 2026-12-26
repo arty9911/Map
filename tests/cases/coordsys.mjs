@@ -152,40 +152,30 @@ export async function run(page, t) {
   t.ok(/^52S BG \d{5} \d{5}/.test(w.wptLine.trim()), `경로점 카드의 좌표도 고른 꼴 (${w.wptLine.trim()})`);
   t.ok(w.editSeed === '52S BG ' && w.wp0Head === '52S BG ' && /지금 값 52S BG \d{5} \d{5}/.test(w.editNow), '고칠 때는 그 지점의 칸(인천 앞 BG)으로 채우고 지금 값을 보인다');
 
-  // ── 수색 데이텀 · 표류 LKP 를 좌표로 ───────────────────────────────
+  // ── 좌표 하나 묻기(coordAsk — 포인트 좌표 등) ─────────────────────────
   const d = await page.evaluate(async () => {
     const op = uiPrompt, asked = [];
     const out = {};
     try {
       setUnitSet('coord', 'ddm');
       uiPrompt = (m, def) => { asked.push([m, def]); return Promise.resolve('52S CG 21424 59640'); };
-      sarOpen(35.0, 129.0);
-      out.sarLink = !!document.querySelector('#ui-sheet[data-id="sar"] [data-act="sarDatumAsk"]');
-      await sarDatumAsk();
-      out.sar = [_sar.lat, _sar.lon];
-      out.sarHtml = document.querySelector('#ui-sheet[data-id="sar"] .sh-body').innerHTML;
-      uiSheetClose();
+      out.a = await coordAsk('시험 좌표', 35.0, 129.0);
       uiPrompt = () => Promise.resolve('SEL 270 20');
-      drOpen(35.0, 129.0);
-      out.drLink = !!document.querySelector('#ui-sheet[data-id="drift"] [data-act="drAsk"]');
-      await drAsk();
-      out.dr = [_dr.lat, _dr.lon];
+      out.b = await coordAsk('시험 좌표');
       uiPrompt = () => Promise.resolve('아무 글');
       const toasts = []; const ot = uiToast; uiToast = (m, k) => toasts.push([m, k]);
-      try { await drAsk(); } finally { uiToast = ot; }
-      out.drKeep = [_dr.lat, _dr.lon]; out.toast = toasts[0];
-      uiSheetClose(); drClear();
+      try { out.c = await coordAsk('시험 좌표'); } finally { uiToast = ot; }
+      out.toast = toasts[0];
     } finally { uiPrompt = op; setUnitSet('coord', 'dms'); }
     out.def = asked[0] && asked[0][1]; out.msg = asked[0] && asked[0][0];
     const v = ENR_VORS.find(x => x.id === 'SEL');
-    out.selD = distance(v.lat, v.lon, out.dr[0], out.dr[1]);
+    out.selD = distance(v.lat, v.lon, out.b.lat, out.b.lon);
     return out;
   });
-  t.ok(d.sarLink && d.drLink, '수색 패턴 · 표류 창에 "좌표 넣기"');
-  t.ok(d.def === '35°00.00′N 129°00.00′E' && /수색 데이텀 좌표/.test(d.msg) && /37 12\.50N 125 48\.30E · MGRS/.test(d.msg), `처음 값은 고른 꼴 · 보기 글도 고른 꼴부터 (${d.def})`);
-  t.ok(Math.abs(d.sar[0] - 37.5665) < 1e-4 && Math.abs(d.sar[1] - 126.978) < 1e-4 && /37°33\.99′N 126°58\.68′E/.test(d.sarHtml), '수색 데이텀을 MGRS 로 넣어도 창은 고른 꼴(도분)로');
-  t.ok(Math.abs(d.selD - 20) < 0.05, `표류 LKP 를 VOR 래디얼 거리로 (SEL 에서 ${d.selD.toFixed(2)} NM)`);
-  t.ok(d.drKeep[0] === d.dr[0] && d.toast && d.toast[1] === 'warn', '못 읽는 글은 알리고 그대로 둔다');
+  t.ok(d.def === '35°00.00′N 129°00.00′E' && /시험 좌표/.test(d.msg) && /37 12\.50N 125 48\.30E · MGRS/.test(d.msg), `처음 값은 고른 꼴 · 보기 글도 고른 꼴부터 (${d.def})`);
+  t.ok(Math.abs(d.a.lat - 37.5665) < 1e-4 && Math.abs(d.a.lon - 126.978) < 1e-4, 'MGRS 로 넣어도 읽는다');
+  t.ok(Math.abs(d.selD - 20) < 0.05, `VOR 래디얼 거리로도 (SEL 에서 ${d.selD.toFixed(2)} NM)`);
+  t.ok(d.c === null && d.toast && d.toast[1] === 'warn', '못 읽는 글은 알리고 넣지 않는다');
 
   // ── 처음 설정 · D→ 칸 보기 글 ─────────────────────────────────────
   const x = await page.evaluate(() => {

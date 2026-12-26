@@ -448,11 +448,11 @@ function cduFooter(back, extra) {
 // '단독' 이라는 별도 상태는 없다. setSolo(screen) 이 보이는 창을 갈아 끼운다.
 let _soloCurrent = 'map';
 
-// ── 나눠 보기 — 태블릿을 가로로 눕혔을 때만 ─────────────────────────
-// 폰·세로 화면은 종전처럼 한 창이다(계기가 손바닥만 해지지 않게). 폭 900px 이상의
-// 가로 화면에서 ◫ 를 켜면 왼쪽에 지도·PFD, 오른쪽에 PLAN·CDU 를 나란히 둔다.
-// 탭을 누르면 그 창이 자기 쪽 칸에 들어간다. 세로로 돌리면 저절로 한 창으로 돌아간다.
-const SPLIT_MIN_W = 900;
+// ── 나눠 보기 — 폰 · 태블릿 모두(긴 변 560px 이상) ─────────────────────
+// ◫ 를 켜면 가로 화면은 왼쪽 · 오른쪽, 세로 화면은 위 · 아래(split-vert)로 두 창을 둔다.
+// 왼쪽(위)에 지도·PFD, 오른쪽(아래)에 PLAN·CDU. 탭을 누르면 그 창이 자기 쪽 칸에 들어간다.
+// 돌리면 저절로 왼쪽 · 오른쪽 ↔ 위 · 아래로 바뀐다.
+const SPLIT_MIN_W = 560;
 let splitOn = false;
 try { splitOn = appStore.flag('splitView', false); } catch (e) { _swallow(e); }
 let _splitLeft = 'map', _splitRight = 'plan';
@@ -467,7 +467,8 @@ function splitComboSet(c) {
   setSolo(splitActive() ? _splitRight : (_soloCurrent || 'map'));
   try { if (typeof updateNavBar === 'function') updateNavBar(); } catch (e) { _swallow(e); }
 }
-function splitAvailable() { return window.innerWidth >= SPLIT_MIN_W && window.innerWidth > window.innerHeight; }
+function splitAvailable() { return Math.max(window.innerWidth, window.innerHeight) >= SPLIT_MIN_W; }
+function splitVert() { return window.innerHeight > window.innerWidth; }   // 세로 화면이면 위 · 아래로
 function splitActive() { return splitOn && splitAvailable(); }
 function toggleSplitView(force) {
   splitOn = (typeof force === 'boolean') ? force : !splitOn;
@@ -486,6 +487,7 @@ function setSolo(screen) {
   const split = splitActive();
   document.body.classList.toggle('split-mode', split);
   document.body.classList.toggle('split-pfd', split && splitCombo === 'pfd');
+  document.body.classList.toggle('split-vert', split && splitVert());
   if (split) {
     [leftPanel, rightPanel].forEach(p => { p.style.display = ''; p.classList.add('solo-panel-visible'); });
     document.body.classList.add('solo-mode');

@@ -363,5 +363,37 @@ export async function run(page, t) {
   t.ok(!wt.asp, '공역은 2026-11 대조 — 경고 없음');
   t.ok(wt.scr, 'DATA 화면에 바뀐 곳을 적는다');
   t.eq(wt.same, 0, '같은 지문이면 조용하다');
+  // ── 기체 종류에 맞는 VFR 보고지점 고도(옛 임무 도구 시험에서 옮김) ──────────────────────────────
+  const v = await page.evaluate(async () => {
+    const P = id => VFR_POINTS.find(p => p.id === id);
+    const out = {
+      thH: vfrAltFor(P('RKTH-C'), 'heli'), thF: vfrAltFor(P('RKTH-C'), 'fixed'),
+      pkIn: vfrAltFor(P('RKPK-C'), 'heli'), pkOut: vfrAltFor(P('RKPK-C'), 'heli', 'out'),
+      nwF: vfrAltFor(P('RKNW-E'), 'fixed'), nwH: vfrAltFor(P('RKNW-E'), 'heli'),
+      pcH: vfrAltFor(P('RKPC-T'), 'heli'), pcF: vfrAltFor(P('RKPC-T'), 'fixed'),
+      plain: vfrAltFor(P('RKPK-A'), 'fixed'),
+    };
+    const keep = uiPrompt;
+    localStorage.removeItem('dsAircraft');
+    out.def = dsAircraft().kind;
+    uiPrompt = async () => 'C208 / 150 / 300 / 45 / L / 고정익';
+    try { await dsAircraftEdit(); } finally { uiPrompt = keep; }
+    out.fixed = dsAircraft().kind;
+    out.pop = vfrPopupHtml(P('RKTH-C'));
+    uiPrompt = async () => 'C208 / 150 / 300 / 45 / L';         // 종류를 빼면 앞 값 그대로
+    try { await dsAircraftEdit(); } finally { uiPrompt = keep; }
+    out.kept = dsAircraft().kind;
+    localStorage.removeItem('dsAircraft'); localStorage.removeItem('fplPlanKt');
+    out.popH = vfrPopupHtml(P('RKTH-C'));
+    return out;
+  });
+  t.ok(v.thH === '1 500 ft' && v.thF === '2 500 ft', `포항(RKTH-C) — 헬기 1 500 · 고정익 2 500 (${v.thH} / ${v.thF})`);
+  t.ok(v.pkIn === '2 500 ft' && v.pkOut === '3 500 ft', '김해(RKPK-C) — 들어갈 때 · 나갈 때');
+  t.ok(v.nwF === '' && v.nwH === '1 500 ft', '헬기 고도만 적힌 곳 — 고정익에는 정해진 값이 없다');
+  t.ok(/^At or below 500 ft AMSL$/.test(v.pcH) && /^At or below 1 000 ft AMSL$/.test(v.pcF), '제주(RKPC-T) — 종류마다');
+  t.eq(v.plain, '1 500 ft', '종류 구분이 없는 고도는 그대로');
+  t.ok(v.def === 'heli' && v.fixed === 'fixed' && v.kept === 'fixed', '내 기체 — 기본 헬기 · 고정익으로 바꾸기 · 빼면 앞 값 그대로');
+  t.ok(/고도 <b>2 500 ft<\/b>/.test(v.pop) && /고정익 기준/.test(v.pop), '팝업 — 내 기체(고정익) 쪽 고도를 앞에');
+  t.ok(/고도 <b>1 500 ft<\/b>/.test(v.popH) && /헬기 기준/.test(v.popH), '팝업 — 헬기면 헬기 고도');
   t.eq(page.errors.length, 0, `페이지 오류 없음 ${page.errors.join(' / ')}`);
 }

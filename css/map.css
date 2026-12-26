@@ -76,6 +76,11 @@ body.split-mode #left-panel.solo-panel-visible  { flex: 0 0 62% !important; widt
 body.split-mode #right-panel.solo-panel-visible { flex: 1 1 0 !important; width: auto !important; border-left: 2px solid #1e2c3a; }
 /* PFD + 지도(07-loop splitCombo 'pfd') — 계기는 왼쪽 42%, 지도는 나머지 */
 body.split-mode.split-pfd #left-panel.solo-panel-visible { flex: 0 0 42% !important; width: 42% !important; }
+/* 세로 화면(폰을 세워 든 때) — 위 · 아래로. PFD + 지도면 위 PFD 42% · 아래 지도 */
+body.split-mode.split-vert #app { flex-direction: column; }
+body.split-mode.split-vert #left-panel.solo-panel-visible { flex: 0 0 50% !important; width: 100% !important; height: 50% !important; }
+body.split-mode.split-vert #right-panel.solo-panel-visible { flex: 1 1 0 !important; width: 100% !important; height: auto !important; min-height: 0; border-left: 0; border-top: 2px solid #1e2c3a; }
+body.split-mode.split-vert.split-pfd #left-panel.solo-panel-visible { flex: 0 0 42% !important; height: 42% !important; }
 #phone-bar #phone-split-btn { flex: 0 0 56px; font-size: 18px; }
 #phone-bar #phone-split-btn.active { color: var(--c-accent); box-shadow: inset 0 -3px 0 var(--c-accent); }
 

@@ -782,12 +782,14 @@ export async function run(page, t) {
   // 손가락은 자리를 외워서 간다. 폭이 제각각이면 눌러야 할 자리를 눈으로
   // 찾게 되고, 흔들리는 기내에서 그 한 번이 길다.
   const bar7 = await phone.evaluate(() => {
-    // 나눠 보기 단추(◫)는 넓은 가로 화면에서만 나온다 — 폰에서는 숨어 칸을 차지하지 않는다
-    const bs = [...document.querySelectorAll('#phone-bar button')].filter(b => getComputedStyle(b).display !== 'none');
+    // 나눠 보기 단추(◫)는 폰에도 나온다(긴 변 560px 이상) — 폭이 따로(56px)라 나머지 일곱 칸의 폭만 맞춘다
+    const all = [...document.querySelectorAll('#phone-bar button')].filter(b => getComputedStyle(b).display !== 'none');
+    const split = all.some(b => b.id === 'phone-split-btn'), bs = all.filter(b => b.id !== 'phone-split-btn');
     // ⟳ 는 이제 새로고침 아이콘(16-iconui.js) — 글 대신 그 아이콘을 읽는다
     return { txt: bs.map(b => b.textContent.trim() || (b.querySelector('svg[data-ic="refresh"]') ? '⟳' : '')),
-             widths: bs.map(b => Math.round(b.getBoundingClientRect().width)) };
+             widths: bs.map(b => Math.round(b.getBoundingClientRect().width)), split };
   });
+  t.ok(bar7.split, '폰에도 나눠 보기 단추(◫)가 있다');
   t.eq(bar7.txt.join(' '), 'PFD MAP CDU AHRS GPS MARK ⟳',
     `PFD · MAP · CDU · AHRS · GPS · MARK · ⟳ 순이다(PLAN 은 CDU 의 비행계획 단추로 · MARK 는 어느 창에서나) (${bar7.txt.join(' ')})`);
   const spreadW = Math.max(...bar7.widths) - Math.min(...bar7.widths);

@@ -142,19 +142,15 @@ async function _trkStop(opts) {
   let saved = null;
   try { if (typeof flightLogSave === 'function') saved = await flightLogSave(_trkPts.slice()); } catch(e) { _swallow(e); }
   const mins = Math.round((_trkPts[_trkPts.length - 1].t - _trkPts[0].t) / 60000);
-  const asGpx = await uiConfirm(saved
-    ? `항적 ${_trkPts.length}점(${mins}분)을 비행 기록에 저장했습니다.\n\n` +
-      `CDU → Track & Point → ✈ 비행 기록 에서 지도에 다시 볼 수 있습니다.`
-    : `항적 ${_trkPts.length}점을 기록했습니다.\n\n` +
-      `지금 저장하지 않으면 이 기록은 사라집니다.`,
-    saved ? { okText: 'GPX 로도 내보내기', cancelText: '닫기' }
-          : { okText: '지금 GPX 저장', cancelText: '버리기' });
-  if (asGpx) {
-    const d = new Date(_trkPts[0].t);
-    const p2 = n => String(n).padStart(2, '0');
-    const fname = `track_${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}`;
-    _trkDownload(fname + '.gpx', _trkToGpx(_trkPts), 'application/gpx+xml');
-  }
+  // GPX 파일로 기기의 다운로드 폴더에 저절로 저장한다(브라우저가 정한 내려받기 자리 — 안드로이드는 Download 폴더)
+  const d = new Date(_trkPts[0].t), p2 = n => String(n).padStart(2, '0');
+  const fname = `track_${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}.gpx`;
+  let dl = false;
+  try { _trkDownload(fname, _trkToGpx(_trkPts), 'application/gpx+xml'); dl = true; } catch (e) { _swallow(e); }
+  if (opts && opts.quiet) return;
+  await uiAlert((saved ? `항적 ${_trkPts.length}점(${mins}분)을 비행 기록에 저장했습니다.\n` : `항적 ${_trkPts.length}점(${mins}분)을 기록했습니다.\n`) +
+    (dl ? `기기의 다운로드 폴더에 ${fname} 로도 저장했습니다.` : 'GPX 파일로 저장하지 못했습니다 — CDU → Track & Point 에서 다시 내보내십시오.') +
+    (saved ? `\n\nCDU → Track & Point → ✈ 비행 기록 에서 지도에 다시 볼 수 있습니다.` : ''));
 }
 // ── GPX · KML 쓰기 한 벌 — 항적(여기) · 포인트 · 트랙(13-trackpoint) · 비행계획(13-logbook) · 폴더 공유(21-share) ──
 //   좌표는 소수 6자리(약 10cm) · 이름은 escHtml 로 막는다 · 고도(altM)가 있으면 <ele>
