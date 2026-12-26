@@ -32,6 +32,7 @@ function identIndex() {
   // VFR 보고지점 — 'RKNY-N' · 'CP-12' 처럼 찾고, 지물 이름(Naksan beach) · 공항 · 관제기관으로도 찾는다
   try { if (typeof VFR_POINTS !== 'undefined') VFR_POINTS.forEach(p => add('vrp', p.id, p.lat, p.lon, [p.name, p.apt, p.grp, p.unit && p.freq ? `${p.unit} ${p.freq}` : ''].filter(Boolean).join(' · '))); } catch (e) { _swallow(e); }
   try { hzHelis().forEach(h => add('heli', h.icao || ('H-' + (h.name || '').replace(/\s+/g, '')).slice(0, 12), h.lat, h.lon, h.name)); } catch (e) { _swallow(e); }
+  try { if (typeof armyIndex === 'function') armyIndex(add); } catch (e) { _swallow(e); }   // 육군 비행장(34-army · 관리자 자료)
   try { tpFolders().forEach(fd => (fd.pts || []).forEach(p => add('user', p.name, p.lat, p.lon, fd.name))); } catch (e) { _swallow(e); }
   _idMap = new Map();
   out.forEach(x => { const l = _idMap.get(x.ident); if (l) l.push(x); else _idMap.set(x.ident, [x]); });
