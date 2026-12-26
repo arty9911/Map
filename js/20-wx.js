@@ -270,13 +270,15 @@ function _radShow(i) {
 function _radTag() {
   let el = document.getElementById('wxr-tag');
   const wrap = document.getElementById('map-wrap');
-  if (!radarOn && !lgtOn && !sigmetOn) { if (el) el.remove(); return; }
+  const lw = typeof lowWxOn !== 'undefined' && lowWxOn;
+  if (!radarOn && !lgtOn && !sigmetOn && !lw) { if (el) el.remove(); return; }
   if (!el && wrap) { el = document.createElement('div'); el.id = 'wxr-tag'; wrap.appendChild(el); }
   if (!el) return;
   const f = _rad.frames[_radIdx];
   const parts = [];
   if (radarOn) parts.push(_rad.err && !f ? `레이더 ${_rad.err}` : f ? `레이더 ${hhmm(f.time * 1000)} <small>(${Math.max(0, Math.round((Date.now() - f.time * 1000) / 60000))}분 전)</small>` : '레이더 받는 중…');
   if (lgtOn) parts.push(lightningTagHtml());
+  if (lw) parts.push(lowWxTagHtml());
   if (sigmetOn) { const st = sigmetStatus(); parts.push(st.ok ? `SIGMET ${sigmetActive().length}건 <small>(${escHtml(st.txt.replace(/^SIGMET /, ''))})</small>` : `<span class="wxr-bad">${escHtml(st.txt)}</span>`); }
   el.innerHTML = parts.join(' · ') + (radarOn && _rad.frames.length > 1 ? ` <button data-act="radarPlay" aria-label="레이더 움직여 보기">${icon(_radPlay ? 'pause' : 'play')}</button>` : '') +
     (radarOn ? `<a class="wxr-src" href="https://www.rainviewer.com" target="_blank" rel="noopener">RainViewer</a>` : '');
@@ -392,7 +394,8 @@ function lightningToggle(on) {
 appOn('layers:rows', () => `<div class="aspc-grp" style="color:#ffcc44;">기상</div>` +
   `<label class="aspc-item"><input type="checkbox" ${radarOn ? 'checked' : ''} data-onchange="radarToggle()"><span style="color:#4fc3f7;">■</span> 기상 레이더 <span class="aspc-sub">RainViewer · 5분마다</span></label>` +
   `<label class="aspc-item"><input type="checkbox" ${lgtOn ? 'checked' : ''} data-onchange="lightningToggle()"><span style="color:#ff9100;">●</span> 낙뢰 <span class="aspc-sub">기상청 · 최근 1시간</span></label>` +
-  `<label class="aspc-item"><input type="checkbox" ${sigmetOn ? 'checked' : ''} data-onchange="sigmetToggle()"><span style="color:#ff5252;">▨</span> SIGMET <span class="aspc-sub">인천 FIR · 뇌우·난류·착빙</span></label>`);
+  `<label class="aspc-item"><input type="checkbox" ${sigmetOn ? 'checked' : ''} data-onchange="sigmetToggle()"><span style="color:#ff5252;">▨</span> SIGMET <span class="aspc-sub">인천 FIR · 뇌우·난류·착빙</span></label>` +
+  (typeof lowWxOn === 'undefined' ? '' : `<label class="aspc-item"><input type="checkbox" ${lowWxOn ? 'checked' : ''} data-onchange="lowWxToggle()"><span style="color:#66bb6a;">●</span> 저고도 기상 <span class="aspc-sub">공항 관측 색 점 · 구름·시정·바람 예보(모델)</span></label>`));
 
 // ── 브리핑 · PLAN ─────────────────────────────────────────────────
 appOn('brief:data', B => {
