@@ -259,7 +259,7 @@ function _alertStackWatchSize(wrap, el) {
 // 지도가 보이지 않으면(PFD · CDU · PLAN 한 창) 그리기는 쉰다 — 다시 보이면 곧장 그린다.
 // DR 경보는 경보 기록(13-polish)에 남아야 하니 늘 고친다.
 function mapShown() {
-  try { return splitActive() ? _splitLeft === 'map' : (_soloCurrent || 'map') === 'map'; } catch (e) { return true; }
+  try { return splitActive() ? (_splitLeft === 'map' || _splitRight === 'map') : (_soloCurrent || 'map') === 'map'; } catch (e) { return true; }
 }
 function mapTick() {
   const fix = gpsFixState(), g = { fix, st: gpsState(fix) };

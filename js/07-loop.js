@@ -289,7 +289,8 @@ function applyPanels() {
   ['pfd', 'map', 'cdu'].forEach(k => {
     const el = document.getElementById(wrapIds[k]);
     if (!el) return;
-    const host = (k === 'cdu') ? R : L;
+    // 'pfd' 조합의 나눠 보기에서는 지도가 오른쪽 칸으로 간다
+    const host = (k === 'cdu' || (k === 'map' && split && splitCombo === 'pfd')) ? R : L;
     if (el.parentElement !== host) host.appendChild(el);
     el.classList.toggle('page-hidden', !shown(k));
   });
@@ -455,6 +456,17 @@ const SPLIT_MIN_W = 900;
 let splitOn = false;
 try { splitOn = appStore.flag('splitView', false); } catch (e) { _swallow(e); }
 let _splitLeft = 'map', _splitRight = 'plan';
+// 나눠 보기 조합 — 'std' 왼쪽 지도·PFD | 오른쪽 PLAN·CDU, 'pfd' 왼쪽 PFD 고정 | 오른쪽 지도·CDU·PLAN(PFD + MAP 함께)
+let splitCombo = 'std';
+try { splitCombo = appStore.str('splitCombo') === 'pfd' ? 'pfd' : 'std'; } catch (e) { _swallow(e); }
+function splitComboSet(c) {
+  splitCombo = c === 'pfd' ? 'pfd' : 'std';
+  appStore.setStr('splitCombo', splitCombo);
+  if (splitCombo === 'pfd') { _splitLeft = 'pfd'; _splitRight = 'map'; }
+  else { _splitLeft = 'map'; _splitRight = 'plan'; }
+  setSolo(splitActive() ? _splitRight : (_soloCurrent || 'map'));
+  try { if (typeof updateNavBar === 'function') updateNavBar(); } catch (e) { _swallow(e); }
+}
 function splitAvailable() { return window.innerWidth >= SPLIT_MIN_W && window.innerWidth > window.innerHeight; }
 function splitActive() { return splitOn && splitAvailable(); }
 function toggleSplitView(force) {
@@ -466,12 +478,14 @@ function toggleSplitView(force) {
 
 function setSolo(screen) {
   _soloCurrent = screen;
-  if (screen === 'pfd' || screen === 'map') _splitLeft = screen; else if (screen === 'cdu' || screen === 'plan') _splitRight = screen;
+  if (splitCombo === 'pfd') { _splitLeft = 'pfd'; if (screen !== 'pfd') _splitRight = screen; }
+  else if (screen === 'pfd' || screen === 'map') _splitLeft = screen; else if (screen === 'cdu' || screen === 'plan') _splitRight = screen;
   const leftPanel  = document.getElementById('left-panel');
   const rightPanel = document.getElementById('right-panel');
   if (!leftPanel || !rightPanel) return;
   const split = splitActive();
   document.body.classList.toggle('split-mode', split);
+  document.body.classList.toggle('split-pfd', split && splitCombo === 'pfd');
   if (split) {
     [leftPanel, rightPanel].forEach(p => { p.style.display = ''; p.classList.add('solo-panel-visible'); });
     document.body.classList.add('solo-mode');
