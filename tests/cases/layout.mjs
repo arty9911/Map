@@ -26,7 +26,9 @@ export async function run(page, t) {
              activeTab: (document.querySelector('#phone-bar button.active') || {}).dataset?.nav,
              barShown: document.getElementById('phone-bar').getBoundingClientRect().height > 0,
              appTop: Math.round(document.getElementById('app').getBoundingClientRect().top),
-             barBottom: Math.round(document.getElementById('phone-bar').getBoundingClientRect().bottom) };
+             barBottom: Math.round(document.getElementById('phone-bar').getBoundingClientRect().bottom),
+             appBottom: Math.round(document.getElementById('app').getBoundingClientRect().bottom),
+             barTop: Math.round(document.getElementById('phone-bar').getBoundingClientRect().top), vh: innerHeight };
   });
 
   // ── 처음 켜면 MAP 한 창 ──
@@ -35,9 +37,10 @@ export async function run(page, t) {
   t.eq(v.cur, 'map', `처음 켜면 MAP 이다 (${v.cur})`);
   t.eq(v.solo, true, '한 창으로 뜬다');
   t.eq(v.shown.join(','), 'map-wrap', `보이는 것은 지도 하나뿐이다 (${v.shown.join(',') || '없음'})`);
-  t.eq(v.barShown, true, '상단 탭바가 뜬다');
+  t.eq(v.barShown, true, '탭바가 뜬다');
   t.eq(v.activeTab, 'map', `MAP 탭이 눌린 상태다 (${v.activeTab})`);
-  t.ok(Math.abs(v.appTop - v.barBottom) <= 1, '본문이 탭바 바로 아래에서 시작한다');
+  // 탭 줄은 처음부터 화면 맨 아래(설정 → 표시에서 위로 올릴 수 있다)
+  t.ok(Math.abs(v.barBottom - v.vh) <= 1 && Math.abs(v.appBottom - v.barTop) <= 1, `탭바는 맨 아래, 본문은 그 바로 위까지 (${JSON.stringify(v)})`);
 
   // ── 마지막으로 보던 창을 기억한다 ──
   const [c2, p2] = await fresh({ width: 390, height: 844 },

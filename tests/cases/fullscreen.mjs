@@ -15,7 +15,8 @@ export async function run(page, t) {
   const browser = page.context().browser();
   const url = page.url();
   const fresh = async (vp) => {
-    const [ctx, p] = await openFresh(browser, url, { viewport: vp, touch: true, skipIntro: true });
+    const [ctx, p] = await openFresh(browser, url, { viewport: vp, touch: true, skipIntro: true,
+      init: () => { try { localStorage.setItem('navaid:dsTabsBottom', 'false'); } catch (e) {} } });   // 위 배치로 본다(아래는 design2)
     await demoFlight(p);
     await p.evaluate(() => document.querySelectorAll('.ui-toast-wrap, .ui-toast').forEach(e => e.remove()));
     return [ctx, p];

@@ -43,7 +43,6 @@ body.phone-mode.tabs-bottom #phone-bar #phone-gps-btn.active { box-shadow: none;
 #phone-bar button[data-nav].active, #phone-bar button[data-nav].active .tab-t,
 #phone-bar #phone-ahrs-btn.on, #phone-bar #phone-ahrs-btn.on .tab-t,
 #phone-bar #phone-gps-btn.active, #phone-bar #phone-gps-btn.active .tab-t, #phone-bar #phone-split-btn.active { color: #000 !important; }
-#phone-bar #phone-ahrs-btn.on .tab-t::before, #phone-bar #phone-gps-btn.active .tab-t::before { background: #000 !important; box-shadow: none !important; }
 
 /* ── 공통 단추 ─────────────────────────────────────────────────── */
 .ui-btn {

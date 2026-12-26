@@ -345,8 +345,8 @@ setTimeout(() => {
   try { dsSetupOpen(); } catch (e) { _swallow(e); }
 }, 1500);
 
-// ── 18. 탭 줄을 아래로 ─────────────────────────────────────────────
-let dsTabsBottom = appStore.get('dsTabsBottom', false) === true;
+// ── 18. 탭 줄을 아래로 — 처음부터 아래(2026-12 사용자 요청). 설정에서 위로 올릴 수 있다 ──
+let dsTabsBottom = appStore.get('dsTabsBottom', true) !== false;
 function dsTabsApply() {
   document.body.classList.toggle('tabs-bottom', dsTabsBottom);
   try { fitAppViewport(); } catch (e) { _swallow(e); }

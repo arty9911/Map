@@ -44,9 +44,9 @@ export async function run(page, t) {
     t.ok(r.ov.every((v, i) => near(v, r.wrap[i])),
       `${label} — 차트가 CDU 패널을 꽉 씀 (${r.ov.join(',')} = 패널 ${r.wrap.join(',')})`);
 
-    // 그러나 패널 밖으로는 못 나간다 — 상단 탭 줄과 겹치지 않아야 한다
-    t.ok(r.ov[1] >= r.tabs[1] + r.tabs[3] - 2,
-      `${label} — 상단 탭 줄을 덮지 않음 (차트 위끝 ${r.ov[1]} ≥ 탭 아래끝 ${r.tabs[1] + r.tabs[3]})`);
+    // 그러나 패널 밖으로는 못 나간다 — 탭 줄(처음엔 아래 · 설정으로 위)과 겹치지 않아야 한다
+    t.ok(r.ov[1] >= r.tabs[1] + r.tabs[3] - 2 || r.ov[1] + r.ov[3] <= r.tabs[1] + 2,
+      `${label} — 탭 줄을 덮지 않음 (차트 ${r.ov[1]}~${r.ov[1] + r.ov[3]} · 탭 ${r.tabs[1]}~${r.tabs[1] + r.tabs[3]})`);
     // 한 화면이라 CDU 창이 곧 앱 전체다 — 폭도 높이도 같아진다. 지켜야 할 것은
     // "앱 밖으로 안 나간다" — 위끝·아래끝이 앱 안에 있는지 본다.
     t.ok(r.ov[1] >= r.app[1] - 2 && r.ov[1] + r.ov[3] <= r.app[1] + r.app[3] + 2,

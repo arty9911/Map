@@ -205,14 +205,18 @@ export async function run(page, t) {
   t.ok(su.alt === 'm' && su.done === true && !su.open, '고르면 바로 바뀌고, 시작하기로 닫힌다');
 
   // ── 18. 탭 줄 아래로 ───────────────────────────────────────────
-  const bot = await page.evaluate(async () => {
-    dsTabsToggle(); await new Promise(r => setTimeout(r, 200));
+  // 처음 값은 아래(2026-12) — 끄면 위로 올라가고, 다시 켜면 아래로
+  const tabsGeo = (flip) => page.evaluate(async flip => {
+    if (flip) { dsTabsToggle(); await new Promise(r => setTimeout(r, 200)); }
     const b = document.getElementById('phone-bar').getBoundingClientRect(), a = document.getElementById('app').getBoundingClientRect();
-    const r = { barBottom: Math.round(b.bottom), vh: innerHeight, appTop: Math.round(a.top), appBottom: Math.round(a.bottom), barTop: Math.round(b.top) };
-    dsTabsToggle(); await new Promise(r => setTimeout(r, 200));
+    const r = { on: dsTabsBottom, barBottom: Math.round(b.bottom), vh: innerHeight, appTop: Math.round(a.top), appBottom: Math.round(a.bottom), barTop: Math.round(b.top) };
+    if (flip) { dsTabsToggle(); await new Promise(r => setTimeout(r, 200)); }
     return r;
-  });
-  t.ok(Math.abs(bot.barBottom - bot.vh) <= 1 && bot.appTop === 0 && bot.appBottom <= bot.barTop + 1, `탭 줄을 아래로 옮기면 화면은 그 위에 (${JSON.stringify(bot)})`);
+  }, flip);
+  const bot = await tabsGeo(false);
+  t.ok(bot.on && Math.abs(bot.barBottom - bot.vh) <= 1 && bot.appTop === 0 && bot.appBottom <= bot.barTop + 1, `탭 줄은 처음부터 아래 · 화면은 그 위에 (${JSON.stringify(bot)})`);
+  const top = await tabsGeo(true);
+  t.ok(!top.on && top.barTop === 0 && Math.abs(top.appTop - top.barBottom) <= 1, `끄면 탭 줄이 위로, 화면은 그 아래에 (${JSON.stringify(top)})`);
 
   // ── 19. 옆으로 밀기 ────────────────────────────────────────────
   const sw = await page.evaluate(async () => {

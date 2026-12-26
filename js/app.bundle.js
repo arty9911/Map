@@ -30410,7 +30410,7 @@ try{dsSetupOpen();}catch(e){_swallow(e);}
 },1500);
 
 
-var dsTabsBottom=appStore.get('dsTabsBottom',false)===true;
+var dsTabsBottom=appStore.get('dsTabsBottom',true)!==false;
 function dsTabsApply$$b(){
 document.body.classList.toggle('tabs-bottom',dsTabsBottom);
 try{fitAppViewport();}catch(e){_swallow(e);}
