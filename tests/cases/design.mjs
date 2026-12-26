@@ -460,6 +460,26 @@ export async function run(page, t) {
   t.ok(sp2.cls && sp2.mapR === 'right-panel' && sp2.p[1] > 350 && sp2.m[0] >= sp2.p[0] + sp2.p[1] - 2 && sp2.m[1] > 500 && sp2.shown && sp2.act === 'map,pfd' && sp2.combo === 'pfd',
     `PFD + 지도 — PFD(왼쪽 ${sp2.p[1]}px) · 지도(오른쪽 ${sp2.m[1]}px)가 나란히 (${sp2.act})`);
   t.ok(sp2.cduPfd && sp2.back, 'PFD + 지도 조합에서 CDU 를 고르면 오른쪽만 바뀌고, 끄면 종전 조합으로');
+  // 지도 + PFD 조합 — 왼쪽 지도 고정, 오른쪽에 PFD · CDU · PLAN
+  const sp3 = await page.evaluate(async () => {
+    SET_TOGGLES.splitmap(); navGo('pfd');
+    await new Promise(r => setTimeout(r, 300));
+    const R = id => document.getElementById(id).getBoundingClientRect();
+    const p = R('pfd-wrap'), m = R('map-wrap'), cv = document.querySelector('#pfd-wrap canvas');
+    const r = { p: [Math.round(p.left), Math.round(p.width)], m: [Math.round(m.left), Math.round(m.width)], cls: document.body.classList.contains('split-mappfd'),
+                pfdR: document.getElementById('pfd-wrap').parentElement.id, shown: mapShown(), combo: appStore.str('splitCombo'), cvW: cv ? Math.round(cv.getBoundingClientRect().width) : 0,
+                act: [...document.querySelectorAll('#phone-bar [data-nav].active')].map(b => b.dataset.nav).sort().join(',') };
+    navGo('cdu'); await new Promise(r => setTimeout(r, 200));
+    r.cduMap = !document.getElementById('map-wrap').classList.contains('page-hidden') && document.getElementById('pfd-wrap').classList.contains('page-hidden') &&
+               !document.getElementById('cdu-wrap').classList.contains('page-hidden');
+    SET_TOGGLES.splitpfd(); r.excl = splitCombo === 'pfd';
+    splitComboSet('std'); navGo('map'); await new Promise(r => setTimeout(r, 200));
+    r.back = document.getElementById('pfd-wrap').parentElement.id === 'left-panel' && !document.body.classList.contains('split-mappfd');
+    return r;
+  });
+  t.ok(sp3.cls && sp3.pfdR === 'right-panel' && sp3.m[0] < sp3.p[0] && sp3.p[0] >= sp3.m[0] + sp3.m[1] - 2 && sp3.p[1] > 300 && sp3.cvW > 250 && sp3.shown && sp3.act === 'map,pfd' && sp3.combo === 'map',
+    `지도 + PFD — 지도(왼쪽 ${sp3.m[1]}px) · PFD(오른쪽 ${sp3.p[1]}px)가 나란히 (${sp3.act})`);
+  t.ok(sp3.cduMap && sp3.excl && sp3.back, '지도 + PFD 에서 CDU 를 고르면 오른쪽만 바뀌고, 두 조합은 하나만 · 끄면 PFD 는 왼쪽 칸으로');
   await page.setViewportSize({ width: 820, height: 1180 });
   await page.waitForTimeout(400);
   const portrait = await page.evaluate(() => { const R = id => document.getElementById(id).getBoundingClientRect(), L = R('left-panel'), P = R('right-panel');
@@ -475,8 +495,25 @@ export async function run(page, t) {
     const R = id => document.getElementById(id).getBoundingClientRect(), p = R('pfd-wrap'), m = R('map-wrap');
     const r = { btn: getComputedStyle(document.getElementById('phone-split-btn')).display, vert: document.body.classList.contains('split-vert'),
       p: [Math.round(p.top), Math.round(p.height)], m: [Math.round(m.top), Math.round(m.height)] };
+    splitComboSet('map'); navGo('pfd'); await new Promise(r => setTimeout(r, 200));
+    const m2 = R('map-wrap'), p2 = R('pfd-wrap');
+    r.mp = { mw: Math.round(m2.width), mh: Math.round(m2.height), pt: Math.round(p2.top), pw: Math.round(p2.width), mb: Math.round(m2.bottom) };
+    // +− 단추가 왼쪽 단추 줄과 겹치지 않는다(지도 칸이 낮은 세로 나눠 보기)
+    const zb = [...document.querySelectorAll('#ds-zoom button')].map(b => b.getBoundingClientRect());
+    const rail = [...document.querySelectorAll('#map-wrap button, #map-wrap .map-lsk-btn')].filter(b => !b.closest('#ds-zoom') && b.offsetParent && getComputedStyle(b).visibility !== 'hidden')
+      .map(b => [b, b.getBoundingClientRect()]).filter(([, q]) => q.width && q.height);
+    r.zHit = rail.filter(([, q]) => zb.some(z => z.left < q.right - 1 && z.right > q.left + 1 && z.top < q.bottom - 1 && z.bottom > q.top + 1)).map(([b]) => b.id || b.className || b.textContent.trim()).slice(0, 4);
+    // ◫ 길게 누르기 — 조합이 차례로 바뀌고, 손을 떼도 나눠 보기는 그대로
+    splitComboSet('std');
+    const sb = document.getElementById('phone-split-btn'), o = { bubbles: true, clientX: 5, clientY: 5, pointerId: 1 };
+    const hold = async () => { sb.dispatchEvent(new PointerEvent('pointerdown', o)); await new Promise(q => setTimeout(q, 700)); sb.dispatchEvent(new PointerEvent('pointerup', o)); sb.click(); await new Promise(q => setTimeout(q, 100)); return splitCombo + (splitActive() ? '+' : '-'); };
+    r.lp = [await hold(), await hold(), await hold()];
+    sb.click(); await new Promise(q => setTimeout(q, 100)); r.tap = splitActive(); toggleSplitView(true);
     splitComboSet('std'); return r;
   });
+  t.eq(ph.zHit.join(','), '', '세로 나눠 보기 — +− 단추가 왼쪽 단추 줄과 겹치지 않는다');
+  t.ok(ph.lp.join(',') === 'map+,pfd+,std+' && ph.tap === false, `◫ 길게 누르면 조합이 지도 + PFD → PFD + 지도 → 기본, 짧게 누르면 끄기 (${ph.lp.join(',')} · ${ph.tap})`);
+  t.ok(ph.mp.mw >= 380 && ph.mp.pw >= 380 && ph.mp.pt >= ph.mp.mb - 2 && ph.mp.mh > 300, `폰 세로 — 지도 + PFD 는 위 지도 · 아래 PFD, 둘 다 폭을 다 쓴다 (${JSON.stringify(ph.mp)})`);
   t.ok(ph.btn !== 'none' && ph.vert && ph.p[1] > 250 && ph.m[0] >= ph.p[0] + ph.p[1] - 2 && ph.m[1] > 300, `폰 세로 — 위 PFD · 아래 지도 (${JSON.stringify(ph)})`);
   await page.setViewportSize({ width: 844, height: 390 });
   await page.waitForTimeout(400);

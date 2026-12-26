@@ -289,8 +289,8 @@ function applyPanels() {
   ['pfd', 'map', 'cdu'].forEach(k => {
     const el = document.getElementById(wrapIds[k]);
     if (!el) return;
-    // 'pfd' 조합의 나눠 보기에서는 지도가 오른쪽 칸으로 간다
-    const host = (k === 'cdu' || (k === 'map' && split && splitCombo === 'pfd')) ? R : L;
+    // 'pfd' 조합의 나눠 보기에서는 지도가, 'map' 조합에서는 PFD 가 오른쪽 칸으로 간다
+    const host = (k === 'cdu' || (k === 'map' && split && splitCombo === 'pfd') || (k === 'pfd' && split && splitCombo === 'map')) ? R : L;
     if (el.parentElement !== host) host.appendChild(el);
     el.classList.toggle('page-hidden', !shown(k));
   });
@@ -456,13 +456,17 @@ const SPLIT_MIN_W = 560;
 let splitOn = false;
 try { splitOn = appStore.flag('splitView', false); } catch (e) { _swallow(e); }
 let _splitLeft = 'map', _splitRight = 'plan';
-// 나눠 보기 조합 — 'std' 왼쪽 지도·PFD | 오른쪽 PLAN·CDU, 'pfd' 왼쪽 PFD 고정 | 오른쪽 지도·CDU·PLAN(PFD + MAP 함께)
+// 나눠 보기 조합 — 'std' 왼쪽 지도·PFD | 오른쪽 PLAN·CDU, 'pfd' 왼쪽 PFD 고정 | 오른쪽 지도·CDU·PLAN(PFD + MAP 함께),
+// 'map' 왼쪽 지도 고정 | 오른쪽 PFD·CDU·PLAN(지도 + PFD 함께)
+const _splitCombos = ['std', 'pfd', 'map'];
 let splitCombo = 'std';
-try { splitCombo = appStore.str('splitCombo') === 'pfd' ? 'pfd' : 'std'; } catch (e) { _swallow(e); }
+try { const c = appStore.str('splitCombo'); splitCombo = _splitCombos.includes(c) ? c : 'std'; } catch (e) { _swallow(e); }
+if (splitCombo === 'map') _splitRight = 'pfd';
 function splitComboSet(c) {
-  splitCombo = c === 'pfd' ? 'pfd' : 'std';
+  splitCombo = _splitCombos.includes(c) ? c : 'std';
   appStore.setStr('splitCombo', splitCombo);
   if (splitCombo === 'pfd') { _splitLeft = 'pfd'; _splitRight = 'map'; }
+  else if (splitCombo === 'map') { _splitLeft = 'map'; _splitRight = 'pfd'; }
   else { _splitLeft = 'map'; _splitRight = 'plan'; }
   setSolo(splitActive() ? _splitRight : (_soloCurrent || 'map'));
   try { if (typeof updateNavBar === 'function') updateNavBar(); } catch (e) { _swallow(e); }
@@ -480,6 +484,7 @@ function toggleSplitView(force) {
 function setSolo(screen) {
   _soloCurrent = screen;
   if (splitCombo === 'pfd') { _splitLeft = 'pfd'; if (screen !== 'pfd') _splitRight = screen; }
+  else if (splitCombo === 'map') { _splitLeft = 'map'; if (screen !== 'map') _splitRight = screen; }
   else if (screen === 'pfd' || screen === 'map') _splitLeft = screen; else if (screen === 'cdu' || screen === 'plan') _splitRight = screen;
   const leftPanel  = document.getElementById('left-panel');
   const rightPanel = document.getElementById('right-panel');
@@ -487,6 +492,7 @@ function setSolo(screen) {
   const split = splitActive();
   document.body.classList.toggle('split-mode', split);
   document.body.classList.toggle('split-pfd', split && splitCombo === 'pfd');
+  document.body.classList.toggle('split-mappfd', split && splitCombo === 'map');
   document.body.classList.toggle('split-vert', split && splitVert());
   if (split) {
     [leftPanel, rightPanel].forEach(p => { p.style.display = ''; p.classList.add('solo-panel-visible'); });
