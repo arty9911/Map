@@ -66,7 +66,7 @@ async function devCheck() {
   // 주변 장치
   const cam = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia), bd = 'BarcodeDetector' in window;
   R.push(_ckRow('장치', '카메라 QR 읽기', cam ? (bd ? 'ok' : 'warn') : 'bad', !cam ? '카메라 없음 — QR 대신 파일로 주고받기' : bd ? '카메라 · 기본 QR 인식' : '카메라 있음 · 기본 QR 인식 없음(앱 안의 인식기로 — 조금 느림)'));
-  R.push(_ckRow('장치', 'USB 수신기(ADS-B · AIS)', 'serial' in navigator ? 'ok' : native ? 'warn' : 'skip', 'serial' in navigator ? '됨(안드로이드 크롬 · PC 크롬/엣지)' : native ? '설치형 앱 — 와이파이 수신기(GDL90 · 포트 4000)를 쓰세요' : '이 브라우저는 안 됨(iOS · 사파리)'));
+  R.push(_ckRow('장치', 'USB 수신기(ADS-B)', 'serial' in navigator ? 'ok' : native ? 'warn' : 'skip', 'serial' in navigator ? '됨(안드로이드 크롬 · PC 크롬/엣지)' : native ? '설치형 앱 — 와이파이 수신기(GDL90 · 포트 4000)를 쓰세요' : '이 브라우저는 안 됨(iOS · 사파리)'));
   // 연결
   R.push(_ckRow('연결', '인터넷', navigator.onLine ? 'ok' : 'warn', navigator.onLine ? '온라인' : '오프라인 — 받아 둔 지도 · 자료로 동작'));
   try {
@@ -74,14 +74,6 @@ async function devCheck() {
     const j = r.ok ? await r.json().catch(() => ({})) : {};
     R.push(_ckRow('연결', '중계(위치 보고 · 동기화 · 비행 위치 공유)', r.ok && j.healthy !== false ? 'ok' : 'warn', r.ok ? 'ntfy.sh 닿음' : `HTTP ${r.status}`));
   } catch (e) { R.push(_ckRow('연결', '중계(위치 보고 · 동기화 · 비행 위치 공유)', 'bad', `닿지 않음 — QR · 파일로 주고받기 (${e && e.message || e})`)); }
-  try {
-    const ok = await _ckTimeout(new Promise((res, rej) => {
-      const ws = new WebSocket('wss://ais.openwaters.io/v1/stream');
-      ws.onopen = () => { ws.close(); res(true); };
-      ws.onerror = () => rej(new Error('연결 실패'));
-    }), 6000);
-    R.push(_ckRow('연결', '주변 선박(Open Waters)', ok ? 'ok' : 'warn', '닿음'));
-  } catch (e) { R.push(_ckRow('연결', '주변 선박(Open Waters)', 'warn', `닿지 않음 (${e && e.message || e})`)); }
   return R;
 }
 // GPS 시험 — 한 번 위치를 받아 정확도를 본다(권한을 묻는다)
