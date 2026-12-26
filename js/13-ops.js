@@ -774,7 +774,7 @@ function dataValidity() {
   return { airac, sets, collect, warnN: sets.filter(s => s.warn).length + collect.filter(r => r.warn).length };
 }
 // ── 수집 상태 ─────────────────────────────────────────────────────
-// 중계 자료(eAIP · NOTAM · METAR · TAF · ATIS · 해상특보)를 수집기가 언제 만들었는지 — 이 기기가 받아 본 것으로.
+// 중계 자료(eAIP · NOTAM · METAR · TAF · ATIS)를 수집기가 언제 만들었는지 — 이 기기가 받아 본 것으로.
 // 수집기가 며칠 이어서 실패하면 자료가 그대로 멈춰 있으므로 '만든 때'가 오래되면 눈에 띄게 알린다.
 // 줄은 각 파일이 'data:collect' 갈고리로 낸다: { name, gen(ms|null), maxH(시간 — 넘으면 멈춘 것), warn, note }
 function _dcAgo(ms) {

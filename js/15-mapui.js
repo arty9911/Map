@@ -467,7 +467,7 @@ function dtoCoordPick(lat, lon, ident, name) {
     try { updateWpMarkers(); updateNav(); _fplPersist(); fpRender(); } catch (e) { _swallow(e); }
   });
 }
-// 좌표 하나 묻기 — 수색 데이텀 · 표류 LKP 처럼 무전으로 받은 자리를 넣을 때.
+// 좌표 하나 묻기 — 포인트 좌표처럼 무전 · 종이로 받은 자리를 넣을 때.
 // 처음 값은 고른 좌표 체계로 채우고, 넣는 글은 어느 꼴이든(도 · 도분 · 도분초 · MGRS · VOR 래디얼 거리) 읽는다.
 async function coordAsk(msg, lat, lon) {
   const def = Number.isFinite(+lat) && Number.isFinite(+lon) ? coordFmt(lat, lon) : '';
