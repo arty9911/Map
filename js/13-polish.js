@@ -34,6 +34,7 @@ const LEGEND = [
   ['시설', [
     ['<div class="heli-sym lg">H</div>', '헬기장 · 헬리패드(OSM)'],
     ['<div class="heli-sym hosp lg">H</div>', '병원 헬리패드'],
+    ['<div class="heli-sym kfs lg">H</div>', '산림항공 관리소'],
     [_lgSvg(46, 16, '<circle cx="23" cy="8" r="6" fill="none" stroke="#c77dff" stroke-dasharray="1.5 2"/><circle cx="23" cy="8" r="2.5" fill="#c77dff"/>'), 'NDB'],
   ]],
   ['경보 세 단계 — 색 · 모양 · 이름표', [

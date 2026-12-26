@@ -217,7 +217,7 @@ path.re-leg { cursor: grab; }
   background: #01579b; border: 1.5px solid #e1f5fe; color: #fff; font: 900 10px/13px Arial, sans-serif; text-align: center;
   box-shadow: 0 0 3px rgba(0,0,0,.8); }
 .heli-sym.hosp { background: #c62828; border-color: #ffebee; }
-.heli-sym.kfs { background: #2e7d32; border-color: #e8f5e9; }   /* 산림항공 관리소 */
+.heli-sym.kfs { background: #ef6c00; border-color: #fff3e0; }   /* 산림항공 관리소 — 주황 헬리패드 */
 .heli-sym.army { background: #558b2f; border-color: #f1f8e9; border-radius: 3px; }   /* 육군 비행장(34-army) */
 .army-rp { position: relative; width: 9px; height: 9px; margin: 1px auto 0; box-sizing: border-box; transform: rotate(45deg);
   background: #9ccc65; border: 1.5px solid #1b3a0a; box-shadow: 0 0 2px rgba(255,255,255,.8); }   /* 육군 보고 지점(VFR 보고 지점 ▲ 과 다르게 ◆) */

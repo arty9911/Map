@@ -111,15 +111,18 @@ async function flightEnd() {
   appEmit('flight:ended');     // 23-logpdf: 비행 요약
   return true;
 }
-function flightToggle() { return uxFlightOn ? flightEnd() : flightStart(); }
+// 녹화가 돌고 있으면(자동 녹화로 켜졌어도) 단추는 '비행 종료' — 비행 중에 손으로 멈출 수 있다
+const _uxFlying = () => uxFlightOn || (typeof _trkRec !== 'undefined' && _trkRec);
+function flightToggle() { return _uxFlying() ? flightEnd() : flightStart(); }
 function flightBtnRender() {
-  const h = uxFlightOn ? `${icon('landing')}<span>비행 종료</span>` : `${icon('takeoff')}<span>비행 시작</span>`;
+  const on = _uxFlying();
+  const h = on ? `${icon('landing')}<span>비행 종료</span>` : `${icon('takeoff')}<span>비행 시작</span>`;
   // PFD 조작부는 폭이 좁다 — 짧은 글자(좁으면 그림만: 14-navaid fitPfdRecBtn)
-  const hp = uxFlightOn ? `${icon('landing')}<span class="rec-txt">종료</span>` : `${icon('takeoff')}<span class="rec-txt">시작</span>`;
+  const hp = on ? `${icon('landing')}<span class="rec-txt">종료</span>` : `${icon('takeoff')}<span class="rec-txt">시작</span>`;
   document.querySelectorAll('#flight-start-btn, .flight-start-btn').forEach(b => {
     const x = b.classList.contains('pfd-flight') ? hp : h;
     if (b._h !== x) { b._h = x; b.innerHTML = x; }
-    b.classList.toggle('on', uxFlightOn);
+    b.classList.toggle('on', on);
   });
 }
 flightBtnRender();

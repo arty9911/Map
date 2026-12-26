@@ -768,7 +768,7 @@ try { leafMap.on('zoomend', () => { try { msaDraw(); } catch (e) { _swallow(e); 
 // 장애물(고압선) · 안전고도 격자는 지도 버튼 줄의 Obstacle 단추에서 켠다(18-design) — 여기엔 헬기장만
 appOn('layers:rows', () =>
       `<label class="aspc-item"><input type="checkbox" ${kfsLayerOn ? 'checked' : ''} data-onchange="kfsToggle()">` +
-        `<span style="color:#2e7d32;">■</span> 산림항공 관리소 <span class="aspc-sub">${KFS_BASES.length}곳 · 줌 ${HZ_KFS_Z}+</span></label>` +
+        `<span style="color:#ef6c00;">■</span> 산림항공 관리소 <span class="aspc-sub">${KFS_BASES.length}곳 · 줌 ${HZ_KFS_Z}+</span></label>` +
       `<label class="aspc-item"><input type="checkbox" ${heliLayerOn ? 'checked' : ''} data-onchange="heliToggle()">` +
         `<span style="color:#4fc3f7;">■</span> 헬기장 <span class="aspc-sub">OSM · 줌 ${HZ_HELI_Z}+</span></label>` +
       `<label class="aspc-item"><input type="checkbox" ${padLayerOn ? 'checked' : ''} data-onchange="padToggle()">` +

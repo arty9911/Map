@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/00-app.js"],[4248,"js/00-splash.js"],[4323,"js/00-storage.js"],[4740,"js/00-ui.js"],[5092,"js/00-lock.js"],[5175,"js/00-consent.js"],[5260,"js/00-icons.js"],[5493,"js/01-state.js"],[6184,"js/01-events.js"],[6325,"js/02-math.js"],[6984,"js/03-pfd.js"],[7949,"js/04-map.js"],[8405,"js/05-gps.js"],[9226,"js/05-gps-map.js"],[10128,"js/06-nav.js"],[10941,"js/06-nav-wpt.js"],[11788,"js/07-loop.js"],[12327,"js/08-ifrdb.js"],[12988,"js/09-session.js"],[14196,"js/09-cdu.js"],[15414,"js/10-tools.js"],[16019,"js/10-mapinfo.js"],[16635,"js/10-notam.js"],[17388,"js/10-geo.js"],[17785,"js/10-mappanel.js"],[17965,"js/11-charts.js"],[18615,"js/11-chartcal.js"],[19504,"js/11-chartgeo.js"],[19933,"js/11-chartview.js"],[20728,"js/11c-charts-relay.js"],[21116,"js/12-assist.js"],[21447,"js/12-layers.js"],[21720,"js/12-design.js"],[22184,"js/12-flight.js"],[22602,"js/13-logbook.js"],[23344,"js/13-trackpoint.js"],[24384,"js/13-route.js"],[24671,"js/13-data.js"],[25009,"js/13-turn.js"],[25336,"js/13-hazard.js"],[26117,"js/13-ops.js"],[26954,"js/13-vsd.js"],[27142,"js/13-wind.js"],[27231,"js/13-gpsalt.js"],[27336,"js/13-search.js"],[27432,"js/13-dataupd.js"],[27692,"js/13-vfr.js"],[28131,"js/13-tips.js"],[28202,"js/13-polish.js"],[28294,"js/14-navaid.js"],[28642,"js/15-mapui.js"],[29376,"js/16-iconui.js"],[29496,"js/16-navauto.js"],[29609,"js/16-radio.js"],[29736,"js/17-ux.js"],[30065,"js/18-design.js"],[30478,"js/19-ptsym.js"],[30930,"js/20-wx.js"],[31377,"js/20-traffic.js"],[31871,"js/20-ops2.js"],[32210,"js/20-offline.js"],[32442,"js/21-power.js"],[32540,"js/21-share.js"],[32896,"js/22-qr.js"],[33205,"js/23-terrain.js"],[33542,"js/23-logpdf.js"],[33745,"js/23-help.js"],[33935,"js/24-route.js"],[34333,"js/24-sync.js"],[34614,"js/26-rx.js"],[34789,"js/26-dark.js"],[34899,"js/26-credit.js"],[34953,"js/27-tiles.js"],[35147,"js/28-check.js"],[35356,"js/29-fcst.js"],[35507,"js/29-team.js"],[36237,"js/29-team-ui.js"],[37060,"js/29-native.js"],[37168,"js/30-mapkind.js"],[37307,"js/31-view3d.js"],[37920,"js/32-smooth.js"],[38017,"js/33-vflight.js"],[38240,"js/33-feedback.js"],[38654,"js/34-world.js"],[38740,"js/34-army.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/00-app.js"],[4248,"js/00-splash.js"],[4323,"js/00-storage.js"],[4740,"js/00-ui.js"],[5092,"js/00-lock.js"],[5175,"js/00-consent.js"],[5260,"js/00-icons.js"],[5493,"js/01-state.js"],[6184,"js/01-events.js"],[6325,"js/02-math.js"],[6984,"js/03-pfd.js"],[7949,"js/04-map.js"],[8405,"js/05-gps.js"],[9226,"js/05-gps-map.js"],[10128,"js/06-nav.js"],[10941,"js/06-nav-wpt.js"],[11788,"js/07-loop.js"],[12327,"js/08-ifrdb.js"],[12988,"js/09-session.js"],[14196,"js/09-cdu.js"],[15414,"js/10-tools.js"],[16021,"js/10-mapinfo.js"],[16637,"js/10-notam.js"],[17390,"js/10-geo.js"],[17787,"js/10-mappanel.js"],[17967,"js/11-charts.js"],[18617,"js/11-chartcal.js"],[19506,"js/11-chartgeo.js"],[19935,"js/11-chartview.js"],[20730,"js/11c-charts-relay.js"],[21118,"js/12-assist.js"],[21449,"js/12-layers.js"],[21722,"js/12-design.js"],[22186,"js/12-flight.js"],[22609,"js/13-logbook.js"],[23351,"js/13-trackpoint.js"],[24391,"js/13-route.js"],[24678,"js/13-data.js"],[25016,"js/13-turn.js"],[25343,"js/13-hazard.js"],[26124,"js/13-ops.js"],[26961,"js/13-vsd.js"],[27149,"js/13-wind.js"],[27238,"js/13-gpsalt.js"],[27343,"js/13-search.js"],[27439,"js/13-dataupd.js"],[27699,"js/13-vfr.js"],[28138,"js/13-tips.js"],[28209,"js/13-polish.js"],[28302,"js/14-navaid.js"],[28650,"js/15-mapui.js"],[29384,"js/16-iconui.js"],[29504,"js/16-navauto.js"],[29617,"js/16-radio.js"],[29744,"js/17-ux.js"],[30076,"js/18-design.js"],[30489,"js/19-ptsym.js"],[30941,"js/20-wx.js"],[31388,"js/20-traffic.js"],[31882,"js/20-ops2.js"],[32221,"js/20-offline.js"],[32453,"js/21-power.js"],[32551,"js/21-share.js"],[32907,"js/22-qr.js"],[33216,"js/23-terrain.js"],[33553,"js/23-logpdf.js"],[33756,"js/23-help.js"],[33946,"js/24-route.js"],[34344,"js/24-sync.js"],[34625,"js/26-rx.js"],[34800,"js/26-dark.js"],[34910,"js/26-credit.js"],[34964,"js/27-tiles.js"],[35158,"js/28-check.js"],[35367,"js/29-fcst.js"],[35518,"js/29-team.js"],[36248,"js/29-team-ui.js"],[37071,"js/29-native.js"],[37179,"js/30-mapkind.js"],[37318,"js/31-view3d.js"],[37931,"js/32-smooth.js"],[38028,"js/33-vflight.js"],[38251,"js/33-feedback.js"],[38665,"js/34-world.js"],[38751,"js/34-army.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -15504,6 +15504,7 @@ _trkCapture();
 _trkSaveBackup();
 _trkRedraw();
 _trkTimer=setInterval(_trkCapture,2000);
+try{if(typeof flightBtnRender==='function')flightBtnRender();}catch(e){_swallow(e);}
 }
 
 function toggleTrackRec$$b(){
@@ -15547,6 +15548,7 @@ async function _trkStop$$b(opts){
 _trkRec=false;
 if(_trkTimer){clearInterval(_trkTimer);_trkTimer=null;}
 _trkRedraw();
+try{if(typeof flightBtnRender==='function')flightBtnRender();}catch(e){_swallow(e);}
 _trkClearBackup();
 if(_trkPts.length<2){if(!(opts&&opts.quiet))uiAlert('기록된 항적이 없습니다 (2점 미만).');return;}
 
@@ -22569,10 +22571,15 @@ appEvery('sunAlert',30000,sunAlertTick);
 var autoRecOn=true;
 try{autoRecOn=appStore.str('autoRec')!=='0';}catch(e){_swallow(e);}
 var _arStartedByMe=false,_arOff=0;
-function autoRecToggle$$b(){
+async function autoRecToggle$$b(){
 autoRecOn=!autoRecOn;
 appStore.setFlag('autoRec',autoRecOn);
 uiToast(autoRecOn?'● 자동 녹화 켬':'자동 녹화 끔');
+
+if(!autoRecOn&&_trkRec&&await uiConfirm('지금 녹화도 멈출까요?\n멈추면 비행 기록에 저장합니다. 계속하면 \'비행 종료\' 단추로 멈출 수 있습니다.',{okText:'녹화 멈춤',cancelText:'계속 녹화'})){
+_arStartedByMe=false;
+await _trkStop();
+}
 }
 function autoRecTick$$b(){
 if(!autoRecOn||typeof gpsMode==='undefined'||!gpsMode)return;
@@ -26103,7 +26110,7 @@ try{leafMap.on('zoomend',()=>{try{msaDraw();}catch(e){_swallow(e);}});}catch(e){
 
 appOn('layers:rows',()=>
 `<label class="aspc-item"><input type="checkbox" ${kfsLayerOn?'checked':''} data-onchange="kfsToggle()">`+
-`<span style="color:#2e7d32;">■</span> 산림항공 관리소 <span class="aspc-sub">${KFS_BASES.length}곳 · 줌 ${HZ_KFS_Z}+</span></label>`+
+`<span style="color:#ef6c00;">■</span> 산림항공 관리소 <span class="aspc-sub">${KFS_BASES.length}곳 · 줌 ${HZ_KFS_Z}+</span></label>`+
 `<label class="aspc-item"><input type="checkbox" ${heliLayerOn?'checked':''} data-onchange="heliToggle()">`+
 `<span style="color:#4fc3f7;">■</span> 헬기장 <span class="aspc-sub">OSM · 줌 ${HZ_HELI_Z}+</span></label>`+
 `<label class="aspc-item"><input type="checkbox" ${padLayerOn?'checked':''} data-onchange="padToggle()">`+
@@ -28235,6 +28242,7 @@ var LEGEND=[
 ['시설',[
 ['<div class="heli-sym lg">H</div>','헬기장 · 헬리패드(OSM)'],
 ['<div class="heli-sym hosp lg">H</div>','병원 헬리패드'],
+['<div class="heli-sym kfs lg">H</div>','산림항공 관리소'],
 [_lgSvg(46,16,'<circle cx="23" cy="8" r="6" fill="none" stroke="#c77dff" stroke-dasharray="1.5 2"/><circle cx="23" cy="8" r="2.5" fill="#c77dff"/>'),'NDB'],
 ]],
 ['경보 세 단계 — 색 · 모양 · 이름표',[
@@ -29846,15 +29854,18 @@ uiToast('비행 종료 — 기록은 CDU → 포인트·트랙 → ✈ 비행 �
 appEmit('flight:ended');
 return true;
 }
-function flightToggle$$b(){return uxFlightOn?flightEnd():flightStart();}
-function flightBtnRender$$b(){
-const h=uxFlightOn?`${icon('landing')}<span>비행 종료</span>`:`${icon('takeoff')}<span>비행 시작</span>`;
 
-const hp=uxFlightOn?`${icon('landing')}<span class="rec-txt">종료</span>`:`${icon('takeoff')}<span class="rec-txt">시작</span>`;
+var _uxFlying=()=>uxFlightOn||(typeof _trkRec!=='undefined'&&_trkRec);
+function flightToggle$$b(){return _uxFlying()?flightEnd():flightStart();}
+function flightBtnRender$$b(){
+const on=_uxFlying();
+const h=on?`${icon('landing')}<span>비행 종료</span>`:`${icon('takeoff')}<span>비행 시작</span>`;
+
+const hp=on?`${icon('landing')}<span class="rec-txt">종료</span>`:`${icon('takeoff')}<span class="rec-txt">시작</span>`;
 document.querySelectorAll('#flight-start-btn, .flight-start-btn').forEach(b=>{
 const x=b.classList.contains('pfd-flight')?hp:h;
 if(b._h!==x){b._h=x;b.innerHTML=x;}
-b.classList.toggle('on',uxFlightOn);
+b.classList.toggle('on',on);
 });
 }
 flightBtnRender();
