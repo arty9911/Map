@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/00-app.js"],[4248,"js/00-splash.js"],[4323,"js/00-storage.js"],[4740,"js/00-ui.js"],[5092,"js/00-lock.js"],[5175,"js/00-consent.js"],[5260,"js/00-icons.js"],[5493,"js/01-state.js"],[6184,"js/01-events.js"],[6325,"js/02-math.js"],[6984,"js/03-pfd.js"],[7949,"js/04-map.js"],[8405,"js/05-gps.js"],[9226,"js/05-gps-map.js"],[10128,"js/06-nav.js"],[10941,"js/06-nav-wpt.js"],[11788,"js/07-loop.js"],[12327,"js/08-ifrdb.js"],[12988,"js/09-session.js"],[14196,"js/09-cdu.js"],[15414,"js/10-tools.js"],[16021,"js/10-mapinfo.js"],[16637,"js/10-notam.js"],[17390,"js/10-geo.js"],[17787,"js/10-mappanel.js"],[17967,"js/11-charts.js"],[18617,"js/11-chartcal.js"],[19506,"js/11-chartgeo.js"],[19935,"js/11-chartview.js"],[20730,"js/11c-charts-relay.js"],[21118,"js/12-assist.js"],[21449,"js/12-layers.js"],[21722,"js/12-design.js"],[22186,"js/12-flight.js"],[22609,"js/13-logbook.js"],[23351,"js/13-trackpoint.js"],[24391,"js/13-route.js"],[24678,"js/13-data.js"],[25016,"js/13-turn.js"],[25343,"js/13-hazard.js"],[26124,"js/13-ops.js"],[26961,"js/13-vsd.js"],[27149,"js/13-wind.js"],[27238,"js/13-gpsalt.js"],[27343,"js/13-search.js"],[27439,"js/13-dataupd.js"],[27699,"js/13-vfr.js"],[28138,"js/13-tips.js"],[28209,"js/13-polish.js"],[28302,"js/14-navaid.js"],[28650,"js/15-mapui.js"],[29384,"js/16-iconui.js"],[29504,"js/16-navauto.js"],[29617,"js/16-radio.js"],[29744,"js/17-ux.js"],[30076,"js/18-design.js"],[30489,"js/19-ptsym.js"],[30941,"js/20-wx.js"],[31388,"js/20-traffic.js"],[31882,"js/20-ops2.js"],[32221,"js/20-offline.js"],[32453,"js/21-power.js"],[32551,"js/21-share.js"],[32907,"js/22-qr.js"],[33216,"js/23-terrain.js"],[33553,"js/23-logpdf.js"],[33756,"js/23-help.js"],[33946,"js/24-route.js"],[34344,"js/24-sync.js"],[34625,"js/26-rx.js"],[34800,"js/26-dark.js"],[34910,"js/26-credit.js"],[34964,"js/27-tiles.js"],[35158,"js/28-check.js"],[35367,"js/29-fcst.js"],[35518,"js/29-team.js"],[36248,"js/29-team-ui.js"],[37071,"js/29-native.js"],[37179,"js/30-mapkind.js"],[37318,"js/31-view3d.js"],[37931,"js/32-smooth.js"],[38028,"js/33-vflight.js"],[38251,"js/33-feedback.js"],[38665,"js/34-world.js"],[38751,"js/34-army.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/00-app.js"],[4248,"js/00-splash.js"],[4323,"js/00-storage.js"],[4740,"js/00-ui.js"],[5092,"js/00-lock.js"],[5175,"js/00-consent.js"],[5260,"js/00-icons.js"],[5493,"js/01-state.js"],[6184,"js/01-events.js"],[6325,"js/02-math.js"],[6984,"js/03-pfd.js"],[7949,"js/04-map.js"],[8405,"js/05-gps.js"],[9226,"js/05-gps-map.js"],[10128,"js/06-nav.js"],[10941,"js/06-nav-wpt.js"],[11788,"js/07-loop.js"],[12327,"js/08-ifrdb.js"],[12988,"js/09-session.js"],[14196,"js/09-cdu.js"],[15414,"js/10-tools.js"],[16021,"js/10-mapinfo.js"],[16637,"js/10-notam.js"],[17390,"js/10-geo.js"],[17787,"js/10-mappanel.js"],[17967,"js/11-charts.js"],[18617,"js/11-chartcal.js"],[19506,"js/11-chartgeo.js"],[19935,"js/11-chartview.js"],[20730,"js/11c-charts-relay.js"],[21118,"js/12-assist.js"],[21449,"js/12-layers.js"],[21722,"js/12-design.js"],[22186,"js/12-flight.js"],[22609,"js/13-logbook.js"],[23351,"js/13-trackpoint.js"],[24391,"js/13-route.js"],[24678,"js/13-data.js"],[25016,"js/13-turn.js"],[25343,"js/13-hazard.js"],[26124,"js/13-ops.js"],[26961,"js/13-vsd.js"],[27149,"js/13-wind.js"],[27238,"js/13-gpsalt.js"],[27343,"js/13-search.js"],[27439,"js/13-dataupd.js"],[27699,"js/13-vfr.js"],[28138,"js/13-tips.js"],[28209,"js/13-polish.js"],[28302,"js/14-navaid.js"],[28650,"js/15-mapui.js"],[29384,"js/16-iconui.js"],[29504,"js/16-navauto.js"],[29617,"js/16-radio.js"],[29744,"js/17-ux.js"],[30076,"js/18-design.js"],[30489,"js/19-ptsym.js"],[30941,"js/20-wx.js"],[31391,"js/20-traffic.js"],[31885,"js/20-ops2.js"],[32224,"js/20-offline.js"],[32456,"js/21-power.js"],[32554,"js/21-share.js"],[32910,"js/22-qr.js"],[33219,"js/23-terrain.js"],[33556,"js/23-logpdf.js"],[33759,"js/23-help.js"],[33949,"js/24-route.js"],[34347,"js/24-sync.js"],[34628,"js/26-rx.js"],[34803,"js/26-dark.js"],[34913,"js/26-credit.js"],[34967,"js/27-tiles.js"],[35161,"js/28-check.js"],[35370,"js/29-fcst.js"],[35521,"js/29-team.js"],[36251,"js/29-team-ui.js"],[37074,"js/29-native.js"],[37182,"js/30-mapkind.js"],[37321,"js/31-view3d.js"],[37934,"js/32-smooth.js"],[38031,"js/33-vflight.js"],[38254,"js/33-feedback.js"],[38668,"js/34-world.js"],[38754,"js/34-army.js"],[38920,"js/35-lowwx.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -21669,7 +21669,7 @@ appRegister({ndbToggle,rwyToggle});
 
 
 var LY_PRESET_KEYS=['mapKind','aspcOn','awyCat','fixLayerOn','ndbOn','rwyOn','kfsOn','armyOn','heliOn','padOn','obstOn','obstWarn','msaOn',
-'lmOn','lmKindOff','routeHazOn','worldAptOn','vfrOn','vfrHide','droneOn','adsbOn','radarOn','sigmetOn','lgtOn','elcOn',
+'lmOn','lmKindOff','routeHazOn','worldAptOn','vfrOn','vfrHide','droneOn','adsbOn','radarOn','sigmetOn','lgtOn','lowWxOn','elcOn',
 'tawsMode'];
 var LY_PRESET_MAX=10;
 function lyPresets$$b(){const o=appStore.get('layerPresets',{});return o&&typeof o==='object'&&!Array.isArray(o)?o:{};}
@@ -31210,13 +31210,15 @@ _radTag();
 function _radTag$$b(){
 let el=document.getElementById('wxr-tag');
 const wrap=document.getElementById('map-wrap');
-if(!radarOn&&!lgtOn&&!sigmetOn){if(el)el.remove();return;}
+const lw=typeof lowWxOn!=='undefined'&&lowWxOn;
+if(!radarOn&&!lgtOn&&!sigmetOn&&!lw){if(el)el.remove();return;}
 if(!el&&wrap){el=document.createElement('div');el.id='wxr-tag';wrap.appendChild(el);}
 if(!el)return;
 const f=_rad.frames[_radIdx];
 const parts=[];
 if(radarOn)parts.push(_rad.err&&!f?`레이더 ${_rad.err}`:f?`레이더 ${hhmm(f.time*1000)} <small>(${Math.max(0,Math.round((Date.now()-f.time*1000) / 60000))}분 전)</small>`:'레이더 받는 중…');
 if(lgtOn)parts.push(lightningTagHtml());
+if(lw)parts.push(lowWxTagHtml());
 if(sigmetOn){const st=sigmetStatus();parts.push(st.ok?`SIGMET ${sigmetActive().length}건 <small>(${escHtml(st.txt.replace(/^SIGMET /,''))})</small>`:`<span class="wxr-bad">${escHtml(st.txt)}</span>`);}
 el.innerHTML=parts.join(' · ')+(radarOn&&_rad.frames.length>1?` <button data-act="radarPlay" aria-label="레이더 움직여 보기">${icon(_radPlay?'pause':'play')}</button>`:'')+
 (radarOn?`<a class="wxr-src" href="https://www.rainviewer.com" target="_blank" rel="noopener">RainViewer</a>`:'');
@@ -31332,7 +31334,8 @@ _lgtDraw();_radTag();_lyPanelSync();
 appOn('layers:rows',()=>`<div class="aspc-grp" style="color:#ffcc44;">기상</div>`+
 `<label class="aspc-item"><input type="checkbox" ${radarOn?'checked':''} data-onchange="radarToggle()"><span style="color:#4fc3f7;">■</span> 기상 레이더 <span class="aspc-sub">RainViewer · 5분마다</span></label>`+
 `<label class="aspc-item"><input type="checkbox" ${lgtOn?'checked':''} data-onchange="lightningToggle()"><span style="color:#ff9100;">●</span> 낙뢰 <span class="aspc-sub">기상청 · 최근 1시간</span></label>`+
-`<label class="aspc-item"><input type="checkbox" ${sigmetOn?'checked':''} data-onchange="sigmetToggle()"><span style="color:#ff5252;">▨</span> SIGMET <span class="aspc-sub">인천 FIR · 뇌우·난류·착빙</span></label>`);
+`<label class="aspc-item"><input type="checkbox" ${sigmetOn?'checked':''} data-onchange="sigmetToggle()"><span style="color:#ff5252;">▨</span> SIGMET <span class="aspc-sub">인천 FIR · 뇌우·난류·착빙</span></label>`+
+(typeof lowWxOn==='undefined'?'':`<label class="aspc-item"><input type="checkbox" ${lowWxOn?'checked':''} data-onchange="lowWxToggle()"><span style="color:#66bb6a;">●</span> 저고도 기상 <span class="aspc-sub">공항 관측 색 점 · 구름·시정·바람 예보(모델)</span></label>`));
 
 
 appOn('brief:data',B=>{
@@ -32178,7 +32181,7 @@ const row=(attrs,ic,name,sub)=>`<div class="xt-row" ${attrs}>${icon(ic)}<span><b
 const st=rmState();
 
 
-const lyOn=[[radarOn,'레이더'],[lgtOn,'낙뢰'],[sigmetOn,'SIGMET'],[adsbOn,'ADS-B'],[droneOn,'드론'],[elcLayerOn,'비상 착륙']].filter(x=>x[0]).map(x=>x[1]);
+const lyOn=[[radarOn,'레이더'],[lgtOn,'낙뢰'],[sigmetOn,'SIGMET'],[typeof lowWxOn!=='undefined'&&lowWxOn,'저고도 기상'],[adsbOn,'ADS-B'],[droneOn,'드론'],[elcLayerOn,'비상 착륙']].filter(x=>x[0]).map(x=>x[1]);
 container.innerHTML=
 `<div class="xt-h">비행 중</div>`+
 row(act('switchMode','REMIND'),'clock','주기 점검 알림',st?`돌고 있음 · ${hhmm(st.start)} 부터`:'연료 · 엔진 점검, 탱크 전환, 위치 보고 …')+
@@ -38911,4 +38914,172 @@ container.insertAdjacentHTML('beforeend',
 
 appRegister({armyToggle,armyUnlockOpen,armyForget});
 ARMY=_armyLoad(appStore.get('armyData',null));
+} catch (e) { __bundleErr(e); }
+// ── js/35-lowwx.js
+try { __g({ lowWxCat: lowWxCat$$b, lowWxGrid: lowWxGrid$$b, lowWxUrl: lowWxUrl$$b, lowWxFetch: lowWxFetch$$b, _lwPopup: _lwPopup$$b, _lwGridIcon: _lwGridIcon$$b, _lwAptIcon: _lwAptIcon$$b, _lwAptPopup: _lwAptPopup$$b, lowWxDrawApts: lowWxDrawApts$$b, lowWxDrawGrid: lowWxDrawGrid$$b, lowWxRefresh: lowWxRefresh$$b, _lwMoved: _lwMoved$$b, lowWxTagHtml: lowWxTagHtml$$b, _lwTag: _lwTag$$b, lowWxStep: lowWxStep$$b, lowWxToggle: lowWxToggle$$b });
+
+
+
+
+
+
+
+
+
+
+
+var LW_TTL_MS=30*60e3,LW_MAX_PTS=80,LW_CHUNK=50,LW_GAP_PX=95,LW_MAX_H=24,LW_KEEP=800;
+var LW_STEPS=[0.05,0.1,0.2,0.25,0.5,1,2];
+var lowWxOn=(()=>{try{return appStore.flag('lowWxOn',false);}catch(e){return false;}})();
+var _lw={pts:new Map(),off:0,busy:false,err:'',layer:null,apt:null,tmo:0,gen:0};
+
+
+function lowWxCat$$b(fc){
+if(!fc)return null;
+const code=fc.code,vis=fc.vis,low=fc.low;
+if((vis!=null&&vis<1500)||code===45||code===48||code>=95)return'IFR';
+if((vis!=null&&vis<5000)||(low!=null&&low>=70)||(code>=61&&code<=67&&fc.pr>=2))return'MVFR';
+return'VFR';
+}
+var LW_CAT_TXT={VFR:'VFR',MVFR:'주의(MVFR)',IFR:'IFR'};
+
+
+function lowWxGrid$$b(b,wPx,hPx){
+const s=b.getSouth(),n=b.getNorth(),w=b.getWest(),e=b.getEast();
+const nice=raw=>LW_STEPS.find(x=>x>=raw)||LW_STEPS[LW_STEPS.length-1];
+let ls=nice((n-s) / Math.max(2,Math.round(hPx / LW_GAP_PX)));
+let lo=nice((e-w) / Math.max(2,Math.round(wPx / LW_GAP_PX)));
+const build=()=>{
+const out=[];
+for(let la=Math.ceil(s / ls)*ls;la<=n;la+=ls)
+for(let ln=Math.ceil(w / lo)*lo;ln<=e;ln+=lo){
+const lat=+la.toFixed(3),lon=+ln.toFixed(3);
+out.push({lat,lon,k:`${lat},${lon}`});
+}
+return out;
+};
+let pts=build();
+while(pts.length>LW_MAX_PTS&&ls<2){ls=nice(ls*1.5);lo=nice(lo*1.5);pts=build();}
+return pts;
+}
+function lowWxUrl$$b(pts){
+return'https://api.open-meteo.com/v1/forecast?'+omLatLon(pts)+
+'&hourly=cloud_cover_low,visibility,precipitation,weather_code,wind_speed_925hPa,wind_direction_925hPa,wind_speed_10m,wind_direction_10m'+
+'&wind_speed_unit=kn&timeformat=unixtime&timezone=GMT&forecast_days=2';
+}
+
+async function lowWxFetch$$b(pts){
+const now=Date.now();
+const need=pts.filter(p=>{const c=_lw.pts.get(p.k);return!c||now-c.at>LW_TTL_MS;});
+for(let i=0;i<need.length;i+=LW_CHUNK){
+const part=need.slice(i,i+LW_CHUNK);
+const d=await omGet(lowWxUrl(part),{ttl:LW_TTL_MS});
+const arr=Array.isArray(d)?d:[d];
+part.forEach((p,j)=>{if(arr[j]&&arr[j].hourly)_lw.pts.set(p.k,{lat:p.lat,lon:p.lon,h:arr[j].hourly,at:now});});
+}
+while(_lw.pts.size>LW_KEEP)_lw.pts.delete(_lw.pts.keys().next().value);
+}
+var lowWxTime=()=>{const t=new Date();t.setMinutes(0,0,0);return t.getTime()+_lw.off*3600e3;};
+
+function _lwPopup$$b(p,fc){
+const cat=lowWxCat(fc),t=new Date(fc.t);
+const kt=v=>v==null?'—':`${Math.round(v)}kt`;
+const dir=v=>v==null?'':`${fmtA(toMag(v))}° `;
+return`<div class="lw-pop"><b class="lw-${cat}">${LW_CAT_TXT[cat]}</b> <small>${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,'0')}시 예보</small>`+
+`<div>낮은 구름 ${fc.low==null?'—':Math.round(fc.low)+'%'} · 시정 ${fc.vis==null?'—':(fc.vis>=10000?'10km+':(fc.vis / 1000).toFixed(1)+'km')}</div>`+
+`<div>${typeof FC_WX!=='undefined'&&FC_WX[fc.code]?FC_WX[fc.code]:'날씨 —'}${fc.pr?` · 강수 ${(+fc.pr).toFixed(1)}mm/h`:''}</div>`+
+`<div>2,500ft 바람 ${dir(fc.wDir)}${kt(fc.wKt)} · 지상 ${dir(fc.sDir)}${kt(fc.sKt)}</div>`+
+`<div class="lw-note">모델 예보 © Open-Meteo — 참고용, VFR 판단은 공식 예보로</div></div>`;
+}
+function _lwGridIcon$$b(fc){
+const cat=lowWxCat(fc);
+const arrow=fc.wDir!=null&&fc.wKt!=null?`<span class="lw-w" style="transform:rotate(${Math.round(fc.wDir)}deg)">↑</span><b>${Math.round(fc.wKt)}</b>`:'';
+return L.divIcon({className:'',iconSize:[46,20],iconAnchor:[23,10],
+html:`<div class="lw-g lw-${cat}"><i></i>${arrow}${fc.pr>=0.5?'<em>☂</em>':''}</div>`});
+}
+
+function _lwAptIcon$$b(cat,stale){
+return L.divIcon({className:'',iconSize:[12,12],iconAnchor:[-6,16],html:`<div class="lw-a lw-${cat}${stale?' st':''}"></div>`});
+}
+function _lwAptPopup$$b(a,m,r,stale){
+return`<div class="lw-pop"><b>${escHtml(a.icao)} ${escHtml(a.name)}</b> <b class="lw-${r.cat}">${LW_CAT_TXT[r.cat]}</b>`+
+`<div>시정 ${r.vis==null?'—':r.vis>=9999?'10km+':(r.vis / 1000).toFixed(1)+'km'} · 운고 ${r.ceil==null?'없음':r.ceil.toLocaleString()+'ft'}</div>`+
+`<div class="lw-raw">${escHtml(m.raw)}</div>`+
+`<div class="lw-note">${escHtml(metarAgeTxt(m.obs))}${stale?' — 오래된 관측':''} · 기상청</div></div>`;
+}
+
+async function lowWxDrawApts$$b(){
+if(_lw.apt){try{leafMap.removeLayer(_lw.apt);}catch(e){_swallow(e);}_lw.apt=null;}
+if(!lowWxOn)return 0;
+let map=null;
+try{map=await metarRelayLoad();}catch(e){_swallow(e);}
+if(!lowWxOn||!map)return 0;
+const g=L.layerGroup();
+let n=0;
+AIRPORTS_KR.forEach(a=>{
+const m=map[a.icao];
+if(!m||!m.raw)return;
+const r=metarParse(m.raw),stale=metarStale(m.obs);
+L.marker([a.lat,a.lon],{icon:_lwAptIcon(r.cat,stale),zIndexOffset:650,keyboard:false})
+.bindPopup(_lwAptPopup(a,m,r,stale),{maxWidth:280}).addTo(g);
+n++;
+});
+if(_lw.apt){try{leafMap.removeLayer(_lw.apt);}catch(e){_swallow(e);}}
+_lw.apt=g.addTo(leafMap);
+return n;
+}
+function lowWxDrawGrid$$b(){
+if(_lw.layer){try{leafMap.removeLayer(_lw.layer);}catch(e){_swallow(e);}_lw.layer=null;}
+if(!lowWxOn||typeof leafMap==='undefined')return 0;
+const sz=leafMap.getSize(),pts=lowWxGrid(leafMap.getBounds(),sz.x,sz.y),t=lowWxTime();
+const g=L.layerGroup();
+let n=0;
+pts.forEach(p=>{
+const c=_lw.pts.get(p.k),fc=c&&fcstPick(c.h,t);
+if(!fc)return;
+L.marker([p.lat,p.lon],{icon:_lwGridIcon(fc),keyboard:false}).bindPopup(_lwPopup(p,fc),{maxWidth:260}).addTo(g);
+n++;
+});
+_lw.layer=g.addTo(leafMap);
+return n;
+}
+async function lowWxRefresh$$b(){
+if(!lowWxOn||typeof leafMap==='undefined')return;
+const gen=++_lw.gen;
+const sz=leafMap.getSize(),pts=lowWxGrid(leafMap.getBounds(),sz.x,sz.y);
+_lw.busy=true;_lwTag();
+try{await lowWxFetch(pts);_lw.err='';}catch(e){_lw.err=navigator.onLine===false?'오프라인':'받지 못함';appErr('저고도 예보',e);}
+if(gen!==_lw.gen||!lowWxOn)return;
+_lw.busy=false;
+lowWxDrawGrid();_lwTag();
+}
+function _lwMoved$$b(){clearTimeout(_lw.tmo);_lw.tmo=setTimeout(lowWxRefresh,600);}
+function lowWxTagHtml$$b(){
+const t=new Date(lowWxTime());
+const st=_lw.busy?' 받는 중…':_lw.err?` <span class="wxr-bad">${escHtml(_lw.err)}</span>`:'';
+return`저고도 ${String(t.getHours()).padStart(2,'0')}시${_lw.off?` <small>(+${_lw.off}h)</small>`:''}`+
+` <button ${act('lowWxStep',-1)} aria-label="한 시간 앞">◀</button><button ${act('lowWxStep',1)} aria-label="한 시간 뒤">▶</button>${st} <small>모델 · 참고용</small>`;
+}
+function _lwTag$$b(){try{if(typeof _radTag==='function')_radTag();}catch(e){_swallow(e);}}
+function lowWxStep$$b(d){
+_lw.off=Math.max(0,Math.min(LW_MAX_H,_lw.off+(+d||0)));
+lowWxDrawGrid();_lwTag();
+}
+function lowWxToggle$$b(on){
+lowWxOn=typeof on==='boolean'?on:!lowWxOn;
+appStore.setFlag('lowWxOn',lowWxOn);
+if(typeof leafMap!=='undefined'){
+leafMap.off('moveend',_lwMoved);
+if(lowWxOn){leafMap.on('moveend',_lwMoved);lowWxRefresh();lowWxDrawApts();}
+else{clearTimeout(_lw.tmo);_lw.gen++;_lw.busy=false;lowWxDrawGrid();lowWxDrawApts();}
+}
+try{mapCredit('lowwx',lowWxOn?`저고도 예보 <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>`:null);}catch(e){_swallow(e);}
+_lwTag();
+try{_lyPanelSync();}catch(e){_swallow(e);}
+}
+
+if(lowWxOn)setTimeout(()=>{lowWxOn=false;lowWxToggle(true);},0);
+appEvery('lowWx',10*60e3,()=>{if(lowWxOn&&navigator.onLine!==false){lowWxRefresh();lowWxDrawApts();}},{visual:true});
+
+appRegister({lowWxToggle,lowWxStep});
 } catch (e) { __bundleErr(e); }

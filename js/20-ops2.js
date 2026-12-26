@@ -297,7 +297,7 @@ function renderXtraScreen(container, footer, title) {
   const st = rmState();
   // 겹쳐 보기는 레이어 창(INFO · 10-mapinfo) 한 곳에서 켜고 끈다 — 여기서는 켜진 것만 알리고 그 창을 연다
   // (종전에는 같은 여섯 스위치가 여기에도 있어 두 곳을 맞추느라 APP_ACT 를 감싸 다시 그렸다)
-  const lyOn = [[radarOn, '레이더'], [lgtOn, '낙뢰'], [sigmetOn, 'SIGMET'], [adsbOn, 'ADS-B'], [droneOn, '드론'], [elcLayerOn, '비상 착륙']].filter(x => x[0]).map(x => x[1]);
+  const lyOn = [[radarOn, '레이더'], [lgtOn, '낙뢰'], [sigmetOn, 'SIGMET'], [typeof lowWxOn !== 'undefined' && lowWxOn, '저고도 기상'], [adsbOn, 'ADS-B'], [droneOn, '드론'], [elcLayerOn, '비상 착륙']].filter(x => x[0]).map(x => x[1]);
   container.innerHTML =
     `<div class="xt-h">비행 중</div>` +
     row(act('switchMode', 'REMIND'), 'clock', '주기 점검 알림', st ? `돌고 있음 · ${hhmm(st.start)} 부터` : '연료 · 엔진 점검, 탱크 전환, 위치 보고 …') +
