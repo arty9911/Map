@@ -1066,8 +1066,8 @@ export async function run(page, t) {
   t.eq(gone.mapLines, true, '지도에 BRG 선을 그리던 코드도 없다');
   t.eq(gone.clrOnMap, true, '지도 버튼에 CLR 이 없다');
   t.eq(gone.clrOnPlan, true, '비행계획을 지우는 자리는 PLAN 창에 남는다');
-  t.ok(gone.coordPx >= 11 && gone.gpsPx >= 11,
-    `좌표·GPS 글씨는 그대로 읽힌다 (${gone.coordPx}px · ${gone.gpsPx}px)`);
+  t.ok(gone.coordPx === 8 && gone.gpsPx >= 11,
+    `지도 중심 좌표는 작게(8px — 사용자 요청) · GPS 글씨는 그대로 (${gone.coordPx}px · ${gone.gpsPx}px)`);
   await phone.evaluate(() => navGo('map'));
   await phone.waitForTimeout(300);
 
