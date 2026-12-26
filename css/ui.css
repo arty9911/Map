@@ -284,12 +284,6 @@ html.splash-on, html.splash-on body { height: 100%; overscroll-behavior: none; }
   box-shadow: 0 0 0 1px rgba(143,240,255,.35), 0 8px 28px rgba(0,190,255,.35); }
 #splash-start.ready:active { transform: scale(.97); }
 #splash .sp-note { color: #6f8aa3; font-size: 11px; text-align: center; letter-spacing: .2px; }
-/* 💡 건의사항 단추(33-feedback) — START 가 켜진 뒤에 보인다 */
-#splash-fb { display: flex; gap: 6px; align-items: baseline; justify-content: center; padding: 8px 16px; border-radius: 18px; cursor: pointer;
-  border: 1px dashed rgba(159,216,255,.45); background: rgba(10,30,52,.55); color: #d8ecff; font-size: 14px; font-weight: 700; }
-#splash-fb span { font-size: 11px; font-weight: normal; color: #8fb0cc; }
-#splash-fb:active { transform: scale(.97); border-style: solid; }
-#splash-start:not(.ready) ~ #splash-fb { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { #splash .sp-card, #splash .sp-course, #splash .sp-mark { animation: none; } }
 @media (orientation: landscape) and (max-height: 520px) {
   #splash .sp-in { flex-direction: row; flex-wrap: wrap; justify-content: center; padding-top: 12px; }
