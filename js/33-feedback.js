@@ -1,7 +1,7 @@
 // ══════════════════════════════════════════════════════════════════
 //  33-feedback — 💡 건의사항: 누구나 프로그램 개선 의견을 적어 보내고, 관리자만 비밀번호로 모아 읽는다
 // ══════════════════════════════════════════════════════════════════
-// 여는 곳: 시작 화면(#splash-fb) · 설정 → 앱 · 사용 안내 아래 줄. (Flight Simulator 의 같은 기능을 본떴다)
+// 여는 곳: 설정 → 앱 · 사용 안내 아래 줄 · 도움말 아래(시작 화면 단추는 없앴다). (Flight Simulator 의 같은 기능을 본떴다)
 //   · 정적 사이트라 서버가 없다 — 의견은 공개 인터넷 중계(MQTT · FB_RELAYS 셋 모두)에 '남겨 두는 글'(retained)로 둔다
 //     주제 skycompass-93089f9b/feedback/v1/m/<id> — 의견 · s/<id> — 관리자 상태(읽음 · 반영 · 정리)
 //     (이 포크 전용 주제 — 원본 SkyCompass(옛 이름) · Flight Simulator 의 의견과 섞이지 않는다)
@@ -406,6 +406,6 @@ function _fbRenderParts() {
   }, 30);
 }
 
-// 여는 단추(시작 화면 · 설정 → 앱 · 사용 안내)는 data-act="feedbackOpen" · 앱을 열고 10초 뒤 내 의견 다시 남기기
+// 여는 단추(설정 → 앱 · 사용 안내 · 도움말)는 data-act="feedbackOpen" · 앱을 열고 10초 뒤 내 의견 다시 남기기
 appRegister({ feedbackOpen: () => fbOpen('write') });
 setTimeout(() => { fbRefresh(false).catch(_swallow); }, 10000);

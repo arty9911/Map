@@ -72,11 +72,11 @@ export async function run(page, t) {
   };
   const a = await open();
   try {
-    // ── 1 여는 곳 — 시작 화면 · 설정 → 앱 · 사용 안내 · 창은 시작 화면 위에 뜬다 ──
+    // ── 1 여는 곳 — 설정 → 앱 · 사용 안내 · 도움말(시작 화면 단추는 없앴다) · 창은 시작 화면 위에 뜬다 ──
     const g = await a.evaluate(() => {
       splashShow();
-      const b = document.getElementById('splash-fb'), s = document.getElementById('splash');
-      const o = { vis: !!b && b.offsetParent !== null && getComputedStyle(b).visibility === 'visible' && s.contains(b), txt: b ? b.textContent : '', act: b && b.dataset.act,
+      const s = document.getElementById('splash');
+      const o = { none: !s.querySelector('[data-act="feedbackOpen"]') && !document.getElementById('splash-fb'), note: s.querySelector('.sp-note').textContent,
         help: (() => { CDU_ACT.showHelpOverlay(); const h = !!document.querySelector('#help-foot [data-act="feedbackOpen"]'); closeHelp(); return h; })() };
       switchMode('SETTINGS');
       const row = [...document.querySelectorAll('#mainContentArea [data-act="feedbackOpen"]')];
@@ -84,9 +84,9 @@ export async function run(page, t) {
       switchMode('HOME');
       return o;
     });
-    t.ok(g.vis && /건의사항/.test(g.txt) && g.act === 'feedbackOpen', `시작 화면에 💡 건의사항 단추 ${JSON.stringify(g)}`);
+    t.ok(g.none && !/대신하지/.test(g.note), `시작 화면에는 건의사항 단추 · '공식 항법장비를 대신하지 않습니다' 글이 없다 ${JSON.stringify(g)}`);
     t.ok(g.set && g.help, '설정 → 앱 · 사용 안내 아래 줄에도 💡 건의사항');
-    await a.click('#splash-fb');
+    await a.evaluate(() => fbOpen('write'));   // 설정의 줄(feedbackOpen)과 같다
     await until(a, () => !!document.activeElement && document.activeElement.dataset.fbv === 'text', null, 3000);
     const w = await a.evaluate(() => { const w = document.getElementById('fb-wrap'), cs = getComputedStyle(w); return { on: cs.display === 'flex', z: +cs.zIndex, sz: +getComputedStyle(document.getElementById('splash')).zIndex, ta: !!w.querySelector('[data-fbv="text"]'), act: document.activeElement && document.activeElement.dataset.fbv }; });
     t.ok(w.on && w.z > w.sz && w.ta && w.act === 'text', `창이 시작 화면 위에 뜨고 글칸에 초점(z ${w.z} > ${w.sz})`);
