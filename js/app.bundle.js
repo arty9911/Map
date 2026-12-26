@@ -15550,7 +15550,7 @@ if(_trkTimer){clearInterval(_trkTimer);_trkTimer=null;}
 _trkRedraw();
 try{if(typeof flightBtnRender==='function')flightBtnRender();}catch(e){_swallow(e);}
 _trkClearBackup();
-if(_trkPts.length<2){if(!(opts&&opts.quiet))uiAlert('기록된 항적이 없습니다 (2점 미만).');return;}
+if(_trkPts.length<2){if(!(opts&&opts.quiet))uiAlert('저장할 항적이 없습니다 — 녹화된 위치가 2개보다 적습니다.');return;}
 
 
 
@@ -15563,7 +15563,7 @@ const fname=`track_${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}_${p
 let dl=false;
 try{_trkDownload(fname,_trkToGpx(_trkPts),'application/gpx+xml');dl=true;}catch(e){_swallow(e);}
 if(opts&&opts.quiet)return;
-await uiAlert((saved?`항적 ${_trkPts.length}점(${mins}분)을 비행 기록에 저장했습니다.\n`:`항적 ${_trkPts.length}점(${mins}분)을 기록했습니다.\n`)+
+await uiAlert((saved?`항적(${mins}분 · 위치 ${_trkPts.length}개)을 비행 기록에 저장했습니다.\n`:`항적(${mins}분 · 위치 ${_trkPts.length}개)을 기록했습니다.\n`)+
 (dl?`기기의 다운로드 폴더에 ${fname} 로도 저장했습니다.`:'GPX 파일로 저장하지 못했습니다 — CDU → Track & Point 에서 다시 내보내십시오.')+
 (saved?`\n\nCDU → Track & Point → ✈ 비행 기록 에서 지도에 다시 볼 수 있습니다.`:''));
 }
@@ -15611,8 +15611,8 @@ _trkRec=true;
 _trkStartTimer();
 const gapMin=Math.round((Date.now()-lastT) / 60000);
 try{
-uiToast(`항적 기록을 이어갑니다 — ${pts.length}점`+
-(gapMin>=1?` (화면 밖 ${gapMin}분은 비어 있습니다)`:''),null,4000);
+uiToast(`항적 녹화를 이어갑니다 — 위치 ${pts.length}개 저장됨`+
+(gapMin>=1?` (앱이 꺼져 있던 ${gapMin}분은 기록되지 않았습니다)`:''),null,4000);
 }catch(e){_swallow(e);}
 return;
 }
@@ -15620,7 +15620,7 @@ if(pts.length<2){_trkClearBackup();return;}
 setTimeout(async()=>{
 const from=new Date(pts[0].t),p2=n=>String(n).padStart(2,'0');
 const resume=await uiConfirm(
-`이전 세션에서 녹화 중이던 항적 ${pts.length}점이 복구되었습니다.\n`+
+`지난번에 녹화 중이던 항적(위치 ${pts.length}개)을 되살렸습니다.\n`+
 `(시작: ${p2(from.getHours())}:${p2(from.getMinutes())})`,
 {okText:'이어서 녹화',cancelText:'저장하고 종료'}
 );
@@ -16106,7 +16106,7 @@ pointElevM(lat,lon).then(m=>{
 if(!elEl.isConnected)return;
 if(m===null){elEl.textContent='표고를 받지 못했습니다(연결 확인)';elEl.style.color='#b26a00';return;}
 const ft=Math.round(m*3.28084);
-elEl.innerHTML=`표고 <b style="color:#111;">${ft.toLocaleString()} ft</b> `+
+elEl.innerHTML=`표고 <b class="map-lp-ft">${ft.toLocaleString()} ft</b> `+
 `<span style="color:#777;">(${Math.round(m).toLocaleString()} m)</span>`+
 `<div style="color:#999;font-size:10px;">지형 자료(DEM) — 건물·장애물 높이는 들어 있지 않습니다</div>`;
 div.dataset.elevFt=String(ft);
@@ -21192,7 +21192,7 @@ let gpsRows=[['GPS',(typeof gpsMode!=='undefined'&&gpsMode)?'켜짐':'꺼짐']];
 try{
 gpsRows.push(['마지막 위치',_diagAge(typeof lastGpsMs!=='undefined'?lastGpsMs:0)]);
 if(typeof _gpsLastAcc!=='undefined'&&_gpsLastAcc!=null)gpsRows.push(['정확도',Math.round(_gpsLastAcc)+' m']);
-if(typeof _trkRec!=='undefined')gpsRows.push(['항적 녹화',_trkRec?`녹화 중 · ${_trkPts.length}점`:'꺼짐']);
+if(typeof _trkRec!=='undefined')gpsRows.push(['항적 녹화',_trkRec?`녹화 중 · 위치 ${_trkPts.length}개`:'꺼짐']);
 }catch(e){_swallow(e);}
 sec.push({t:'GPS',rows:gpsRows});
 
@@ -23030,7 +23030,7 @@ const dur=_lbHms(f.end-f.start);
 return`<div style="border:1px solid #1e2c3a;border-radius:5px;padding:7px 8px;margin-bottom:6px;background:#0a1116;">`+
 `<div style="color:#cdd6df;font-size:12px;font-weight:bold;">${escHtml(f.name)}</div>`+
 `<div style="color:#7f8c99;font-size:10px;margin:2px 0 5px;">${_lbDateTime(f.start)} · ${dur} · ${uDist(f.distNM)}`+
-`${f.maxAltFt!=null?` · 최고 ${uAlt(f.maxAltFt)}`:''} · ${f.n}점</div>`+
+`${f.maxAltFt!=null?` · 최고 ${uAlt(f.maxAltFt)}`:''} · 위치 ${f.n}개</div>`+
 `<div style="display:flex;gap:4px;">`+
 btn(act('replayOpen',f.id),'▶ 다시 보기','#00e5ff')+
 btn(act('flogExport',f.id),'GPX','#8bc34a')+
@@ -23077,7 +23077,7 @@ const pts=flogParseGpx(text);
 if(pts.length<2){uiAlert('시각이 담긴 항적(GPX trkpt + time)을 찾지 못했습니다.');return;}
 const f=flogMake(pts,String(fname||'').replace(/\.[^.]+$/,'')||undefined);
 await flogPut(f);
-uiToast(`✈ 비행 기록 가져옴 (${f.n}점)`);
+uiToast(`✈ 비행 기록 가져옴 (위치 ${f.n}개)`);
 switchMode('FLIGHTLOG');
 });
 }
@@ -32838,7 +32838,7 @@ const o=opts||{};
 const len=t=>t.pts.reduce((s,p,i)=>i?s+distance(t.pts[i-1].lat,t.pts[i-1].lon,p.lat,p.lon):0,0);
 const t=g.trks.slice().sort((a,b)=>len(b)-len(a))[0];
 const R=trackToWps(t.pts);
-const msg=`트랙 '${t.name}' (${t.pts.length.toLocaleString()}점 · ${len(t).toFixed(1)}NM)\n→ 웨이포인트 ${R.wps.length}개${R.tol?` (선에서 ${R.tol}NM 안으로 줄임)`:''}\n\n`+
+const msg=`트랙 '${t.name}' (위치 ${t.pts.length.toLocaleString()}개 · ${len(t).toFixed(1)}NM)\n→ 웨이포인트 ${R.wps.length}개${R.tol?` (선에서 ${R.tol}NM 안으로 줄임)`:''}\n\n`+
 (S.wps.length?`지금 비행계획(${S.wps.length} WPT)을 바꿀까요?`:'비행계획으로 넣을까요?');
 const ok=o.yes||await uiConfirm(msg,{okText:S.wps.length?'바꾸기':'넣기',cancelText:'취소'});
 if(!ok)return null;
@@ -34852,7 +34852,7 @@ function _darkHint$$b(first){
 const el=document.querySelector('#dark-ov .dk-hint');if(!el)return;
 const rec=typeof _trkRec!=='undefined'&&_trkRec;
 const n=rec&&typeof _trkPts!=='undefined'?_trkPts.length:0;
-el.innerHTML=`${rec?`<b>● 기록 중</b> · ${n}점`:`<b>기록 중이 아닙니다</b> — 비행 시작을 먼저 누르세요`}<br>`+
+el.innerHTML=`${rec?`<b>● 기록 중</b> · 위치 ${n}개`:`<b>기록 중이 아닙니다</b> — 비행 시작을 먼저 누르세요`}<br>`+
 (first?'화면을 끈 것처럼 둡니다 · GPS · 기록 · 경보는 그대로<br>두 번 누르면 화면을 켭니다':'한 번 더 누르면 화면을 켭니다');
 el.style.top=`${20+Math.random()*55}%`;
 el.classList.add('on');
@@ -36557,7 +36557,7 @@ return`<div class="tm-tx">📍 <b>${escHtml(it.nm)}</b> — 포인트 ${it.pts.l
 `<div class="tm-iacts"><span class="ui-btn sm" ${act('teamItemShow',it.id)}>지도에서 보기</span>${it.saved?`<small>'${escHtml(it.saved)}' 폴더에 넣음</small>`:''}</div>`;
 }
 let d=0;for(let k=1;k<it.pts.length;k++)d+=distance(it.pts[k-1][0],it.pts[k-1][1],it.pts[k][0],it.pts[k][1]);
-return`<div class="tm-tx">〰 <b>${escHtml(it.nm)}</b> — 트랙 ${it.pts.length}점 · ${d.toFixed(1)}NM</div>`+
+return`<div class="tm-tx">〰 <b>${escHtml(it.nm)}</b> — 트랙 위치 ${it.pts.length}개 · ${d.toFixed(1)}NM</div>`+
 `<div class="tm-iacts"><span class="ui-btn sm" ${act('teamItemShow',it.id)}>지도에서 보기</span>${it.saved?`<small>'${escHtml(it.saved)}' 폴더에 넣음</small>`:''}</div>`;
 }
 function _tmItemHtml$$b(it){
@@ -36979,7 +36979,7 @@ if(!fd.trks.length)return;
 rows+=`<div class="sh-sec">${escHtml(fd.name)}</div>`;
 fd.trks.forEach((t,ti)=>{
 const k=`${fi}:${ti}`;
-rows+=`<div class="sh-row tm-pick" ${act('teamPushPickTrk',k)}><span class="rm-chk${_tmPush.trk===k?' on':''}"></span><span><b>${escHtml(t.name)}</b><small>${(t.pts||[]).length}점</small></span></div>`;
+rows+=`<div class="sh-row tm-pick" ${act('teamPushPickTrk',k)}><span class="rm-chk${_tmPush.trk===k?' on':''}"></span><span><b>${escHtml(t.name)}</b><small>위치 ${(t.pts||[]).length}개</small></span></div>`;
 });
 });
 body=`<div class="ui-btns"><div class="ui-btn block sm" ${act('teamPushFile','trk')}>파일에서(GPX · KML)</div></div>`+
@@ -37041,7 +37041,7 @@ _tmPushed(await teamPushPoints(pts,_tmPush.to,base),`포인트 ${pts.length}개`
 }else{
 let pts=[];try{pts=_parseTrackFile(text);}catch(e){_swallow(e);}
 if(pts.length<2){uiAlert('파일에서 트랙(경로)을 찾지 못했습니다.\n(GPX rte/trk / KML LineString 지원)');return;}
-if(!(await uiConfirm(`"${base}" 트랙(${pts.length}점)을 ${_tmPush.to.length?`${_tmPush.to.length}대에`:'그룹 전체에'} 보낼까요?`,{okText:'보내기'})))return;
+if(!(await uiConfirm(`"${base}" 트랙(위치 ${pts.length}개)을 ${_tmPush.to.length?`${_tmPush.to.length}대에`:'그룹 전체에'} 보낼까요?`,{okText:'보내기'})))return;
 _tmPushed(await teamPushTrack({name:base,pts},_tmPush.to),`트랙 "${base}"`);
 }
 });

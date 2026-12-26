@@ -53,7 +53,7 @@ function _darkHint(first) {
   const el = document.querySelector('#dark-ov .dk-hint'); if (!el) return;
   const rec = typeof _trkRec !== 'undefined' && _trkRec;
   const n = rec && typeof _trkPts !== 'undefined' ? _trkPts.length : 0;
-  el.innerHTML = `${rec ? `<b>● 기록 중</b> · ${n}점` : `<b>기록 중이 아닙니다</b> — 비행 시작을 먼저 누르세요`}<br>` +
+  el.innerHTML = `${rec ? `<b>● 기록 중</b> · 위치 ${n}개` : `<b>기록 중이 아닙니다</b> — 비행 시작을 먼저 누르세요`}<br>` +
     (first ? '화면을 끈 것처럼 둡니다 · GPS · 기록 · 경보는 그대로<br>두 번 누르면 화면을 켭니다' : '한 번 더 누르면 화면을 켭니다');
   el.style.top = `${20 + Math.random() * 55}%`;
   el.classList.add('on');

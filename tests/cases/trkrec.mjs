@@ -67,7 +67,7 @@ async function runOn(page, t) {
   t.eq(back.rec, true, '다시 열린 뒤에도 녹화 중이다');
   t.eq(back.n, 6, `그때까지 찍은 점이 그대로다 (${back.n}점)`);
   t.eq(back.dlg, false, '이어 갈지 묻는 창을 띄우지 않는다');
-  t.ok(/이어갑니다/.test(back.toast), `이어 간다는 것만 짧게 알린다 (${back.toast})`);
+  t.ok(/항적 녹화를 이어갑니다 — 위치 6개 저장됨/.test(back.toast) && !/\d점/.test(back.toast), `이어 간다는 것만 짧게 알린다 — 점수로 읽히지 않게 '위치 N개' (${back.toast})`);
   t.eq(back.line, 6, '지도에 그때까지의 녹화 항적이 다시 그려진다');
   t.eq(back.trail, 3, `지도의 지나온 자리(초록 선)도 남는다 (${back.trail}점)`);
 
@@ -133,7 +133,7 @@ async function runOn(page, t) {
   await page.waitForTimeout(2200);
   const legacy = await page.evaluate(() => ({
     rec: _trkRec, dlg: document.querySelector('.ui-dlg-back')?.innerText || '' }));
-  t.ok(!legacy.rec && /2점이 복구/.test(legacy.dlg), '옛 형식 백업도 읽어 묻는다');
+  t.ok(!legacy.rec && /위치 2개\)을 되살렸습니다/.test(legacy.dlg), '옛 형식 백업도 읽어 묻는다');
 
   // ── ⑥ 녹화를 끝내면 지도 위 녹화선과 백업을 걷는다 ──────────────────
   const stop = await page.evaluate(async (fixSrc) => {

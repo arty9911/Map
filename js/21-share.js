@@ -288,7 +288,7 @@ async function trackApplyToPlan(g, opts) {
   const len = t => t.pts.reduce((s, p, i) => i ? s + distance(t.pts[i - 1].lat, t.pts[i - 1].lon, p.lat, p.lon) : 0, 0);
   const t = g.trks.slice().sort((a, b) => len(b) - len(a))[0];
   const R = trackToWps(t.pts);
-  const msg = `트랙 '${t.name}' (${t.pts.length.toLocaleString()}점 · ${len(t).toFixed(1)}NM)\n→ 웨이포인트 ${R.wps.length}개${R.tol ? ` (선에서 ${R.tol}NM 안으로 줄임)` : ''}\n\n` +
+  const msg = `트랙 '${t.name}' (위치 ${t.pts.length.toLocaleString()}개 · ${len(t).toFixed(1)}NM)\n→ 웨이포인트 ${R.wps.length}개${R.tol ? ` (선에서 ${R.tol}NM 안으로 줄임)` : ''}\n\n` +
     (S.wps.length ? `지금 비행계획(${S.wps.length} WPT)을 바꿀까요?` : '비행계획으로 넣을까요?');
   const ok = o.yes || await uiConfirm(msg, { okText: S.wps.length ? '바꾸기' : '넣기', cancelText: '취소' });
   if (!ok) return null;

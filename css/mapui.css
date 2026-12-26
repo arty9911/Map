@@ -134,6 +134,7 @@
 .leaflet-popup-content [style*="color:#00796b"] { color: #5fe0b8 !important; }
 .leaflet-popup-content [style*="color:#b26a00"], .leaflet-popup-content [style*="color:#a86b00"],
 .leaflet-popup-content [style*="color:#b8860b"] { color: #ffcc44 !important; }
+.leaflet-popup-content .map-lp-ft { color: #ffd54f !important; }   /* 길게 누르기 창의 표고(ft) — 노랑, 2026-12 사용자 요청 */
 .leaflet-popup-content [style*="color:#8e44ad"] { color: #d6a8ff !important; }
 .leaflet-popup-content [style*="color:#558b2f"] { color: #9ccc65 !important; }
 .leaflet-popup-content [style*="background:#eee"], .leaflet-popup-content [style*="background:#eef3f7"],

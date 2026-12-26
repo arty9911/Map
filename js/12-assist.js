@@ -75,7 +75,7 @@ async function diagCollect() {
   try {
     gpsRows.push(['마지막 위치', _diagAge(typeof lastGpsMs !== 'undefined' ? lastGpsMs : 0)]);
     if (typeof _gpsLastAcc !== 'undefined' && _gpsLastAcc != null) gpsRows.push(['정확도', Math.round(_gpsLastAcc) + ' m']);
-    if (typeof _trkRec !== 'undefined') gpsRows.push(['항적 녹화', _trkRec ? `녹화 중 · ${_trkPts.length}점` : '꺼짐']);
+    if (typeof _trkRec !== 'undefined') gpsRows.push(['항적 녹화', _trkRec ? `녹화 중 · 위치 ${_trkPts.length}개` : '꺼짐']);
   } catch (e) { _swallow(e); }
   sec.push({ t: 'GPS', rows: gpsRows });
   // 저장 공간

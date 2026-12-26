@@ -137,7 +137,7 @@ async function _trkStop(opts) {
   _trkRedraw();        // 녹화를 끝내면 지도 위 녹화선도 걷는다
   try { if (typeof flightBtnRender === 'function') flightBtnRender(); } catch (e) { _swallow(e); }
   _trkClearBackup();   // 정상 종료 → 백업 불필요
-  if (_trkPts.length < 2) { if (!(opts && opts.quiet)) uiAlert('기록된 항적이 없습니다 (2점 미만).'); return; }
+  if (_trkPts.length < 2) { if (!(opts && opts.quiet)) uiAlert('저장할 항적이 없습니다 — 녹화된 위치가 2개보다 적습니다.'); return; }
   // 비행 기록(기기 안 IndexedDB)에 먼저 담는다 — Track & Point → ✈ 비행 기록 에서
   // 지도 위에 다시 볼 수 있다(13-logbook.js). 담지 못했으면 종전처럼 '지금 저장하지
   // 않으면 사라진다' 고 알린다.
@@ -150,7 +150,7 @@ async function _trkStop(opts) {
   let dl = false;
   try { _trkDownload(fname, _trkToGpx(_trkPts), 'application/gpx+xml'); dl = true; } catch (e) { _swallow(e); }
   if (opts && opts.quiet) return;
-  await uiAlert((saved ? `항적 ${_trkPts.length}점(${mins}분)을 비행 기록에 저장했습니다.\n` : `항적 ${_trkPts.length}점(${mins}분)을 기록했습니다.\n`) +
+  await uiAlert((saved ? `항적(${mins}분 · 위치 ${_trkPts.length}개)을 비행 기록에 저장했습니다.\n` : `항적(${mins}분 · 위치 ${_trkPts.length}개)을 기록했습니다.\n`) +
     (dl ? `기기의 다운로드 폴더에 ${fname} 로도 저장했습니다.` : 'GPX 파일로 저장하지 못했습니다 — CDU → Track & Point 에서 다시 내보내십시오.') +
     (saved ? `\n\nCDU → Track & Point → ✈ 비행 기록 에서 지도에 다시 볼 수 있습니다.` : ''));
 }
@@ -198,8 +198,8 @@ function _trkRestoreOnStart() {
     _trkStartTimer();
     const gapMin = Math.round((Date.now() - lastT) / 60000);
     try {
-      uiToast(`항적 기록을 이어갑니다 — ${pts.length}점` +
-              (gapMin >= 1 ? ` (화면 밖 ${gapMin}분은 비어 있습니다)` : ''), null, 4000);
+      uiToast(`항적 녹화를 이어갑니다 — 위치 ${pts.length}개 저장됨` +
+              (gapMin >= 1 ? ` (앱이 꺼져 있던 ${gapMin}분은 기록되지 않았습니다)` : ''), null, 4000);
     } catch(e) { _swallow(e); }
     return;
   }
@@ -207,7 +207,7 @@ function _trkRestoreOnStart() {
   setTimeout(async () => {
     const from = new Date(pts[0].t), p2 = n => String(n).padStart(2, '0');
     const resume = await uiConfirm(
-      `이전 세션에서 녹화 중이던 항적 ${pts.length}점이 복구되었습니다.\n` +
+      `지난번에 녹화 중이던 항적(위치 ${pts.length}개)을 되살렸습니다.\n` +
       `(시작: ${p2(from.getHours())}:${p2(from.getMinutes())})`,
       { okText: '이어서 녹화', cancelText: '저장하고 종료' }
     );

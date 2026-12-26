@@ -62,6 +62,8 @@ export async function run(page, t) {
     `누른 바로 그 자리다 (${at && at.lat.toFixed(5)}, ${at && at.lon.toFixed(5)})`);
   t.ok(txt && txt.includes(at.dms) && txt.includes(P.lat.toFixed(5)), '좌표를 도·분·초와 소수로 보여 준다');
   t.ok(txt && /표고 1,640 ft \(500 m\)/.test(txt), `표고를 ft·m 로 보여 준다 (${(txt || '').match(/표고[^지]*/)})`);
+  const ftCol = await page.evaluate(() => { const b = document.querySelector('.leaflet-popup-content .map-lp-ft'); return b ? b.textContent + '|' + getComputedStyle(b).color : ''; });
+  t.ok(/^1,640 ft\|rgb\(255, 213, 79\)$/.test(ftCol), `표고(ft)는 노란 글자 (${ftCol})`);
   t.ok(txt && /건물·장애물/.test(txt), '지형 높이일 뿐 장애물은 빠져 있다고 밝힌다');
   t.ok(txt && /현재 위치에서 \d{3}°M · [\d.]+NM/.test(txt), '현재 위치에서의 방위·거리도 보여 준다');
   t.eq(at.mark, true, '누른 자리에 점을 찍어 둔다');
