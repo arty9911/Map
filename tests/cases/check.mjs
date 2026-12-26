@@ -48,7 +48,7 @@ export async function run(page, t) {
     uiConfirm = keepU; window.fetch = keepF; localStorage.removeItem('errRepDay'); localStorage.removeItem('errRepUrl');
     return out;
   });
-  t.ok(['보안 연결(HTTPS)', '위치 권한', 'GPS 정확도', '나침반 · 자세 센서', '화면 꺼짐 막기', '저장 공간', '비행 기록 저장소(IndexedDB)', '카메라 QR 읽기', 'USB 수신기(ADS-B · AIS)', '주변 선박(Open Waters)'].every(n => r.names.includes(n)),
+  t.ok(['보안 연결(HTTPS)', '위치 권한', 'GPS 정확도', '나침반 · 자세 센서', '화면 꺼짐 막기', '저장 공간', '비행 기록 저장소(IndexedDB)', '카메라 QR 읽기', 'USB 수신기(ADS-B)'].every(n => r.names.includes(n)) && !r.names.some(n => /선박|AIS/.test(n)),
     `점검 항목 ${r.names.length}개 — 권한 · 센서 · 저장 · 장치 · 연결`);
   t.ok(r.ms < 15000 && r.relay && r.relay.st === 'bad' && /QR/.test(r.relay.v), `연결이 막히면 빨리 '닿지 않음'과 대안 (${r.ms}ms)`);
   t.ok(/✓/.test(r.ui) && /GPS 시험/.test(r.ui) && /보고서 복사/.test(r.ui), '점검 화면 — 결과 · GPS 시험 · 복사');

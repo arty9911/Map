@@ -6,7 +6,7 @@
 //             주소 찾기 · 비상 착륙 후보가 모두 OSM 자료다(위성 바탕일 때도 남긴다)
 //   · 위성  — Esri(타일 층이 스스로 붙인다) · 레이더 — RainViewer(층이 스스로)
 //   · TAWS 지형 색칠 · 3D — Terrain Tiles(Mapzen/Tilezen · AWS)
-//   · 낙뢰 — 기상청 · 주변 항공기 — adsb.lol(ODbL) / airplanes.live · 주변 선박 — Open Waters 의 사건마다 붙은 표기
+//   · 낙뢰 — 기상청 · 주변 항공기 — adsb.lol(ODbL) / airplanes.live
 // 3D(MapLibre)는 지도 안의 (i) 단추로 따로 보인다(04-map).
 let _creditCtl = null;
 const _credits = new Map();           // 칸 → 지금 붙어 있는 글(HTML)
@@ -33,8 +33,6 @@ function creditSync() {
   mapCredit('lgt', typeof lgtOn !== 'undefined' && lgtOn ? CREDIT.lgt : null);
   const adsbNet = typeof adsbOn !== 'undefined' && adsbOn && !(typeof rxLive === 'function' && rxLive()) && typeof _adsb !== 'undefined';
   mapCredit('adsb', adsbNet ? CREDIT[_adsb.src] || null : null);
-  const ais = typeof aisOn !== 'undefined' && aisOn && typeof aisAttribution === 'function' ? aisAttribution() : [];
-  mapCredit('ais', ais.length ? `선박 ${ais.map(escHtml).join(' · ')}` : null);
 }
 (function creditInit() {
   if (typeof leafMap === 'undefined' || !L.control || !L.control.attribution) return;

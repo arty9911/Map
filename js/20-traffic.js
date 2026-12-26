@@ -201,11 +201,9 @@ function _adsbDraw() {
 function _adsbTag() {
   let el = document.getElementById('tfc-tag');
   const wrap = document.getElementById('map-wrap');
-  const ais = typeof aisOn !== 'undefined' && aisOn;
-  if (!adsbOn && !ais) { if (el) el.remove(); return; }
+  if (!adsbOn) { if (el) el.remove(); return; }
   if (!el && wrap) { el = document.createElement('div'); el.id = 'tfc-tag'; wrap.appendChild(el); }
   if (!el) return;
-  if (!adsbOn) { el.className = ''; el.innerHTML = '⛴'; try { _rxTagSync(); } catch (e) { _swallow(e); } return; }
   const list = adsbList(), near = list.map(a => trafficRel(a, S.lat, S.lon, S.alt)).filter(r => r.lv);
   // 인터넷 자료가 묵었으면(받지 못함 · 오프라인) 늘 알린다 — 수신기가 살아 있으면 인터넷은 쉬는 것이라 빼고
   const rx = typeof rxLive === 'function' && rxLive();
