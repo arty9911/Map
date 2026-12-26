@@ -216,3 +216,55 @@ function _lyPanelSync() {
 
 try { _ndbDraw(); _rwyDraw(); } catch (e) { _swallow(e); }
 appRegister({ ndbToggle, rwyToggle });   // 층 패널 줄(data-onchange)
+
+// ── 레이어 묶음 — 지금 켜고 끈 층을 이름 붙여 두고 한 번에 되돌린다(VFR Mate 1차 의견 8) ──
+// 층 스위치는 저마다 기기에 남지만(다시 열어도 그대로), '산불 진화용' · '이동 비행용' 처럼 여러 벌을 갈아 쓰려면 묶음이 있어야 한다.
+// 묶음 = 아래 열쇠들의 저장 값 그대로. 불러오면 값을 되쓰고 앱을 다시 연다(층마다 켤 때 하는 일을 다시 하지 않아도 되게).
+const LY_PRESET_KEYS = ['mapKind', 'aspcOn', 'awyCat', 'fixLayerOn', 'ndbOn', 'rwyOn', 'kfsOn', 'heliOn', 'padOn', 'obstOn', 'obstWarn', 'msaOn',
+  'lmOn', 'lmKindOff', 'routeHazOn', 'worldAptOn', 'vfrOn', 'vfrHide', 'droneOn', 'adsbOn', 'radarOn', 'sigmetOn', 'lgtOn', 'elcOn',
+  'seaWaveOn', 'mtLayerOn', 'tawsMode'];
+const LY_PRESET_MAX = 10;
+function lyPresets() { const o = appStore.get('layerPresets', {}); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }
+function lyPresetSnap() {
+  const v = {};
+  LY_PRESET_KEYS.forEach(k => { const x = appStore.str(k); if (x !== null) v[k] = x; });
+  return v;
+}
+async function lyPresetSave() {
+  const all = lyPresets();
+  const name = String((await uiPrompt('이 레이어 묶음의 이름', '', { okText: '저장' })) || '').trim().slice(0, 20);
+  if (!name) return;
+  if (!all[name] && Object.keys(all).length >= LY_PRESET_MAX) { uiAlert(`묶음은 ${LY_PRESET_MAX}개까지 둘 수 있습니다 — 하나를 지우고 저장하십시오.`); return; }
+  if (all[name] && !(await uiConfirm(`'${name}' 묶음을 지금 레이어로 바꿀까요?`, { okText: '바꾸기' }))) return;
+  all[name] = { t: Date.now(), v: lyPresetSnap() };
+  appStore.set('layerPresets', all);
+  uiToast(`레이어 묶음 '${name}' 저장`);
+  lyPresetOpen();
+}
+async function lyPresetLoad(name) {
+  const p = lyPresets()[name];
+  if (!p || !p.v) return;
+  if (!(await uiConfirm(`'${name}' 레이어로 바꿀까요?\n앱을 다시 열어 적용합니다(비행 계획 · 기록은 그대로).`, { okText: '바꾸기' }))) return;
+  lyPresetApply(p.v);
+  try { location.reload(); } catch (e) { _swallow(e); }
+}
+// 묶음에 없는 열쇠는 지운다(기본값으로) — 저장할 때 기본값이던 층이 지금 켜져 있으면 그것도 되돌린다
+function lyPresetApply(v) {
+  LY_PRESET_KEYS.forEach(k => { if (Object.prototype.hasOwnProperty.call(v, k)) appStore.setStr(k, String(v[k])); else appStore.del(k); });
+}
+async function lyPresetDel(name) {
+  const all = lyPresets();
+  if (!all[name] || !(await uiConfirm(`'${name}' 묶음을 지울까요?`, { okText: '지우기', danger: true }))) return;
+  delete all[name]; appStore.set('layerPresets', all); lyPresetOpen();
+}
+function lyPresetOpen() {
+  const all = lyPresets(), names = Object.keys(all).sort((a, b) => (all[b].t || 0) - (all[a].t || 0));
+  const rows = names.map(n => `<div class="ly-pre-row"><b>${escHtml(n)}</b><span class="aspc-sub">${all[n].t ? new Date(all[n].t).toLocaleDateString('ko-KR') : ''}</span>` +
+    `<button class="ui-btn primary sm" ${act('lyPresetLoad', n)}>불러오기</button><button class="ui-btn danger sm" ${act('lyPresetDel', n)}>지우기</button></div>`).join('');
+  uiSheetOpen('lypreset', '레이어 묶음', `<div class="ly-pre">` +
+    `<p class="aspc-sub">지금 켜고 끈 층(바탕 지도 · 공역 · 항로 · 헬기장 · 장애물 · 랜드마크 · 기상 …)을 이름 붙여 두고 한 번에 되돌립니다. 이 기기에만 남습니다.</p>` +
+    `<button class="ui-btn primary" data-act="lyPresetSave">＋ 지금 레이어를 묶음으로 저장</button>` +
+    (rows || `<div class="ui-empty-d" style="padding:8px 2px;">저장한 묶음이 없습니다.</div>`) + `</div>`);
+}
+appOn('layers:rows', () => `<div class="aspc-item" data-act="lyPresetOpen" style="color:#8ac6ff;">💾 레이어 묶음 저장 · 불러오기 <span class="aspc-sub">${Object.keys(lyPresets()).length}개</span></div>`);
+appRegister({ lyPresetOpen, lyPresetSave, lyPresetLoad, lyPresetDel });

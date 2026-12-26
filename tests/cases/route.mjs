@@ -159,6 +159,32 @@ export async function run(page, t) {
     `다리만 끄면 다리만 빠지고 기기에 남는다 (${lmr.noBridge.join(' · ')} / ${lmr.kept})`);
   t.ok(overpass >= 2, `OSM 을 거쳐 받았다(${overpass}번)`);
 
+  // ── 레이어 묶음(12-layers) — 저장 · 되돌리기 ───────────────────────────
+  const lp = await page.evaluate(async () => {
+    const keep = { p: localStorage.getItem('layerPresets'), lm: localStorage.getItem('lmOn'), k: localStorage.getItem('lmKindOff'), m: localStorage.getItem('mapKind') };
+    const kp = uiPrompt, kc = uiConfirm, kr = location.reload;
+    try {
+      appStore.set('lmOn', false); appStore.set('lmKindOff', ['bridge']); localStorage.removeItem('mapKind');
+      window.uiPrompt = async () => '산불 진화'; window.uiConfirm = async () => true;
+      await lyPresetSave();
+      const sheet = (document.getElementById('ui-sheet-back') || document.body).innerText;
+      const saved = lyPresets()['산불 진화'];
+      // 바꾼 뒤 되돌리기(다시 열기는 막고 값만 본다)
+      appStore.set('lmOn', true); localStorage.removeItem('lmKindOff'); appStore.setStr('mapKind', 'osm');
+      lyPresetApply(saved.v);
+      const after = { lm: appStore.get('lmOn', null), k: JSON.stringify(appStore.get('lmKindOff', null)), m: appStore.str('mapKind') };
+      const row = appCollect('layers:rows').join('');
+      await lyPresetDel('산불 진화');
+      return { sheet, keys: Object.keys(saved.v).sort().join(','), after, row, gone: !lyPresets()['산불 진화'] };
+    } finally {
+      window.uiPrompt = kp; window.uiConfirm = kc; try { uiSheetClose(); } catch (e) { /* */ }
+      for (const [k, v] of [['layerPresets', keep.p], ['lmOn', keep.lm], ['lmKindOff', keep.k], ['mapKind', keep.m]]) v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v);
+    }
+  });
+  t.ok(/산불 진화/.test(lp.sheet) && /lmKindOff/.test(lp.keys) && /lmOn/.test(lp.keys) && !/mapKind/.test(lp.keys), `레이어 묶음 저장 — 켜고 끈 층 값만 (${lp.keys})`);
+  t.ok(lp.after.lm === false && lp.after.k === '["bridge"]' && lp.after.m === null && /lyPresetOpen/.test(lp.row) && lp.gone,
+    `불러오면 저장한 때로 — 그때 기본값이던 바탕 지도도 기본으로 (${JSON.stringify(lp.after)})`);
+
   // ── Overpass 묻기 한 곳 · 칸 캐시 덜기 ──────────────────────────────
   const ov = await page.evaluate(async () => {
     const keepF = window.fetch, hits = [], keepGood = _ovGood;

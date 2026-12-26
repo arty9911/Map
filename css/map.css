@@ -326,6 +326,10 @@ body.split-mode.split-pfd #left-panel.solo-panel-visible { flex: 0 0 42% !import
 }
 .aspc-item input { accent-color: #ba68c8; margin: 0; }
 .aspc-sub { color: #8a97a5; font-size: 11px; }   /* 줄 끝 보조 글(개수 · 줌) */
+/* 레이어 묶음(12-layers lyPresetOpen) */
+.ly-pre { display: flex; flex-direction: column; gap: 8px; }
+.ly-pre-row { display: flex; align-items: center; gap: 8px; padding: 6px 2px; border-top: 1px solid rgba(255,255,255,.08); }
+.ly-pre-row b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .aspc-item.lm-kind, #awy-panel .aspc-item.lm-kind { padding-left: 30px; }   /* 랜드마크 종류(24-route) — 위 줄 아래로 들여 쓴다 */
 /* INFO 찾기 — 창을 내려도 위에 붙어 있다 */
 .info-q-wrap { position: sticky; top: -8px; z-index: 1; margin: -8px -8px 4px; padding: 8px 8px 6px; background: rgba(8,14,8,0.98); border-bottom: 1px solid #2a3a20; }
