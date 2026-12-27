@@ -73,7 +73,7 @@ function _armyChanged() {
 
 // ── 지도 ──
 // 덧말(KML 설명: 활주로 · 장주 · 주파수 · 전화)은 여러 줄 — 주파수 줄(TWR · GND · GCA …)은 굵게
-const ARMY_FREQ_RE = /TWR|GND|GCA|APP|RDO|OPS|COPTER/i;
+const ARMY_FREQ_RE = /TWR|GND|GCA|APP|RDO|OPS|COPTER|VOR|ILS/i;
 function _armyNoteHtml(note) {
   return String(note || '').split('\n').filter(Boolean)
     .map(l => ARMY_FREQ_RE.test(l) ? `<b style="color:#33691e">${escHtml(l)}</b>` : escHtml(l)).join('<br>');
