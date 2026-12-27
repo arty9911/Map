@@ -38864,7 +38864,7 @@ try{_lyPanelSync();}catch(e){_swallow(e);}
 
 
 
-var ARMY_FREQ_RE= /TWR|GND|GCA|APP|RDO|OPS|COPTER/i;
+var ARMY_FREQ_RE= /TWR|GND|GCA|APP|RDO|OPS|COPTER|VOR|ILS/i;
 function _armyNoteHtml$$b(note){
 return String(note||'').split('\n').filter(Boolean)
 .map(l=>ARMY_FREQ_RE.test(l)?`<b style="color:#33691e">${escHtml(l)}</b>`:escHtml(l)).join('<br>');

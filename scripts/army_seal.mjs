@@ -106,10 +106,10 @@ export function kmlRead(txt) {
   const out = [];
   for (const m of txt.matchAll(/<Placemark\b[\s\S]*?<\/Placemark>/g)) {
     const pm = m[0], tag = k => (pm.match(new RegExp(`<${k}>([\\s\\S]*?)</${k}>`)) || [])[1] || '';
-    const pt = tag('Point') && (tag('coordinates').trim().split(/[\s,]+/));
+    const pt = tag('coordinates').trim().split(/[\s,]+/);   // 첫 좌표(점 · 선 모두)
     const desc = _x(tag('description')).replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '')
       .split('\n').map(l => l.replace(/[ \t\u00a0]+/g, ' ').trim()).filter(Boolean).join('\n');
-    out.push({ name: _x(tag('name')).trim(), desc, lat: pt ? +pt[1] : NaN, lon: pt ? +pt[0] : NaN });
+    out.push({ name: _x(tag('name')).trim(), desc, lat: +pt[1], lon: +pt[0] });
   }
   return out;
 }
@@ -117,7 +117,7 @@ export function kmlMerge(data, pms) {
   const near = (a, b) => Math.hypot(a.lat - b[0], (a.lon - b[1]) * 0.8) < 0.01;   // 약 1km
   let nb = 0, nr = 0;
   data.b.forEach(b => {
-    const k = pms.find(p => p.desc && /\(([A-Z]-\d+)/.test(p.name) && p.name.match(/\(([A-Z]-\d+)/)[1] === b[0]);
+    const k = pms.find(p => p.desc && isFinite(p.lat) && !/마일/.test(p.name) && /\(([A-Z]-\d+)/.test(p.name) && p.name.match(/\(([A-Z]-\d+)/)[1] === b[0] && Math.hypot(p.lat - b[3], (p.lon - b[4]) * 0.8) < 0.05);   // 5km 안 · 반경 원('3마일')은 뺀다
     if (!k) return;
     const left = String(b[5] || '').split(' · ').filter(x => x && !k.desc.includes(x)), extra = left.length ? '\n' + left.join(' · ') : '';
     b[5] = k.desc + extra; nb++;
