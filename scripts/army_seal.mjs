@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 // 육군 비행장 자료 봉하기 — AlpineQuest 지점 파일(.ldk)을 읽어 관리자 열쇠로 암호화한 data/army.sealed.json 을 쓴다
 //
-//   node scripts/army_seal.mjs <파일.ldk> [--out data/army.sealed.json] [--src "이름"]
+//   node scripts/army_seal.mjs <파일.ldk> [--kml 원본.kml] [--out data/army.sealed.json] [--src "이름"]
+//
+// · --kml: 같은 자료의 Google Earth 원본(.kml). .ldk 로 옮기며 빠진 설명(활주로 · 장주 · 주파수 · 전화)을
+//   비행장은 식별(G-103 …)로, 보고 지점은 이름 + 1km 안으로 맞춰 덧붙인다. 좌표 · 목록은 .ldk(새 판) 그대로.
 //
 // · 원본 파일은 저장소에 두지 않는다(공개 저장소) — 봉한 파일만 올린다. 앱은 관리자 비밀번호로 풀어 그 기기에만 둔다(js/34-army.js).
 // · 봉하기는 건의사항과 같은 관리자 공개 열쇠(js/33-feedback.js FB_KEYS.pub · ECDH P-256 → SHA-256 → AES-256-GCM)로 한다.
@@ -17,6 +20,7 @@ const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv.splice(i, 2)[1] : d; };
 const OUT = path.resolve(ROOT, opt('--out', 'data/army.sealed.json'));
 const SRC = opt('--src', '');
+const KML = opt('--kml', '');
 const IN = argv[0];
 if (!IN) { console.error('쓰는 법: node scripts/army_seal.mjs <파일.ldk> [--out …] [--src "이름"]'); process.exit(2); }
 
@@ -96,6 +100,36 @@ export function armyPack(feats, src) {
   return { v: 1, src: src || '', t: new Date().toISOString().slice(0, 10), b, r, l };
 }
 
+// ── KML 설명 덧붙이기 ──
+const _x = t => String(t || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+export function kmlRead(txt) {
+  const out = [];
+  for (const m of txt.matchAll(/<Placemark\b[\s\S]*?<\/Placemark>/g)) {
+    const pm = m[0], tag = k => (pm.match(new RegExp(`<${k}>([\\s\\S]*?)</${k}>`)) || [])[1] || '';
+    const pt = tag('Point') && (tag('coordinates').trim().split(/[\s,]+/));
+    const desc = _x(tag('description')).replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '')
+      .split('\n').map(l => l.replace(/[ \t\u00a0]+/g, ' ').trim()).filter(Boolean).join('\n');
+    out.push({ name: _x(tag('name')).trim(), desc, lat: pt ? +pt[1] : NaN, lon: pt ? +pt[0] : NaN });
+  }
+  return out;
+}
+export function kmlMerge(data, pms) {
+  const near = (a, b) => Math.hypot(a.lat - b[0], (a.lon - b[1]) * 0.8) < 0.01;   // 약 1km
+  let nb = 0, nr = 0;
+  data.b.forEach(b => {
+    const k = pms.find(p => p.desc && /\(([A-Z]-\d+)/.test(p.name) && p.name.match(/\(([A-Z]-\d+)/)[1] === b[0]);
+    if (!k) return;
+    const left = String(b[5] || '').split(' · ').filter(x => x && !k.desc.includes(x)), extra = left.length ? '\n' + left.join(' · ') : '';
+    b[5] = k.desc + extra; nb++;
+  });
+  data.r.forEach(r => {
+    if (r[3]) return;
+    const k = pms.find(p => p.desc && p.name.replace(/\s+/g, ' ') === r[0] && near(p, [r[1], r[2]]));
+    if (k) { r[3] = k.desc.replace(/\n/g, ' · '); nr++; }
+  });
+  return { nb, nr };
+}
+
 // ── 봉하기(js/33-feedback.js fbSeal 과 같은 꼴) ──
 async function seal(obj, pubB64) {
   const S = globalThis.crypto.subtle, P = { name: 'ECDH', namedCurve: 'P-256' };
@@ -114,6 +148,7 @@ const fbSrc = fs.readFileSync(path.join(ROOT, 'js/33-feedback.js'), 'utf8');
 const PUB = (fbSrc.match(/pub:\s*'([^']+)'/) || [])[1];
 if (!PUB) { console.error('js/33-feedback.js 에서 관리자 공개 열쇠(FB_KEYS.pub)를 찾지 못했습니다'); process.exit(1); }
 const data = armyPack(ldkRead(fs.readFileSync(IN)), SRC || path.basename(IN).replace(/\.(kmz\.)?ldk$/i, ''));
+if (KML) { const m = kmlMerge(data, kmlRead(fs.readFileSync(KML, 'utf8'))); console.log(`KML 설명 — 비행장 ${m.nb} · 보고 지점 ${m.nr}`); }
 if (process.env.ARMY_DUMP) fs.writeFileSync(process.env.ARMY_DUMP, JSON.stringify(data, null, 1));   // 풀어 본 꼴(저장소 밖에 둔다)
 const box = await seal(data, PUB);
 fs.writeFileSync(OUT, JSON.stringify(box) + '\n');
