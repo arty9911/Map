@@ -72,12 +72,22 @@ function _armyChanged() {
 }
 
 // ── 지도 ──
+// 덧말(KML 설명: 활주로 · 장주 · 주파수 · 전화)은 여러 줄 — 주파수 줄(TWR · GND · GCA …)은 굵게
+const ARMY_FREQ_RE = /TWR|GND|GCA|APP|RDO|OPS|COPTER/i;
+function _armyNoteHtml(note) {
+  return String(note || '').split('\n').filter(Boolean)
+    .map(l => ARMY_FREQ_RE.test(l) ? `<b style="color:#33691e">${escHtml(l)}</b>` : escHtml(l)).join('<br>');
+}
+function _armyFreq(note) {   // NRST 한 줄 — 주파수 줄 하나(없으면 첫 줄)
+  const ls = String(note || '').split('\n').filter(Boolean);
+  return ls.find(l => ARMY_FREQ_RE.test(l)) || ls[0] || '';
+}
 function _armyBasePopup(h) {
   const nm = escHtml(h.name), ident = h.ident.replace(/['"\\]/g, '');
   const extra = typeof divertTo === 'function' ? [{ label: '↪ 회항', onclick: `divertTo('${ident}',${h.lat},${h.lon})`, fg: '#c62828', bg: '#ffebee' }] : [];
   return _mapSymPopup({
     title: `Ⓗ ${nm}${h.name !== h.id ? ` <span style="font-weight:normal">${escHtml(h.id)}</span>` : ''}`, color: '#558b2f', name: ident, lat: h.lat, lon: h.lon,
-    sub: `육군 비행장${h.icao && h.icao !== h.id ? ` · ${escHtml(h.icao)}` : ''}${h.note ? ` · ${escHtml(h.note)}` : ''}`,
+    sub: `육군 비행장${h.icao && h.icao !== h.id ? ` · ${escHtml(h.icao)}` : ''}${h.note ? `<div class="army-note" style="color:#333;font-size:11px;margin-top:2px;">${_armyNoteHtml(h.note)}</div>` : ''}`,
     note: (_lyFromAc(h.lat, h.lon) || '') + ' — 관리자 자료: 사용 전 해당 부대 허가 · 관제를 확인하십시오', extra,
   });
 }
@@ -150,7 +160,7 @@ appOn('cdu:screen', (mode, container) => {
   const rows = armyNearest(5).filter(h => h.d <= ARMY_NRST_NM).map(h =>
     `<div class="nrst-row heli">` +
       `<div class="nrst-main"><div class="nrst-id">Ⓗ <span>${escHtml(h.name === h.id ? h.id : `${h.name} ${h.id}`)}</span></div>` +
-      `<div class="nrst-sub">육군 비행장${h.icao && h.icao !== h.id ? ` · ${escHtml(h.icao)}` : ''}${h.note ? ` · ${escHtml(h.note)}` : ''}</div></div>` +
+      `<div class="nrst-sub">육군 비행장${h.icao && h.icao !== h.id ? ` · ${escHtml(h.icao)}` : ''}${h.note ? ` · ${escHtml(_armyFreq(h.note))}` : ''}</div></div>` +
       `<div class="nrst-nav"><b>${brg3(h.brg)}°</b><span>${uDistC(h.d)}</span></div>` +
       `<div class="nrst-acts"><div ${act('divertTo', h.ident, h.lat, h.lon)} class="ui-btn danger sm" title="회항">↪</div>` +
       `<div ${act('mapDirectToPoint', h.ident, h.lat, h.lon)} class="ui-btn primary sm">D→</div></div></div>`).join('');
