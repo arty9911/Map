@@ -502,6 +502,7 @@ export async function run(page, t) {
     const zb = [...document.querySelectorAll('#ds-zoom button')].map(b => b.getBoundingClientRect());
     const rail = [...document.querySelectorAll('#map-wrap button, #map-wrap .map-lsk-btn')].filter(b => !b.closest('#ds-zoom') && b.offsetParent && getComputedStyle(b).visibility !== 'hidden')
       .map(b => [b, b.getBoundingClientRect()]).filter(([, q]) => q.width && q.height);
+    r.zRight = zb.every(z => z.left > m2.left + m2.width / 2 && z.right <= m2.right);
     r.zHit = rail.filter(([, q]) => zb.some(z => z.left < q.right - 1 && z.right > q.left + 1 && z.top < q.bottom - 1 && z.bottom > q.top + 1)).map(([b]) => b.id || b.className || b.textContent.trim()).slice(0, 4);
     // ◫ 길게 누르기 — 조합이 차례로 바뀌고, 손을 떼도 나눠 보기는 그대로
     splitComboSet('std');
@@ -512,6 +513,7 @@ export async function run(page, t) {
     splitComboSet('std'); return r;
   });
   t.eq(ph.zHit.join(','), '', '세로 나눠 보기 — +− 단추가 왼쪽 단추 줄과 겹치지 않는다');
+  t.ok(ph.zRight, '나눠 보기 — +− 단추는 지도 창 오른쪽');
   t.ok(ph.lp.join(',') === 'map+,pfd+,std+' && ph.tap === false, `◫ 길게 누르면 조합이 지도 + PFD → PFD + 지도 → 기본, 짧게 누르면 끄기 (${ph.lp.join(',')} · ${ph.tap})`);
   // 가로 폰 나눠 보기(지도 + PFD) — 조작부 글자를 줄여 두 줄로, 자세계 · HSI 는 옆으로 나란히 크게
   await page.setViewportSize({ width: 932, height: 430 });
