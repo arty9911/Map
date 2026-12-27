@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/00-app.js"],[4248,"js/00-splash.js"],[4323,"js/00-storage.js"],[4740,"js/00-ui.js"],[5092,"js/00-lock.js"],[5175,"js/00-consent.js"],[5260,"js/00-icons.js"],[5493,"js/01-state.js"],[6184,"js/01-events.js"],[6325,"js/02-math.js"],[6984,"js/03-pfd.js"],[7957,"js/04-map.js"],[8413,"js/05-gps.js"],[9234,"js/05-gps-map.js"],[10136,"js/06-nav.js"],[10949,"js/06-nav-wpt.js"],[11796,"js/07-loop.js"],[12341,"js/08-ifrdb.js"],[13002,"js/09-session.js"],[14210,"js/09-cdu.js"],[15428,"js/10-tools.js"],[16035,"js/10-mapinfo.js"],[16651,"js/10-notam.js"],[17404,"js/10-geo.js"],[17801,"js/10-mappanel.js"],[17981,"js/11-charts.js"],[18631,"js/11-chartcal.js"],[19520,"js/11-chartgeo.js"],[19949,"js/11-chartview.js"],[20744,"js/11c-charts-relay.js"],[21132,"js/12-assist.js"],[21463,"js/12-layers.js"],[21736,"js/12-design.js"],[22200,"js/12-flight.js"],[22623,"js/13-logbook.js"],[23365,"js/13-trackpoint.js"],[24405,"js/13-route.js"],[24692,"js/13-data.js"],[25030,"js/13-turn.js"],[25357,"js/13-hazard.js"],[26138,"js/13-ops.js"],[26975,"js/13-vsd.js"],[27163,"js/13-wind.js"],[27252,"js/13-gpsalt.js"],[27357,"js/13-search.js"],[27453,"js/13-dataupd.js"],[27713,"js/13-vfr.js"],[28152,"js/13-tips.js"],[28223,"js/13-polish.js"],[28316,"js/14-navaid.js"],[28684,"js/15-mapui.js"],[29418,"js/16-iconui.js"],[29538,"js/16-navauto.js"],[29651,"js/16-radio.js"],[29778,"js/17-ux.js"],[30110,"js/18-design.js"],[30523,"js/19-ptsym.js"],[30975,"js/20-wx.js"],[31425,"js/20-traffic.js"],[31919,"js/20-ops2.js"],[32258,"js/20-offline.js"],[32490,"js/21-power.js"],[32588,"js/21-share.js"],[32944,"js/22-qr.js"],[33253,"js/23-terrain.js"],[33590,"js/23-logpdf.js"],[33793,"js/23-help.js"],[33983,"js/24-route.js"],[34381,"js/24-sync.js"],[34662,"js/26-rx.js"],[34837,"js/26-dark.js"],[34947,"js/26-credit.js"],[35001,"js/27-tiles.js"],[35195,"js/28-check.js"],[35404,"js/29-fcst.js"],[35555,"js/29-team.js"],[36285,"js/29-team-ui.js"],[37108,"js/29-native.js"],[37216,"js/30-mapkind.js"],[37355,"js/31-view3d.js"],[37968,"js/32-smooth.js"],[38065,"js/33-vflight.js"],[38288,"js/33-feedback.js"],[38702,"js/34-world.js"],[38788,"js/34-army.js"],[38954,"js/35-lowwx.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[1526,"js/data/airfield-info.js"],[1573,"js/data/enr-vors.js"],[1618,"js/data/loc-stations.js"],[1782,"js/data/enr-routes.js"],[1849,"js/data/airspace.js"],[2206,"js/data/ndbs.js"],[2333,"js/data/runways.js"],[2421,"js/data/vfr-points.js"],[2721,"js/data/aip-obstacles.js"],[3939,"js/00-app.js"],[4248,"js/00-splash.js"],[4323,"js/00-storage.js"],[4740,"js/00-ui.js"],[5092,"js/00-lock.js"],[5175,"js/00-consent.js"],[5260,"js/00-icons.js"],[5493,"js/01-state.js"],[6184,"js/01-events.js"],[6325,"js/02-math.js"],[6984,"js/03-pfd.js"],[7957,"js/04-map.js"],[8421,"js/05-gps.js"],[9242,"js/05-gps-map.js"],[10144,"js/06-nav.js"],[10957,"js/06-nav-wpt.js"],[11804,"js/07-loop.js"],[12349,"js/08-ifrdb.js"],[13010,"js/09-session.js"],[14218,"js/09-cdu.js"],[15436,"js/10-tools.js"],[16043,"js/10-mapinfo.js"],[16659,"js/10-notam.js"],[17412,"js/10-geo.js"],[17809,"js/10-mappanel.js"],[17989,"js/11-charts.js"],[18639,"js/11-chartcal.js"],[19528,"js/11-chartgeo.js"],[19957,"js/11-chartview.js"],[20752,"js/11c-charts-relay.js"],[21140,"js/12-assist.js"],[21471,"js/12-layers.js"],[21744,"js/12-design.js"],[22208,"js/12-flight.js"],[22631,"js/13-logbook.js"],[23373,"js/13-trackpoint.js"],[24413,"js/13-route.js"],[24700,"js/13-data.js"],[25038,"js/13-turn.js"],[25365,"js/13-hazard.js"],[26146,"js/13-ops.js"],[26983,"js/13-vsd.js"],[27171,"js/13-wind.js"],[27260,"js/13-gpsalt.js"],[27365,"js/13-search.js"],[27461,"js/13-dataupd.js"],[27721,"js/13-vfr.js"],[28160,"js/13-tips.js"],[28231,"js/13-polish.js"],[28324,"js/14-navaid.js"],[28692,"js/15-mapui.js"],[29426,"js/16-iconui.js"],[29546,"js/16-navauto.js"],[29659,"js/16-radio.js"],[29786,"js/17-ux.js"],[30118,"js/18-design.js"],[30531,"js/19-ptsym.js"],[30983,"js/20-wx.js"],[31433,"js/20-traffic.js"],[31927,"js/20-ops2.js"],[32266,"js/20-offline.js"],[32498,"js/21-power.js"],[32596,"js/21-share.js"],[32952,"js/22-qr.js"],[33261,"js/23-terrain.js"],[33598,"js/23-logpdf.js"],[33801,"js/23-help.js"],[33991,"js/24-route.js"],[34389,"js/24-sync.js"],[34670,"js/26-rx.js"],[34845,"js/26-dark.js"],[34955,"js/26-credit.js"],[35009,"js/27-tiles.js"],[35203,"js/28-check.js"],[35412,"js/29-fcst.js"],[35563,"js/29-team.js"],[36293,"js/29-team-ui.js"],[37116,"js/29-native.js"],[37224,"js/30-mapkind.js"],[37363,"js/31-view3d.js"],[37976,"js/32-smooth.js"],[38073,"js/33-vflight.js"],[38296,"js/33-feedback.js"],[38710,"js/34-world.js"],[38796,"js/34-army.js"],[38962,"js/35-lowwx.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -8362,20 +8362,28 @@ uiAlert('바람 데이터 로드 실패. 네트워크를 확인하세요.');
 
 
 
-var AC_ICON_PX=34;
+var AC_ICON_PX=40;
 function makeAircraftIcon$$b(hdg){
 const c=AC_ICON_PX / 2;
 return L.divIcon({
 html:`<div class="ac-marker" style="transform:rotate(${hdg}deg);transform-origin:${c}px ${c}px;">
-      <svg width="${AC_ICON_PX}" height="${AC_ICON_PX}" viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="17" cy="16" r="13" fill="rgba(0,0,0,.18)" stroke="#fff" stroke-width="1" stroke-dasharray="3 2.2" opacity="0.85"/>
-        <rect x="15.9" y="19" width="2.2" height="11" rx="1" fill="#fff" stroke="#000" stroke-width="1"/>
-        <line x1="12.5" y1="30" x2="21.5" y2="30" stroke="#000" stroke-width="3.6" stroke-linecap="round"/>
-        <line x1="12.5" y1="30" x2="21.5" y2="30" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-        <ellipse cx="17" cy="15" rx="4.4" ry="6.6" fill="#fff" stroke="#000" stroke-width="1.4"/>
-        <circle cx="17" cy="10.6" r="1.6" fill="#00b8d4"/>
-        <line x1="5" y1="16" x2="29" y2="16" stroke="#000" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>
-        <line x1="5" y1="16" x2="29" y2="16" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+      <svg width="${AC_ICON_PX}" height="${AC_ICON_PX}" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="17" fill="rgba(20,16,10,.45)"/>
+        <circle cx="20" cy="20" r="17" fill="none" stroke="#fff" stroke-width="1.8" stroke-dasharray="23.7 3" stroke-dashoffset="25.2"/>
+        <circle cx="20" cy="20" r="14.3" fill="none" stroke="#ff8a00" stroke-width="1.3" stroke-dasharray="12 10.46" stroke-dashoffset="-5.2"/>
+        <path d="M20 1.5v4M20 34.5v4M1.5 20h4M34.5 20h4" stroke="#fff" stroke-width="1.8"/>
+        <rect x="19.1" y="23" width="1.8" height="11" rx=".9" fill="#ff7a00" stroke="#000" stroke-width=".6"/>
+        <rect x="15" y="30.6" width="10" height="1.8" rx=".6" fill="#fff" stroke="#000" stroke-width=".6"/>
+        <rect x="14.6" y="30.4" width="1.3" height="2.2" fill="#ff7a00"/><rect x="24.1" y="30.4" width="1.3" height="2.2" fill="#ff7a00"/>
+        <ellipse cx="20" cy="18.6" rx="4.4" ry="7" fill="#fff" stroke="#000" stroke-width="1"/>
+        <path d="M16.4 21.6 Q20 27.8 23.6 21.6 Q20 23 16.4 21.6z" fill="#ff7a00"/>
+        <path d="M16.8 14.6 Q20 9.6 23.2 14.6 Q20 13.4 16.8 14.6z" fill="#1b2a3a"/>
+        <g stroke-linecap="round">
+          <path d="M9 9L31 31M31 9L9 31" stroke="#000" stroke-width="2.4" opacity=".75"/>
+          <path d="M9 9L31 31M31 9L9 31" stroke="#eef2f5" stroke-width="1.3"/>
+          <path d="M9 9l2.2 2.2M31 9l-2.2 2.2M9 31l2.2-2.2M31 31l-2.2-2.2" stroke="#ff7a00" stroke-width="1.8"/>
+        </g>
+        <circle cx="20" cy="20" r="1.5" fill="#cfd6dc" stroke="#000" stroke-width=".6"/>
       </svg></div>`,
 iconSize:[AC_ICON_PX,AC_ICON_PX],iconAnchor:[c,c],className:'',
 });
