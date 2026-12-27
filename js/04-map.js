@@ -403,23 +403,31 @@ async function toggleWind() {
   }
 }
 
-// 내 항공기 — 흰 헬기 + 검은 테(34px). 종전의 초록 24px 는 위성 지도·숲 위에서 묻히고,
-// 빨간 십자(지도 가운데)·빨간 속도 벡터와 섞여 어디가 나인지 찾아야 했다.
-// 기수 쪽에 청록 점 하나 — 돌아간 방향이 한눈에 보인다. (앞으로 1·2·5분 위치는 예측선이 그린다)
-const AC_ICON_PX = 34;
+// 내 항공기 — 위에서 본 흰 · 주황 헬기(꼬리 주황) + 네 날 로터(끝 주황) + 흰 테 · 주황 호 링(40px).
+// 링의 흰 테가 위성 지도 · 숲 위에서도 나를 드러내고, 기수 쪽 조종석(어두운 창)으로 돌아간 방향이 보인다.
+// (앞으로 1·2·5분 위치는 예측선이 그린다)
+const AC_ICON_PX = 40;
 function makeAircraftIcon(hdg) {
   const c = AC_ICON_PX / 2;
   return L.divIcon({
     html:`<div class="ac-marker" style="transform:rotate(${hdg}deg);transform-origin:${c}px ${c}px;">
-      <svg width="${AC_ICON_PX}" height="${AC_ICON_PX}" viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="17" cy="16" r="13" fill="rgba(0,0,0,.18)" stroke="#fff" stroke-width="1" stroke-dasharray="3 2.2" opacity="0.85"/>
-        <rect x="15.9" y="19" width="2.2" height="11" rx="1" fill="#fff" stroke="#000" stroke-width="1"/>
-        <line x1="12.5" y1="30" x2="21.5" y2="30" stroke="#000" stroke-width="3.6" stroke-linecap="round"/>
-        <line x1="12.5" y1="30" x2="21.5" y2="30" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-        <ellipse cx="17" cy="15" rx="4.4" ry="6.6" fill="#fff" stroke="#000" stroke-width="1.4"/>
-        <circle cx="17" cy="10.6" r="1.6" fill="#00b8d4"/>
-        <line x1="5" y1="16" x2="29" y2="16" stroke="#000" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>
-        <line x1="5" y1="16" x2="29" y2="16" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+      <svg width="${AC_ICON_PX}" height="${AC_ICON_PX}" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="17" fill="rgba(20,16,10,.45)"/>
+        <circle cx="20" cy="20" r="17" fill="none" stroke="#fff" stroke-width="1.8" stroke-dasharray="23.7 3" stroke-dashoffset="25.2"/>
+        <circle cx="20" cy="20" r="14.3" fill="none" stroke="#ff8a00" stroke-width="1.3" stroke-dasharray="12 10.46" stroke-dashoffset="-5.2"/>
+        <path d="M20 1.5v4M20 34.5v4M1.5 20h4M34.5 20h4" stroke="#fff" stroke-width="1.8"/>
+        <rect x="19.1" y="23" width="1.8" height="11" rx=".9" fill="#ff7a00" stroke="#000" stroke-width=".6"/>
+        <rect x="15" y="30.6" width="10" height="1.8" rx=".6" fill="#fff" stroke="#000" stroke-width=".6"/>
+        <rect x="14.6" y="30.4" width="1.3" height="2.2" fill="#ff7a00"/><rect x="24.1" y="30.4" width="1.3" height="2.2" fill="#ff7a00"/>
+        <ellipse cx="20" cy="18.6" rx="4.4" ry="7" fill="#fff" stroke="#000" stroke-width="1"/>
+        <path d="M16.4 21.6 Q20 27.8 23.6 21.6 Q20 23 16.4 21.6z" fill="#ff7a00"/>
+        <path d="M16.8 14.6 Q20 9.6 23.2 14.6 Q20 13.4 16.8 14.6z" fill="#1b2a3a"/>
+        <g stroke-linecap="round">
+          <path d="M9 9L31 31M31 9L9 31" stroke="#000" stroke-width="2.4" opacity=".75"/>
+          <path d="M9 9L31 31M31 9L9 31" stroke="#eef2f5" stroke-width="1.3"/>
+          <path d="M9 9l2.2 2.2M31 9l-2.2 2.2M9 31l2.2-2.2M31 31l-2.2-2.2" stroke="#ff7a00" stroke-width="1.8"/>
+        </g>
+        <circle cx="20" cy="20" r="1.5" fill="#cfd6dc" stroke="#000" stroke-width=".6"/>
       </svg></div>`,
     iconSize:[AC_ICON_PX,AC_ICON_PX],iconAnchor:[c,c],className:'',
   });
