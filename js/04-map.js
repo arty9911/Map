@@ -403,19 +403,15 @@ async function toggleWind() {
   }
 }
 
-// 내 항공기 — 위에서 본 흰 · 주황 헬기(꼬리 주황) + 네 날 로터(끝 주황) + 흰 테 · 주황 호 링(40px).
-// 링의 흰 테가 위성 지도 · 숲 위에서도 나를 드러내고, 기수 쪽 조종석(어두운 창)으로 돌아간 방향이 보인다.
+// 내 항공기 — 위에서 본 흰 · 주황 헬기(꼬리 주황) + 네 날 로터(끝 주황), 테 없이 28px.
+// 검은 그림자(.ac-marker)가 위성 지도 · 숲 위에서도 나를 드러내고, 기수 쪽 조종석(어두운 창)으로 돌아간 방향이 보인다.
 // (앞으로 1·2·5분 위치는 예측선이 그린다)
-const AC_ICON_PX = 40;
+const AC_ICON_PX = 28;
 function makeAircraftIcon(hdg) {
   const c = AC_ICON_PX / 2;
   return L.divIcon({
     html:`<div class="ac-marker" style="transform:rotate(${hdg}deg);transform-origin:${c}px ${c}px;">
-      <svg width="${AC_ICON_PX}" height="${AC_ICON_PX}" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="20" cy="20" r="17" fill="rgba(20,16,10,.45)"/>
-        <circle cx="20" cy="20" r="17" fill="none" stroke="#fff" stroke-width="1.8" stroke-dasharray="23.7 3" stroke-dashoffset="25.2"/>
-        <circle cx="20" cy="20" r="14.3" fill="none" stroke="#ff8a00" stroke-width="1.3" stroke-dasharray="12 10.46" stroke-dashoffset="-5.2"/>
-        <path d="M20 1.5v4M20 34.5v4M1.5 20h4M34.5 20h4" stroke="#fff" stroke-width="1.8"/>
+      <svg width="${AC_ICON_PX}" height="${AC_ICON_PX}" viewBox="5 5 30 30" xmlns="http://www.w3.org/2000/svg">
         <rect x="19.1" y="23" width="1.8" height="11" rx=".9" fill="#ff7a00" stroke="#000" stroke-width=".6"/>
         <rect x="15" y="30.6" width="10" height="1.8" rx=".6" fill="#fff" stroke="#000" stroke-width=".6"/>
         <rect x="14.6" y="30.4" width="1.3" height="2.2" fill="#ff7a00"/><rect x="24.1" y="30.4" width="1.3" height="2.2" fill="#ff7a00"/>

@@ -118,7 +118,7 @@ export async function run(page, t) {
     leafMap.setView([S.lat, S.lon], 12, { animate: false });
     return { w: svg && +svg.getAttribute('width'), white: !!(svg && svg.innerHTML.includes('fill="#fff"')), on: rangeRingsOn, r12, r9, lbl };
   });
-  t.ok(ac.w >= 32 && ac.white, `내 항공기는 흰 헬기 + 검은 테, ${ac.w}px`);
+  t.ok(ac.w >= 26 && ac.white, `내 항공기는 흰 헬기(테 없이 작게 — 26px 이상), ${ac.w}px`);
   t.eq(ac.on, true, '거리 링은 처음부터 켜져 있다');
   t.ok(ac.r12.length === 2 && ac.r12[1] === ac.r12[0] * 2 && ac.r9[0] > ac.r12[0], `거리 링은 축척에 맞춰 바뀐다 (줌12 ${ac.r12} · 줌9 ${ac.r9}NM)`);
   t.ok(ac.lbl.every(s => /^[\d.]+NM$/.test(s)), `링 이름표 (${ac.lbl.join(', ')})`);
