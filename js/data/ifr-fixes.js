@@ -8,7 +8,7 @@
 // ─────────────────────────────────────────────────────────────
 // TERMINAL_FIXES 는 js/data/terminal-fixes.js 로 분리했다(로드 순서상 이 파일보다 먼저 실행된다).
 const IFR_FIXES = {
-  // RKPK Gimhae
+  // RKPK Gimhae — BOSPI · NEIAN · PK712 · IDIVU · AKEVI · NOORI 는 2026-12 계기접근 차트(AD 2-21 코딩 표 · 지점 표) 값으로 바로잡음(종전 값은 2~13km 어긋나 있었다)
   'KMH':   { lat: 35.19917, lon: 128.93556 },
   'IKHE':  { lat: 35.1967, lon: 128.9371 },
   'GAYHA': { lat: 35.2229, lon: 128.6318 },
@@ -16,12 +16,12 @@ const IFR_FIXES = {
   'NARAE': { lat: 35.0024, lon: 129.1243 },
   'PEDLO': { lat: 34.98975, lon: 129.13758 },
   'KEVOX': { lat: 35.01436, lon: 128.72978 },
-  'BOSPI': { lat: 35.0900, lon: 128.9370 },
-  'PK712': { lat: 35.1270, lon: 128.9370 },
-  'IDIVU': { lat: 35.1780, lon: 128.9370 },
-  'NEIAN': { lat: 35.1400, lon: 128.9371 },
+  'BOSPI': { lat: 34.97533, lon: 128.96558 },
+  'PK712': { lat: 35.10989, lon: 128.94828 },
+  'IDIVU': { lat: 35.14789, lon: 128.94339 },
+  'NEIAN': { lat: 35.06294, lon: 128.95431 },
   'OVTUS': { lat: 35.11119, lon: 128.65 },
-  'NOORI': { lat: 35.0764, lon: 128.6687 },
+  'NOORI': { lat: 35.03056, lon: 128.77828 },
   'WAYBI': { lat: 35.1430, lon: 128.7300 },
   'ZIKKO': { lat: 35.1960, lon: 128.7790 },
   'DUBUN': { lat: 38.0874, lon: 128.8705 },
@@ -48,7 +48,7 @@ const IFR_FIXES = {
   'BEVSI': { lat: 35.30667, lon: 128.72944 },
   'ATLAX': { lat: 35.36361, lon: 129.075 },
   'OPONO': { lat: 35.30672, lon: 128.7295 },
-  'AKEVI': { lat: 34.9750, lon: 128.9330 },
+  'AKEVI': { lat: 34.97472, lon: 128.96333 },
   'OLMOG': { lat: 35.0900, lon: 128.9370 },
   'BAHDA': { lat: 34.89289, lon: 128.95161 },
   'ARECO': { lat: 35.23947, lon: 128.78308 },
