@@ -489,6 +489,7 @@ function toggleMapOrient() {
   } else {
     btn.textContent = 'N↑'; btn.classList.remove('hdg-up');
     document.getElementById('map').style.transform = ''; _mapRotDeg = 0;
+    _lblUpright(0);
     const ctrl = document.querySelector('.leaflet-control-container');
     if (ctrl) {
       ctrl.style.transform = '';
@@ -589,10 +590,25 @@ function updateAcOnMap(){
 }
 // 지도가 지금 몇 도 돌아가 있는가 — 돌릴 때 적어 둔다(화면에서 되읽지 않는다)
 let _mapRotDeg = 0;
+// HDG↑ 이름표 바로 세우기 — 지도는 -h 로 돌고, 이름표 글자만 +h 로 되돌린다(css/mapui.css --lbl-rot).
+// 1° 아래 차이는 건너뛴다(이름표 수백 개의 모양을 다시 셈하지 않게). 15° 넘게 돌면 겹침 숨기기를 다시 한다.
+let _lblRot = 0, _lblDcRot = 0;
+function _lblUpright(h) {
+  h = Math.round(+h || 0);
+  if (h === _lblRot) return;
+  _lblRot = h;
+  const el = document.getElementById('map');
+  if (el) el.style.setProperty('--lbl-rot', h + 'deg');
+  if (Math.abs(normAS(h - _lblDcRot)) >= 15 || h === 0) {
+    _lblDcRot = h;
+    try { if (typeof mapDeclutterSoon === 'function') mapDeclutterSoon(); } catch (e) { _swallow(e); }
+  }
+}
 function _hdgUpRotate(h) {
   if (!mapHdgUp) return;
   // 확대하지 않는다 — 크기(정사각형)로 모서리를 덮으므로 축척이 그대로다
   document.getElementById('map').style.transform = `rotate(${-h}deg)`;
+  _lblUpright(h);
   const ctrl = document.querySelector('.leaflet-control-container');
   if (ctrl) { ctrl.style.transformOrigin='center center'; ctrl.style.transform=`rotate(${h}deg)`; }
   _mapRotDeg = normAS(-h);

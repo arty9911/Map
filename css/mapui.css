@@ -594,3 +594,11 @@ body.split-mode:not(.split-vert) .ctrl-bar .sw-display {
 body.split-mode:not(.split-vert) .ctrl-bar .cbtn { width: 26px; }
 body.split-mode:not(.split-vert) .ctrl-bar .sw-group { padding: 1px 2px; gap: 2px; }
 body.split-mode:not(.split-vert) .ctrl-bar .nav-src-group .rnp-lbl { display: none; }
+
+/* HDG↑ — 지도째 돌아도 이름표 글자는 바로 선다(js/05-gps-map.js _lblUpright 가 --lbl-rot 를 적는다).
+   rotate 낱 속성은 각 이름표의 transform(가운데 맞춤 · 비스듬히)과 겹쳐 걸린다. 활주로 번호는 활주로를 따라 돈다(빼 둔다). */
+#map .wp-lbl, #map .fix-lbl, #map .vor-lbl, #map .ndb-lbl, #map .vfr-lbl, #map .tp-lbl,
+#map .heli-lbl, #map .hz-lbl, #map .wapt-lbl { rotate: var(--lbl-rot, 0deg); transform-origin: left center; }
+#map .apt-lbl { rotate: var(--lbl-rot, 0deg); transform-origin: center top; }
+#map .army-rp-lbl { rotate: var(--lbl-rot, 0deg); }
+#map .lm-ic span, #map .msa-lbl, #map .ring-lbl { rotate: var(--lbl-rot, 0deg); transform-origin: 0 0; }   /* translate(-50%,-50%) — 기준점을 축으로 */
