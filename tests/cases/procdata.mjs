@@ -37,9 +37,11 @@ export async function run(page, t) {
       for (const kind of ['sids', 'stars', 'approaches'])
         (a[kind] || []).forEach(p => procs.push({ icao, kind, name: p.name, rwy: p.rwy || '', wps: p.wps || [] }));
 
+    // 활주로 시단(RW01)은 공항마다, DME 거리 지점(KWA D17.0)은 방사선마다 다른 곳이다 — 그 절차 안에서만 본다
+    const local = id => /^RW\d/.test(id) || /^[A-Z]{3,4} D\d/.test(id);
     procs.forEach(p => p.wps.forEach(w => {
       if (Number.isFinite(w.lat) && Number.isFinite(w.lon))
-        add(w.ident, w.lat, w.lon, `${p.icao}/${p.name}`);
+        add(local(w.ident) ? `${p.icao}/${/^RW/.test(w.ident) ? '' : p.name + '/'}${w.ident}` : w.ident, w.lat, w.lon, `${p.icao}/${p.name}`);
     }));
     // 절차는 좌표를 생략하고 이름만 적어도 된다 — 앱이 픽스 DB 에서 찾아 쓴다
     // (_resolveWp). 그러니 "좌표 없음"은 그 조회까지 실패했을 때만 문제다.
@@ -138,6 +140,7 @@ export async function run(page, t) {
     for (const icao in IFR_DB) {
       for (const a of (IFR_DB[icao].approaches || [])) {
         if (!/^ILS\s+Z\b/.test(a.name)) continue;
+        if (icao === 'RKSM') continue;   // 서울공항은 미군 TERPS 차트 — ILS Z 도 DME 아크(SOL D14 ARC)로 들어온다
         (a.wps || []).forEach(w => { if (w.arc) bad.push(`${icao} ${a.name} ${w.ident}`); });
       }
     }
@@ -220,14 +223,18 @@ export async function run(page, t) {
     r.solo = _soloCurrent;
     // 접근 절차가 없는 공항은 빈 목록이 아니라 '자료 없음' 으로
     setSolo('plan'); fpIfrPhase = 'app'; fpGo('IFR');
-    document.getElementById('app-icao').value = 'RKSS'; loadStars(); loadApproaches();
-    r.noApp = document.getElementById('app-proc').options[0].textContent;
+    // 18개 공항 모두 접근절차가 있다(2026-12) — 하나를 잠시 비워 본다
+    const keep = IFR_DB.RKSS.approaches; IFR_DB.RKSS.approaches = [];
+    try {
+      document.getElementById('app-icao').value = 'RKSS'; loadStars(); loadApproaches();
+      r.noApp = document.getElementById('app-proc').options[0].textContent;
+    } finally { IFR_DB.RKSS.approaches = keep; }
     r.popup = (() => { const m = []; leafMap.eachLayer(l => { if (l.options && l.options.title && /^RKPK\b/.test(l.options.title)) m.push(l); }); if (!m[0]) return ''; m[0].openPopup(); const h = document.querySelector('.leaflet-popup-content'); const t = h ? h.innerHTML : ''; leafMap.closePopup(); return t; })();
     clearProcPreview(); setSolo('map');
     return r;
   });
   t.ok(pm.depIcao === 'RKPK' && pm.appIcao === 'RKPK', `공항에서 PROC 를 열면 DEP · APP 모두 그 공항 (${pm.depIcao}/${pm.appIcao})`);
-  t.ok(pm.starPrev && pm.appN === 9 && pm.appPts > 0 && pm.appPts <= pm.appWps && pm.solo === 'map',
+  t.ok(pm.starPrev && pm.appN === 6 && pm.appPts > 0 && pm.appPts <= pm.appWps && pm.solo === 'map',
     `STAR · 접근 절차를 고르면 지도에 그리고 🗺 지도 로 연다 (접근 ${pm.appN}개 · 점 ${pm.appPts}/${pm.appWps})`);
   t.ok(/자료 없음/.test(pm.noApp), `접근 절차 자료가 없는 공항은 '자료 없음' (${pm.noApp})`);
   t.ok(/aptProcOpen\('RKPK'\)/.test(pm.popup), '지도 공항 팝업에 SID · STAR · APP 단추');
