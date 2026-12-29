@@ -31871,7 +31871,7 @@ dsTabsApply();
 
 
 
-var DS_SWIPE_ORDER=['pfd','map','cdu'];
+var DS_SWIPE_ORDER=['cdu','map','pfd'];
 var dsSwipeOn=appStore.get('dsSwipe',true)!==false;
 function dsSwipeGo$$b(dir){
 const cur=typeof _soloCurrent!=='undefined'?_soloCurrent:'map';

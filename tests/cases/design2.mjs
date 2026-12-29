@@ -234,12 +234,12 @@ export async function run(page, t) {
       el.dispatchEvent(new TouchEvent('touchend', { touches: [], changedTouches: [touch(x1, 405)], bubbles: true }));
       return _soloCurrent;
     };
-    navGo('plan'); const a = run('fp-wrap', 300, 100);    // 비행계획은 CDU 자리 — 왼쪽으로 밀어도 끝
-    navGo('cdu');  const b = run('cdu-wrap', 100, 320);   // 오른쪽으로 → 앞(MAP)
-    navGo('plan'); const c = run('fp-wrap', 100, 320);    // 비행계획에서도 앞은 MAP
+    navGo('plan'); const a = run('fp-wrap', 100, 320);    // 비행계획은 CDU 자리(맨 왼쪽) — 오른쪽으로 밀어도 끝
+    navGo('cdu');  const b = run('cdu-wrap', 300, 100);   // 왼쪽으로 → 다음(MAP)
+    navGo('plan'); const c = run('fp-wrap', 300, 100);    // 비행계획에서도 다음은 MAP
     return { a, b, c };
   });
-  t.ok(sw.a === 'plan' && sw.b === 'map' && sw.c === 'map', `비행계획 · CDU 에서 옆으로 밀면 앞뒤 화면(PFD ↔ MAP ↔ CDU) (${sw.a} · ${sw.b} · ${sw.c})`);
+  t.ok(sw.a === 'plan' && sw.b === 'map' && sw.c === 'map', `비행계획 · CDU 에서 옆으로 밀면 앞뒤 화면(CDU ↔ MAP ↔ PFD) (${sw.a} · ${sw.b} · ${sw.c})`);
 
   // ── 20. 브리핑 공역 접기 ────────────────────────────────────────
   const br = await page.evaluate(() => {
