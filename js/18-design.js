@@ -354,11 +354,11 @@ function dsTabsApply() {
 function dsTabsToggle() { dsTabsBottom = !dsTabsBottom; appStore.set('dsTabsBottom', dsTabsBottom); dsTabsApply(); }
 dsTabsApply();
 
-// ── 19. 비행계획 · CDU 에서 옆으로 밀어 앞뒤 화면(PFD ↔ MAP ↔ CDU) ──────────────────────────
+// ── 19. 비행계획 · CDU 에서 옆으로 밀어 앞뒤 화면(CDU ↔ MAP ↔ PFD — 탭 줄 차례와 같다) ──────────────────────────
 // 지도는 끌기와 겹치므로 빼고, PLAN · CDU 에서만. 세로로 굴리는 손짓과 헷갈리지 않게
 // 가로로 80px 넘게 · 세로 움직임의 두 배 넘게 · 0.6초 안에 민 것만 넘긴다.
 // PLAN 탭은 뺐다 — 비행계획은 CDU 의 한 화면이라 CDU 자리로 센다
-const DS_SWIPE_ORDER = ['pfd', 'map', 'cdu'];
+const DS_SWIPE_ORDER = ['cdu', 'map', 'pfd'];   // 탭 줄 왼쪽부터(2026-12 PFD 와 CDU 자리를 바꿈)
 let dsSwipeOn = appStore.get('dsSwipe', true) !== false;
 function dsSwipeGo(dir) {
   const cur = typeof _soloCurrent !== 'undefined' ? _soloCurrent : 'map';
