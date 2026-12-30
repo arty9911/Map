@@ -506,7 +506,8 @@ function dtoListHtml(q) {
 function dtoOpen() {
   const sh = uiSheetOpen('dto', `${icon('direct')} 바로 가기 (D→)`,
     `<input id="dto-q" type="search" placeholder="공항 · VOR · 픽스 · 지명 · 좌표(${coordSysEg()}) · SEL 270 20" autocomplete="off" autocapitalize="characters" spellcheck="false">` +
-    `<div id="dto-res">${dtoListHtml('')}</div>`);
+    `<div id="dto-res">${dtoListHtml('')}</div>` +
+    `<div class="sh-note">고르면 내 위치에서 그곳까지 자홍 선을 긋습니다 — 선을 누르거나 끌면 들를 지점이 생깁니다(점을 끌면 옮김)</div>`);
   const inp = sh.querySelector('#dto-q');
   if (inp) inp.addEventListener('input', () => { const r = document.getElementById('dto-res'); if (r) r.innerHTML = dtoListHtml(inp.value); });
   // 엔터 — 항법 자료에 없는 말이면 지명 · 주소로 찾는다
