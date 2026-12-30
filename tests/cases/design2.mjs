@@ -40,7 +40,7 @@ export async function run(page, t) {
     const info = document.getElementById('awy-btn').textContent.trim();
     const k = { o: obstLayerOn, m: msaGridOn };
     const ob = document.getElementById('ds-obst-btn'), sub = document.getElementById('ds-obst-sub');
-    const shown = () => !!sub.getBoundingClientRect().height;
+    const shown = () => !sub.hidden && getComputedStyle(sub).display !== 'none';   // 2026-12 장애물 단추는 줄에서 감췄다(묶음째 display:none) — 펼침 상태만 본다
     const st = () => [...sub.querySelectorAll('button')].map(b => `${b.dataset.obst}:${b.classList.contains('on') && b.getAttribute('aria-pressed') === 'true' ? 1 : 0}`).join(',');
     // 둘 다 끈 데서 시작
     if (obstLayerOn) obstToggle(); if (msaGridOn) msaToggle();

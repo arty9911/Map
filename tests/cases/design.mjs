@@ -272,9 +272,10 @@ export async function run(page, t) {
     Object.keys(_lySecOpen).forEach(k => delete _lySecOpen[k]); Object.assign(_lySecOpen, keep);
     return { rail, h0, items0, navOpen, n0, n1 };
   });
-  t.ok(ly.rail.awy && ly.rail.wind && ly.rail.obst && ly.rail.taws && /레이어/.test(ly.rail.label),
-    `줄에 '레이어'와 자주 쓰는 바람 · 장애물 · TAWS 가 늘 보인다 (${JSON.stringify(ly.rail)})`);
-  t.ok(!ly.rail.lowwx && !ly.rail.notam && !ly.rail.lyrBtn, '저고도 · NOTAM 은 레이어 창으로 옮겨 줄에서 뺐다');
+  t.ok(ly.rail.awy && ly.rail.wind && /레이어/.test(ly.rail.label),
+    `줄에 '레이어'와 자주 쓰는 바람 · NOTAM 이 늘 보인다 (${JSON.stringify(ly.rail)})`);
+  t.ok(!ly.rail.obst && !ly.rail.taws, '장애물 · TAWS 는 줄에서 빼고 레이어 창 지형 묶음에서 켠다');
+  t.ok(!ly.rail.lowwx && ly.rail.notam && !ly.rail.lyrBtn, '저고도는 레이어 창으로 옮겨 줄에서 빼고, NOTAM 은 줄에 둔다');
   t.eq(ly.h0.map(h => h.replace(/^[▶▼]\s*/, '')).join(' / '), '지도 / 기상 / 지형 · 장애물 / 공역 · NOTAM / 비행장 · 착륙장 / 항로 · 무선시설 / 교통 · 참고',
     '레이어 창은 일곱 묶음');
   t.eq(ly.items0, 0, '처음에는 묶음이 접혀 머리만 보인다');
