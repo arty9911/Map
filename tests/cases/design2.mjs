@@ -60,7 +60,7 @@ export async function run(page, t) {
     return Object.assign(r, { ic, gone, info });
   });
   t.ok(ly.ic, '레이어 단추마다 아이콘');
-  t.ok(ly.gone && /INFO/.test(ly.info), `FIX · 공역 단추는 INFO 하나로 합쳤다 (${ly.info})`);
+  t.ok(ly.gone && /레이어/.test(ly.info), `FIX · 공역 단추는 레이어 창(옛 INFO) 하나로 합쳤다 (${ly.info})`);
   t.ok(/장애물/.test(ly.label) && !/Obstacle/.test(ly.label) && ly.presets, `VFR · IFR 은 장애물(Obstacle) 단추 하나로 (${ly.label})`);
   t.ok(!ly.shut && ly.open && ly.closed && /안전고도/.test(ly.subTxt) && /장애물/.test(ly.subTxt) && /고압선/.test(ly.subTxt),
     `Obstacle 을 누르면 아래에 안전고도 · 장애물(고압선)이 펼쳐지고, 다시 누르면 접힌다 (${ly.subTxt})`);

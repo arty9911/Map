@@ -500,3 +500,12 @@ body.split-mode.split-vert.split-mappfd #left-panel.solo-panel-visible { flex: 0
    바깥 형제인 버튼 줄(z-index 1000) 위로 올라가지 못한다.
    창을 닫으면 곧바로 되돌아온다(popup 'remove'). */
 body.map-read-open #map-lsk { visibility: hidden; }
+/* 레이어 창 일곱 묶음(12-layers _lySections) — 묶음 머리는 크게, 켜진 수는 오른쪽 둥근 칸 */
+#awy-panel .aspc-grp.ly-sec { cursor: pointer; justify-content: flex-start; gap: 6px; margin-top: 8px; padding: 11px 6px 9px;
+  border: 1px solid rgba(255,255,255,.14); border-radius: 8px; background: rgba(255,255,255,.04); }
+#awy-panel .ly-sec .ly-n { margin-left: auto; min-width: 22px; padding: 1px 7px; border-radius: 11px; text-align: center;
+  background: #2e7d32; color: #fff; }
+#awy-panel .ly-cat { padding: 8px 2px 2px; color: #b39ddb; font-weight: 700; }   /* 공역 갈래(관제 · 통제 …) */
+#awy-panel .ly-kind { gap: 6px; flex-wrap: wrap; }
+#awy-panel .ly-kind-b { padding: 6px 12px; border: 1px solid #456; border-radius: 6px; color: #cdd6df; cursor: pointer; }
+#awy-panel .ly-kind-b.on { border-color: #ffd54f; background: #ffd54f; color: #111; font-weight: 700; }

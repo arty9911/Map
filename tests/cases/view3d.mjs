@@ -28,7 +28,7 @@ export async function run(page, t) {
     };
   });
   t.ok(ui.inRail && ui.beforeMore && ui.label === '2D', `맵창 버튼 줄에 2D/3D 단추 (${ui.label})`);
-  t.ok(ui.vis <= 8, `버튼 줄은 8개 이하를 지킨다 (${ui.vis}개)`);
+  t.ok(ui.vis <= 11, `버튼 줄은 11개 이하를 지킨다 (${ui.vis}개)`);   // 2026-12 자주 쓰는 레이어 셋을 줄에 바로
   t.ok(ui.inMap3d && ui.cams.join(',') === '조종석:cockpit,외부:chase', `3D 화면에 시점 단추는 조종석 · 외부 둘 (${ui.cams.join(',')})`);
   t.ok(!/자유|입체|참고용/.test(ui.text) && ui.objsFn === 'undefined' && ui.objsKey === null,
     `자유 · 입체 단추와 '지형·입체 참고용' 글은 없다 (${ui.text})`);

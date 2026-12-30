@@ -97,7 +97,7 @@ body.phone-mode.tabs-bottom #phone-bar #phone-gps-btn.active { box-shadow: none;
   box-shadow: 0 3px 10px rgba(0, 0, 0, .35); font-family: var(--font-ui); }
 .sim-btn:active, #map-top-bar button:active, #map-lsk-toggle:active { background: rgba(20, 34, 48, .95); transform: scale(.96); }
 .sim-btn.on { background: rgba(4, 36, 20, .92); border-color: rgba(0, 224, 122, .7); color: #5cf0a8; }
-#map-sim-bar .sim-btn, #map-more button, #lyr-btn, #pp-btn { border-radius: 12px; }
+#map-sim-bar .sim-btn, #map-more button, #pp-btn { border-radius: 12px; }
 #map-more { gap: 6px; }
 #ds-zoom button { border-radius: 12px; background: var(--float); border-color: var(--float-border); box-shadow: 0 3px 10px rgba(0, 0, 0, .35);
   font-family: var(--font-ui); font-weight: 500; transition: transform .08s var(--ease), background .12s; }

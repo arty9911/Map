@@ -388,8 +388,8 @@ function lmKindToggle(k) {
 }
 appOn('map:view', () => { lmDraw(); setTimeout(lmTick, 400); });
 appOn('layers:rows', () =>
-  `<label class="aspc-item"><input type="checkbox" ${lmOn ? 'checked' : ''} data-onchange="lmToggle()"><span style="color:#ffd54f;">■</span> 랜드마크 <span class="aspc-sub">OSM · 줌 ${LM_Z}+</span></label>` +
+  `<!--ly:etc--><label class="aspc-item"><input type="checkbox" ${lmOn ? 'checked' : ''} data-onchange="lmToggle()"><span style="color:#ffd54f;">■</span> 랜드마크 <span class="aspc-sub">OSM · 줌 ${LM_Z}+</span></label>` +
   (lmOn ? LM_KINDS.map(([k, nm, sub]) => `<label class="aspc-item lm-kind"><input type="checkbox" ${_lmOff.has(k) ? '' : 'checked'} data-onchange="lmKindToggle('${k}')">${nm}${sub ? ` <span class="aspc-sub">${sub}</span>` : ''}</label>`).join('') : '') +
-  `<label class="aspc-item"><input type="checkbox" ${routeHazOn ? 'checked' : ''} data-onchange="routeHazToggle()"><span style="color:#ff1744;">■</span> 경로 위험 <span class="aspc-sub">송전선 횡단 · 저고도 구간</span></label>`);
+  `<!--ly:terrain--><label class="aspc-item"><input type="checkbox" ${routeHazOn ? 'checked' : ''} data-onchange="routeHazToggle()"><span style="color:#ff1744;">■</span> 경로 위험 <span class="aspc-sub">송전선 횡단 · 저고도 구간</span></label>`);
 
 appRegister({ routeHazToggle, planAltSet, folOpen, folFind, folPick, lmToggle, lmKindToggle });

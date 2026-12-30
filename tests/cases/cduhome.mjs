@@ -7,6 +7,7 @@ export async function run(page, t) {
   const fx = await page.evaluate(() => {
     setSolo('map');
     const p = document.getElementById('awy-panel');
+    const keepSec = _lySecOpen.nav; _lySecOpen.nav = true;   // 레이어 창 '항로 · 무선시설' 묶음
     if (!p.classList.contains('open')) toggleAwyLayer();
     // INFO 창의 '픽스' 칸 — 머리글 다음, 항로(AWY) 머리글 앞까지
     const hs = [...p.querySelectorAll('.aspc-grp')], fx = hs.find(h => /^픽스/.test(h.textContent.trim()));
@@ -14,7 +15,7 @@ export async function run(page, t) {
     for (let el = fx && fx.nextElementSibling; el && !el.classList.contains('aspc-grp'); el = el.nextElementSibling) {
       txt += ' ' + el.innerText; boxes += el.querySelectorAll('input[type=checkbox]').length;
     }
-    toggleAwyLayer();
+    toggleAwyLayer(); _lySecOpen.nav = keepSec;
     return { txt, boxes, db: typeof APP_FIX_DB, fn: typeof toggleAppFixGrp, saved: localStorage.getItem('appFixOn') };
   });
   t.ok(/ENR 항로 픽스/.test(fx.txt) && !/접근절차|태안|RNP/.test(fx.txt) && fx.boxes === 1, `INFO 창의 픽스 칸은 항로 픽스 하나만 (${fx.txt.replace(/\s+/g, ' ').trim()})`);

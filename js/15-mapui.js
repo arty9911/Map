@@ -709,7 +709,7 @@ window.addEventListener('resize', () => { try { databarRender(true); if (mapMore
 
 // 거리 링 · 경보 기록 · 단계 · 글자 크기 — 레이어 창과 Setting 에서
 function ringsToggle() { toggleRangeRings(); try { _lyPanelSync(); } catch (e) { _swallow(e); } }
-appOn('layers:rows', () => `<label class="aspc-item"><input type="checkbox" ${rangeRingsOn ? 'checked' : ''} data-onchange="ringsToggle()">` +
+appOn('layers:rows', () => `<!--ly:map--><label class="aspc-item"><input type="checkbox" ${rangeRingsOn ? 'checked' : ''} data-onchange="ringsToggle()">` +
   `<span style="color:#00e5ff;">◎</span> 거리 링 <span class="aspc-sub">축척에 맞춰 저절로</span></label>`);
 if (typeof _SETTINGS_EXTRA !== 'undefined') {
   // 글자 크기는 설정의 '☀ 화면'(18-design) 창에서 — 따로 줄을 두지 않는다

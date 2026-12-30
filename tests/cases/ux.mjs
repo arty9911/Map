@@ -83,7 +83,8 @@ export async function run(page, t) {
     .then(() => true, () => false);
   await page.evaluate(() => { _trkRec = false; });
   // 2D/3D 단추(31-view3d)가 더해져 8개 — 지도 화면(mapui) 검사와 같은 상한
-  t.ok(rl.n <= 8 && rl.inMore, `지도 버튼 줄 ${rl.n}개 — REC · 지점 추가 · 비행 시작은 ⋯ 안 (${rl.ids.join(',')})`);
+  t.ok(rl.n <= 11 && rl.inMore,   // 2026-12 자주 쓰는 레이어 셋(바람 · 장애물 · TAWS)을 줄에 바로
+  `지도 버튼 줄 ${rl.n}개 — REC · 지점 추가 · 비행 시작은 ⋯ 안 (${rl.ids.join(',')})`);
   t.ok(/따라가기/.test(rl.follow), `'1인칭' 이 아니라 '따라가기' (${rl.follow.trim()})`);
   t.eq(dot, true, '기록 중이면 ⋯ 단추에 빨간 점');
 

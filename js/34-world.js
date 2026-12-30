@@ -64,7 +64,7 @@ function worldAptToggle() {
 
 appOn('map:view', () => waDraw());
 appOn('layers:rows', () =>
-  `<label class="aspc-item"><input type="checkbox" ${worldAptOn ? 'checked' : ''} data-onchange="worldAptToggle()">` +
+  `<!--ly:apt--><label class="aspc-item"><input type="checkbox" ${worldAptOn ? 'checked' : ''} data-onchange="worldAptToggle()">` +
     `<span style="color:#9575cd;">■</span> 세계 주요 공항 <span class="aspc-sub">OurAirports · 줌 ${WA_Z}+</span></label>`);
 // NRST — 300NM 안의 세계 공항(나라 밖으로 나갔을 때)
 appOn('cdu:screen', (mode, container) => {
