@@ -588,6 +588,7 @@ function updateAcOnMap(){
   }
   _maybeUpdateRings();   // 레인지 링 위치 갱신(이동 시에만)
   updateSpeedVector(P);  // 헤딩 방향 속도 벡터(1분 예상위치) 갱신
+  if (typeof routeDtoLine === 'function') routeDtoLine(P);   // D→ 선 — 내 위치에서 가는 지점까지(13-route)
   if (followMode) updateCenterCoord();   // 1인칭: 항공기 기준 좌표 갱신
   _update3dMarker();
   _applyFollow(P);   // 1인칭: centre map / 3D view on aircraft every frame
@@ -636,6 +637,7 @@ function acDraw2d(P) {
     _acRotate(P.hdg);
   }
   updateSpeedVector(P);
+  if (typeof routeDtoLine === 'function') routeDtoLine(P);
   if (!_view3dOn) _applyFollow(P);
   _hdgUpRotate(P.hdg);
 }

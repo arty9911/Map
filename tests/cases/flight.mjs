@@ -299,6 +299,39 @@ async function runOn(page, t) {
   await page.waitForTimeout(150);
   t.eq(await page.evaluate(() => S.wps[0].ident + '@' + S.wps[0].lat), 'AAA@37.4', '끈 바로 뒤에도 되돌리기가 눌린다(원래 지점이 돌아온다)');
 
+  // ── 12-2. D→ 선(내 위치 → 목적지) · 눌러 지점 넣기(2026-12) ──────────
+  await page.evaluate(async () => {
+    try { uiSheetClose(); } catch (e) {} leafMap.closePopup();
+    setSolo('map'); S.wps = []; S.awp = -1; S.fwp = -1; S.dtoLive = false;
+    const keepG = gpsMode; window.__keepG = keepG; gpsMode = true;   // GPS 면 항공기를 출발지로 옮기지 않는다
+    S.lat = 37.40; S.lon = 126.90; updateAcOnMap(); leafMap.setView([37.40, 127.0], 11, { animate: false });
+    mapDirectToPoint('BBB', 37.40, 127.10);
+    await new Promise(r => setTimeout(r, 200));
+  });
+  const dl = await page.evaluate(() => {
+    const p = document.querySelector('path.re-dto'), m = leafMap.getContainer().getBoundingClientRect();
+    const c = leafMap.latLngToContainerPoint([37.40, 126.97]);   // 가운데 십자(지도 가운데)를 비켜 누른다
+    const x = m.left + c.x, y = m.top + c.y, e = document.elementFromPoint(x, y);
+    return { has: !!p, x, y, n: S.wps.length, at: e && (e.id || e.className.baseVal || e.className) };
+  });
+  t.ok(dl.has && dl.n === 1, `D→ 를 걸면 내 위치에서 목적지까지 선을 긋는다(계획에는 목적지 하나) (${dl.at})`);
+  await page.mouse.click(dl.x, dl.y);
+  await page.waitForTimeout(200);
+  const dt = await page.evaluate(() => ({ ids: S.wps.map(w => w.ident).join(','), awp: S.awp, dto: S.dtoLive, lon: S.wps[0].lon,
+    undo: !!document.querySelector('.ui-toast .ui-toast-act'), pop: !!document.querySelector('.leaflet-popup') }));
+  t.ok(dt.ids === 'WP1,BBB' && dt.awp === 0 && dt.dto && Math.abs(dt.lon - 126.97) < 0.01 && dt.undo && !dt.pop,
+    `D→ 선을 누르면 그 자리에 지점이 생기고 먼저 들렀다 간다 (${dt.ids} · 활성 ${dt.awp})`);
+  // 이어지는 구간(WP1 → BBB)도 살짝 눌러 넣는다
+  const lg2 = await page.evaluate(() => { const c = leafMap.latLngToContainerPoint([37.40, 127.04]), m = leafMap.getContainer().getBoundingClientRect(); return { x: m.left + c.x, y: m.top + c.y }; });
+  await page.mouse.click(lg2.x, lg2.y);
+  await page.waitForTimeout(200);
+  t.eq(await page.evaluate(() => S.wps.map(w => w.ident).join(',') + '@' + S.awp), 'WP1,WP2,BBB@0', '경로 선을 살짝 눌러도 지점이 생긴다(활성은 그대로)');
+  await page.evaluate(() => { [...document.querySelectorAll('.ui-toast')].filter(x => /들렀다가/.test(x.textContent)).forEach(x => x.querySelector('.ui-toast-act').click()); });
+  await page.waitForTimeout(150);
+  const un = await page.evaluate(() => { const r = { ids: S.wps.map(w => w.ident).join(','), dto: S.dtoLive }; selectWP(0); S.dtoLive = false; updateWpMarkers(); r.gone = !document.querySelector('path.re-dto'); gpsMode = window.__keepG; return r; });
+  t.ok(un.ids === 'BBB' && un.dto, `되돌리면 D→ BBB 로 돌아온다 (${un.ids})`);
+  t.ok(un.gone, 'D→ 가 끝나면 선을 지운다');
+
   // ── 13. 경로 지도 미리 받기 ──────────────────────────────────────
   const rt = await page.evaluate(async () => {
     S.wps = [{ ident: 'A', lat: 37.5, lon: 126.8 }, { ident: 'B', lat: 36.7, lon: 127.5 }];

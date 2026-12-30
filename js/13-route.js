@@ -167,8 +167,11 @@ appEvery('fuelWarn', 30000, fuelWarnTick, { flying: true });
 //  지도에서 경로 고치기
 // ──────────────────────────────────────────────────────────────────
 //   · 경로 선을 눌러 끌면 그 구간 가운데에 새 지점(WPn)이 생기고 손을 뗀 자리에 놓인다
-//   · 웨이포인트 점을 눌러 끌면 그 지점이 옮겨진다(이름 있는 지점이면 WPn 으로 바뀐다)
-// 살짝 누르기만 하면(8px 안) 종전처럼 설명창이 열린다. 놓은 뒤 6초 동안 되돌릴 수 있다.
+//   · 경로 선을 살짝 누르면(8px 안) 누른 자리에 새 지점이 생긴다(2026-12 사용자 요청)
+//   · D→ 중에는 내 위치(헬기)에서 가는 지점까지 자홍 선(활성 구간)을 긋는다 — 이 선도 눌러 · 끌어
+//     지점을 넣는다. 넣은 지점을 먼저 들렀다가 원래 목적지로 간다
+//   · 웨이포인트 점을 눌러 끌면 그 지점이 옮겨진다(이름 있는 지점이면 WPn 으로 바뀐다) — 살짝 누르면 설명창
+// 놓은 뒤 6초 동안 되돌릴 수 있다.
 const RE_DRAG_PX = 8;
 let _reLegLayer = null, _reDrag = null;
 function _reNextWpIdent() {
@@ -176,9 +179,9 @@ function _reNextWpIdent() {
   S.wps.forEach(w => { const m = /^WP(\d+)$/.exec(w.ident || ''); if (m) n = Math.max(n, +m[1]); });
   return 'WP' + (n + 1);
 }
-function _reSnapshot() { return { wps: JSON.parse(JSON.stringify(S.wps)), awp: S.awp, fwp: S.fwp }; }
+function _reSnapshot() { return { wps: JSON.parse(JSON.stringify(S.wps)), awp: S.awp, fwp: S.fwp, dtoLive: !!S.dtoLive }; }
 function _reRestore(s) {
-  S.wps = s.wps; S.awp = s.awp; S.fwp = s.fwp;
+  S.wps = s.wps; S.awp = s.awp; S.fwp = s.fwp; S.dtoLive = s.dtoLive;
   updateWpMarkers(); updateNav();
   try { _fplPersist(); fpRender(); } catch (e) { _swallow(e); }
 }
@@ -193,6 +196,19 @@ function routeInsertAt(i, lat, lon) {
   updateWpMarkers(); updateNav();
   try { _fplPersist(); fpRender(); } catch (e) { _swallow(e); }
   uiUndoToast(`${wp.ident} 을(를) 경로에 넣었습니다`, () => _reRestore(snap));
+  return wp;
+}
+// D→ 선에 지점을 넣는다 — 새 지점으로 D→ 를 옮기고, 원래 목적지는 그 다음 지점이 된다
+function routeDtoInsert(lat, lon) {
+  if (!_dtoLineOn()) return null;
+  const i = S.awp, snap = _reSnapshot();
+  const wp = { ident: _reNextWpIdent(), lat: +lat.toFixed(6), lon: +lon.toFixed(6) };
+  S.wps.splice(i, 0, wp);          // S.awp 는 그대로 i — 이제 새 지점을 가리킨다
+  S.fwp = -1; S.dtoLive = true;
+  try { if (!(typeof obsOn !== 'undefined' && obsOn)) S.crs = bearing(S.lat, S.lon, wp.lat, wp.lon); } catch (e) { _swallow(e); }
+  updateWpMarkers(); updateNav();
+  try { _fplPersist(); fpRender(); } catch (e) { _swallow(e); }
+  uiUndoToast(`${wp.ident} 을(를) 넣었습니다 — 들렀다가 ${S.wps[i + 1].ident} 로`, () => _reRestore(snap));
   return wp;
 }
 function routeMoveWp(i, lat, lon) {
@@ -212,6 +228,7 @@ function _reGhost(ll) {
   const d = _reDrag; if (!d) return;
   const pts = [];
   if (d.kind === 'insert') pts.push([S.wps[d.i - 1].lat, S.wps[d.i - 1].lon], ll, [S.wps[d.i].lat, S.wps[d.i].lon]);
+  else if (d.kind === 'dto') { const w = S.wps[S.awp]; if (!w) return; pts.push([S.lat, S.lon], ll, [w.lat, w.lon]); }
   else {
     if (d.i > 0) pts.push([S.wps[d.i - 1].lat, S.wps[d.i - 1].lon]);
     pts.push(ll);
@@ -230,9 +247,11 @@ function _reEnd(ev, cancel) {
   document.removeEventListener('pointercancel', _reCancel, true);
   if (d.line) { leafMap.removeLayer(d.line); leafMap.removeLayer(d.dot); }
   try { if (!(typeof mapHdgUp !== 'undefined' && mapHdgUp) && !(typeof followMode !== 'undefined' && followMode)) leafMap.dragging.enable(); } catch (e) { _swallow(e); }
-  if (cancel || !d.moved) return;
+  // 점(move)은 살짝 누르면 설명창 — 선(insert · dto)은 살짝 눌러도 그 자리에 지점을 넣는다
+  if (cancel || (!d.moved && d.kind === 'move')) return;
   const ll = mapClientToLatLng(ev.clientX, ev.clientY);
   if (d.kind === 'insert') routeInsertAt(d.i, ll.lat, ll.lng);
+  else if (d.kind === 'dto') routeDtoInsert(ll.lat, ll.lng);
   else routeMoveWp(d.i, ll.lat, ll.lng);
   // 끌기 끝에 따라오는 click 하나가 지도에서 설명창을 열지 않게 — 지도 안의 click 하나만,
   // 잠깐만 삼킨다(문서 전체를 막으면 바로 뒤 '되돌리기' 같은 다른 단추가 먹통이 된다)
@@ -278,6 +297,29 @@ function routeEditBind() {
   _reLegLayer.eachLayer(l => _reGuard(l.getElement(), 'insert', l._reI));
   (typeof wpMarkers !== 'undefined' ? wpMarkers : []).forEach((m, i) => _reGuard(m.getElement(), 'move', i));
 }
+// ── D→ 선(활성 구간) — 내 위치에서 지금 가는 지점까지 ─────────────────
+// 계획 선(노랑 점선)은 지점과 지점 사이만 잇는다. D→ 는 지점 하나뿐이라 선이 없었다.
+// 항공기 표식이 움직일 때마다(05-gps-map updateAcOnMap · acDraw2d) 앞 끝을 옮긴다.
+const DTO_LINE_COLOR = '#ff40ff';
+let _dtoLyr = null;   // { cas, line, hit }
+function _dtoLineOn() { return !!(S.dtoLive && S.fwp < 0 && S.awp >= 0 && S.wps[S.awp] && Number.isFinite(S.lat) && Number.isFinite(S.lon)); }
+function routeDtoLine(P) {
+  if (!_dtoLineOn()) {
+    if (_dtoLyr) { Object.values(_dtoLyr).forEach(l => { try { leafMap.removeLayer(l); } catch (e) { _swallow(e); } }); _dtoLyr = null; }
+    return;
+  }
+  P = P || { lat: S.lat, lon: S.lon };
+  const w = S.wps[S.awp], pts = [[P.lat, P.lon], [w.lat, w.lon]];
+  if (!_dtoLyr) {
+    _dtoLyr = {
+      cas: L.polyline(pts, { color: '#000', weight: 6, opacity: 0.45, interactive: false }).addTo(leafMap),
+      line: L.polyline(pts, { color: DTO_LINE_COLOR, weight: 3.5, opacity: 0.95, interactive: false }).addTo(leafMap),
+      hit: L.polyline(pts, { color: '#000', weight: 24, opacity: 0.001, interactive: true, className: 're-leg re-dto' }).addTo(leafMap),
+    };
+    _reGuard(_dtoLyr.hit.getElement(), 'dto', 0);
+  } else Object.values(_dtoLyr).forEach(l => l.setLatLngs(pts));
+}
+appOn('route:changed', () => routeDtoLine());
 appOn('route:changed', routeEditBind);
 try { routeEditBind(); } catch (e) { _swallow(e); }
 
