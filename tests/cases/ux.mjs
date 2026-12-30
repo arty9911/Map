@@ -75,7 +75,7 @@ export async function run(page, t) {
     const vis = [...document.querySelectorAll('#map-lsk button')].filter(b => b.getBoundingClientRect().width);
     const more = document.getElementById('map-more');
     _trkRec = true; document.dispatchEvent(new Event('x'));
-    return { n: vis.length, ids: vis.map(b => b.id), follow: document.getElementById('follow-btn').textContent,
+    return { n: vis.length, ids: vis.map(b => b.id), follow: document.getElementById('follow-btn').getAttribute('aria-label'), followTxt: document.getElementById('follow-btn').textContent.trim(),
              inMore: !document.getElementById('rec-btn') && ['pp-btn', 'flight-start-btn'].every(id => more.contains(document.getElementById(id))) };
   });
   // 1초마다 도는 일이 칠한다 — 정해진 시간만 쉬면 전체 검사처럼 바쁠 때 한 번 늦어 놓친다
@@ -85,7 +85,7 @@ export async function run(page, t) {
   // 2D/3D 단추(31-view3d)가 더해져 8개 — 지도 화면(mapui) 검사와 같은 상한
   t.ok(rl.n <= 11 && rl.inMore,   // 2026-12 자주 쓰는 레이어 셋(바람 · 장애물 · TAWS)을 줄에 바로
   `지도 버튼 줄 ${rl.n}개 — REC · 지점 추가 · 비행 시작은 ⋯ 안 (${rl.ids.join(',')})`);
-  t.ok(/따라가기/.test(rl.follow), `'1인칭' 이 아니라 '따라가기' (${rl.follow.trim()})`);
+  t.ok(/따라가기/.test(rl.follow) && !rl.followTxt, `'1인칭' 이 아니라 '따라가기' — 단추에는 그림만, 이름은 aria-label (${rl.follow})`);
   t.eq(dot, true, '기록 중이면 ⋯ 단추에 빨간 점');
 
   // ── 7 · 8. 숨은 손짓 안내 ──────────────────────────────────────

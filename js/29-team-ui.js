@@ -20,7 +20,8 @@ function _followBtnRender() {
   if (on === was && b.dataset.trk === (TRK.all ? '*' : TRK.id)) return;
   b.classList.toggle('trk', on);
   b.dataset.trk = TRK.all ? '*' : TRK.id;
-  b.innerHTML = `${icon(on ? 'broadcast' : 'follow')}<span>${on ? '추적기' : '따라가기'}</span>`;
+  b.innerHTML = icon(on ? 'broadcast' : 'follow');   // 그림만(2026-12 사용자 요청) — 이름은 aria-label · title 로
+  b.setAttribute('aria-label', on ? '추적기' : '따라가기');
   b.title = on ? `추적기 — ${TRK.all ? '그룹 항공기 전체' : TRK.lastName}를 지도가 따라갑니다(누르면 끔)` : '따라가기 — 내 위치 · 추적기(그룹 항공기)';
 }
 function _teamDragSync() {

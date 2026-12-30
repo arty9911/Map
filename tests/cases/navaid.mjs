@@ -553,8 +553,9 @@ export async function run(page, t) {
   // 1.5 배(81×51px·글씨 15px)로 키웠다가 지도를 너무 가려 그 3/4 로 줄였다
   // (61×38px·글씨 11px). 더 작아지면 흔들리는 기내에서 누르기 어렵다.
   // 그래도 지도를 가리므로 접기·펼치기를 함께 둔다.
-  t.ok(lsk.minW >= 60 && lsk.minW <= 62 && lsk.minH >= 37 && lsk.minH <= 39,
-    `버튼이 종전(81×51px)의 3/4 이다 (${lsk.minW}×${lsk.minH}px)`);
+  // 2026-12 — 정사각형에 가깝게 56×46px(사용자 요청). 폭은 줄어 지도를 덜 가리고, 높이는 누르기 좋게.
+  t.ok(lsk.minW >= 55 && lsk.minW <= 57 && lsk.minH >= 45 && lsk.minH <= 47 && lsk.minH / lsk.minW > 0.8,
+    `버튼은 정사각형에 가깝다 (${lsk.minW}×${lsk.minH}px)`);
   t.ok(lsk.minFs >= 11, `글씨도 그만큼 줄었다 (${lsk.minFs}px)`);
   t.eq(lsk.overflow, false, '글씨가 버튼을 넘치지 않는다');
   t.ok(lsk.railW <= lsk.wrapW * 0.25,
