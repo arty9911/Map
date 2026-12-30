@@ -679,7 +679,7 @@ function _tileShow() {
   lab('map-ruler-btn', 'ruler', '거리 자');
   lab('dto-btn', 'direct', 'D→');
   lab('nrst-btn', 'nrst', 'NRST');
-  lab('follow-btn', 'follow', '따라가기');
+  { const b = document.getElementById('follow-btn'); if (b) { b.innerHTML = icon('follow'); b.setAttribute('aria-label', '따라가기'); } }   // 그림만(2026-12 사용자 요청)
   lab('pp-btn', 'plus', '지점 추가');
   uiScaleApply();
   orientBtnRender();

@@ -92,6 +92,7 @@
 
 /* 가로로 눕혀 세로가 짧으면 두 줄로 세운다 — 굴려 찾지 않아도 모두 보이게 */
 @media (orientation: landscape) and (max-height: 600px) {
+  #map-lsk { --lsk-btn-h: 38px; }   /* 낮은 가로 화면 — 두 줄로 세워도 더보기까지 보이게 예전 높이 */
   #map-lsk:not(.collapsed) { display: grid; grid-template-columns: repeat(2, var(--lsk-btn-w, 61px)); grid-auto-rows: var(--lsk-btn-h, 38px);
     gap: 3px; align-content: start; }
   #map-lsk:not(.collapsed) #map-lsk-toggle { grid-column: 1 / span 2; width: auto; }
@@ -602,3 +603,5 @@ body.split-mode.split-vert .ctrl-bar .sw-display { font-size: 13px; letter-spaci
 #map .apt-lbl { rotate: var(--lbl-rot, 0deg); transform-origin: center top; }
 #map .army-rp-lbl { rotate: var(--lbl-rot, 0deg); }
 #map .lm-ic span, #map .msa-lbl, #map .ring-lbl { rotate: var(--lbl-rot, 0deg); transform-origin: 0 0; }   /* translate(-50%,-50%) — 기준점을 축으로 */
+/* 따라가기 — 그림만(2026-12 사용자 요청) · 그림을 조금 키운다 */
+#map-lsk #follow-btn svg.ic { width: 20px; height: 20px; }

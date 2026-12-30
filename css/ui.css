@@ -230,7 +230,7 @@ body.phone-mode.tabs-bottom #ui-sheet-back, body.phone-mode.tabs-bottom #legend-
 body.phone-mode.tabs-bottom #ui-sheet { padding-bottom: 0; }
 /* 12. 넓은 화면(태블릿 · PC) — 지도 버튼 · 정보 줄 · 칩을 한 단계 크게 */
 @media (min-width: 900px) and (min-height: 600px) {
-  #map-lsk button, #map-lsk .sim-btn { --lsk-btn-w: 74px; min-width: 74px; min-height: 46px; font-size: 13px; }
+  #map-lsk button, #map-lsk .sim-btn { --lsk-btn-w: 68px; --lsk-btn-h: 58px; min-width: 68px; min-height: 58px; font-size: 13px; }
   #map-lsk button svg.ic { width: 18px; height: 18px; }
   #map-databar .db-v { font-size: 22px; }
   #map-databar .db-l { font-size: 11px; }

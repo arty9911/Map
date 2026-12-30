@@ -356,7 +356,7 @@ export async function run(page, t) {
       TEAM.members.set('AC2', { name: 'HL9632', lat: 33.60, lon: 126.90, alt: 900, gs: 80, trk: 120, src: 'm', t: now });
       _teamDraw();
       const btn = document.getElementById('follow-btn');
-      r.label0 = btn.textContent;
+      r.label0 = btn.getAttribute('aria-label') + '|' + btn.textContent.trim();
       btn.click(); await wait(100);
       const pop = document.getElementById('follow-pop');
       r.popOpen = !!pop && pop.classList.contains('open');
@@ -365,7 +365,7 @@ export async function run(page, t) {
       r.beside = pop.getBoundingClientRect().left >= btn.getBoundingClientRect().right - 1;
       pop.querySelector(`[data-act="teamTrackOn"][data-arg='["AC1"]']`).click(); await wait(900);
       r.trk = TRK.id; r.popClosed = !pop.classList.contains('open');
-      r.label1 = btn.textContent; r.cls = btn.classList.contains('trk'); r.follow = followMode;
+      r.label1 = btn.getAttribute('aria-label'); r.cls = btn.classList.contains('trk'); r.follow = followMode;
       let c = leafMap.getCenter(); r.c1 = [+c.lat.toFixed(4), +c.lng.toFixed(4)];
       r.drag = leafMap.dragging.enabled(); r.cross = document.getElementById('map-crosshair').style.display;
       r.coord = document.getElementById('center-coord').textContent;
@@ -375,7 +375,7 @@ export async function run(page, t) {
       c = leafMap.getCenter(); r.c2 = [+c.lat.toFixed(4), +c.lng.toFixed(4)];
       // 다시 누르면 끈다
       btn.click(); await wait(100);
-      r.off = !teamTrackActive() && /따라가기/.test(btn.textContent) && !btn.classList.contains('trk') && leafMap.dragging.enabled() && document.getElementById('map-crosshair').style.display === '' && !pop.classList.contains('open');
+      r.off = !teamTrackActive() && btn.getAttribute('aria-label') === '따라가기' && !btn.classList.contains('trk') && leafMap.dragging.enabled() && document.getElementById('map-crosshair').style.display === '' && !pop.classList.contains('open');
       // 전체 — 모두가 화면 안에
       btn.click(); await wait(100);
       document.querySelector(`#follow-pop [data-act="teamTrackOn"][data-arg='["*"]']`).click(); await wait(1000);
@@ -412,7 +412,7 @@ export async function run(page, t) {
       TEAM.members.clear(); _teamDraw();
       return r;
     });
-    t.ok(/따라가기/.test(tk.label0) && tk.popOpen && tk.beside && /내 위치/.test(tk.popTxt) && /추적기/.test(tk.popTxt) && tk.rows === 3 && /HL9631/.test(tk.popTxt) && /전체 2대/.test(tk.popTxt),
+    t.ok(/^따라가기\|$/.test(tk.label0) && tk.popOpen && tk.beside && /내 위치/.test(tk.popTxt) && /추적기/.test(tk.popTxt) && tk.rows === 3 && /HL9631/.test(tk.popTxt) && /전체 2대/.test(tk.popTxt),
       `따라가기를 누르면 단추 옆에 '내 위치' · '추적기'(그룹 항공기 · 전체) (${tk.rows}줄)`);
     t.ok(tk.trk === 'AC1' && tk.popClosed && /추적기/.test(tk.label1) && tk.cls && !tk.follow && !tk.drag && tk.cross === 'none' && Math.abs(tk.c1[0] - 33.40) < 1e-3 && Math.abs(tk.c1[1] - 126.30) < 1e-3 && /📡 HL9631/.test(tk.coord),
       `추적기 — 그 항공기를 지도 가운데로 · 단추는 '추적기' · 가운데 좌표 이름표 (${tk.c1} · ${tk.coord.slice(0, 30)})`);
