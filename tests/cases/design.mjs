@@ -36,7 +36,7 @@ export async function run(page, t) {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(200);
   const info = await page.evaluate(async () => {
-    setSolo('map'); toggleLayerGroup(true); toggleAwyLayer();
+    setSolo('map'); LY_SECS.forEach(([k]) => { _lySecOpen[k] = true; }); toggleAwyLayer();
     await new Promise(r => setTimeout(r, 300));
     const pn = document.getElementById('awy-panel'), grp = pn.querySelector('.aspc-grp');
     const sizes = new Set(); let n;
@@ -45,7 +45,7 @@ export async function run(page, t) {
       if (n.textContent.trim() && el.getBoundingClientRect().width && !el.closest('.lg-open')) sizes.add(getComputedStyle(el).fontSize); }
     const r = { size: pn.dataset.size, sizes: [...sizes], grp: getComputedStyle(grp).fontSize,
                 over: [...pn.querySelectorAll('.aspc-grp, .aspc-item')].filter(e => e.scrollWidth > e.clientWidth + 1).length };
-    toggleAwyLayer(); toggleLayerGroup(false);
+    toggleAwyLayer(); LY_SECS.forEach(([k]) => { _lySecOpen[k] = false; });
     return r;
   });
   await page.setViewportSize(vpI);
@@ -246,31 +246,39 @@ export async function run(page, t) {
   t.ok(dc.r.hidden > 0 && dc.overlap === 0, `줌을 빼면 겹치는 이름표를 숨긴다 (보임 ${dc.r.shown} · 숨김 ${dc.r.hidden}, 겹침 ${dc.overlap})`);
   t.ok(dc.near.hidden < dc.r.hidden, `확대하면 다시 나온다 (숨김 ${dc.r.hidden} → ${dc.near.hidden})`);
 
-  // ── 버튼 줄 '레이어' 묶음 ─────────────────────────────────────────
+  // ── 버튼 줄 '레이어' + 자주 쓰는 셋 · 레이어 창 일곱 묶음(2026-12) ─────────────
   const ly = await page.evaluate(async () => {
-    setSolo('map'); toggleLayerGroup(false);
-    const vis = id => !!document.getElementById(id).getBoundingClientRect().width;
-    const shut = { wx: vis('wind-btn'), awy: vis('awy-btn'), btn: document.getElementById('lyr-btn').textContent };
-    toggleLayerGroup(true);
-    const open = { wx: vis('wind-btn'), awy: vis('awy-btn') };
-    toggleLayerGroup(false);
-    // 켜 둔 레이어 수 — AWY 를 켜면 1
-    awyCat.vor = true; _awyUpdateBtn();
-    await new Promise(r => setTimeout(r, 50));
-    const n = document.querySelector('#lyr-btn .lyr-n')?.textContent;
-    const nWant = String(1 + (obstLayerOn || msaGridOn ? 1 : 0));   // Obstacle(안전고도 · 장애물)도 센다
-    awyCat.vor = false; _awyUpdateBtn(); _drawAwyLayer();
-    // 지도에서(단추를 거치지 않고) 하위 창이 열리면 묶음을 먼저 편다
+    setSolo('map');
+    const vis = id => { const x = document.getElementById(id); return !!(x && x.getBoundingClientRect().width); };
+    const rail = { awy: vis('awy-btn'), wind: vis('wind-btn'), obst: vis('ds-obst-btn'), taws: vis('taws-btn'),
+                   lowwx: vis('lowwx-btn'), notam: vis('notam-btn'), lyrBtn: !!document.getElementById('lyr-btn'),
+                   label: document.getElementById('awy-btn').textContent.trim() };
+    const keep = Object.assign({}, _lySecOpen);
+    LY_SECS.forEach(([k]) => { _lySecOpen[k] = false; });
     toggleAwyLayer();
     await new Promise(r => setTimeout(r, 50));
-    const auto = lyrGroupOpen;
-    toggleAwyLayer(); toggleLayerGroup(false);
-    return { shut, open, n, nWant, auto };
+    const p = document.getElementById('awy-panel');
+    const heads = () => [...p.querySelectorAll('.ly-sec')].map(h => h.textContent.replace(/\s+/g, ' ').replace(/\d+$/, '').trim());
+    const h0 = heads(), items0 = p.querySelectorAll('#awy-body > .aspc-item').length;
+    // 머리를 누르면 펴진다 — 항로 · 무선시설 묶음에 VOR 줄, 켜면 머리 수가 하나 는다
+    p.querySelector('.ly-sec[data-sec="nav"]').click();
+    const navOpen = !!p.querySelector('[data-onchange="toggleAwyCat(\'vor\')"]');
+    const num = () => +((p.querySelector('.ly-sec[data-sec="nav"] .ly-n') || {}).textContent || 0);
+    const n0 = num();
+    awyCat.vor = !awyCat.vor; _awyUpdateBtn(); _awyRenderPanel();
+    const n1 = num();
+    awyCat.vor = !awyCat.vor; _awyUpdateBtn(); _drawAwyLayer(); _awyRenderPanel();
+    toggleAwyLayer();
+    Object.keys(_lySecOpen).forEach(k => delete _lySecOpen[k]); Object.assign(_lySecOpen, keep);
+    return { rail, h0, items0, navOpen, n0, n1 };
   });
-  t.ok(!ly.shut.wx && !ly.shut.awy && /레이어/.test(ly.shut.btn), '레이어 단추들은 평소 "레이어" 하나로 접혀 있다');
-  t.ok(ly.open.wx && ly.open.awy, '누르면 그 자리에 펼쳐진다');
-  t.eq(ly.n, ly.nWant, '켜 둔 레이어 수를 단추에 띄운다(AWY + Obstacle)');
-  t.eq(ly.auto, true, '하위 창이 열리면 묶음을 저절로 편다');
+  t.ok(ly.rail.awy && ly.rail.wind && ly.rail.obst && ly.rail.taws && /레이어/.test(ly.rail.label),
+    `줄에 '레이어'와 자주 쓰는 바람 · 장애물 · TAWS 가 늘 보인다 (${JSON.stringify(ly.rail)})`);
+  t.ok(!ly.rail.lowwx && !ly.rail.notam && !ly.rail.lyrBtn, '저고도 · NOTAM 은 레이어 창으로 옮겨 줄에서 뺐다');
+  t.eq(ly.h0.map(h => h.replace(/^[▶▼]\s*/, '')).join(' / '), '지도 / 기상 / 지형 · 장애물 / 공역 · NOTAM / 비행장 · 착륙장 / 항로 · 무선시설 / 교통 · 참고',
+    '레이어 창은 일곱 묶음');
+  t.eq(ly.items0, 0, '처음에는 묶음이 접혀 머리만 보인다');
+  t.ok(ly.navOpen && ly.n1 === ly.n0 + (ly.n1 > ly.n0 ? 1 : -1) && Math.abs(ly.n1 - ly.n0) === 1, `머리를 누르면 펴지고, 켜면 머리의 수가 바뀐다 (${ly.n0} → ${ly.n1})`);
 
   // ── CDU 홈 ─────────────────────────────────────────────────────
   const home = await page.evaluate(() => {

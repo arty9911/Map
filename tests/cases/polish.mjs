@@ -86,7 +86,7 @@ export async function run(page, t) {
 
   // ── 5. 범례 ────────────────────────────────────────────────────────
   const lg = await page.evaluate(async () => {
-    toggleLayerGroup(true);
+    _lySecOpen.map = true;   // 범례는 레이어 창 '지도' 묶음
     try { toggleAwyLayer(); } catch (e) { }
     await new Promise(r => setTimeout(r, 200));
     const btn = document.querySelector('#awy-panel [data-act="legendOpen"]');

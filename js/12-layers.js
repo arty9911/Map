@@ -204,18 +204,77 @@ function _ndbRow() {
 }
 function _lyPanelRows() {
   const r = RUNWAYS.reduce((s, a) => s + (a.rwys || []).length, 0);
-  return `<div class="aspc-grp" style="color:#c77dff;">기타</div>` +
-    `<label class="aspc-item"><input type="checkbox" ${rwyLayerOn ? 'checked' : ''} data-onchange="rwyToggle()">` +
+  return `<!--ly:apt--><label class="aspc-item"><input type="checkbox" ${rwyLayerOn ? 'checked' : ''} data-onchange="rwyToggle()">` +
       `<span style="color:#d8dde3;">■</span> 활주로 · 연장선 <span class="aspc-sub">${r}본 · 줌 ${RWY_EXT_Z}+</span></label>` +
     appCollect('layers:rows').join('');   // 장애물 · 헬기장 · MSA · 기호 보기(13-*)
 }
+
+// ── 레이어 창 — 일곱 묶음(2026-12) ─────────────────────────────────
+// 줄을 내는 쪽(appOn('layers:rows'))은 HTML 앞에 <!--ly:열쇠--> 를 붙여 어느 묶음인지 알린다(없으면 '교통 · 참고').
+// 묶음 머리를 누르면 접고 편다(기기에 남는다). 찾기 글이 있으면 모두 편다. 머리 오른쪽 수는 켜진 칸 수(data-on="1" 도 센다).
+const LY_SECS = [['map', '지도', '#8ac6ff'], ['wx', '기상', '#ffcc44'], ['terrain', '지형 · 장애물', '#ff8a65'],
+  ['aspc', '공역 · NOTAM', '#ce93d8'], ['apt', '비행장 · 착륙장', '#4fc3f7'], ['nav', '항로 · 무선시설', '#8bc34a'], ['etc', '교통 · 참고', '#b0bec5']];
+let _lySecOpen = {};
+try { const o = appStore.get('lySecOpen', {}); if (o && typeof o === 'object') _lySecOpen = o; } catch (e) { _swallow(e); }
+let _lyForce = false;   // 켜진 수를 셀 때만 — 안쪽 묶음(공역 · VFR)까지 모두 편 것으로 그린다(10-mapinfo _infoOpen)
+function _lySecToggle(k) {
+  _lySecOpen[k] = !_lySecOpen[k];
+  try { appStore.set('lySecOpen', _lySecOpen); } catch (e) { _swallow(e); }
+  _lyPanelSync();
+}
+// 묶음마다 줄 HTML — 앱에 붙박인 줄 + 다른 파일이 낸 줄(표시로 나눔)
+function _lySecRows() {
+  const out = {}; LY_SECS.forEach(([k]) => { out[k] = ''; });
+  const add = (k, h) => { out[out[k] === undefined ? 'etc' : k] += h; };
+  // 지도 — 바탕 지도 고르기
+  add('map', `<div class="aspc-item ly-kind">` + Object.keys(MAP_KINDS).filter(k => k !== 'sea').map(k =>
+    `<span class="ly-kind-b${typeof mapKind !== 'undefined' && mapKind === k ? ' on' : ''}" ${act('lyKind', k)}>${MAP_KINDS[k].short}</span>`).join('') +
+    `<span class="ly-kind-b" data-act="mapKindOpen">더보기</span></div>`);
+  // 기상 — 바람(지도 줄에도 단추가 있다)
+  add('wx', `<label class="aspc-item"><input type="checkbox" ${typeof windActive !== 'undefined' && windActive ? 'checked' : ''} data-onchange="lyWind()">` +
+    `<span style="color:#80deea;">≋</span> 바람 <span class="aspc-sub">바람 흐름 · 공항 풍향</span></label>`);
+  // 지형 · 장애물 — 지도 줄의 장애물 단추와 같은 스위치
+  add('terrain', `<label class="aspc-item"><input type="checkbox" ${dsObstOn('msa') ? 'checked' : ''} data-onchange="lyObst('msa')">` +
+    `<span style="color:#ffb74d;">▦</span> 안전고도 <span class="aspc-sub">최저 안전 고도 격자</span></label>` +
+    `<label class="aspc-item"><input type="checkbox" ${dsObstOn('obst') ? 'checked' : ''} data-onchange="lyObst('obst')">` +
+    `<span style="color:#ff5252;">▲</span> 장애물 <span class="aspc-sub">고압선 · 송전탑 · 철탑 · 풍력발전기 · 건물</span></label>`);
+  // 공역 · NOTAM
+  add('aspc', `<label class="aspc-item"><input type="checkbox" ${typeof _notamActive !== 'undefined' && _notamActive ? 'checked' : ''} data-onchange="lyNotam()">` +
+    `<span style="color:#ffab40;">⚠</span> NOTAM <span class="aspc-sub">국내 유효 NOTAM · 켜면 목록 창</span></label>` +
+    `<div class="aspc-grp" style="color:#ce93d8;">공역</div>` + _aspcRows());
+  // 항로 · 무선시설
+  add('nav', _fixRows() + _awyRows() + _ndbRow());
+  // 다른 파일이 낸 줄(활주로 줄 포함)을 표시대로 나눈다
+  let cur = 'etc';
+  _lyPanelRows().split(/(<!--ly:\w+-->)/).forEach(part => {
+    const m = /^<!--ly:(\w+)-->$/.exec(part);
+    if (m) cur = m[1]; else if (part) add(cur, part);
+  });
+  return out;
+}
+function _lySections() {
+  _lyForce = true;
+  let all;
+  try { all = _lySecRows(); } finally { _lyForce = false; }
+  const rows = _lySecRows();
+  return LY_SECS.map(([k, nm, col]) => {
+    const n = (all[k].match(/\schecked[\s>]|data-on="1"/g) || []).length;   // 켠 칸 · 켜진 TAWS
+    const open = !!_infoQ || !!_lySecOpen[k];
+    return `<div class="aspc-grp ly-sec" data-sec="${k}" style="color:${col};" data-onclick="_lySecToggle('${k}')">` +
+      `${open ? '▼' : '▶'} ${nm}${n ? ` <b class="ly-n">${n}</b>` : ''}</div>` + (open ? rows[k] : '');
+  }).join('');
+}
+function lyKind(k) { try { mapKindSet(k); } catch (e) { _swallow(e); } _lyPanelSync(); }
+async function lyWind() { try { await toggleWind(); } catch (e) { _swallow(e); } _lyPanelSync(); }
+function lyObst(k) { dsObstSet(k); _lyPanelSync(); }
+async function lyNotam() { try { await toggleNotamLayer(); } catch (e) { _swallow(e); } _lyPanelSync(); }
 function _lyPanelSync() {
   try { if (typeof dsObstSync === 'function') dsObstSync(); } catch (e) { _swallow(e); }   // Obstacle 켜짐 표시(18-design)
   try { const p = document.getElementById('awy-panel'); if (p && p.classList.contains('open')) _awyRenderPanel(); } catch (e) { _swallow(e); }
 }
 
 try { _ndbDraw(); _rwyDraw(); } catch (e) { _swallow(e); }
-appRegister({ ndbToggle, rwyToggle });   // 층 패널 줄(data-onchange)
+appRegister({ ndbToggle, rwyToggle, _lySecToggle, lyKind, lyWind, lyObst, lyNotam });   // 층 패널 줄(data-onchange)
 
 // ── 레이어 묶음 — 지금 켜고 끈 층을 이름 붙여 두고 한 번에 되돌린다(VFR Mate 1차 의견 8) ──
 // 층 스위치는 저마다 기기에 남지만(다시 열어도 그대로), '산불 진화용' · '이동 비행용' 처럼 여러 벌을 갈아 쓰려면 묶음이 있어야 한다.
@@ -266,5 +325,5 @@ function lyPresetOpen() {
     `<button class="ui-btn primary" data-act="lyPresetSave">＋ 지금 레이어를 묶음으로 저장</button>` +
     (rows || `<div class="ui-empty-d" style="padding:8px 2px;">저장한 묶음이 없습니다.</div>`) + `</div>`);
 }
-appOn('layers:rows', () => `<div class="aspc-item" data-act="lyPresetOpen" style="color:#8ac6ff;">💾 레이어 묶음 저장 · 불러오기 <span class="aspc-sub">${Object.keys(lyPresets()).length}개</span></div>`);
+appOn('layers:rows', () => `<!--ly:map--><div class="aspc-item" data-act="lyPresetOpen" style="color:#8ac6ff;">💾 레이어 묶음 저장 · 불러오기 <span class="aspc-sub">${Object.keys(lyPresets()).length}개</span></div>`);
 appRegister({ lyPresetOpen, lyPresetSave, lyPresetLoad, lyPresetDel });

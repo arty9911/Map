@@ -61,7 +61,7 @@ function legendOpen() {
   bg.classList.add('open');
 }
 function legendClose() { const bg = document.getElementById('legend-back'); if (bg) bg.classList.remove('open'); }
-appOn('layers:rows', () => `<div class="lg-open" data-act="legendOpen">🔣 지도 기호 보기</div>`);
+appOn('layers:rows', () => `<!--ly:map--><div class="lg-open" data-act="legendOpen">🔣 지도 기호 보기</div>`);
 if (typeof _SETTINGS_EXTRA !== 'undefined')
   _SETTINGS_EXTRA.push({ grp: 'display', fn: (TOG, ACT) => ACT(act('legendOpen'), '🔣 지도 기호 보기', '경로 · 장애물 · 헬기장 · MSA · 경보 색이 무엇인지 한 장에') });
 

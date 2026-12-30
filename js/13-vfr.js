@@ -222,7 +222,7 @@ appOn('layers:rows', () => {
   const gs = vfrGroups(), nApt = gs.filter(g => g.k !== VFR_ENR).length;
   // 머리는 짧게(오른쪽 '모두 · 해제' 와 한 줄) — 켠 묶음 수는 (n) 으로
   const lbl = `<span style="color:${VFR_COL};">▲</span> VFR 보고지점 · 회랑`;
-  let h = _aspcGrpHead(VFR_PANEL_KEY, lbl, null, gs.filter(g => vfrGrpShown(g.k)).length, 'vfrSetAll(true)', 'vfrSetAll(false)');
+  let h = '<!--ly:nav-->' + _aspcGrpHead(VFR_PANEL_KEY, lbl, null, gs.filter(g => vfrGrpShown(g.k)).length, 'vfrSetAll(true)', 'vfrSetAll(false)');
   if (!_infoOpen(VFR_PANEL_KEY)) return h;   // 찾기 글이 있으면 펼친다(10-mapinfo)
   h += `<div class="aspc-sub" style="padding:2px 6px 2px 24px;">AIP AD 2 비행장 ${nApt}곳 · ENR 1.2 — 줌 ${VFR_MIN_Z}+ 에서 그림</div>`;
   h += `<label class="aspc-item"><input type="checkbox" ${vfrNearOn ? 'checked' : ''} data-onchange="vfrNearToggle(this.checked)">` +

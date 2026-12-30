@@ -175,7 +175,8 @@ export async function run(page, t) {
       res(r2);
     }, 50));
   });
-  t.ok(rail.vis.length <= 8 && ['dto-btn', 'orient-btn', 'follow-btn', 'more-btn', 'nrst-btn'].every(id => rail.vis.includes(id)) && !rail.vis.includes('rec-btn') && !rail.vis.includes('pp-btn'),
+  // 2026-12 — 자주 쓰는 레이어 셋(바람 · 장애물 · TAWS)을 줄에 바로 두어 11개까지
+  t.ok(rail.vis.length <= 11 && ['dto-btn', 'orient-btn', 'follow-btn', 'more-btn', 'nrst-btn'].every(id => rail.vis.includes(id)) && !rail.vis.includes('rec-btn') && !rail.vis.includes('pp-btn'),
     `버튼 줄은 자주 쓰는 것만 (${rail.vis.length}개 — ${rail.vis.join(',')})`);
   t.ok(['map-ruler-btn', 'map-tcut-btn', 'map-hold-btn', 'inhib-btn', 'layer-btn', 'layer-btn-3d', 'pp-btn', 'flight-start-btn'].every(id => rail.inMore.includes(id)) && !rail.inMore.includes('rec-btn') && rail.beside,
     '나머지는 ⋯ 서랍 — 버튼 줄 옆에 펼친다');

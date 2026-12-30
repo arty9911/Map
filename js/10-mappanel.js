@@ -19,7 +19,7 @@ const MAP_PANELS = [
   ['pp-menu',    'pp-btn'],
   ['awy-panel',  'awy-btn'],   // INFO(픽스 · 항로 · 공역)
   ['geo-panel',  'pp-btn'],     // 주소 검색은 ＋ 메뉴에서 열린다
-  ['notam-panel', 'notam-btn'],
+  ['notam-panel', 'awy-btn'],   // NOTAM 은 레이어 창에서 켠다(단추는 숨김)
 ];
 const MAP_BRANCH_GAP = 14;      // 줄기 길이(px)
 const MAP_BRANCH_EDGE = 6;      // 지도 가장자리 여백
@@ -97,7 +97,6 @@ function _mapPanelClose(panelId) {
 function mapPanelOpened(panelId, open) {
   const panel = document.getElementById(panelId);
   const btn   = _mapPanelBtn(panelId);
-  if (open) appEmit('panel:opening', panelId);   // 접힌 레이어 묶음을 먼저 편다(12-design)
   if (btn) btn.classList.toggle('branch-open', !!open);
   if (!panel) return;
   if (open) {
@@ -160,7 +159,6 @@ function _mapRailRender() {
   const btn  = document.getElementById('map-lsk-toggle');
   if (!rail || !btn) return;
   rail.classList.toggle('collapsed', !mapRailOpen);
-  appEmit('maprail:toggle', mapRailOpen);   // 접으면 레이어 묶음도 접는다(12-design)
   btn.textContent = mapRailOpen ? '접기' : '펼치기';
   btn.title = mapRailOpen ? '지도 버튼 줄 접기' : '지도 버튼 줄 펼치기';
 }

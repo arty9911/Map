@@ -405,8 +405,8 @@ function _awySetAll(on) {
   _drawAwyLayer(); _awySave(); _awyUpdateBtn(); _awyRenderPanel();
 }
 // INFO 창 — 픽스 · 항로(AWY) · 공역 · 기타(NDB · 활주로 · 장애물 …)를 한 창에 모았다
-function _awyRenderPanel() {
-  const p = document.getElementById('awy-panel'); if (!p || !p.classList.contains('open')) return;
+// 항로 줄(머리 + Conventional · RNAV · VOR · LOC) — 레이어 창 '항로 · 무선시설' 묶음(12-layers)
+function _awyRows() {
   const rows = [
     ['conv', 'Conventional 항로', '#8bc34a', ENR_ROUTES.filter(r=>r.type==='CONV').length + '개'],
     ['rnav', 'RNAV(Area) 항로',   '#4dd0e1', ENR_ROUTES.filter(r=>r.type==='RNAV').length + '개'],
@@ -415,17 +415,17 @@ function _awyRenderPanel() {
     ['loc',    '로컬라이저(LOC)', '#f06292',
       LOC_STATIONS.length + '개소'],
   ];
-  const top = p.scrollTop;
-  const body = _infoBody(p);
-  body.innerHTML = _fixRows() +
-    `<div class="aspc-grp" style="color:#8bc34a;">항로(AWY)
+  return `<div class="aspc-grp" style="color:#8bc34a;">항로(AWY)
       <div style="flex-shrink:0;"><span data-onclick="_awySetAll(true)">모두</span><span data-onclick="_awySetAll(false)">해제</span></div></div>` +
     rows.map(([k, nm, col, cnt]) =>
       `<label class="aspc-item"><input type="checkbox" ${awyCat[k] ? 'checked' : ''} data-onchange="toggleAwyCat('${k}')">
-        <span style="color:${col};">■</span> ${nm} <span style="color:#666;font-size:11px;">${cnt}</span></label>`).join('') +
-    (typeof _ndbRow === 'function' ? _ndbRow() : '') +
-    `<div class="aspc-grp info-sec" style="color:#ce93d8;">공역</div>` + _aspcRows() +
-    (typeof _lyPanelRows === 'function' ? _lyPanelRows() : '');   // NDB · 활주로 (12-layers.js)
+        <span style="color:${col};">■</span> ${nm} <span style="color:#666;font-size:11px;">${cnt}</span></label>`).join('');
+}
+function _awyRenderPanel() {
+  const p = document.getElementById('awy-panel'); if (!p || !p.classList.contains('open')) return;
+  const top = p.scrollTop;
+  const body = _infoBody(p);
+  body.innerHTML = _lySections();   // 일곱 묶음(12-layers)
   if (_infoQ) _infoFilter(body, _infoQ);
   p.scrollTop = top;   // 칸을 눌러 다시 그려도 보던 자리에 머문다
 }
@@ -433,7 +433,7 @@ function _awyRenderPanel() {
 // 위에 붙은 찾기 칸 — 글을 넣으면 접힌 묶음도 모두 펼쳐서(_infoOpen) 맞는 줄만 남긴다.
 // 묶음 이름이 맞으면 그 묶음의 줄은 모두 남긴다. 창을 다시 열면 비운다.
 let _infoQ = '';
-function _infoOpen(k) { return !!_infoQ || !!_aspcOpen[k]; }
+function _infoOpen(k) { return !!_infoQ || !!_aspcOpen[k] || (typeof _lyForce !== 'undefined' && _lyForce); }
 function _infoBody(p) {
   let body = document.getElementById('awy-body');
   if (body && body.parentNode === p) return body;
@@ -459,22 +459,27 @@ function _infoFilter(body, q) {
   const words = String(q).split(/\s+/).map(_infoNorm).filter(Boolean);
   const hit = s => { const t = _infoNorm(s); return words.every(w => t.includes(w)); };
   // 큰 머리('공역' · '기타' …)와 접고 펴는 묶음 머리(누르는 머리) — 줄이 하나라도 남으면 그 둘을 남긴다
-  let big = null, bigHit = false, grp = null, grpHit = false, any = 0;
+  let sec = null, secHit = false, big = null, bigHit = false, grp = null, grpHit = false, any = 0;
   const heads = [], keep = new Set();
   [...body.children].forEach(el => {
     const cl = el.classList;
+    if (cl.contains('ly-sec')) {   // 일곱 묶음 머리(12-layers) — 이름이 맞으면 그 묶음 줄을 모두 남긴다
+      heads.push(el); sec = el; secHit = hit(_infoHeadText(el)); big = grp = null; bigHit = grpHit = false;
+      if (secHit) keep.add(el);
+      return;
+    }
     if (cl.contains('aspc-grp')) {
       heads.push(el);
       const h = hit(_infoHeadText(el));
-      if (el.hasAttribute('data-onclick')) { grp = el; grpHit = h; if (h) { keep.add(el); if (big) keep.add(big); } }
-      else { big = el; bigHit = h; grp = null; grpHit = false; if (h) keep.add(el); }
+      if (el.hasAttribute('data-onclick')) { grp = el; grpHit = h; if (h) { keep.add(el); if (big) keep.add(big); if (sec) keep.add(sec); } }
+      else { big = el; bigHit = h; grp = null; grpHit = false; if (h) { keep.add(el); if (sec) keep.add(sec); } }
       return;
     }
     if (cl.contains('info-end')) { grp = null; grpHit = false; return; }   // 묶음 끝(13-vfr)
     // 묶음 · 큰 머리 이름이 맞으면 그 아래 줄은 모두 남긴다(설명 줄은 제 글이 맞을 때만)
-    const ok = cl.contains('aspc-sub') ? hit(el.textContent) : (grpHit || (!grp && bigHit) || hit(el.textContent));
+    const ok = cl.contains('aspc-sub') ? hit(el.textContent) : (secHit || grpHit || (!grp && bigHit) || hit(el.textContent));
     el.style.display = ok ? '' : 'none';
-    if (ok) { any++; if (grp) keep.add(grp); if (big) keep.add(big); }
+    if (ok) { any++; if (grp) keep.add(grp); if (big) keep.add(big); if (sec) keep.add(sec); }
   });
   heads.forEach(h => { h.style.display = keep.has(h) ? '' : 'none'; });
   if (!any && !keep.size) body.insertAdjacentHTML('beforeend', `<div class="info-none">'${escHtml(q)}' — 찾는 것이 없습니다</div>`);
@@ -556,10 +561,17 @@ function _aspcGrpHead(key, label, col, onCnt, callOn, callOff){
       <span style="border:none;background:none;padding:0;margin:0;color:#fff;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${open?'▼':'▶'} ${col?`<span style="color:${col};">■</span> `:''}${label}${onCnt?` <b style="color:#fff;">(${onCnt})</b>`:''}</span>
       <div style="flex-shrink:0;" data-onclick="event.stopPropagation()"><span data-onclick="${callOn}">모두</span><span data-onclick="${callOff}">해제</span></div></div>`;
 }
+// 공역 무리를 다섯 갈래로 — 관제 · 통제 · 군·훈련 · 경계 · 그 밖(레이어 창 '공역 · NOTAM' 묶음)
+const ASPC_CATS = [['관제', /^(TMA|CTA|관제권|ATZ|제주 Class B|APP 교신권)/], ['통제', /금지|제한|위험|소음/],
+  ['군 · 훈련', /MOA|훈련|서산/], ['경계', /FIR|KADIZ/]];
+function _aspcCat(g){ const i=ASPC_CATS.findIndex(([,re])=>re.test(g)); return i<0?ASPC_CATS.length:i; }
 function _aspcRows(){
   const grps=[]; AIRSPACE_DB.forEach(a=>{ const g=_aspcIsTma(a.grp)?ASPC_TMA:a.grp; if(!grps.includes(g)) grps.push(g); });
-  let html='';
+  grps.sort((a,b)=>_aspcCat(a)-_aspcCat(b));   // 같은 갈래 안에서는 원래 차례(sort 는 안정)
+  let html='', lastCat=-1;
   grps.forEach(g=>{
+    const c=_aspcCat(g);
+    if(c!==lastCat){ lastCat=c; html+=`<div class="aspc-sub ly-cat">${c<ASPC_CATS.length?ASPC_CATS[c][0]:'그 밖'}</div>`; }
     if(g===ASPC_TMA){
       const tg=_aspcTmaGrps();
       const onCnt=AIRSPACE_DB.filter(a=>_aspcIsTma(a.grp)&&aspcOn[a.id]).length;

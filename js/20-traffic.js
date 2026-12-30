@@ -480,10 +480,10 @@ appOn('brief:secs', (B, sec, li) => {
 });
 
 // ── 레이어 패널 줄 ───────────────────────────────────────────────
-appOn('layers:rows', () => `<div class="aspc-grp" style="color:#4fc3f7;">교통 · 비상</div>` +
+appOn('layers:rows', () => `<!--ly:etc-->` +
   `<label class="aspc-item"><input type="checkbox" ${adsbOn ? 'checked' : ''} data-onchange="adsbToggle()"><span style="color:#4fc3f7;">▲</span> 주변 항공기 ADS-B <span class="aspc-sub">공개 수신망 · 참고용</span></label>` +
-  `<label class="aspc-item"><input type="checkbox" ${droneOn ? 'checked' : ''} data-onchange="droneToggle()"><span style="color:#66bb6a;">▨</span> 드론 · 초경량 비행구역 <span class="aspc-sub">${uaAreas().length ? `UA ${uaAreas().length}곳` : '자료 받기 전'}</span></label>` +
-  `<label class="aspc-item"><input type="checkbox" ${elcLayerOn ? 'checked' : ''} data-onchange="elcLayerToggle()"><span style="color:#7cb342;">●</span> 경로 비상 착륙 후보 <span class="aspc-sub">헬기장 · 공터(OSM)</span></label>`);
+  `<!--ly:aspc--><label class="aspc-item"><input type="checkbox" ${droneOn ? 'checked' : ''} data-onchange="droneToggle()"><span style="color:#66bb6a;">▨</span> 드론 · 초경량 비행구역 <span class="aspc-sub">${uaAreas().length ? `UA ${uaAreas().length}곳` : '자료 받기 전'}</span></label>` +
+  `<!--ly:apt--><label class="aspc-item"><input type="checkbox" ${elcLayerOn ? 'checked' : ''} data-onchange="elcLayerToggle()"><span style="color:#7cb342;">●</span> 경로 비상 착륙 후보 <span class="aspc-sub">헬기장 · 공터(OSM)</span></label>`);
 _SETTINGS_EXTRA.push({ grp: 'alert', fn: (TOG, ACT) => ACT(act('adsbOwnHexSet'), `내 기체 ADS-B 코드 ${adsbOwnHex || '없음'}`, '주변 항공기 표시에서 내 기체를 뺍니다(트랜스폰더 16진수 6자리)') });
 
 appRegister({ adsbToggle, adsbOwnHexSet, droneToggle, elcLayerToggle, elcPrefetch, elcDirect });

@@ -396,53 +396,24 @@ appOn('map:view', mapDeclutterSoon); leafMap.on('layeradd', mapDeclutterSoon);
 // WIND · NOTAM · INFO(픽스 · 항로 · 공역)를 '레이어' 하나로 접어 둔다.
 // 누르면 그 자리에서 펼쳐진다(하위 창은 종전처럼 자기 버튼에서 가지를 뻗는다).
 // 켜 둔 레이어가 있으면 '레이어' 단추에 그 수를 띄운다.
-const LYR_IDS = ['wind-btn', 'lowwx-btn', 'notam-btn', 'awy-btn'];
-let lyrGroupOpen = false;
-try { lyrGroupOpen = appStore.flag('lyrGroupOpen', false); } catch (e) { _swallow(e); }
+// 지도 버튼 줄의 레이어 칸(2026-12 다시 짬) — '레이어'(INFO 창: 일곱 묶음) 아래에 자주 쓰는 바람 · 장애물 · TAWS 를 늘 펴 둔다.
+// 저고도 · NOTAM 은 레이어 창의 '기상' · '공역 · NOTAM' 묶음으로 옮겼다(단추는 상태 표시에 쓰여 숨겨 둔다).
+const LYR_IDS = ['wind-btn'];
 function _lyrRender() {
-  const g = document.getElementById('lyr-group'), b = document.getElementById('lyr-btn');
-  if (!g || !b) return;
-  g.classList.toggle('open', lyrGroupOpen);
-  const on = LYR_IDS.filter(id => { const x = document.getElementById(id); return x && (x.classList.contains('active') || x.classList.contains('branch-open')); }).length
-    + (document.querySelector('#ds-obst-btn.on') ? 1 : 0);   // Obstacle(18-design)
-  b.classList.toggle('active', on > 0);
-  b.innerHTML = `${icon('layers')}<span>레이어 ${lyrGroupOpen ? '▴' : '▾'}</span>${on ? `<span class="lyr-n">${on}</span>` : ''}`;
+  const g = document.getElementById('lyr-group');
+  if (g) g.classList.add('open');
 }
-function toggleLayerGroup(force) {
-  lyrGroupOpen = (typeof force === 'boolean') ? force : !lyrGroupOpen;
-  appStore.setFlag('lyrGroupOpen', lyrGroupOpen);
-  _lyrRender();
-}
+function toggleLayerGroup() { _lyrRender(); }   // 예전 이름(도움말 둘러보기 · 시험) — 이제 늘 펴져 있다
 (function lyrInit() {
-  const bar = document.getElementById('map-top-bar');
-  if (!bar) return;
-  const btn = document.createElement('button');
-  btn.id = 'lyr-btn';
-  btn.setAttribute('data-act', 'toggleLayerGroup');
-  btn.title = '지도 레이어(바람 · 저고도 기상 · NOTAM · INFO · Obstacle)';
+  const bar = document.getElementById('map-top-bar'), awy = document.getElementById('awy-btn');
+  if (!bar || !awy) return;
   const g = document.createElement('div');
   g.id = 'lyr-group';
-  const first = document.getElementById(LYR_IDS[0]);
-  bar.insertBefore(btn, first);
-  bar.insertBefore(g, first);
+  bar.insertBefore(g, awy.nextSibling);
   LYR_IDS.forEach(id => { const x = document.getElementById(id); if (x) g.appendChild(x); });
-  // 레이어 단추들의 켜짐 표시가 바뀌면 숫자도 바꾼다
-  try {
-    const mo = new MutationObserver(() => _lyrRender());
-    LYR_IDS.forEach(id => { const x = document.getElementById(id); if (x) mo.observe(x, { attributes: true, attributeFilter: ['class'] }); });
-  } catch (e) { _swallow(e); }
+  ['lowwx-btn', 'notam-btn'].forEach(id => { const x = document.getElementById(id); if (x) { x.hidden = true; x.style.display = 'none'; } });
   _lyrRender();
 })();
-// 지도의 공항을 눌러 WX 를 여는 것처럼 단추를 거치지 않고 하위 창이 열리면,
-// 그 단추가 접힌 묶음 안에 있어 창이 붙을 데가 없다 — 그때는 묶음을 먼저 편다.
-appOn('panel:opening', panelId => {
-  if (lyrGroupOpen) return;
-  const pair = MAP_PANELS.find(p => p[0] === panelId);
-  if (pair && LYR_IDS.includes(pair[1])) toggleLayerGroup(true);
-});
-
-// 버튼 줄을 접으면 레이어 묶음도 접어 둔다(다시 펴면 짧은 줄로 돌아온다) — 줄을 그릴 때 알려 준다(10-mappanel)
-appOn('maprail:toggle', open => { if (!open && lyrGroupOpen) toggleLayerGroup(false); });
 
 // CDU·PLAN 화면이 바뀔 때(제목이 바뀔 때)만 살짝 떠오르게 — 같은 화면을 다시 그릴 때는 그대로
 (function screenFade() {

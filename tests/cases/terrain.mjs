@@ -45,7 +45,7 @@ export async function run(page, t) {
     const tiles = Object.values(_tawsLayer._tiles || {});
     const cv = tiles[0] && tiles[0].el, px = cv ? cv.getContext('2d').getImageData(10, 10, 1, 1).data : [];
     const pxR = cv ? cv.getContext('2d').getImageData(250, 10, 1, 1).data : [];
-    const r = { inGroup, opts, c1, c2, c3, hy: c4[3] > 0, n: tiles.length, left: [...px], right: [...pxR], act: btn.classList.contains('active'), leg: (document.getElementById('taws-leg') || {}).textContent, cnt: document.querySelector('#lyr-btn .lyr-n')?.textContent };
+    const r = { inGroup, opts, c1, c2, c3, hy: c4[3] > 0, n: tiles.length, left: [...px], right: [...pxR], act: btn.classList.contains('active'), leg: (document.getElementById('taws-leg') || {}).textContent, cnt: (() => { _lySecOpen.terrain = false; const d = document.createElement('div'); d.innerHTML = _lySections(); return !!d.querySelector('.ly-sec[data-sec="terrain"] .ly-n') && /data-on="1"/.test(_lySecRows().terrain); })() };
     // 고도를 바꾸면 다시 칠한다 — 2,500ft 면 600m(1,968ft)는 노랑
     tawsRefStep(1000); await new Promise(r => setTimeout(r, 400));
     r.after = [...cv.getContext('2d').getImageData(10, 10, 1, 1).data];
@@ -57,7 +57,7 @@ export async function run(page, t) {
   t.ok(tw.inGroup && tw.opts === 3, '레이어 묶음에 TAWS 단추 — 끔 · TAWS · 지형 높이 색 고르기');
   t.ok(tw.c1[0] > 200 && tw.c1[3] > 0 && tw.c2[3] === 0 && tw.c3[1] > 150 && tw.c3[3] > 0 && tw.hy, 'TAWS 색 — 고도 위 빨강 · 1,000ft 안 노랑 · 그 아래 투명 · 높이 색');
   t.ok(tw.n > 0 && tw.left[0] > 200 && tw.left[3] > 0 && tw.right[3] === 0, `지도 칸을 칠한다(높은 쪽 빨강 · 낮은 쪽 투명) ${tw.left}/${tw.right}`);
-  t.ok(tw.act && /기준 1,500ft/.test(tw.leg || '') && tw.cnt, `켜지면 단추 · 범례 · 레이어 수 (${tw.leg})`);
+  t.ok(tw.act && /기준 1,500ft/.test(tw.leg || '') && tw.cnt, `켜지면 단추 · 범례 · 레이어 창 지형 묶음 (${tw.leg})`);
   t.ok(tw.after[1] > 150 && tw.after[0] > 200 && tw.after[2] < 50, `기준 고도를 올리면 다시 칠한다(노랑) ${tw.after}`);
   t.ok(/지형색/.test(tw.hypsoBtn) && tw.off, '지형 높이 색 · 끄기');
 

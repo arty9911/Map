@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[2908,"js/data/airfield-info.js"],[2955,"js/data/enr-vors.js"],[3000,"js/data/loc-stations.js"],[3164,"js/data/enr-routes.js"],[3231,"js/data/airspace.js"],[3588,"js/data/ndbs.js"],[3715,"js/data/runways.js"],[3803,"js/data/vfr-points.js"],[4103,"js/data/aip-obstacles.js"],[5321,"js/00-app.js"],[5630,"js/00-splash.js"],[5705,"js/00-storage.js"],[6122,"js/00-ui.js"],[6474,"js/00-lock.js"],[6557,"js/00-consent.js"],[6642,"js/00-icons.js"],[6875,"js/01-state.js"],[7566,"js/01-events.js"],[7707,"js/02-math.js"],[8366,"js/03-pfd.js"],[9339,"js/04-map.js"],[9799,"js/05-gps.js"],[10620,"js/05-gps-map.js"],[11538,"js/06-nav.js"],[12351,"js/06-nav-wpt.js"],[13198,"js/07-loop.js"],[13743,"js/08-ifrdb.js"],[14404,"js/09-session.js"],[15612,"js/09-cdu.js"],[16830,"js/10-tools.js"],[17437,"js/10-mapinfo.js"],[18053,"js/10-notam.js"],[18806,"js/10-geo.js"],[19203,"js/10-mappanel.js"],[19383,"js/11-charts.js"],[20033,"js/11-chartcal.js"],[20922,"js/11-chartgeo.js"],[21351,"js/11-chartview.js"],[22146,"js/11c-charts-relay.js"],[22534,"js/12-assist.js"],[22865,"js/12-layers.js"],[23138,"js/12-design.js"],[23604,"js/12-flight.js"],[24027,"js/13-logbook.js"],[24769,"js/13-trackpoint.js"],[25809,"js/13-route.js"],[26096,"js/13-data.js"],[26434,"js/13-turn.js"],[26761,"js/13-hazard.js"],[27542,"js/13-ops.js"],[28379,"js/13-vsd.js"],[28567,"js/13-wind.js"],[28656,"js/13-gpsalt.js"],[28761,"js/13-search.js"],[28857,"js/13-dataupd.js"],[29117,"js/13-vfr.js"],[29556,"js/13-tips.js"],[29627,"js/13-polish.js"],[29720,"js/14-navaid.js"],[30088,"js/15-mapui.js"],[30822,"js/16-iconui.js"],[30942,"js/16-navauto.js"],[31055,"js/16-radio.js"],[31182,"js/17-ux.js"],[31514,"js/18-design.js"],[31927,"js/19-ptsym.js"],[32379,"js/20-wx.js"],[32829,"js/20-traffic.js"],[33323,"js/20-ops2.js"],[33662,"js/20-offline.js"],[33894,"js/21-power.js"],[33992,"js/21-share.js"],[34348,"js/22-qr.js"],[34657,"js/23-terrain.js"],[34994,"js/23-logpdf.js"],[35197,"js/23-help.js"],[35387,"js/24-route.js"],[35785,"js/24-sync.js"],[36066,"js/26-rx.js"],[36241,"js/26-dark.js"],[36351,"js/26-credit.js"],[36405,"js/27-tiles.js"],[36599,"js/28-check.js"],[36808,"js/29-fcst.js"],[36959,"js/29-team.js"],[37689,"js/29-team-ui.js"],[38512,"js/29-native.js"],[38620,"js/30-mapkind.js"],[38759,"js/31-view3d.js"],[39372,"js/32-smooth.js"],[39469,"js/33-vflight.js"],[39692,"js/33-feedback.js"],[40106,"js/34-world.js"],[40192,"js/34-army.js"],[40368,"js/35-lowwx.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[2908,"js/data/airfield-info.js"],[2955,"js/data/enr-vors.js"],[3000,"js/data/loc-stations.js"],[3164,"js/data/enr-routes.js"],[3231,"js/data/airspace.js"],[3588,"js/data/ndbs.js"],[3715,"js/data/runways.js"],[3803,"js/data/vfr-points.js"],[4103,"js/data/aip-obstacles.js"],[5321,"js/00-app.js"],[5630,"js/00-splash.js"],[5705,"js/00-storage.js"],[6122,"js/00-ui.js"],[6474,"js/00-lock.js"],[6557,"js/00-consent.js"],[6642,"js/00-icons.js"],[6875,"js/01-state.js"],[7566,"js/01-events.js"],[7707,"js/02-math.js"],[8366,"js/03-pfd.js"],[9339,"js/04-map.js"],[9799,"js/05-gps.js"],[10620,"js/05-gps-map.js"],[11538,"js/06-nav.js"],[12351,"js/06-nav-wpt.js"],[13198,"js/07-loop.js"],[13743,"js/08-ifrdb.js"],[14404,"js/09-session.js"],[15612,"js/09-cdu.js"],[16830,"js/10-tools.js"],[17437,"js/10-mapinfo.js"],[18065,"js/10-notam.js"],[18818,"js/10-geo.js"],[19215,"js/10-mappanel.js"],[19393,"js/11-charts.js"],[20043,"js/11-chartcal.js"],[20932,"js/11-chartgeo.js"],[21361,"js/11-chartview.js"],[22156,"js/11c-charts-relay.js"],[22544,"js/12-assist.js"],[22875,"js/12-layers.js"],[23207,"js/12-design.js"],[23644,"js/12-flight.js"],[24067,"js/13-logbook.js"],[24809,"js/13-trackpoint.js"],[25849,"js/13-route.js"],[26136,"js/13-data.js"],[26474,"js/13-turn.js"],[26801,"js/13-hazard.js"],[27582,"js/13-ops.js"],[28419,"js/13-vsd.js"],[28607,"js/13-wind.js"],[28696,"js/13-gpsalt.js"],[28801,"js/13-search.js"],[28897,"js/13-dataupd.js"],[29157,"js/13-vfr.js"],[29596,"js/13-tips.js"],[29667,"js/13-polish.js"],[29760,"js/14-navaid.js"],[30128,"js/15-mapui.js"],[30862,"js/16-iconui.js"],[30982,"js/16-navauto.js"],[31095,"js/16-radio.js"],[31222,"js/17-ux.js"],[31554,"js/18-design.js"],[31966,"js/19-ptsym.js"],[32418,"js/20-wx.js"],[32868,"js/20-traffic.js"],[33362,"js/20-ops2.js"],[33701,"js/20-offline.js"],[33933,"js/21-power.js"],[34031,"js/21-share.js"],[34387,"js/22-qr.js"],[34696,"js/23-terrain.js"],[35033,"js/23-logpdf.js"],[35236,"js/23-help.js"],[35426,"js/24-route.js"],[35824,"js/24-sync.js"],[36105,"js/26-rx.js"],[36280,"js/26-dark.js"],[36390,"js/26-credit.js"],[36444,"js/27-tiles.js"],[36638,"js/28-check.js"],[36847,"js/29-fcst.js"],[36998,"js/29-team.js"],[37728,"js/29-team-ui.js"],[38551,"js/29-native.js"],[38659,"js/30-mapkind.js"],[38798,"js/31-view3d.js"],[39411,"js/32-smooth.js"],[39508,"js/33-vflight.js"],[39731,"js/33-feedback.js"],[40145,"js/34-world.js"],[40231,"js/34-army.js"],[40407,"js/35-lowwx.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -17433,7 +17433,7 @@ try{leafMap.closePopup();}catch(e){_swallow(e);}
 }
 } catch (e) { __bundleErr(e); }
 // ── js/10-mapinfo.js
-try { __g({ pointElevM: pointElevM$$b, _mapLpClose: _mapLpClose$$b, mapLongPressAt: mapLongPressAt$$b, mapLpDirect: mapLpDirect$$b, mapLpSavePoint: mapLpSavePoint$$b, mapLpAddToPlan: mapLpAddToPlan$$b, mapClientToLatLng: mapClientToLatLng$$b, _drawFixLayer: _drawFixLayer$$b, _clearFixLayer: _clearFixLayer$$b, _fixUpdateBtn: _fixUpdateBtn$$b, toggleFixLayer: toggleFixLayer$$b, _fixRenderPanel: _fixRenderPanel$$b, _fixRows: _fixRows$$b, _awyWpCoord: _awyWpCoord$$b, _drawAwyLayer: _drawAwyLayer$$b, locList: locList$$b, _drawLocGroup: _drawLocGroup$$b, enrVorList: enrVorList$$b, _aptVorVisible: _aptVorVisible$$b, aptVorList: aptVorList$$b, _drawVorGroup: _drawVorGroup$$b, _clearAwyLayer: _clearAwyLayer$$b, _awySave: _awySave$$b, _awyUpdateBtn: _awyUpdateBtn$$b, toggleAwyCat: toggleAwyCat$$b, _awySetAll: _awySetAll$$b, _awyRenderPanel: _awyRenderPanel$$b, _infoOpen: _infoOpen$$b, _infoBody: _infoBody$$b, _infoHeadText: _infoHeadText$$b, _infoFilter: _infoFilter$$b, toggleAwyLayer: toggleAwyLayer$$b, _aspcDraw: _aspcDraw$$b, _aspcClear: _aspcClear$$b, _aspcSave: _aspcSave$$b, toggleAspcItem: toggleAspcItem$$b, _aspcGroupSet: _aspcGroupSet$$b, _aspcUpdateBtn: _aspcUpdateBtn$$b, _aspcToggleGrp: _aspcToggleGrp$$b, _aspcIsTma: _aspcIsTma$$b, _aspcTmaGrps: _aspcTmaGrps$$b, _aspcTmaSet: _aspcTmaSet$$b, _aspcGrpHead: _aspcGrpHead$$b, _aspcRows: _aspcRows$$b, _aspcRenderPanel: _aspcRenderPanel$$b });
+try { __g({ pointElevM: pointElevM$$b, _mapLpClose: _mapLpClose$$b, mapLongPressAt: mapLongPressAt$$b, mapLpDirect: mapLpDirect$$b, mapLpSavePoint: mapLpSavePoint$$b, mapLpAddToPlan: mapLpAddToPlan$$b, mapClientToLatLng: mapClientToLatLng$$b, _drawFixLayer: _drawFixLayer$$b, _clearFixLayer: _clearFixLayer$$b, _fixUpdateBtn: _fixUpdateBtn$$b, toggleFixLayer: toggleFixLayer$$b, _fixRenderPanel: _fixRenderPanel$$b, _fixRows: _fixRows$$b, _awyWpCoord: _awyWpCoord$$b, _drawAwyLayer: _drawAwyLayer$$b, locList: locList$$b, _drawLocGroup: _drawLocGroup$$b, enrVorList: enrVorList$$b, _aptVorVisible: _aptVorVisible$$b, aptVorList: aptVorList$$b, _drawVorGroup: _drawVorGroup$$b, _clearAwyLayer: _clearAwyLayer$$b, _awySave: _awySave$$b, _awyUpdateBtn: _awyUpdateBtn$$b, toggleAwyCat: toggleAwyCat$$b, _awySetAll: _awySetAll$$b, _awyRows: _awyRows$$b, _awyRenderPanel: _awyRenderPanel$$b, _infoOpen: _infoOpen$$b, _infoBody: _infoBody$$b, _infoHeadText: _infoHeadText$$b, _infoFilter: _infoFilter$$b, toggleAwyLayer: toggleAwyLayer$$b, _aspcDraw: _aspcDraw$$b, _aspcClear: _aspcClear$$b, _aspcSave: _aspcSave$$b, toggleAspcItem: toggleAspcItem$$b, _aspcGroupSet: _aspcGroupSet$$b, _aspcUpdateBtn: _aspcUpdateBtn$$b, _aspcToggleGrp: _aspcToggleGrp$$b, _aspcIsTma: _aspcIsTma$$b, _aspcTmaGrps: _aspcTmaGrps$$b, _aspcTmaSet: _aspcTmaSet$$b, _aspcGrpHead: _aspcGrpHead$$b, _aspcCat: _aspcCat$$b, _aspcRows: _aspcRows$$b, _aspcRenderPanel: _aspcRenderPanel$$b });
 
 
 
@@ -17841,8 +17841,8 @@ try{if(typeof ndbToggle==='function'&&!!ndbLayerOn!==on)ndbToggle(on);}catch(e){
 _drawAwyLayer();_awySave();_awyUpdateBtn();_awyRenderPanel();
 }
 
-function _awyRenderPanel$$b(){
-const p=document.getElementById('awy-panel');if(!p||!p.classList.contains('open'))return;
+
+function _awyRows$$b(){
 const rows=[
 ['conv','Conventional 항로','#8bc34a',ENR_ROUTES.filter(r=>r.type==='CONV').length+'개'],
 ['rnav','RNAV(Area) 항로','#4dd0e1',ENR_ROUTES.filter(r=>r.type==='RNAV').length+'개'],
@@ -17851,17 +17851,17 @@ const rows=[
 ['loc','로컬라이저(LOC)','#f06292',
 LOC_STATIONS.length+'개소'],
 ];
-const top=p.scrollTop;
-const body=_infoBody(p);
-body.innerHTML=_fixRows()+
-`<div class="aspc-grp" style="color:#8bc34a;">항로(AWY)
+return`<div class="aspc-grp" style="color:#8bc34a;">항로(AWY)
       <div style="flex-shrink:0;"><span data-onclick="_awySetAll(true)">모두</span><span data-onclick="_awySetAll(false)">해제</span></div></div>`+
 rows.map(([k,nm,col,cnt])=>
 `<label class="aspc-item"><input type="checkbox" ${awyCat[k]?'checked':''} data-onchange="toggleAwyCat('${k}')">
-        <span style="color:${col};">■</span> ${nm} <span style="color:#666;font-size:11px;">${cnt}</span></label>`).join('')+
-(typeof _ndbRow==='function'?_ndbRow():'')+
-`<div class="aspc-grp info-sec" style="color:#ce93d8;">공역</div>`+_aspcRows()+
-(typeof _lyPanelRows==='function'?_lyPanelRows():'');
+        <span style="color:${col};">■</span> ${nm} <span style="color:#666;font-size:11px;">${cnt}</span></label>`).join('');
+}
+function _awyRenderPanel$$b(){
+const p=document.getElementById('awy-panel');if(!p||!p.classList.contains('open'))return;
+const top=p.scrollTop;
+const body=_infoBody(p);
+body.innerHTML=_lySections();
 if(_infoQ)_infoFilter(body,_infoQ);
 p.scrollTop=top;
 }
@@ -17869,7 +17869,7 @@ p.scrollTop=top;
 
 
 var _infoQ='';
-function _infoOpen$$b(k){return!!_infoQ||!!_aspcOpen[k];}
+function _infoOpen$$b(k){return!!_infoQ||!!_aspcOpen[k]||(typeof _lyForce!=='undefined'&&_lyForce);}
 function _infoBody$$b(p){
 let body=document.getElementById('awy-body');
 if(body&&body.parentNode===p)return body;
@@ -17895,22 +17895,27 @@ function _infoFilter$$b(body,q){
 const words=String(q).split(/\s+/).map(_infoNorm).filter(Boolean);
 const hit=s=>{const t=_infoNorm(s);return words.every(w=>t.includes(w));};
 
-let big=null,bigHit=false,grp=null,grpHit=false,any=0;
+let sec=null,secHit=false,big=null,bigHit=false,grp=null,grpHit=false,any=0;
 const heads=[],keep=new Set();
 [...body.children].forEach(el=>{
 const cl=el.classList;
+if(cl.contains('ly-sec')){
+heads.push(el);sec=el;secHit=hit(_infoHeadText(el));big=grp=null;bigHit=grpHit=false;
+if(secHit)keep.add(el);
+return;
+}
 if(cl.contains('aspc-grp')){
 heads.push(el);
 const h=hit(_infoHeadText(el));
-if(el.hasAttribute('data-onclick')){grp=el;grpHit=h;if(h){keep.add(el);if(big)keep.add(big);}}
-else{big=el;bigHit=h;grp=null;grpHit=false;if(h)keep.add(el);}
+if(el.hasAttribute('data-onclick')){grp=el;grpHit=h;if(h){keep.add(el);if(big)keep.add(big);if(sec)keep.add(sec);}}
+else{big=el;bigHit=h;grp=null;grpHit=false;if(h){keep.add(el);if(sec)keep.add(sec);}}
 return;
 }
 if(cl.contains('info-end')){grp=null;grpHit=false;return;}
 
-const ok=cl.contains('aspc-sub')?hit(el.textContent):(grpHit||(!grp&&bigHit)||hit(el.textContent));
+const ok=cl.contains('aspc-sub')?hit(el.textContent):(secHit||grpHit||(!grp&&bigHit)||hit(el.textContent));
 el.style.display=ok?'':'none';
-if(ok){any++;if(grp)keep.add(grp);if(big)keep.add(big);}
+if(ok){any++;if(grp)keep.add(grp);if(big)keep.add(big);if(sec)keep.add(sec);}
 });
 heads.forEach(h=>{h.style.display=keep.has(h)?'':'none';});
 if(!any&&!keep.size)body.insertAdjacentHTML('beforeend',`<div class="info-none">'${escHtml(q)}' — 찾는 것이 없습니다</div>`);
@@ -17992,10 +17997,17 @@ return`<div class="aspc-grp" style="color:#fff;cursor:pointer;" data-onclick="_a
       <span style="border:none;background:none;padding:0;margin:0;color:#fff;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${open?'▼':'▶'} ${col?`<span style="color:${col};">■</span> `:''}${label}${onCnt?` <b style="color:#fff;">(${onCnt})</b>`:''}</span>
       <div style="flex-shrink:0;" data-onclick="event.stopPropagation()"><span data-onclick="${callOn}">모두</span><span data-onclick="${callOff}">해제</span></div></div>`;
 }
+
+var ASPC_CATS=[['관제', /^(TMA|CTA|관제권|ATZ|제주 Class B|APP 교신권)/],['통제', /금지|제한|위험|소음/],
+['군 · 훈련', /MOA|훈련|서산/],['경계', /FIR|KADIZ/]];
+function _aspcCat$$b(g){const i=ASPC_CATS.findIndex(([,re])=>re.test(g));return i<0?ASPC_CATS.length:i;}
 function _aspcRows$$b(){
 const grps=[];AIRSPACE_DB.forEach(a=>{const g=_aspcIsTma(a.grp)?ASPC_TMA:a.grp;if(!grps.includes(g))grps.push(g);});
-let html='';
+grps.sort((a,b)=>_aspcCat(a)-_aspcCat(b));
+let html='',lastCat=-1;
 grps.forEach(g=>{
+const c=_aspcCat(g);
+if(c!==lastCat){lastCat=c;html+=`<div class="aspc-sub ly-cat">${c<ASPC_CATS.length?ASPC_CATS[c][0]:'그 밖'}</div>`;}
 if(g===ASPC_TMA){
 const tg=_aspcTmaGrps();
 const onCnt=AIRSPACE_DB.filter(a=>_aspcIsTma(a.grp)&&aspcOn[a.id]).length;
@@ -19221,7 +19233,7 @@ var MAP_PANELS=[
 ['pp-menu','pp-btn'],
 ['awy-panel','awy-btn'],
 ['geo-panel','pp-btn'],
-['notam-panel','notam-btn'],
+['notam-panel','awy-btn'],
 ];
 var MAP_BRANCH_GAP=14;
 var MAP_BRANCH_EDGE=6;
@@ -19299,7 +19311,6 @@ case'notam-panel':closeNotamPanel();break;
 function mapPanelOpened$$b(panelId,open){
 const panel=document.getElementById(panelId);
 const btn=_mapPanelBtn(panelId);
-if(open)appEmit('panel:opening',panelId);
 if(btn)btn.classList.toggle('branch-open',!!open);
 if(!panel)return;
 if(open){
@@ -19362,7 +19373,6 @@ const rail=document.getElementById('map-lsk');
 const btn=document.getElementById('map-lsk-toggle');
 if(!rail||!btn)return;
 rail.classList.toggle('collapsed',!mapRailOpen);
-appEmit('maprail:toggle',mapRailOpen);
 btn.textContent=mapRailOpen?'접기':'펼치기';
 btn.title=mapRailOpen?'지도 버튼 줄 접기':'지도 버튼 줄 펼치기';
 }
@@ -22861,7 +22871,7 @@ voiceAlert('wp-next',{ident:w.ident,brg});
 appRegister({diagCopy,diagClear,voiceToggle});
 } catch (e) { __bundleErr(e); }
 // ── js/12-layers.js
-try { __g({ mapDirectToPoint: mapDirectToPoint$$b, _lyFromAc: _lyFromAc$$b, ndbLabel: ndbLabel$$b, _ndbIcon: _ndbIcon$$b, ndbPopupHtml: ndbPopupHtml$$b, _ndbDraw: _ndbDraw$$b, ndbToggle: ndbToggle$$b, _rwyOffset: _rwyOffset$$b, _rwySide: _rwySide$$b, rwyGeometry: rwyGeometry$$b, _rwyNumIcon: _rwyNumIcon$$b, _rwyDraw: _rwyDraw$$b, rwyToggle: rwyToggle$$b, _ndbRow: _ndbRow$$b, _lyPanelRows: _lyPanelRows$$b, _lyPanelSync: _lyPanelSync$$b, lyPresets: lyPresets$$b, lyPresetSnap: lyPresetSnap$$b, lyPresetSave: lyPresetSave$$b, lyPresetLoad: lyPresetLoad$$b, lyPresetApply: lyPresetApply$$b, lyPresetDel: lyPresetDel$$b, lyPresetOpen: lyPresetOpen$$b });
+try { __g({ mapDirectToPoint: mapDirectToPoint$$b, _lyFromAc: _lyFromAc$$b, ndbLabel: ndbLabel$$b, _ndbIcon: _ndbIcon$$b, ndbPopupHtml: ndbPopupHtml$$b, _ndbDraw: _ndbDraw$$b, ndbToggle: ndbToggle$$b, _rwyOffset: _rwyOffset$$b, _rwySide: _rwySide$$b, rwyGeometry: rwyGeometry$$b, _rwyNumIcon: _rwyNumIcon$$b, _rwyDraw: _rwyDraw$$b, rwyToggle: rwyToggle$$b, _ndbRow: _ndbRow$$b, _lyPanelRows: _lyPanelRows$$b, _lySecToggle: _lySecToggle$$b, _lySecRows: _lySecRows$$b, _lySections: _lySections$$b, lyKind: lyKind$$b, lyWind: lyWind$$b, lyObst: lyObst$$b, lyNotam: lyNotam$$b, _lyPanelSync: _lyPanelSync$$b, lyPresets: lyPresets$$b, lyPresetSnap: lyPresetSnap$$b, lyPresetSave: lyPresetSave$$b, lyPresetLoad: lyPresetLoad$$b, lyPresetApply: lyPresetApply$$b, lyPresetDel: lyPresetDel$$b, lyPresetOpen: lyPresetOpen$$b });
 
 
 
@@ -23068,18 +23078,77 @@ return`<label class="aspc-item"><input type="checkbox" ${ndbLayerOn?'checked':''
 }
 function _lyPanelRows$$b(){
 const r=RUNWAYS.reduce((s,a)=>s+(a.rwys||[]).length,0);
-return`<div class="aspc-grp" style="color:#c77dff;">기타</div>`+
-`<label class="aspc-item"><input type="checkbox" ${rwyLayerOn?'checked':''} data-onchange="rwyToggle()">`+
+return`<!--ly:apt--><label class="aspc-item"><input type="checkbox" ${rwyLayerOn?'checked':''} data-onchange="rwyToggle()">`+
 `<span style="color:#d8dde3;">■</span> 활주로 · 연장선 <span class="aspc-sub">${r}본 · 줌 ${RWY_EXT_Z}+</span></label>`+
 appCollect('layers:rows').join('');
 }
+
+
+
+
+var LY_SECS=[['map','지도','#8ac6ff'],['wx','기상','#ffcc44'],['terrain','지형 · 장애물','#ff8a65'],
+['aspc','공역 · NOTAM','#ce93d8'],['apt','비행장 · 착륙장','#4fc3f7'],['nav','항로 · 무선시설','#8bc34a'],['etc','교통 · 참고','#b0bec5']];
+var _lySecOpen={};
+try{const o=appStore.get('lySecOpen',{});if(o&&typeof o==='object')_lySecOpen=o;}catch(e){_swallow(e);}
+var _lyForce=false;
+function _lySecToggle$$b(k){
+_lySecOpen[k]=!_lySecOpen[k];
+try{appStore.set('lySecOpen',_lySecOpen);}catch(e){_swallow(e);}
+_lyPanelSync();
+}
+
+function _lySecRows$$b(){
+const out={};LY_SECS.forEach(([k])=>{out[k]='';});
+const add=(k,h)=>{out[out[k]===undefined?'etc':k]+=h;};
+
+add('map',`<div class="aspc-item ly-kind">`+Object.keys(MAP_KINDS).filter(k=>k!=='sea').map(k=>
+`<span class="ly-kind-b${typeof mapKind!=='undefined'&&mapKind===k?' on':''}" ${act('lyKind',k)}>${MAP_KINDS[k].short}</span>`).join('')+
+`<span class="ly-kind-b" data-act="mapKindOpen">더보기</span></div>`);
+
+add('wx',`<label class="aspc-item"><input type="checkbox" ${typeof windActive!=='undefined'&&windActive?'checked':''} data-onchange="lyWind()">`+
+`<span style="color:#80deea;">≋</span> 바람 <span class="aspc-sub">바람 흐름 · 공항 풍향</span></label>`);
+
+add('terrain',`<label class="aspc-item"><input type="checkbox" ${dsObstOn('msa')?'checked':''} data-onchange="lyObst('msa')">`+
+`<span style="color:#ffb74d;">▦</span> 안전고도 <span class="aspc-sub">최저 안전 고도 격자</span></label>`+
+`<label class="aspc-item"><input type="checkbox" ${dsObstOn('obst')?'checked':''} data-onchange="lyObst('obst')">`+
+`<span style="color:#ff5252;">▲</span> 장애물 <span class="aspc-sub">고압선 · 송전탑 · 철탑 · 풍력발전기 · 건물</span></label>`);
+
+add('aspc',`<label class="aspc-item"><input type="checkbox" ${typeof _notamActive!=='undefined'&&_notamActive?'checked':''} data-onchange="lyNotam()">`+
+`<span style="color:#ffab40;">⚠</span> NOTAM <span class="aspc-sub">국내 유효 NOTAM · 켜면 목록 창</span></label>`+
+`<div class="aspc-grp" style="color:#ce93d8;">공역</div>`+_aspcRows());
+
+add('nav',_fixRows()+_awyRows()+_ndbRow());
+
+let cur='etc';
+_lyPanelRows().split(/(<!--ly:\w+-->)/).forEach(part=>{
+const m= /^<!--ly:(\w+)-->$/.exec(part);
+if(m)cur=m[1];else if(part)add(cur,part);
+});
+return out;
+}
+function _lySections$$b(){
+_lyForce=true;
+let all;
+try{all=_lySecRows();}finally{_lyForce=false;}
+const rows=_lySecRows();
+return LY_SECS.map(([k,nm,col])=>{
+const n=(all[k].match(/\schecked[\s>]|data-on="1"/g)||[]).length;
+const open=!!_infoQ||!!_lySecOpen[k];
+return`<div class="aspc-grp ly-sec" data-sec="${k}" style="color:${col};" data-onclick="_lySecToggle('${k}')">`+
+`${open?'▼':'▶'} ${nm}${n?` <b class="ly-n">${n}</b>`:''}</div>`+(open?rows[k]:'');
+}).join('');
+}
+function lyKind$$b(k){try{mapKindSet(k);}catch(e){_swallow(e);}_lyPanelSync();}
+async function lyWind$$b(){try{await toggleWind();}catch(e){_swallow(e);}_lyPanelSync();}
+function lyObst$$b(k){dsObstSet(k);_lyPanelSync();}
+async function lyNotam$$b(){try{await toggleNotamLayer();}catch(e){_swallow(e);}_lyPanelSync();}
 function _lyPanelSync$$b(){
 try{if(typeof dsObstSync==='function')dsObstSync();}catch(e){_swallow(e);}
 try{const p=document.getElementById('awy-panel');if(p&&p.classList.contains('open'))_awyRenderPanel();}catch(e){_swallow(e);}
 }
 
 try{_ndbDraw();_rwyDraw();}catch(e){_swallow(e);}
-appRegister({ndbToggle,rwyToggle});
+appRegister({ndbToggle,rwyToggle,_lySecToggle,lyKind,lyWind,lyObst,lyNotam});
 
 
 
@@ -23130,7 +23199,7 @@ uiSheetOpen('lypreset','레이어 묶음',`<div class="ly-pre">`+
 `<button class="ui-btn primary" data-act="lyPresetSave">＋ 지금 레이어를 묶음으로 저장</button>`+
 (rows||`<div class="ui-empty-d" style="padding:8px 2px;">저장한 묶음이 없습니다.</div>`)+`</div>`);
 }
-appOn('layers:rows',()=>`<div class="aspc-item" data-act="lyPresetOpen" style="color:#8ac6ff;">💾 레이어 묶음 저장 · 불러오기 <span class="aspc-sub">${Object.keys(lyPresets()).length}개</span></div>`);
+appOn('layers:rows',()=>`<!--ly:map--><div class="aspc-item" data-act="lyPresetOpen" style="color:#8ac6ff;">💾 레이어 묶음 저장 · 불러오기 <span class="aspc-sub">${Object.keys(lyPresets()).length}개</span></div>`);
 appRegister({lyPresetOpen,lyPresetSave,lyPresetLoad,lyPresetDel});
 } catch (e) { __bundleErr(e); }
 // ── js/12-design.js
@@ -23533,53 +23602,24 @@ appOn('map:view',mapDeclutterSoon);leafMap.on('layeradd',mapDeclutterSoon);
 
 
 
-var LYR_IDS=['wind-btn','lowwx-btn','notam-btn','awy-btn'];
-var lyrGroupOpen=false;
-try{lyrGroupOpen=appStore.flag('lyrGroupOpen',false);}catch(e){_swallow(e);}
+
+
+var LYR_IDS=['wind-btn'];
 function _lyrRender$$b(){
-const g=document.getElementById('lyr-group'),b=document.getElementById('lyr-btn');
-if(!g||!b)return;
-g.classList.toggle('open',lyrGroupOpen);
-const on=LYR_IDS.filter(id=>{const x=document.getElementById(id);return x&&(x.classList.contains('active')||x.classList.contains('branch-open'));}).length
-+(document.querySelector('#ds-obst-btn.on')?1:0);
-b.classList.toggle('active',on>0);
-b.innerHTML=`${icon('layers')}<span>레이어 ${lyrGroupOpen?'▴':'▾'}</span>${on?`<span class="lyr-n">${on}</span>`:''}`;
+const g=document.getElementById('lyr-group');
+if(g)g.classList.add('open');
 }
-function toggleLayerGroup$$b(force){
-lyrGroupOpen=(typeof force==='boolean')?force:!lyrGroupOpen;
-appStore.setFlag('lyrGroupOpen',lyrGroupOpen);
-_lyrRender();
-}
+function toggleLayerGroup$$b(){_lyrRender();}
 (function lyrInit(){
-const bar=document.getElementById('map-top-bar');
-if(!bar)return;
-const btn=document.createElement('button');
-btn.id='lyr-btn';
-btn.setAttribute('data-act','toggleLayerGroup');
-btn.title='지도 레이어(바람 · 저고도 기상 · NOTAM · INFO · Obstacle)';
+const bar=document.getElementById('map-top-bar'),awy=document.getElementById('awy-btn');
+if(!bar||!awy)return;
 const g=document.createElement('div');
 g.id='lyr-group';
-const first=document.getElementById(LYR_IDS[0]);
-bar.insertBefore(btn,first);
-bar.insertBefore(g,first);
+bar.insertBefore(g,awy.nextSibling);
 LYR_IDS.forEach(id=>{const x=document.getElementById(id);if(x)g.appendChild(x);});
-
-try{
-const mo=new MutationObserver(()=>_lyrRender());
-LYR_IDS.forEach(id=>{const x=document.getElementById(id);if(x)mo.observe(x,{attributes:true,attributeFilter:['class']});});
-}catch(e){_swallow(e);}
+['lowwx-btn','notam-btn'].forEach(id=>{const x=document.getElementById(id);if(x){x.hidden=true;x.style.display='none';}});
 _lyrRender();
 })();
-
-
-appOn('panel:opening',panelId=>{
-if(lyrGroupOpen)return;
-const pair=MAP_PANELS.find(p=>p[0]===panelId);
-if(pair&&LYR_IDS.includes(pair[1]))toggleLayerGroup(true);
-});
-
-
-appOn('maprail:toggle',open=>{if(!open&&lyrGroupOpen)toggleLayerGroup(false);});
 
 
 (function screenFade(){
@@ -27527,7 +27567,7 @@ try{leafMap.on('zoomend',()=>{try{msaDraw();}catch(e){_swallow(e);}});}catch(e){
 
 
 appOn('layers:rows',()=>
-`<label class="aspc-item"><input type="checkbox" ${kfsLayerOn?'checked':''} data-onchange="kfsToggle()">`+
+`<!--ly:apt--><label class="aspc-item"><input type="checkbox" ${kfsLayerOn?'checked':''} data-onchange="kfsToggle()">`+
 `<span style="color:#ef6c00;">■</span> 산림항공 관리소 <span class="aspc-sub">${KFS_BASES.length}곳 · 줌 ${HZ_KFS_Z}+</span></label>`+
 `<label class="aspc-item"><input type="checkbox" ${heliLayerOn?'checked':''} data-onchange="heliToggle()">`+
 `<span style="color:#4fc3f7;">■</span> 헬기장 <span class="aspc-sub">OSM · 줌 ${HZ_HELI_Z}+</span></label>`+
@@ -29338,7 +29378,7 @@ appOn('layers:rows',()=>{
 const gs=vfrGroups(),nApt=gs.filter(g=>g.k!==VFR_ENR).length;
 
 const lbl=`<span style="color:${VFR_COL};">▲</span> VFR 보고지점 · 회랑`;
-let h=_aspcGrpHead(VFR_PANEL_KEY,lbl,null,gs.filter(g=>vfrGrpShown(g.k)).length,'vfrSetAll(true)','vfrSetAll(false)');
+let h='<!--ly:nav-->'+_aspcGrpHead(VFR_PANEL_KEY,lbl,null,gs.filter(g=>vfrGrpShown(g.k)).length,'vfrSetAll(true)','vfrSetAll(false)');
 if(!_infoOpen(VFR_PANEL_KEY))return h;
 h+=`<div class="aspc-sub" style="padding:2px 6px 2px 24px;">AIP AD 2 비행장 ${nApt}곳 · ENR 1.2 — 줌 ${VFR_MIN_Z}+ 에서 그림</div>`;
 h+=`<label class="aspc-item"><input type="checkbox" ${vfrNearOn?'checked':''} data-onchange="vfrNearToggle(this.checked)">`+
@@ -29687,7 +29727,7 @@ bg.querySelector('#legend-sheet').innerHTML=legendHtml();
 bg.classList.add('open');
 }
 function legendClose$$b(){const bg=document.getElementById('legend-back');if(bg)bg.classList.remove('open');}
-appOn('layers:rows',()=>`<div class="lg-open" data-act="legendOpen">🔣 지도 기호 보기</div>`);
+appOn('layers:rows',()=>`<!--ly:map--><div class="lg-open" data-act="legendOpen">🔣 지도 기호 보기</div>`);
 if(typeof _SETTINGS_EXTRA!=='undefined')
 _SETTINGS_EXTRA.push({grp:'display',fn:(TOG,ACT)=>ACT(act('legendOpen'),'🔣 지도 기호 보기','경로 · 장애물 · 헬기장 · MSA · 경보 색이 무엇인지 한 장에')});
 
@@ -30796,7 +30836,7 @@ window.addEventListener('resize',()=>{try{databarRender(true);if(mapMoreOpen)map
 
 
 function ringsToggle$$b(){toggleRangeRings();try{_lyPanelSync();}catch(e){_swallow(e);}}
-appOn('layers:rows',()=>`<label class="aspc-item"><input type="checkbox" ${rangeRingsOn?'checked':''} data-onchange="ringsToggle()">`+
+appOn('layers:rows',()=>`<!--ly:map--><label class="aspc-item"><input type="checkbox" ${rangeRingsOn?'checked':''} data-onchange="ringsToggle()">`+
 `<span style="color:#00e5ff;">◎</span> 거리 링 <span class="aspc-sub">축척에 맞춰 저절로</span></label>`);
 if(typeof _SETTINGS_EXTRA!=='undefined'){
 
@@ -31598,7 +31638,7 @@ b.innerHTML=`${icon('sun')}<span>화면</span>`;
 more.appendChild(b);
 }
 
-const LB={'wind-btn':['wind','바람'],'lowwx-btn':['lowwx','저고도'],'notam-btn':['warn','NOTAM'],'awy-btn':['info','INFO']};
+const LB={'wind-btn':['wind','바람'],'lowwx-btn':['lowwx','저고도'],'notam-btn':['warn','NOTAM'],'awy-btn':['layers','레이어']};
 Object.keys(LB).forEach(id=>{const b=document.getElementById(id);if(b){b.innerHTML=`${icon(LB[id][0])}<span>${LB[id][1]}</span>`;b.classList.add('ds-lyr');}});
 const g=document.getElementById('lyr-group');
 if(g&&!document.getElementById('ds-obst')){
@@ -31637,7 +31677,6 @@ btn.classList.toggle('on',dsObstOn('msa')||dsObstOn('obst'));
 btn.classList.toggle('open',dsObstOpenNow);
 btn.setAttribute('aria-expanded',dsObstOpenNow?'true':'false');
 sub.classList.toggle('open',dsObstOpenNow);
-try{_lyrRender();}catch(e){_swallow(e);}
 }
 function dsObstOpen$$b(force){
 dsObstOpenNow=typeof force==='boolean'?force:!dsObstOpenNow;
@@ -32769,7 +32808,7 @@ _lgtDraw();_radTag();_lyPanelSync();
 }
 
 
-appOn('layers:rows',()=>`<div class="aspc-grp" style="color:#ffcc44;">기상</div>`+
+appOn('layers:rows',()=>`<!--ly:wx-->`+
 `<label class="aspc-item"><input type="checkbox" ${radarOn?'checked':''} data-onchange="radarToggle()"><span style="color:#4fc3f7;">■</span> 기상 레이더 <span class="aspc-sub">RainViewer · 5분마다</span></label>`+
 `<label class="aspc-item"><input type="checkbox" ${lgtOn?'checked':''} data-onchange="lightningToggle()"><span style="color:#ff9100;">●</span> 낙뢰 <span class="aspc-sub">기상청 · 최근 1시간</span></label>`+
 `<label class="aspc-item"><input type="checkbox" ${sigmetOn?'checked':''} data-onchange="sigmetToggle()"><span style="color:#ff5252;">▨</span> SIGMET <span class="aspc-sub">인천 FIR · 뇌우·난류·착빙</span></label>`+
@@ -33308,10 +33347,10 @@ li(`경로 양옆 ${ELC_NM}NM — 공항 · 헬기장 ${E.heli} · 공터(골프
 });
 
 
-appOn('layers:rows',()=>`<div class="aspc-grp" style="color:#4fc3f7;">교통 · 비상</div>`+
+appOn('layers:rows',()=>`<!--ly:etc-->`+
 `<label class="aspc-item"><input type="checkbox" ${adsbOn?'checked':''} data-onchange="adsbToggle()"><span style="color:#4fc3f7;">▲</span> 주변 항공기 ADS-B <span class="aspc-sub">공개 수신망 · 참고용</span></label>`+
-`<label class="aspc-item"><input type="checkbox" ${droneOn?'checked':''} data-onchange="droneToggle()"><span style="color:#66bb6a;">▨</span> 드론 · 초경량 비행구역 <span class="aspc-sub">${uaAreas().length?`UA ${uaAreas().length}곳`:'자료 받기 전'}</span></label>`+
-`<label class="aspc-item"><input type="checkbox" ${elcLayerOn?'checked':''} data-onchange="elcLayerToggle()"><span style="color:#7cb342;">●</span> 경로 비상 착륙 후보 <span class="aspc-sub">헬기장 · 공터(OSM)</span></label>`);
+`<!--ly:aspc--><label class="aspc-item"><input type="checkbox" ${droneOn?'checked':''} data-onchange="droneToggle()"><span style="color:#66bb6a;">▨</span> 드론 · 초경량 비행구역 <span class="aspc-sub">${uaAreas().length?`UA ${uaAreas().length}곳`:'자료 받기 전'}</span></label>`+
+`<!--ly:apt--><label class="aspc-item"><input type="checkbox" ${elcLayerOn?'checked':''} data-onchange="elcLayerToggle()"><span style="color:#7cb342;">●</span> 경로 비상 착륙 후보 <span class="aspc-sub">헬기장 · 공터(OSM)</span></label>`);
 _SETTINGS_EXTRA.push({grp:'alert',fn:(TOG,ACT)=>ACT(act('adsbOwnHexSet'),`내 기체 ADS-B 코드 ${adsbOwnHex||'없음'}`,'주변 항공기 표시에서 내 기체를 뺍니다(트랜스폰더 16진수 6자리)')});
 
 appRegister({adsbToggle,adsbOwnHexSet,droneToggle,elcLayerToggle,elcPrefetch,elcDirect});
@@ -34845,7 +34884,7 @@ try{if(!LYR_IDS.includes('taws-btn'))LYR_IDS.push('taws-btn');}catch(e){_swallow
 _tawsBtn();
 if(tawsMode!=='off')setTimeout(()=>tawsSet(tawsMode),0);
 })();
-appOn('layers:rows',()=>`<div class="lg-open" data-act="tawsOpen">${icon('terrain','s')} 지형 색칠(TAWS) — ${{off:'끔',taws:'TAWS',hypso:'지형 높이 색'}[tawsMode]}</div>`);
+appOn('layers:rows',()=>`<!--ly:terrain--><div class="lg-open" data-act="tawsOpen"${tawsMode!=='off'?' data-on="1"':''}>${icon('terrain','s')} 지형 색칠(TAWS) — ${{off:'끔',taws:'TAWS',hypso:'지형 높이 색'}[tawsMode]}</div>`);
 
 
 
@@ -35333,7 +35372,7 @@ var TOUR_STEPS=[
 {go:()=>{navGo('map');try{mapMoreToggle(true);}catch(e){_swallow(e);}},sel:'#flight-start-btn',t:'비행 시작',d:'GPS · 항적 녹화 · 따라가기를 한 번에. 비행 종료를 누르면 녹화가 저장되고 비행 요약이 뜹니다.'},
 {go:()=>{navGo('map');try{mapMoreToggle(true);}catch(e){_swallow(e);}},sel:'#xtra-btn',t:'비행 도우미',d:'주기 점검 알림 · 위치 보고 · 받아 둔 지도 · 3D 미리 날기 · QR 받기를 한 곳에.'},
 {go:()=>{navGo('map');try{mapMoreToggle(false);toggleLayerGroup(true);}catch(e){_swallow(e);}},sel:'#taws-btn',t:'TAWS 지형 색칠',d:'내 고도보다 높은 지형은 빨강, 1,000ft 안은 노랑. 지형 높이 색으로도 바꿀 수 있습니다.'},
-{go:()=>{navGo('map');try{toggleLayerGroup(true);}catch(e){_swallow(e);}},sel:'#lyr-btn',t:'레이어',d:'바람 · NOTAM · FIX · 공역, 아래 목록에서 기상 레이더 · 낙뢰 · SIGMET · 주변 항공기 · 드론 구역.'},
+{go:()=>{navGo('map');},sel:'#awy-btn',t:'레이어',d:'지도 · 기상 · 지형·장애물 · 공역·NOTAM · 비행장 · 항로 · 교통 일곱 묶음. 머리를 눌러 펴고 켭니다. 바람 · 장애물 · TAWS 는 줄에 바로 있습니다.'},
 {go:()=>navGo('pfd'),sel:'#pfd-flight-btn',skip:true,t:'PFD 에서도 비행 시작',d:'계기를 보면서 비행 시작 · 종료(GPS · 항적 녹화 · 따라가기를 한 번에).'},
 {go:()=>{navGo('cdu');switchMode('HOME');},sel:'[data-home="emerg"]',t:'위치보고',d:'무전으로 위치를 불러 주기 좋게 — 기준 공항에서의 방위 · 거리, 가까운 착륙 후보.'},
 {go:()=>{navGo('cdu');switchMode('HOME');},sel:'[data-home="fpl"]',t:'비행계획',d:'PLAN 탭 대신 여기서. 경로 단면 · 공유(링크 · GPX · QR) · 트랙 파일 → 비행계획.'},
@@ -35774,9 +35813,9 @@ appStore.set('lmKindOff',[..._lmOff]);lmDraw();_lyPanelSync();
 }
 appOn('map:view',()=>{lmDraw();setTimeout(lmTick,400);});
 appOn('layers:rows',()=>
-`<label class="aspc-item"><input type="checkbox" ${lmOn?'checked':''} data-onchange="lmToggle()"><span style="color:#ffd54f;">■</span> 랜드마크 <span class="aspc-sub">OSM · 줌 ${LM_Z}+</span></label>`+
+`<!--ly:etc--><label class="aspc-item"><input type="checkbox" ${lmOn?'checked':''} data-onchange="lmToggle()"><span style="color:#ffd54f;">■</span> 랜드마크 <span class="aspc-sub">OSM · 줌 ${LM_Z}+</span></label>`+
 (lmOn?LM_KINDS.map(([k,nm,sub])=>`<label class="aspc-item lm-kind"><input type="checkbox" ${_lmOff.has(k)?'':'checked'} data-onchange="lmKindToggle('${k}')">${nm}${sub?` <span class="aspc-sub">${sub}</span>`:''}</label>`).join(''):'')+
-`<label class="aspc-item"><input type="checkbox" ${routeHazOn?'checked':''} data-onchange="routeHazToggle()"><span style="color:#ff1744;">■</span> 경로 위험 <span class="aspc-sub">송전선 횡단 · 저고도 구간</span></label>`);
+`<!--ly:terrain--><label class="aspc-item"><input type="checkbox" ${routeHazOn?'checked':''} data-onchange="routeHazToggle()"><span style="color:#ff1744;">■</span> 경로 위험 <span class="aspc-sub">송전선 횡단 · 저고도 구간</span></label>`);
 
 appRegister({routeHazToggle,planAltSet,folOpen,folFind,folPick,lmToggle,lmKindToggle});
 } catch (e) { __bundleErr(e); }
@@ -40169,7 +40208,7 @@ waDraw(true);
 
 appOn('map:view',()=>waDraw());
 appOn('layers:rows',()=>
-`<label class="aspc-item"><input type="checkbox" ${worldAptOn?'checked':''} data-onchange="worldAptToggle()">`+
+`<!--ly:apt--><label class="aspc-item"><input type="checkbox" ${worldAptOn?'checked':''} data-onchange="worldAptToggle()">`+
 `<span style="color:#9575cd;">■</span> 세계 주요 공항 <span class="aspc-sub">OurAirports · 줌 ${WA_Z}+</span></label>`);
 
 appOn('cdu:screen',(mode,container)=>{
@@ -40341,11 +40380,11 @@ ARMY.r.forEach(p=>add('vrp',p.ident,p.lat,p.lon,`육군 보고 지점 ${p.name}`
 }
 
 appOn('map:view',()=>armyDraw());
-appOn('layers:rows',()=>armyHas()
+appOn('layers:rows',()=>'<!--ly:apt-->'+(armyHas()
 ?`<label class="aspc-item"><input type="checkbox" ${armyOn?'checked':''} data-onchange="armyToggle()">`+
 `<span style="color:#558b2f;">■</span> 육군 비행장 <span class="aspc-sub">관리자 자료 · ${ARMY.b.length}곳 · 줌 ${ARMY_Z}+ · 장주 · 보고 지점 줌 ${ARMY_DET_Z}+</span></label>`+
 `<div class="aspc-item lm-kind"><span ${act('armyForget')} class="ui-btn sm">이 기기에서 지우기</span></div>`
-:`<div class="aspc-item"><span ${act('armyUnlockOpen')} class="ui-btn sm">🔒 육군 비행장 켜기 (관리자 비밀번호)</span></div>`);
+:`<div class="aspc-item"><span ${act('armyUnlockOpen')} class="ui-btn sm">🔒 육군 비행장 켜기 (관리자 비밀번호)</span></div>`));
 appOn('cdu:screen',(mode,container)=>{
 if(mode!=='NRST'||!armyOn||!armyHas())return;
 const rows=armyNearest(5).filter(h=>h.d<=ARMY_NRST_NM).map(h=>

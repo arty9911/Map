@@ -172,7 +172,7 @@ export async function run(page, t) {
   await page.evaluate(keepC => { if (keepC) localStorage.setItem('notamRelayCache', keepC); }, nt.keepC);
 
   // ── INFO 찾기 ─────────────────────────────────────────────────────
-  await page.evaluate(() => { setSolo('map'); const p = document.getElementById('awy-panel'); if (p.classList.contains('open')) toggleAwyLayer(); toggleAwyLayer(); });
+  await page.evaluate(() => { setSolo('map'); LY_SECS.forEach(([k]) => { _lySecOpen[k] = true; }); const p = document.getElementById('awy-panel'); if (p.classList.contains('open')) toggleAwyLayer(); toggleAwyLayer(); });
   const vis = () => page.evaluate(() => {
     const b = document.getElementById('awy-body');
     const shown = el => el.style.display !== 'none';

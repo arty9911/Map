@@ -150,11 +150,11 @@ function armyIndex(add) {
 }
 
 appOn('map:view', () => armyDraw());
-appOn('layers:rows', () => armyHas()
+appOn('layers:rows', () => '<!--ly:apt-->' + (armyHas()
   ? `<label class="aspc-item"><input type="checkbox" ${armyOn ? 'checked' : ''} data-onchange="armyToggle()">` +
       `<span style="color:#558b2f;">■</span> 육군 비행장 <span class="aspc-sub">관리자 자료 · ${ARMY.b.length}곳 · 줌 ${ARMY_Z}+ · 장주 · 보고 지점 줌 ${ARMY_DET_Z}+</span></label>` +
       `<div class="aspc-item lm-kind"><span ${act('armyForget')} class="ui-btn sm">이 기기에서 지우기</span></div>`
-  : `<div class="aspc-item"><span ${act('armyUnlockOpen')} class="ui-btn sm">🔒 육군 비행장 켜기 (관리자 비밀번호)</span></div>`);
+  : `<div class="aspc-item"><span ${act('armyUnlockOpen')} class="ui-btn sm">🔒 육군 비행장 켜기 (관리자 비밀번호)</span></div>`));
 appOn('cdu:screen', (mode, container) => {
   if (mode !== 'NRST' || !armyOn || !armyHas()) return;
   const rows = armyNearest(5).filter(h => h.d <= ARMY_NRST_NM).map(h =>

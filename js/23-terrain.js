@@ -189,7 +189,7 @@ function tawsOpen() {
   _tawsBtn();
   if (tawsMode !== 'off') setTimeout(() => tawsSet(tawsMode), 0);
 })();
-appOn('layers:rows', () => `<div class="lg-open" data-act="tawsOpen">${icon('terrain', 's')} 지형 색칠(TAWS) — ${{ off: '끔', taws: 'TAWS', hypso: '지형 높이 색' }[tawsMode]}</div>`);
+appOn('layers:rows', () => `<!--ly:terrain--><div class="lg-open" data-act="tawsOpen"${tawsMode !== 'off' ? ' data-on="1"' : ''}>${icon('terrain', 's')} 지형 색칠(TAWS) — ${{ off: '끔', taws: 'TAWS', hypso: '지형 높이 색' }[tawsMode]}</div>`);
 
 // ══════════════════════════════════════════════════════════════════
 //  18. 경로 단면 전체 화면 — 지형 · 장애물 · 공역 바닥/천장

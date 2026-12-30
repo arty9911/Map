@@ -85,7 +85,7 @@ dsApplyDisplay();
     more.appendChild(b);
   }
   // 레이어 단추 — 아이콘과 이름(켜지면 색이 들어온다)
-  const LB = { 'wind-btn': ['wind', '바람'], 'lowwx-btn': ['lowwx', '저고도'], 'notam-btn': ['warn', 'NOTAM'], 'awy-btn': ['info', 'INFO'] };
+  const LB = { 'wind-btn': ['wind', '바람'], 'lowwx-btn': ['lowwx', '저고도'], 'notam-btn': ['warn', 'NOTAM'], 'awy-btn': ['layers', '레이어'] };
   Object.keys(LB).forEach(id => { const b = document.getElementById(id); if (b) { b.innerHTML = `${icon(LB[id][0])}<span>${LB[id][1]}</span>`; b.classList.add('ds-lyr'); } });
   const g = document.getElementById('lyr-group');
   if (g && !document.getElementById('ds-obst')) {
@@ -124,8 +124,7 @@ function dsObstSync() {
   btn.classList.toggle('open', dsObstOpenNow);
   btn.setAttribute('aria-expanded', dsObstOpenNow ? 'true' : 'false');
   sub.classList.toggle('open', dsObstOpenNow);
-  try { _lyrRender(); } catch (e) { _swallow(e); }
-}
+  }
 function dsObstOpen(force) {
   dsObstOpenNow = typeof force === 'boolean' ? force : !dsObstOpenNow;
   dsObstSync();

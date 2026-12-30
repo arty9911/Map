@@ -101,6 +101,7 @@ export async function run(page, t) {
 
   // 끄기 · AWY 패널
   const panel = await page.evaluate(async () => {
+    LY_SECS.forEach(([k]) => { _lySecOpen[k] = true; });   // 레이어 창 일곱 묶음을 모두 편다
     toggleAwyLayer();
     const p = document.getElementById('awy-panel');
     const txt = p.innerText;
@@ -114,13 +115,16 @@ export async function run(page, t) {
   });
   t.ok(/NDB/.test(panel.txt) && /113개소/.test(panel.txt) && /활주로/.test(panel.txt), 'INFO 패널에 NDB · 활주로 줄이 있다');
   const lines = panel.txt.split('\n').map(x => x.trim()).filter(Boolean);
-  const iA = lines.findIndex(x => /^항로\(AWY\)/.test(x)), iN = lines.findIndex(x => /^NDB/.test(x)), iS = lines.findIndex(x => /^공역/.test(x));
-  t.ok(iA >= 0 && iA < iN && iN < iS, `NDB 는 INFO 의 항로(AWY) 칸에 (항로 ${iA} < NDB ${iN} < 공역 ${iS})`);
-  t.ok(!/최저 안전 고도 격자|장애물 · 송전선/.test(panel.txt), '안전고도 · 장애물은 INFO 가 아니라 Obstacle 단추에서');
+  // 2026-12 일곱 묶음 — NDB 는 '항로 · 무선시설' 묶음(항로 줄 뒤), 그다음 '교통 · 참고'
+  const iA = lines.findIndex(x => /^항로\(AWY\)/.test(x)), iN = lines.findIndex(x => /^NDB/.test(x)), iS = lines.findIndex(x => /교통 · 참고/.test(x));
+  t.ok(iA >= 0 && iA < iN && iN < iS, `NDB 는 레이어 창 '항로 · 무선시설' 묶음에 (항로 ${iA} < NDB ${iN} < 교통 ${iS})`);
+  const iT = lines.findIndex(x => /지형 · 장애물/.test(x)), iO = lines.findIndex(x => /^장애물/.test(x)), iP = lines.findIndex(x => /공역 · NOTAM/.test(x));
+  t.ok(iT >= 0 && iT < iO && iO < iP, `안전고도 · 장애물은 '지형 · 장애물' 묶음에도 (지도 줄 장애물 단추와 같은 스위치) (${iT} < ${iO} < ${iP})`);
 
   // INFO — 픽스 · 항로 · 공역을 한 창에, 공역의 TMA 는 한 줄로 묶는다
   const info = await page.evaluate(async () => {
     const save = JSON.stringify(aspcOn);
+    LY_SECS.forEach(([k]) => { _lySecOpen[k] = k === 'aspc'; });   // 레이어 창 '공역 · NOTAM' 묶음만 편다
     toggleAwyLayer();
     const p = document.getElementById('awy-panel');
     const heads = () => [...p.querySelectorAll('.aspc-grp')].map(h => h.textContent.replace(/\s+/g, ' ').trim());
@@ -145,8 +149,8 @@ export async function run(page, t) {
     const was = JSON.parse(save); AIRSPACE_DB.forEach(a => { if (!!aspcOn[a.id] !== !!was[a.id]) toggleAspcItem(a.id); });
     return { h0, n: tmaIds.length, allOn, lit, hOn, names, seoulOff, restOn, seoulBox, allOff };
   });
-  const sec = ['픽스', '항로(AWY)', '공역', '기타'].map(k => info.h0.findIndex(h => h.startsWith(k)));
-  t.ok(sec.every(i => i >= 0) && sec.every((v, i) => !i || v > sec[i - 1]), `INFO 창 차례: 픽스 · 항로 · 공역 · 기타 (${sec})`);
+  const sec = ['▶ 지도', '▶ 기상', '▶ 지형', '▼ 공역 · NOTAM', '공역', '▶ 비행장', '▶ 항로', '▶ 교통'].map(k => info.h0.findIndex(h => h.startsWith(k)));
+  t.ok(sec.every(i => i >= 0) && sec.every((v, i) => !i || v > sec[i - 1]), `레이어 창 차례: 지도 · 기상 · 지형 · 공역 · 비행장 · 항로 · 교통 (${sec})`);
   const tmaHeads = info.h0.filter(h => /TMA/.test(h));
   t.ok(tmaHeads.length === 1 && /TMA · 14곳/.test(tmaHeads[0]), `공역의 TMA 는 한 줄로 묶였다 (${tmaHeads.join(' / ')})`);
   t.ok(info.allOn && info.lit && new RegExp(`\\(${info.n}\\)`).test(info.hOn || ''), `TMA 모두 — ${info.n}구역이 한 번에 켜지고 INFO 단추에 불 (${info.hOn})`);

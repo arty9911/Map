@@ -161,7 +161,7 @@ body.phone-mode .ctrl-bar .rnp-btn#rnp-btn { min-width: 58px; }
 /* 11. 레이어 묶음 */
 /* Obstacle — 누르면 아래로 '안전고도 · 장애물' 이 펼쳐진다 */
 #ds-obst { display: flex; flex-direction: column; gap: 3px; }
-#map-top-bar #ds-obst-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 10.5px; letter-spacing: -0.2px; }
+#map-top-bar #ds-obst-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 11px; letter-spacing: -0.2px; }
 #map-top-bar #ds-obst-btn svg.ic { width: 15px; height: 15px; }
 #map-top-bar #ds-obst-btn.on { color: var(--c-accent); border-color: var(--c-accent); box-shadow: inset 0 0 0 1px var(--c-accent); }
 #map-top-bar #ds-obst-btn.open { background: #0b2633; }
@@ -201,7 +201,7 @@ body.sun-mode #phone-bar button { color: #cfd8e0; }
 #ds-zoom { position: absolute; left: 8px; bottom: calc(env(safe-area-inset-bottom,0px) + 14px);   /* 왼쪽 아래 구석 — 축척 · 출처 줄 왼쪽 · 2026-12 사용자 요청 */ z-index: 1250; display: flex; flex-direction: column; gap: 6px; }
 #ds-zoom button { width: 44px; height: 44px; border: 1px solid #3a4653; color: #e6edf3; font-size: 22px; cursor: pointer; touch-action: manipulation; }
 /* 낮은 가로 화면 — 왼쪽 단추 줄과 겹치지 않게 ＋ − 를 옆으로 눕힌다 */
-@media (orientation: landscape) and (max-height: 500px) { #ds-zoom { flex-direction: row; } }
+@media (orientation: landscape) and (max-height: 500px) { #ds-zoom { flex-direction: row; left: auto; right: 8px; bottom: calc(env(safe-area-inset-bottom,0px) + 70px); } }   /* 줄이 두 칸으로 길어져(자주 쓰는 레이어 셋) 왼쪽 아래는 더보기와 겹친다 — 나눠 보기처럼 오른쪽 아래 */
 /* 세로 나눠 보기 — 지도 칸이 낮아 세로로 쌓으면 왼쪽 단추 줄(더보기)과 겹친다 */
 body.split-mode.split-vert #ds-zoom { flex-direction: row; }
 /* 나눠 보기 — 지도 창이 좁아 왼쪽 단추 줄과 겹친다 → 오른쪽 아래 구석(좌표 상자 위)으로 · 2026-12 사용자 요청 */
