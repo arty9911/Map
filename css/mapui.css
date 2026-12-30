@@ -605,3 +605,6 @@ body.split-mode.split-vert .ctrl-bar .sw-display { font-size: 13px; letter-spaci
 #map .lm-ic span, #map .msa-lbl, #map .ring-lbl { rotate: var(--lbl-rot, 0deg); transform-origin: 0 0; }   /* translate(-50%,-50%) — 기준점을 축으로 */
 /* 따라가기 — 그림만(2026-12 사용자 요청) · 그림을 조금 키운다 */
 #map-lsk #follow-btn svg.ic { width: 20px; height: 20px; }
+/* 장애물 · TAWS — 지도 줄에서 뺀다(2026-12 사용자 요청: 자주 쓰지 않음). 레이어 창 '지형 · 장애물' 묶음에서 켠다.
+   단추는 상태 표시 · 시험에 쓰여 DOM 에 남겨 둔다. */
+#lyr-group #ds-obst, #lyr-group #taws-btn { display: none !important; }

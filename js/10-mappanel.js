@@ -19,7 +19,7 @@ const MAP_PANELS = [
   ['pp-menu',    'pp-btn'],
   ['awy-panel',  'awy-btn'],   // INFO(픽스 · 항로 · 공역)
   ['geo-panel',  'pp-btn'],     // 주소 검색은 ＋ 메뉴에서 열린다
-  ['notam-panel', 'awy-btn'],   // NOTAM 은 레이어 창에서 켠다(단추는 숨김)
+  ['notam-panel', 'notam-btn'],
 ];
 const MAP_BRANCH_GAP = 14;      // 줄기 길이(px)
 const MAP_BRANCH_EDGE = 6;      // 지도 가장자리 여백
