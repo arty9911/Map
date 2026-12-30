@@ -198,7 +198,7 @@ body.sun-mode #phone-bar button { color: #cfd8e0; }
 .ds-line b { color: var(--c-accent); }
 .ds-set-ac { display: flex; align-items: center; gap: 6px; padding: 8px 10px; margin-bottom: 5px; border: 1px solid #1e2630; border-radius: 5px; background: #0a1116; color: #cdd6df; font-size: 12px; font-weight: bold; }
 /* 10. ＋/− 확대 단추 — 오른쪽 가운데(장갑 · 흔들림에도) */
-#ds-zoom { position: absolute; left: 8px; bottom: calc(env(safe-area-inset-bottom,0px) + 14px);   /* 왼쪽 아래 구석 — 축척 · 출처 줄 왼쪽 · 2026-12 사용자 요청 */ z-index: 1250; display: flex; flex-direction: column; gap: 6px; }
+#ds-zoom { position: absolute; left: 8px; bottom: calc(var(--mb, 0px) + 6px);   /* 왼쪽 아래 구석 — 축척 · 출처 줄 왼쪽 · 2026-12 사용자 요청. 아래 탭 줄이면 탭 줄이 홈 표시줄 띠를 이미 덮어 --mb 는 0(env 를 더하면 아이폰에서 34px 떴다) */ z-index: 1250; display: flex; flex-direction: column; gap: 6px; }
 #ds-zoom button { width: 44px; height: 44px; border: 1px solid #3a4653; color: #e6edf3; font-size: 22px; cursor: pointer; touch-action: manipulation; }
 /* 낮은 가로 화면 — 왼쪽 단추 줄과 겹치지 않게 ＋ − 를 옆으로 눕힌다 */
 @media (orientation: landscape) and (max-height: 500px) { #ds-zoom { flex-direction: row; left: auto; right: 8px; bottom: calc(env(safe-area-inset-bottom,0px) + 70px); } }   /* 줄이 두 칸으로 길어져(자주 쓰는 레이어 셋) 왼쪽 아래는 더보기와 겹친다 — 나눠 보기처럼 오른쪽 아래 */
