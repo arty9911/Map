@@ -296,13 +296,17 @@ function toggleFollow() {
 // ── 지도 중앙(1인칭: 항공기 위치) 좌표 표시 ──
 // 지도를 옮겨 십자가 항공기에서 비켜 있으면 그 자리까지의 방위·거리도 붙인다 —
 // GPS 좌표와 한 묶음(#map-dock)이라, 옮긴 동안에만 이 줄이 대신 보인다(15-mapui.js).
+let _hdgAncWas = false;
 function updateCenterCoord() {
   const el = document.getElementById('center-coord');
   if (!el) return;
   let lat, lon, tag;
   // 무엇의 좌표인지 이름표로 — 따라가기면 내 위치, 지도를 옮겼으면 지도 중심(＋ 십자)
-  const panned = !followMode && typeof mapPanned === 'function' && mapPanned();
-  if (followMode) { lat = S.lat; lon = S.lon; tag = '✈ 내 위치'; }
+  const lock = followMode || _hdgSplitAnchor();   // 지도가 항공기에 붙어 있다 — 내 위치를 보이고 십자는 감춘다
+  const panned = !lock && typeof mapPanned === 'function' && mapPanned();
+  const anc = _hdgSplitAnchor();   // 붙고 떨어지는 그 순간에만 십자를 고친다(따라가기 · 추적기도 십자를 다룬다)
+  if (anc !== _hdgAncWas) { _hdgAncWas = anc; const ch = document.getElementById('map-crosshair'); if (ch && !followMode) ch.style.display = anc ? 'none' : ''; }
+  if (lock) { lat = S.lat; lon = S.lon; tag = '✈ 내 위치'; }
   else { const c = leafMap.getCenter(); lat = c.lat; lon = c.lng; tag = panned ? '＋ 지도 중심' : '✈ 내 위치'; }
   // 추적기(29-team)로 그룹 항공기를 따라가는 중이면 — 가운데는 그 항공기다
   try { const tl = panned && typeof teamTrackLabel === 'function' ? teamTrackLabel() : ''; if (tl) tag = tl; } catch (e) { _swallow(e); }
@@ -367,8 +371,10 @@ function _apply3dBearing() {
 
 // Called every frame from updateAcOnMap() to keep the view locked to the aircraft.
 // P: 2D 에서 보일 항공기 자리(32-smooth 가 GPS 측정 사이를 이어 준 값) — 없으면 S
+// 나눠 보기 + HDG↑(2D) — 지도를 끌 수 없으니 따라가기를 켜지 않아도 헬기를 아래쪽(3/4)에 붙여 앞을 넓게 보인다(2026-12 사용자 요청)
+function _hdgSplitAnchor() { return mapHdgUp && !_view3dOn && typeof splitActive === 'function' && splitActive(); }
 function _applyFollow(P) {
-  if (!followMode) return;
+  if (!followMode && !_hdgSplitAnchor()) return;
   P = P || { lat: S.lat, lon: S.lon, hdg: S.hdg };
 
   if (_view3dOn && _ml3d && _ml3dReady) {
@@ -506,6 +512,7 @@ function toggleMapOrient() {
     if (!followMode) leafMap.dragging.enable();
   }
   updateAcOnMap();
+  try { updateCenterCoord(); } catch (e) { _swallow(e); }   // 나눠 보기 HDG↑ 면 내 위치 · 십자 감춤(_hdgSplitAnchor)
   appEmit('map:rotate', _mapRotDeg);
   try { if (typeof orientBtnRender === 'function') orientBtnRender(); } catch (e) { _swallow(e); }
 }

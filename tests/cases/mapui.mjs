@@ -354,6 +354,35 @@ export async function run(page, t) {
   t.ok(rs.saved && rs.z === 11 && rs.lat === 36 && rs.lon === 128, `다시 켜면 마지막 지도 축척 · 자리로 (${rs.z} · ${rs.lat},${rs.lon})`);
   t.ok(/gradient/.test(rs.bg) && rs.ld, '지도 조각을 받는 동안 격자 바탕 + 불러오는 중 표시');
 
+  // ── 나눠 보기 + HDG↑ — 따라가기를 켜지 않아도 헬기는 지도 아래쪽(3/4) · PFD 아래 단추 글씨는 작게(2026-12) ──
+  for (const [w, h, fsWant] of [[390, 844, 13], [844, 390, 10.5]]) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.waitForTimeout(150);
+    const sp = await page.evaluate(async () => {
+      const keep = { combo: splitCombo, on: splitOn, hdg: mapHdgUp, fol: followMode, lat: S.lat, lon: S.lon };
+      if (followMode) toggleFollow();
+      S.lat = 37.4128; S.lon = 127.7983; S.hdg = 189;
+      splitComboSet('map'); toggleSplitView(true); setSolo('pfd');
+      if (!mapHdgUp) toggleMapOrient();
+      updateAcOnMap();
+      await new Promise(r => setTimeout(r, 300));
+      const m = acMarker.getElement().getBoundingClientRect(), M = document.getElementById('map-wrap').getBoundingClientRect();
+      const ch = document.getElementById('map-crosshair');
+      const r = { frac: ((m.top + m.height / 2) - M.top) / M.height, dx: Math.abs((m.left + m.width / 2) - (M.left + M.width / 2)),
+                  fs: parseFloat(getComputedStyle(document.getElementById('obs-btn')).fontSize),
+                  tag: (document.getElementById('center-coord') || {}).textContent || '', ch: !ch || getComputedStyle(ch).display === 'none' };
+      toggleMapOrient();
+      r.unhdg = !!(ch && getComputedStyle(ch).display !== 'none');
+      toggleSplitView(keep.on); splitComboSet(keep.combo);
+      if (keep.hdg !== mapHdgUp) toggleMapOrient(); if (keep.fol !== followMode) toggleFollow();
+      S.lat = keep.lat; S.lon = keep.lon;
+      return r;
+    });
+    t.ok(Math.abs(sp.frac - 0.75) < 0.04 && sp.dx < 4, `나눠 보기 HDG↑ — 헬기는 지도 아래쪽 3/4 (${w}×${h} · ${sp.frac.toFixed(2)})`);
+    t.ok(/내 위치/.test(sp.tag) && sp.ch && sp.unhdg, `그때 좌표 상자는 내 위치 · 십자는 감추고, N↑ 로 돌리면 다시 (${sp.tag.slice(0, 12)})`);
+    t.eq(sp.fs, fsWant, `나눠 보기 PFD 아래 단추 글씨 ${fsWant}px (${w}×${h})`);
+  }
+
   await page.setViewportSize({ width: 1400, height: 900 });
   t.eq(page.errors.length, 0, `페이지 오류 없음 ${page.errors.slice(0, 2).join(' / ')}`);
 }

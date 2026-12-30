@@ -211,7 +211,7 @@ function nextWpTap(e) {
 // 지도 가운데(십자)가 항공기에서 비켜 있는가 — 그때만 십자 좌표를 보인다
 function mapPanned() {
   try {
-    if (followMode) return false;
+    if (followMode || (typeof _hdgSplitAnchor === 'function' && _hdgSplitAnchor())) return false;
     const a = leafMap.latLngToContainerPoint([S.lat, S.lon]), sz = leafMap.getSize();
     const c = leafMap.latLngToContainerPoint(leafMap.getCenter());
     return Math.hypot(a.x - c.x, a.y - c.y) > Math.max(40, Math.min(sz.x, sz.y) * 0.08);

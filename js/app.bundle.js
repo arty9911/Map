@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[2908,"js/data/airfield-info.js"],[2955,"js/data/enr-vors.js"],[3000,"js/data/loc-stations.js"],[3164,"js/data/enr-routes.js"],[3231,"js/data/airspace.js"],[3588,"js/data/ndbs.js"],[3715,"js/data/runways.js"],[3803,"js/data/vfr-points.js"],[4103,"js/data/aip-obstacles.js"],[5321,"js/00-app.js"],[5630,"js/00-splash.js"],[5705,"js/00-storage.js"],[6122,"js/00-ui.js"],[6474,"js/00-lock.js"],[6557,"js/00-consent.js"],[6642,"js/00-icons.js"],[6875,"js/01-state.js"],[7566,"js/01-events.js"],[7707,"js/02-math.js"],[8366,"js/03-pfd.js"],[9339,"js/04-map.js"],[9799,"js/05-gps.js"],[10620,"js/05-gps-map.js"],[11538,"js/06-nav.js"],[12351,"js/06-nav-wpt.js"],[13198,"js/07-loop.js"],[13743,"js/08-ifrdb.js"],[14404,"js/09-session.js"],[15612,"js/09-cdu.js"],[16830,"js/10-tools.js"],[17437,"js/10-mapinfo.js"],[18065,"js/10-notam.js"],[18818,"js/10-geo.js"],[19215,"js/10-mappanel.js"],[19393,"js/11-charts.js"],[20043,"js/11-chartcal.js"],[20932,"js/11-chartgeo.js"],[21361,"js/11-chartview.js"],[22156,"js/11c-charts-relay.js"],[22544,"js/12-assist.js"],[22875,"js/12-layers.js"],[23207,"js/12-design.js"],[23644,"js/12-flight.js"],[24067,"js/13-logbook.js"],[24809,"js/13-trackpoint.js"],[25849,"js/13-route.js"],[26136,"js/13-data.js"],[26474,"js/13-turn.js"],[26801,"js/13-hazard.js"],[27582,"js/13-ops.js"],[28419,"js/13-vsd.js"],[28607,"js/13-wind.js"],[28696,"js/13-gpsalt.js"],[28801,"js/13-search.js"],[28897,"js/13-dataupd.js"],[29157,"js/13-vfr.js"],[29596,"js/13-tips.js"],[29667,"js/13-polish.js"],[29760,"js/14-navaid.js"],[30128,"js/15-mapui.js"],[30862,"js/16-iconui.js"],[30982,"js/16-navauto.js"],[31095,"js/16-radio.js"],[31222,"js/17-ux.js"],[31554,"js/18-design.js"],[31966,"js/19-ptsym.js"],[32418,"js/20-wx.js"],[32868,"js/20-traffic.js"],[33362,"js/20-ops2.js"],[33701,"js/20-offline.js"],[33933,"js/21-power.js"],[34031,"js/21-share.js"],[34387,"js/22-qr.js"],[34696,"js/23-terrain.js"],[35033,"js/23-logpdf.js"],[35236,"js/23-help.js"],[35426,"js/24-route.js"],[35824,"js/24-sync.js"],[36105,"js/26-rx.js"],[36280,"js/26-dark.js"],[36390,"js/26-credit.js"],[36444,"js/27-tiles.js"],[36638,"js/28-check.js"],[36847,"js/29-fcst.js"],[36998,"js/29-team.js"],[37728,"js/29-team-ui.js"],[38551,"js/29-native.js"],[38659,"js/30-mapkind.js"],[38798,"js/31-view3d.js"],[39411,"js/32-smooth.js"],[39508,"js/33-vflight.js"],[39731,"js/33-feedback.js"],[40145,"js/34-world.js"],[40231,"js/34-army.js"],[40407,"js/35-lowwx.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[2908,"js/data/airfield-info.js"],[2955,"js/data/enr-vors.js"],[3000,"js/data/loc-stations.js"],[3164,"js/data/enr-routes.js"],[3231,"js/data/airspace.js"],[3588,"js/data/ndbs.js"],[3715,"js/data/runways.js"],[3803,"js/data/vfr-points.js"],[4103,"js/data/aip-obstacles.js"],[5321,"js/00-app.js"],[5630,"js/00-splash.js"],[5705,"js/00-storage.js"],[6122,"js/00-ui.js"],[6474,"js/00-lock.js"],[6557,"js/00-consent.js"],[6642,"js/00-icons.js"],[6875,"js/01-state.js"],[7566,"js/01-events.js"],[7707,"js/02-math.js"],[8366,"js/03-pfd.js"],[9339,"js/04-map.js"],[9799,"js/05-gps.js"],[10620,"js/05-gps-map.js"],[11545,"js/06-nav.js"],[12358,"js/06-nav-wpt.js"],[13205,"js/07-loop.js"],[13750,"js/08-ifrdb.js"],[14411,"js/09-session.js"],[15619,"js/09-cdu.js"],[16837,"js/10-tools.js"],[17444,"js/10-mapinfo.js"],[18072,"js/10-notam.js"],[18825,"js/10-geo.js"],[19222,"js/10-mappanel.js"],[19400,"js/11-charts.js"],[20050,"js/11-chartcal.js"],[20939,"js/11-chartgeo.js"],[21368,"js/11-chartview.js"],[22163,"js/11c-charts-relay.js"],[22551,"js/12-assist.js"],[22882,"js/12-layers.js"],[23214,"js/12-design.js"],[23651,"js/12-flight.js"],[24074,"js/13-logbook.js"],[24816,"js/13-trackpoint.js"],[25856,"js/13-route.js"],[26143,"js/13-data.js"],[26481,"js/13-turn.js"],[26808,"js/13-hazard.js"],[27589,"js/13-ops.js"],[28426,"js/13-vsd.js"],[28614,"js/13-wind.js"],[28703,"js/13-gpsalt.js"],[28808,"js/13-search.js"],[28904,"js/13-dataupd.js"],[29164,"js/13-vfr.js"],[29603,"js/13-tips.js"],[29674,"js/13-polish.js"],[29767,"js/14-navaid.js"],[30135,"js/15-mapui.js"],[30869,"js/16-iconui.js"],[30989,"js/16-navauto.js"],[31102,"js/16-radio.js"],[31229,"js/17-ux.js"],[31561,"js/18-design.js"],[31973,"js/19-ptsym.js"],[32425,"js/20-wx.js"],[32875,"js/20-traffic.js"],[33369,"js/20-ops2.js"],[33708,"js/20-offline.js"],[33940,"js/21-power.js"],[34038,"js/21-share.js"],[34394,"js/22-qr.js"],[34703,"js/23-terrain.js"],[35040,"js/23-logpdf.js"],[35243,"js/23-help.js"],[35433,"js/24-route.js"],[35831,"js/24-sync.js"],[36112,"js/26-rx.js"],[36287,"js/26-dark.js"],[36397,"js/26-credit.js"],[36451,"js/27-tiles.js"],[36645,"js/28-check.js"],[36854,"js/29-fcst.js"],[37005,"js/29-team.js"],[37735,"js/29-team-ui.js"],[38558,"js/29-native.js"],[38666,"js/30-mapkind.js"],[38805,"js/31-view3d.js"],[39418,"js/32-smooth.js"],[39515,"js/33-vflight.js"],[39738,"js/33-feedback.js"],[40152,"js/34-world.js"],[40238,"js/34-army.js"],[40414,"js/35-lowwx.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -10616,7 +10616,7 @@ return best&&Number.isFinite(best.elevFt)?best:null;
 }
 } catch (e) { __bundleErr(e); }
 // ── js/05-gps-map.js
-try { __g({ tawsFlying: tawsFlying$$b, tawsCheck: tawsCheck$$b, _tawsNaShow: _tawsNaShow$$b, updateTerrainCut: updateTerrainCut$$b, _drawTerrainCutFwd: _drawTerrainCutFwd$$b, toggleTcut: toggleTcut$$b, updateHoldLine: updateHoldLine$$b, updateCrsLine: updateCrsLine$$b, updateTrail: updateTrail$$b, trailPush: trailPush$$b, _firstSymbolLayerId: _firstSymbolLayerId$$b, _update3dTrail: _update3dTrail$$b, toggleFollow: toggleFollow$$b, updateCenterCoord: updateCenterCoord$$b, _mapViewKey: _mapViewKey$$b, _mapViewFire: _mapViewFire$$b, _mapViewChanged: _mapViewChanged$$b, _apply3dBearing: _apply3dBearing$$b, _applyFollow: _applyFollow$$b, _hdgUpApplySize: _hdgUpApplySize$$b, hdgUpResize: hdgUpResize$$b, toggleMapOrient: toggleMapOrient$$b, ringAutoRadii: ringAutoRadii$$b, _ringLbl: _ringLbl$$b, _updateRangeRings: _updateRangeRings$$b, toggleRangeRings: toggleRangeRings$$b, _maybeUpdateRings: _maybeUpdateRings$$b, updateAcOnMap: updateAcOnMap$$b, _lblUpright: _lblUpright$$b, _hdgUpRotate: _hdgUpRotate$$b, _acRotate: _acRotate$$b, acDraw2d: acDraw2d$$b, updateWpMarkers: updateWpMarkers$$b, _holdEntryTarget: _holdEntryTarget$$b, holdEntrySectors: holdEntrySectors$$b, drawHoldEntry: drawHoldEntry$$b, toggleHoldEntry: toggleHoldEntry$$b });
+try { __g({ tawsFlying: tawsFlying$$b, tawsCheck: tawsCheck$$b, _tawsNaShow: _tawsNaShow$$b, updateTerrainCut: updateTerrainCut$$b, _drawTerrainCutFwd: _drawTerrainCutFwd$$b, toggleTcut: toggleTcut$$b, updateHoldLine: updateHoldLine$$b, updateCrsLine: updateCrsLine$$b, updateTrail: updateTrail$$b, trailPush: trailPush$$b, _firstSymbolLayerId: _firstSymbolLayerId$$b, _update3dTrail: _update3dTrail$$b, toggleFollow: toggleFollow$$b, updateCenterCoord: updateCenterCoord$$b, _mapViewKey: _mapViewKey$$b, _mapViewFire: _mapViewFire$$b, _mapViewChanged: _mapViewChanged$$b, _apply3dBearing: _apply3dBearing$$b, _hdgSplitAnchor: _hdgSplitAnchor$$b, _applyFollow: _applyFollow$$b, _hdgUpApplySize: _hdgUpApplySize$$b, hdgUpResize: hdgUpResize$$b, toggleMapOrient: toggleMapOrient$$b, ringAutoRadii: ringAutoRadii$$b, _ringLbl: _ringLbl$$b, _updateRangeRings: _updateRangeRings$$b, toggleRangeRings: toggleRangeRings$$b, _maybeUpdateRings: _maybeUpdateRings$$b, updateAcOnMap: updateAcOnMap$$b, _lblUpright: _lblUpright$$b, _hdgUpRotate: _hdgUpRotate$$b, _acRotate: _acRotate$$b, acDraw2d: acDraw2d$$b, updateWpMarkers: updateWpMarkers$$b, _holdEntryTarget: _holdEntryTarget$$b, holdEntrySectors: holdEntrySectors$$b, drawHoldEntry: drawHoldEntry$$b, toggleHoldEntry: toggleHoldEntry$$b });
 
 
 
@@ -10915,13 +10915,17 @@ if(_ml3d){try{_ml3d.setPadding({top:0,bottom:0,left:0,right:0});}catch(e){_swall
 
 
 
+var _hdgAncWas=false;
 function updateCenterCoord$$b(){
 const el=document.getElementById('center-coord');
 if(!el)return;
 let lat,lon,tag;
 
-const panned=!followMode&&typeof mapPanned==='function'&&mapPanned();
-if(followMode){lat=S.lat;lon=S.lon;tag='✈ 내 위치';}
+const lock=followMode||_hdgSplitAnchor();
+const panned=!lock&&typeof mapPanned==='function'&&mapPanned();
+const anc=_hdgSplitAnchor();
+if(anc!==_hdgAncWas){_hdgAncWas=anc;const ch=document.getElementById('map-crosshair');if(ch&&!followMode)ch.style.display=anc?'none':'';}
+if(lock){lat=S.lat;lon=S.lon;tag='✈ 내 위치';}
 else{const c=leafMap.getCenter();lat=c.lat;lon=c.lng;tag=panned?'＋ 지도 중심':'✈ 내 위치';}
 
 try{const tl=panned&&typeof teamTrackLabel==='function'?teamTrackLabel():'';if(tl)tag=tl;}catch(e){_swallow(e);}
@@ -10986,8 +10990,10 @@ _ml3d.easeTo({bearing:S.hdg,duration:0,easing:t=>t});
 
 
 
+
+function _hdgSplitAnchor$$b(){return mapHdgUp&&!_view3dOn&&typeof splitActive==='function'&&splitActive();}
 function _applyFollow$$b(P){
-if(!followMode)return;
+if(!followMode&&!_hdgSplitAnchor())return;
 P=P||{lat:S.lat,lon:S.lon,hdg:S.hdg};
 
 if(_view3dOn&&_ml3d&&_ml3dReady){
@@ -11125,6 +11131,7 @@ _ml3d.easeTo({bearing:0,duration:250});
 if(!followMode)leafMap.dragging.enable();
 }
 updateAcOnMap();
+try{updateCenterCoord();}catch(e){_swallow(e);}
 appEmit('map:rotate',_mapRotDeg);
 try{if(typeof orientBtnRender==='function')orientBtnRender();}catch(e){_swallow(e);}
 }
@@ -30338,7 +30345,7 @@ dockRender();
 
 function mapPanned$$b(){
 try{
-if(followMode)return false;
+if(followMode||(typeof _hdgSplitAnchor==='function'&&_hdgSplitAnchor()))return false;
 const a=leafMap.latLngToContainerPoint([S.lat,S.lon]),sz=leafMap.getSize();
 const c=leafMap.latLngToContainerPoint(leafMap.getCenter());
 return Math.hypot(a.x-c.x,a.y-c.y)>Math.max(40,Math.min(sz.x,sz.y)*0.08);
