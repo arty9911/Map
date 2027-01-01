@@ -541,14 +541,14 @@ function renderChartsScreen(container, footer, title) {
     // 버튼을 한 줄에 다 넣으면 CDU 폭(354px)에서 좌측 정보 칸이 눌려
     // "패키지 목록 ↗" 이 한 글자씩 세로로 쪼개지고, 그 탓에 상자가 길어져
     // 초록 여백만 커졌다. 정보 줄과 버튼 줄을 갈라 각자 제 폭을 쓰게 한다.
-    const impBtn = (act, icon, label, hint, color, bg) => `
-        <div ${importProgress ? '' : act} title="${hint}" style="background:${importProgress ? '#1a1a1a' : bg};color:${importProgress ? '#444' : color};border:1px solid ${importProgress ? '#333' : color};border-radius:4px;padding:4px 2px;cursor:${importProgress ? 'default' : 'pointer'};text-align:center;line-height:1.2;overflow:hidden;">
+    const impBtn = (act, icon, label, hint, color) => `
+        <div class="cdu-btn" ${importProgress ? '' : act} title="${hint}" style="color:${importProgress ? '#56616d' : color};padding:7px 2px;cursor:${importProgress ? 'default' : 'pointer'};text-align:center;line-height:1.2;overflow:hidden;">
             <div style="font-size:13px;">${importProgress ? '⏳' : icon}</div>
             <div style="font-size:10px;font-weight:bold;white-space:nowrap;">${label}</div>
             <div style="font-size:10px;opacity:0.65;white-space:nowrap;">${hint}</div>
         </div>`;
     html += `
-    <div style="background:#1a2a1a;border:1px solid #4caf50;border-radius:5px;padding:5px 6px;margin-bottom:5px;">
+    <div class="cdu-card" style="padding:10px;">
         <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;">
             <div style="flex:1;min-width:0;">
                 <div style="color:#4caf50;font-size:10px;font-weight:bold;letter-spacing:1px;white-space:nowrap;">AIRAC ${airac.id}</div>
@@ -557,13 +557,13 @@ function renderChartsScreen(container, footer, title) {
             <a href="https://aim.koca.go.kr/eaipPub/Package/history-en-GB.html?language=ko_KR" target="_blank" style="color:#4caf50;font-size:10px;text-decoration:none;white-space:nowrap;">패키지 목록 ↗</a>
             <div style="text-align:center;flex-shrink:0;">
                 <div style="color:${daysColor};font-size:17px;font-weight:bold;line-height:1;">${airac.daysLeft}</div>
-                <div style="color:#666;font-size:10px;">일 남음</div>
+                <div style="color:#8a97a5;font-size:10px;">일 남음</div>
             </div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;">
-            ${impBtn('data-act="openAimPackage"', '🌐', 'AIM eAIP', '공식 배포처', '#4caf50', '#0a2a0a')}
-            ${impBtn('data-onclick="triggerZipImport()"', '📂', 'ZIP 가져오기', 'AIRAC 묶음', '#29b6f6', '#0a1a2a')}
-            ${impBtn('data-onclick="triggerFolderImport()"', '📁', '폴더 가져오기', '메모리 부족시', '#ffb74d', '#1a140a')}
+            ${impBtn('data-act="openAimPackage"', '🌐', 'AIM eAIP', '공식 배포처', '#4caf50')}
+            ${impBtn('data-onclick="triggerZipImport()"', '📂', 'ZIP 가져오기', 'AIRAC 묶음', '#29b6f6')}
+            ${impBtn('data-onclick="triggerFolderImport()"', '📁', '폴더 가져오기', '메모리 부족시', '#ffb74d')}
         </div>
         ${typeof chartRelayBtnHtml === 'function' ? chartRelayBtnHtml() : ''}
     </div>`;
@@ -578,7 +578,7 @@ function renderChartsScreen(container, footer, title) {
             : relay ? `받는 중 ${importProgress.done}/${importProgress.total} · ${mb(importProgress.bytes || 0)} / ${mb(importProgress.totalBytes)} MB`
             : `저장 중 ${importProgress.done}/${importProgress.total} (PDF ${importProgress.found}개 발견)`;
         html += `
-        <div style="background:#0a1020;border:1px solid #29b6f6;border-radius:4px;padding:5px 8px;margin-bottom:5px;">
+        <div class="cdu-card" style="padding:8px 10px;">
             <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
                 <div style="color:#29b6f6;font-size:10px;font-weight:bold;">${importProgress.title || '📂 ZIP 가져오기'}</div>
                 <div style="color:#29b6f6;font-size:10px;">${label}</div>
@@ -593,7 +593,7 @@ function renderChartsScreen(container, footer, title) {
     // 저장된 차트 목록 — 펼침 시 스크롤 위치를 유지하려고 id를 둔다
     html += `<div id="charts-scroll" style="flex:1;overflow-y:auto;">`;
     if (saved.length === 0) {
-        html += `<div style="text-align:center;color:#444;font-size:10px;margin-top:30px;line-height:2.2;">차트 없음<br><span style="font-size:10px;color:#ffd54f;">🔄 차트 갱신 — 최신 AIRAC 차트를 한 번에 받기</span><br><span style="font-size:10px;color:#4caf50;">🌐 AIM eAIP — AIM Korea 사이트에서 AIRAC ZIP 다운</span><br><span style="font-size:10px;color:#29b6f6;">📂 ZIP 가져오기 — 받은 ZIP 파일 선택 후 자동 분류</span></div>`;
+        html += `<div style="text-align:center;color:#8a97a5;font-size:10px;margin-top:30px;line-height:2.2;">차트 없음<br><span style="font-size:10px;color:#ffd54f;">🔄 차트 갱신 — 최신 AIRAC 차트를 한 번에 받기</span><br><span style="font-size:10px;color:#4caf50;">🌐 AIM eAIP — AIM Korea 사이트에서 AIRAC ZIP 다운</span><br><span style="font-size:10px;color:#29b6f6;">📂 ZIP 가져오기 — 받은 ZIP 파일 선택 후 자동 분류</span></div>`;
     } else {
         // 특수 섹션(ENROUTE/GENERAL)을 맨 위로, 그 외 공항은 ICAO 이름순 정렬
         const icaoKeys = Object.keys(savedByIcao).sort((a, b) => {
@@ -619,14 +619,14 @@ function renderChartsScreen(container, footer, title) {
             // 차트 목록은 바깥(eAIP 목록 · ZIP 안 파일 이름 · 백업 파일)에서 온다 — 글자 그대로 보이게(e…), 호출 인자는 따옴표까지 막아(a…)
             const eIcao = escHtml(icao), aIcao = escArg(icao);
             html += `
-            <div id="chart-grp-${eIcao}" style="margin-bottom:4px;border:1px solid ${section ? section.color : '#333'};border-radius:4px;overflow:hidden;">
-                <div id="chart-hdr-${eIcao}" data-onclick="toggleExpand('${aIcao}')" style="display:flex;align-items:center;padding:6px 6px;background:#151515;cursor:pointer;gap:4px;">
+            <div id="chart-grp-${eIcao}" class="cdu-card" style="overflow:hidden;">
+                <div id="chart-hdr-${eIcao}" data-onclick="toggleExpand('${aIcao}')" style="display:flex;align-items:center;padding:7px 8px 7px 12px;cursor:pointer;gap:6px;">
                     <div style="color:#0ff;font-size:11px;font-weight:bold;">${isOpen ? '▼' : '▶'}</div>
                     <div style="flex:1;min-width:0;">
                         <div style="color:#fff;font-size:11px;font-weight:bold;">${headTitle}</div>
-                        <div style="color:#666;font-size:10px;">${grp.charts.length}개</div>
+                        <div style="color:#8a97a5;font-size:10px;">${grp.charts.length}개</div>
                     </div>
-                    <div class="chart-del-grp" role="button" aria-label="${eIcao} 차트 모두 지우기" data-onclick="event.stopPropagation(); chartDelAirportAsk('${aIcao}')" style="color:#f44336;font-size:12px;font-weight:bold;cursor:pointer;min-width:52px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;margin-left:10px;border:1px solid #f44336;border-radius:6px;white-space:nowrap;">삭제</div>
+                    <div class="chart-del-grp" role="button" aria-label="${eIcao} 차트 모두 지우기" data-onclick="event.stopPropagation(); chartDelAirportAsk('${aIcao}')" style="background:#3a171a;color:#ff9a92;font-size:12px;font-weight:bold;cursor:pointer;min-width:52px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;margin-left:10px;border-radius:10px;white-space:nowrap;">삭제</div>
                 </div>`;
             if (isOpen) {
                 grp.charts.forEach(c => {
@@ -646,21 +646,20 @@ function renderChartsScreen(container, footer, title) {
                     const subLine = link
                         ? `eAIP 공식 페이지 · 모든 ${cat} 차트 포함`
                         : `AIRAC ${escHtml(c.airac || '-')}${isLocal ? ' · 로컬 저장됨' : ''}`;
-                    const bgColor = isLocal ? '#040d12' : link ? '#0d1418' : '#0a0a0a';
                     const arrowColor = isLocal ? '#29b6f6' : '#4caf50';
                     const onclickAction = link
                         ? `uiOpenExternal('${safeUrl}')`
                         : `openChart('${aIcao}','${aNum}','${safeUrl}')`;
                     html += `
-                    <div data-onclick="${onclickAction}" style="display:flex;align-items:center;padding:7px 8px;border-top:1px solid #222;gap:5px;background:${bgColor};cursor:pointer;-webkit-tap-highlight-color:rgba(41,182,246,0.15);">
+                    <div data-onclick="${onclickAction}" style="display:flex;align-items:center;padding:7px 8px;border-top:1px solid rgba(255,255,255,.05);gap:5px;cursor:pointer;-webkit-tap-highlight-color:rgba(41,182,246,0.15);">
                         ${leftIcon}
-                        <span style="background:${catColor}22;color:${catColor};border:1px solid ${catColor}55;border-radius:3px;font-size:10px;padding:1px 4px;min-width:30px;text-align:center;font-weight:bold;flex-shrink:0;">${cat}</span>
+                        <span style="background:${catColor}22;color:${catColor};border-radius:5px;font-size:10px;padding:2px 4px;min-width:30px;text-align:center;font-weight:bold;flex-shrink:0;">${cat}</span>
                         <div style="flex:1;min-width:0;">
                             <div style="color:#fff;font-size:10px;font-weight:bold;">${titleLine}</div>
-                            <div style="color:${isLocal ? '#1e6a8a' : '#555'};font-size:10px;">${subLine}</div>
+                            <div style="color:${isLocal ? '#5fa9c8' : '#8a97a5'};font-size:10px;">${subLine}</div>
                         </div>
                         <span style="color:${arrowColor};font-size:12px;flex-shrink:0;">${isLocal ? '▶' : '↗'}</span>
-                        <div class="chart-del-one" role="button" aria-label="이 차트 지우기" data-onclick="event.stopPropagation(); chartDelOneAsk('${aIcao}','${aNum}')" style="color:#f44336;font-size:16px;cursor:pointer;width:44px;min-height:44px;margin:-7px -8px -7px 12px;border-left:1px solid #2a2a2a;display:flex;align-items:center;justify-content:center;line-height:1;flex-shrink:0;">✕</div>
+                        <div class="chart-del-one" role="button" aria-label="이 차트 지우기" data-onclick="event.stopPropagation(); chartDelOneAsk('${aIcao}','${aNum}')" style="color:#f44336;font-size:16px;cursor:pointer;width:44px;min-height:44px;margin:-7px -8px -7px 12px;display:flex;align-items:center;justify-content:center;line-height:1;flex-shrink:0;">✕</div>
                     </div>`;
                 });
             }

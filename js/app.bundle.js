@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[2908,"js/data/airfield-info.js"],[2955,"js/data/enr-vors.js"],[3000,"js/data/loc-stations.js"],[3164,"js/data/enr-routes.js"],[3231,"js/data/airspace.js"],[3588,"js/data/ndbs.js"],[3715,"js/data/runways.js"],[3803,"js/data/vfr-points.js"],[4103,"js/data/aip-obstacles.js"],[5321,"js/00-app.js"],[5630,"js/00-splash.js"],[5705,"js/00-storage.js"],[6122,"js/00-ui.js"],[6474,"js/00-lock.js"],[6557,"js/00-consent.js"],[6642,"js/00-icons.js"],[6876,"js/01-state.js"],[7567,"js/01-events.js"],[7708,"js/02-math.js"],[8367,"js/03-pfd.js"],[9340,"js/04-map.js"],[9800,"js/05-gps.js"],[10621,"js/05-gps-map.js"],[11548,"js/06-nav.js"],[12361,"js/06-nav-wpt.js"],[13208,"js/07-loop.js"],[13753,"js/08-ifrdb.js"],[14414,"js/09-session.js"],[15622,"js/09-cdu.js"],[16841,"js/10-tools.js"],[17448,"js/10-mapinfo.js"],[18076,"js/10-notam.js"],[18829,"js/10-geo.js"],[19236,"js/10-mappanel.js"],[19414,"js/11-charts.js"],[20064,"js/11-chartcal.js"],[20953,"js/11-chartgeo.js"],[21382,"js/11-chartview.js"],[22177,"js/11c-charts-relay.js"],[22565,"js/12-assist.js"],[22896,"js/12-layers.js"],[23228,"js/12-design.js"],[23679,"js/12-flight.js"],[24102,"js/13-logbook.js"],[24844,"js/13-trackpoint.js"],[25884,"js/13-route.js"],[26213,"js/13-data.js"],[26551,"js/13-turn.js"],[26878,"js/13-hazard.js"],[27718,"js/13-ops.js"],[28555,"js/13-vsd.js"],[28743,"js/13-wind.js"],[28832,"js/13-gpsalt.js"],[28937,"js/13-search.js"],[29033,"js/13-dataupd.js"],[29293,"js/13-vfr.js"],[29733,"js/13-tips.js"],[29804,"js/13-polish.js"],[29897,"js/14-navaid.js"],[30265,"js/15-mapui.js"],[31025,"js/16-iconui.js"],[31145,"js/16-navauto.js"],[31258,"js/16-radio.js"],[31385,"js/17-ux.js"],[31717,"js/18-design.js"],[32129,"js/19-ptsym.js"],[32581,"js/20-wx.js"],[33031,"js/20-traffic.js"],[33525,"js/20-ops2.js"],[33864,"js/20-offline.js"],[34096,"js/21-power.js"],[34194,"js/21-share.js"],[34550,"js/22-qr.js"],[34859,"js/23-terrain.js"],[35196,"js/23-logpdf.js"],[35399,"js/23-help.js"],[35589,"js/24-route.js"],[35987,"js/24-sync.js"],[36268,"js/26-rx.js"],[36443,"js/26-dark.js"],[36553,"js/26-credit.js"],[36607,"js/27-tiles.js"],[36801,"js/28-check.js"],[37010,"js/29-fcst.js"],[37161,"js/29-team.js"],[37891,"js/29-team-ui.js"],[38715,"js/29-native.js"],[38823,"js/30-mapkind.js"],[38962,"js/31-view3d.js"],[39564,"js/32-smooth.js"],[39661,"js/33-vflight.js"],[39884,"js/33-feedback.js"],[40298,"js/34-world.js"],[40384,"js/34-army.js"],[40560,"js/35-lowwx.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[2908,"js/data/airfield-info.js"],[2955,"js/data/enr-vors.js"],[3000,"js/data/loc-stations.js"],[3164,"js/data/enr-routes.js"],[3231,"js/data/airspace.js"],[3588,"js/data/ndbs.js"],[3715,"js/data/runways.js"],[3803,"js/data/vfr-points.js"],[4103,"js/data/aip-obstacles.js"],[5321,"js/00-app.js"],[5630,"js/00-splash.js"],[5705,"js/00-storage.js"],[6122,"js/00-ui.js"],[6474,"js/00-lock.js"],[6557,"js/00-consent.js"],[6642,"js/00-icons.js"],[6876,"js/01-state.js"],[7567,"js/01-events.js"],[7708,"js/02-math.js"],[8367,"js/03-pfd.js"],[9340,"js/04-map.js"],[9800,"js/05-gps.js"],[10621,"js/05-gps-map.js"],[11548,"js/06-nav.js"],[12361,"js/06-nav-wpt.js"],[13208,"js/07-loop.js"],[13753,"js/08-ifrdb.js"],[14414,"js/09-session.js"],[15622,"js/09-cdu.js"],[16840,"js/10-tools.js"],[17447,"js/10-mapinfo.js"],[18075,"js/10-notam.js"],[18828,"js/10-geo.js"],[19235,"js/10-mappanel.js"],[19413,"js/11-charts.js"],[20063,"js/11-chartcal.js"],[20952,"js/11-chartgeo.js"],[21381,"js/11-chartview.js"],[22175,"js/11c-charts-relay.js"],[22563,"js/12-assist.js"],[22894,"js/12-layers.js"],[23226,"js/12-design.js"],[23677,"js/12-flight.js"],[24100,"js/13-logbook.js"],[24842,"js/13-trackpoint.js"],[25882,"js/13-route.js"],[26211,"js/13-data.js"],[26549,"js/13-turn.js"],[26876,"js/13-hazard.js"],[27716,"js/13-ops.js"],[28553,"js/13-vsd.js"],[28741,"js/13-wind.js"],[28830,"js/13-gpsalt.js"],[28935,"js/13-search.js"],[29031,"js/13-dataupd.js"],[29291,"js/13-vfr.js"],[29731,"js/13-tips.js"],[29802,"js/13-polish.js"],[29895,"js/14-navaid.js"],[30263,"js/15-mapui.js"],[31023,"js/16-iconui.js"],[31143,"js/16-navauto.js"],[31256,"js/16-radio.js"],[31383,"js/17-ux.js"],[31715,"js/18-design.js"],[32127,"js/19-ptsym.js"],[32579,"js/20-wx.js"],[33029,"js/20-traffic.js"],[33523,"js/20-ops2.js"],[33862,"js/20-offline.js"],[34094,"js/21-power.js"],[34192,"js/21-share.js"],[34548,"js/22-qr.js"],[34857,"js/23-terrain.js"],[35194,"js/23-logpdf.js"],[35397,"js/23-help.js"],[35587,"js/24-route.js"],[35985,"js/24-sync.js"],[36266,"js/26-rx.js"],[36441,"js/26-dark.js"],[36551,"js/26-credit.js"],[36605,"js/27-tiles.js"],[36799,"js/28-check.js"],[37008,"js/29-fcst.js"],[37159,"js/29-team.js"],[37889,"js/29-team-ui.js"],[38713,"js/29-native.js"],[38821,"js/30-mapkind.js"],[38960,"js/31-view3d.js"],[39562,"js/32-smooth.js"],[39659,"js/33-vflight.js"],[39882,"js/33-feedback.js"],[40296,"js/34-world.js"],[40382,"js/34-army.js"],[40558,"js/35-lowwx.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -16062,7 +16062,7 @@ let t=null;
 try{t=_sunTimes(_UV.sunLat,_UV.sunLon,new Date());}catch(e){_swallow(e);}
 if(!t)return`<div style="color:#e8a;font-size:11px;padding:8px 4px;">계산할 수 없습니다.</div>`;
 const hm=d=>d?String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'):'--:--';
-const R=(l,v,c)=>`<div style="display:flex;justify-content:space-between;padding:4px 6px;border-bottom:1px solid #12212c;">`+
+const R=(l,v,c)=>`<div style="display:flex;justify-content:space-between;padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.05);">`+
 `<span style="color:#6a8494;font-size:10px;">${l}</span>`+
 `<span style="color:${c||'#dfeaf2'};font-size:13px;font-weight:bold;">${v}</span></div>`;
 let dayTxt='--';
@@ -16072,7 +16072,7 @@ dayTxt=Math.floor(mins/60)+'h '+String(mins%60).padStart(2,'0')+'m';
 }
 const today=new Date();
 const dstr=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
-return`<div style="border:1px solid #223a4a;border-radius:6px;background:#08131c;padding:2px 6px;">`+
+return`<div class="cdu-card" style="padding:2px 6px;">`+
 R('날짜 (현지)',dstr,'#00e5ff')+
 R('시민박명 시작',hm(t.dawn),'#ffd54f')+
 R('일출',hm(t.rise),'#ffb74d')+
@@ -16087,12 +16087,12 @@ _moonReadoutHtml(hm,R);
 
 function _coordHereHtml(){
 if(!Number.isFinite(S.lat)||!Number.isFinite(S.lon))return'';
-const R=(l,v,on)=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 6px;border-bottom:1px solid #12212c;${on?'background:#00303c;':''}">`+
+const R=(l,v,on)=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.05);${on?'background:#00303c;':''}">`+
 `<span style="color:${on?'#00e5ff':'#6a8494'};font-size:10px;white-space:nowrap;">${on?'● ':''}${l}</span><span class="cdu-here-${l}" style="color:${on?'#00e5ff':'#dfeaf2'};font-size:12px;font-weight:bold;text-align:right;">${v||'—'}</span></div>`;
-const chip=k=>`<span class="cdu-csys${coordSys===k?' on':''}" data-act="setUnitSet" data-arg='["coord","${k}"]' style="cursor:pointer;padding:3px 9px;border-radius:4px;font-size:11px;font-weight:bold;`+
-`border:1px solid ${coordSys===k?'#00e5ff':'#3a4653'};background:${coordSys===k?'#00303c':'#161c23'};color:${coordSys===k?'#00e5ff':'#8a97a5'};">${COORD_SYS[k]}</span>`;
+const chip=k=>`<span class="cdu-csys${coordSys===k?' on':''}" data-act="setUnitSet" data-arg='["coord","${k}"]' style="cursor:pointer;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:bold;`+
+`background:${coordSys===k?'#0c3a46':'#1b2633'};color:${coordSys===k?'#00e5ff':'#a9b6c3'};">${COORD_SYS[k]}</span>`;
 return`<div class="cdu-rule">── 지금 자리 ─────────────</div>`+
-`<div style="border:1px solid #223a4a;border-radius:6px;background:#08131c;padding:2px 6px;">`+
+`<div class="cdu-card" style="padding:2px 6px;">`+
 R('DD',coordFmt(S.lat,S.lon,'dd'),coordSys==='dd')+R('DM',coordFmt(S.lat,S.lon,'ddm'),coordSys==='ddm')+
 R('DMS',coordFmt(S.lat,S.lon,'dms'),coordSys==='dms')+R('MGRS',coordFmtMgrs(S.lat,S.lon),coordSys==='mgrs')+
 R('UTM',coordFmtUtm(S.lat,S.lon),false)+`</div>`+
@@ -16113,7 +16113,7 @@ night=moonNightPeak(lat,lon,now);
 }catch(e){_swallow(e);return'';}
 const lvC={bright:'#9ccc65',mid:'#ffd54f',dark:'#ff8a65',twilight:'#90a4ae'};
 return`<div class="cdu-sec">MOON (오늘)</div>`+
-`<div style="border:1px solid #223a4a;border-radius:6px;background:#08131c;padding:2px 6px;">`+
+`<div class="cdu-card" style="padding:2px 6px;">`+
 R('월출',mt.up?'종일 떠 있음':mt.down?'뜨지 않음':hm(mt.rise),'#e0e0e0')+
 R('월몰',mt.up||mt.down?'—':hm(mt.set),'#b0bec5')+
 R('월령 · 모양',`${I.age.toFixed(1)}일 · ${moonPhaseName(I)}`,'#fff59d')+
@@ -16277,12 +16277,12 @@ function renderUtilScreen(container,footer,title){
 if(utilTab==='MENU'){
 title.innerText='도구';
 container.innerHTML=
-`<div style="color:#556;font-size:10px;letter-spacing:1px;margin:2px 0 6px;">기능을 선택하세요</div>`+
+`<div style="color:#93a1b0;font-size:11px;margin:2px 0 6px;">기능을 선택하세요</div>`+
 _UMENU.map(it=>
-`<div data-act="utilOpen" data-arg='["${it.id}"]' style="display:flex;align-items:center;justify-content:space-between;`+
-`padding:10px 10px;margin-bottom:5px;border:1px solid #1e3a4a;border-radius:5px;background:#0a1620;cursor:pointer;">`+
+`<div class="cdu-card" data-act="utilOpen" data-arg='["${it.id}"]' style="display:flex;align-items:center;justify-content:space-between;`+
+`padding:10px 12px;cursor:pointer;">`+
 `<div><div style="color:#00e5ff;font-size:12px;font-weight:bold;">${it.name}</div>`+
-`<div style="color:#567;font-size:10px;margin-top:1px;">${it.sub}</div></div>`+
+`<div style="color:#8a97a5;font-size:10px;margin-top:1px;">${it.sub}</div></div>`+
 `<div style="color:#0090b0;font-size:14px;">›</div></div>`
 ).join('');
 footer.innerHTML=cduFooter("switchMode('HOME')");
@@ -16293,21 +16293,21 @@ const page=_UPAGES[utilTab];
 title.innerText='도구 — '+page.title;
 
 
-const backToMenu=`<div data-act="utilOpen" data-arg='["MENU"]' style="display:inline-flex;align-items:center;gap:4px;`+
-`padding:5px 10px;margin-bottom:7px;border:1px solid #2a4a5a;border-radius:4px;background:#0a1620;color:#00e5ff;`+
-`font-size:10px;font-weight:bold;cursor:pointer;">☰ 목록</div>`;
+const backToMenu=`<div class="cdu-btn" data-act="utilOpen" data-arg='["MENU"]' style="display:inline-flex;align-items:center;gap:4px;`+
+`padding:6px 12px;margin-bottom:7px;color:#00e5ff;`+
+`font-size:11px;font-weight:bold;cursor:pointer;">☰ 목록</div>`;
 
 
 const ROW=(fld,answer)=>{
 const c=_UF[fld],isAct=!answer&&utilActive===fld;
 const val=(isAct&&utilInput)?utilInput:_UV[fld].toFixed(c.dec);
-const bg=answer?'#0d2230':(isAct?'#001e28':'transparent');
-const bd=answer?'#00e5ff':(isAct?'#00e5ff':'#1a1a1a');
+const bg=answer||isAct?'#0d2a33':'#141c26';
+const bd=isAct?'#00e5ff':'transparent';
 const vc=answer?'#00e5ff':(isAct?'#00e5ff':'#aaa');
 const click=answer?'':`data-act="utilFocus" data-arg='["${fld}"]'`;
-return`<div ${click} style="`+
+return`<div class="ut-row" ${click} style="`+
 `display:flex;align-items:center;justify-content:space-between;`+
-`padding:7px 8px;border-radius:4px;cursor:${answer?'default':'pointer'};margin-bottom:3px;`+
+`padding:7px 10px;border-radius:10px;cursor:${answer?'default':'pointer'};margin-bottom:3px;`+
 `background:${bg};border:1px solid ${bd};">`+
 `<span style="color:${answer?'#8fb8bf':'#8a97a5'};font-size:10px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;letter-spacing:0.5px;">${c.label}</span>`+
 `<span style="color:${vc};font-size:14px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;font-weight:bold;letter-spacing:1px;">`+
@@ -16339,18 +16339,18 @@ ROW('vnavAlt')+ROW('vnavAng')+
 `<div id="vnav-readout">${_vnavReadoutHtml()}</div>`;
 }else if(page.sun){
 fieldsHtml=
-`<div data-act="utilSunHere" style="display:inline-flex;align-items:center;gap:4px;`+
-`padding:5px 10px;margin-bottom:7px;border:1px solid #2a4a5a;border-radius:4px;background:#0a1620;`+
-`color:#00e5ff;font-size:10px;font-weight:bold;cursor:pointer;">📍 현재 위치 사용</div>`+
+`<div class="cdu-btn" data-act="utilSunHere" style="display:inline-flex;align-items:center;gap:4px;`+
+`padding:6px 12px;margin-bottom:7px;`+
+`color:#00e5ff;font-size:11px;font-weight:bold;cursor:pointer;">📍 현재 위치 사용</div>`+
 `<div class="cdu-sec first">POSITION (값 입력 후 ENT)</div>`+
 ROW('sunLat')+ROW('sunLon')+
 `<div class="cdu-sec">SUN (오늘)</div>`+
 _sunReadoutHtml();
 }else if(page.tas){
 fieldsHtml=
-`<div data-act="utilTasHere" style="display:inline-flex;align-items:center;gap:4px;`+
-`padding:5px 10px;margin-bottom:7px;border:1px solid #2a4a5a;border-radius:4px;background:#0a1620;`+
-`color:#00e5ff;font-size:10px;font-weight:bold;cursor:pointer;">✈ 현재 비행상태 사용</div>`+
+`<div class="cdu-btn" data-act="utilTasHere" style="display:inline-flex;align-items:center;gap:4px;`+
+`padding:6px 12px;margin-bottom:7px;`+
+`color:#00e5ff;font-size:11px;font-weight:bold;cursor:pointer;">✈ 현재 비행상태 사용</div>`+
 `<div class="cdu-sec first">CONDITION (값 입력 후 ENT)</div>`+
 ROW('tasPA')+ROW('tasOAT')+
 `<div class="cdu-sec">SPEED (어느 쪽이든 넣으면 나머지가 나온다)</div>`+
@@ -16365,8 +16365,8 @@ page.inputs.map(f=>ROW(f)).join('')+
 page.answers.map(f=>ROW(f,true)).join('');
 }else if(page.fuel){
 fieldsHtml=
-`<div data-act="utilFuelDensity" style="display:flex;align-items:center;justify-content:space-between;`+
-`padding:6px 8px;margin-bottom:6px;border:1px solid #2a4a6a;border-radius:4px;background:#0a1420;cursor:pointer;">`+
+`<div class="cdu-card" data-act="utilFuelDensity" style="display:flex;align-items:center;justify-content:space-between;`+
+`padding:8px 10px;cursor:pointer;">`+
 `<span style="color:#88aacc;font-size:10px;">Fuel Type</span>`+
 `<span style="color:#8ac6ff;font-size:12px;font-weight:bold;">${_FUELS[fuelTypeIdx].name} · ${fuelLbGal.toFixed(1)} lb/gal ⟳</span></div>`+
 page.fields.map(f=>ROW(f)).join('');
@@ -16379,30 +16379,29 @@ const cfg=_UF[utilActive];
 const dispVal=utilInput||(cfg?_UV[utilActive].toFixed(cfg.dec):'0');
 
 const CB=`display:flex;align-items:center;justify-content:center;width:36px;height:36px;`+
-`background:radial-gradient(circle at 30% 30%, #444, #111);border:0.7px solid #555;border-radius:50%;`+
-`box-shadow:0 2px 4px rgba(0,0,0,0.55);cursor:pointer;user-select:none;`+
+`background:#1b2633;border-radius:50%;cursor:pointer;user-select:none;`+
 `font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;font-weight:bold;color:#00e5ff;font-size:14px;`;
 
 const PBc=`display:flex;align-items:center;justify-content:center;flex:1;border-radius:12px;cursor:pointer;user-select:none;`+
 `font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;font-weight:bold;font-size:13px;`;
 const numpadHtml=
-`<div style="background:#050f14;border:1px solid #1a1a1a;border-radius:9px;padding:7px;margin-top:6px;">`+
-`<div id="unp-disp" style="background:#000;border:1.5px solid #333;border-radius:7px;`+
+`<div style="padding:7px 0;margin-top:6px;">`+
+`<div id="unp-disp" style="background:#05080c;border-radius:10px;`+
 `color:#00e5ff;font-size:17px;text-align:right;padding:4px 10px;margin-bottom:6px;`+
 `font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;min-height:26px;display:flex;align-items:center;justify-content:flex-end;`+
 `letter-spacing:1px;">${dispVal}</div>`+
 `<div style="display:flex;gap:6px;justify-content:center;align-items:stretch;">`+
 `<div style="display:grid;grid-template-columns:repeat(3,36px);gap:6px;">`+
 ['7','8','9','4','5','6','1','2','3'].map(n=>
-`<div style="${CB}" data-act="utilNumKey" data-arg='["${n}"]'>${n}</div>`
+`<div class="ut-key" style="${CB}" data-act="utilNumKey" data-arg='["${n}"]'>${n}</div>`
 ).join('')+
-`<div style="${CB}color:#aaa;" data-act="utilNumKey" data-arg='["±"]'>±</div>`+
-`<div style="${CB}" data-act="utilNumKey" data-arg='["0"]'>0</div>`+
-`<div style="${CB}color:#aaa;" data-act="utilNumKey" data-arg='["."]'>.</div>`+
+`<div class="ut-key" style="${CB}color:#aaa;" data-act="utilNumKey" data-arg='["±"]'>±</div>`+
+`<div class="ut-key" style="${CB}" data-act="utilNumKey" data-arg='["0"]'>0</div>`+
+`<div class="ut-key" style="${CB}color:#aaa;" data-act="utilNumKey" data-arg='["."]'>.</div>`+
 `</div>`+
 `<div style="display:flex;flex-direction:column;gap:6px;width:54px;">`+
-`<div style="${PBc}background:#2a0e0e;color:#ff6666;border:1px solid #663333;" data-act="utilNumKey" data-arg='["CLR"]'>CLR</div>`+
-`<div style="${PBc}background:#00252e;color:#00e5ff;border:1px solid #00e5ff;" data-act="utilNumKey" data-arg='["ENT"]'>ENT</div>`+
+`<div class="ut-key" style="${PBc}background:#3a171a;color:#ff9a92;" data-act="utilNumKey" data-arg='["CLR"]'>CLR</div>`+
+`<div class="ut-key" style="${PBc}background:#0c3a46;color:#7df0ff;" data-act="utilNumKey" data-arg='["ENT"]'>ENT</div>`+
 `</div>`+
 `</div>`+
 `</div>`;
@@ -16545,9 +16544,9 @@ title.innerText=(_navSelTarget==='nav1'?'NAV1':'NAV2')+' — 항행표지 선택
 const _r=navRadios[_navSelTarget==='nav2'?'NAV2':'NAV1']||{},cur={id:_r.id,act:_r.freq};
 
 const row=(id,name,freq,col)=>{
-const sel=(id===cur.id)?'border-color:#00e5ff;background:#03202a;':'';
-return`<div data-act="pickNavVor" data-arg='["${id}"]' style="display:grid;grid-template-columns:56px 1fr 64px;align-items:center;gap:8px;
-                padding:9px 10px;margin-bottom:6px;border:1px solid #234;border-radius:6px;cursor:pointer;${sel}">
+const sel=(id===cur.id)?' on':'';
+return`<div class="cdu-card${sel}" data-act="pickNavVor" data-arg='["${id}"]' style="display:grid;grid-template-columns:56px 1fr 64px;align-items:center;gap:8px;
+                padding:10px 12px;cursor:pointer;">
                 <span style="color:#fff;font-weight:bold;font-size:13px;">${id}</span>
                 <span style="color:#9fb4c8;font-size:11px;">${name}</span>
                 <span style="color:${col};font-weight:bold;font-size:12px;text-align:right;">${freq}</span>
@@ -16570,8 +16569,8 @@ container.innerHTML=`<div style="padding:8px 6px;overflow-y:auto;height:100%;">
                 &nbsp;·&nbsp;명칭을 선택하거나 아래 버튼으로 주파수를 직접 입력하세요.
                 <br><span style="color:#6a8494;">로컬라이저는 여러 공항이 같은 주파수를 씁니다 —
                 주파수만 넣으면 <b>가장 가까운 국</b>이 잡힙니다.</span></div>
-            <div data-act="switchMode" data-arg='["NAV_INPUT","${_navSelTarget}"]' style="text-align:center;padding:9px;margin-bottom:10px;
-                border:1px solid #b8860b;border-radius:6px;color:#facc15;font-weight:bold;font-size:12px;cursor:pointer;">⌨ 직접 주파수 입력</div>
+            <div class="cdu-btn" data-act="switchMode" data-arg='["NAV_INPUT","${_navSelTarget}"]' style="text-align:center;padding:10px;margin-bottom:10px;
+                color:#facc15;font-weight:bold;font-size:12px;cursor:pointer;">⌨ 직접 주파수 입력</div>
             ${rows}
         </div>`;
 footer.innerHTML=cduFooter("switchMode('NAVRADIO')");
@@ -16640,12 +16639,12 @@ switchMode('AIRFIELD');
 function renderCctvScreen(container,footer,title){
 title.innerText='CCTV';
 const item=(label,url,desc)=>`<a href="${url}" target="_blank" style="text-decoration:none;display:block;">`+
-`<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 12px;margin-bottom:9px;border:1px solid #1e3a4a;border-radius:6px;background:#0a1620;">`+
+`<div class="cdu-card" style="display:flex;align-items:center;justify-content:space-between;padding:14px 12px;">`+
 `<div><div style="color:#00e5ff;font-size:14px;font-weight:bold;">${label}</div>`+
-`<div style="color:#567;font-size:10px;margin-top:2px;">${desc}</div></div>`+
+`<div style="color:#8a97a5;font-size:10px;margin-top:2px;">${desc}</div></div>`+
 `<div style="color:#0090b0;font-size:16px;">↗</div></div></a>`;
 container.innerHTML=`<div style="padding:10px 6px;">`+
-`<div style="color:#556;font-size:10px;letter-spacing:1px;margin-bottom:8px;">CCTV를 선택하세요 (외부 사이트)</div>`+
+`<div style="color:#93a1b0;font-size:11px;margin-bottom:8px;">CCTV를 선택하세요 (외부 사이트)</div>`+
 item('바다 CCTV','https://www.badatime.com/cctv','연안·해상 CCTV (바다타임)')+
 item('국립공원 CCTV','https://m.knps.or.kr/main/menuctrl.do?menuNo=10','국립공원 탐방로 실시간 CCTV')+
 item('독도/울릉도','https://www.ulleung.go.kr/live/index.do','울릉군 실시간 CCTV')+
@@ -16664,15 +16663,15 @@ const rows=list
 .map(({a,i})=>{
 const mil=a.pub?'':` <span style="color:#ff8a65;font-size:10px;">군</span>`;
 return`
-            <div data-act="openAirfield" data-arg='[${i}]' style="display:grid;grid-template-columns:1fr 52px 64px;align-items:center;gap:6px;
-                padding:9px 10px;margin-bottom:5px;border:1px solid #234;border-radius:6px;cursor:pointer;">
+            <div class="cdu-card" data-act="openAirfield" data-arg='[${i}]' style="display:grid;grid-template-columns:1fr 52px 64px;align-items:center;gap:6px;
+                padding:10px 12px;cursor:pointer;">
               <span style="color:#fff;font-weight:bold;font-size:13px;">${a.name}${a.code?` <span style="color:#7fe0c0;font-size:10px;">(${_afldIcao(a)})</span>`:''}${mil}</span>
               <span style="color:#00e5ff;font-size:11px;text-align:right;">${a.elev!=null?uAlt(a.elev):'-'}</span>
               <span style="color:#9fb4c8;font-size:10px;text-align:right;">${(a.rwy||'').split(' ')[0]}</span>
             </div>`;
 }).join('');
-const allBtn=`<div data-act="afldToggleAll" style="cursor:pointer;padding:6px 14px;border-radius:6px;font-weight:bold;font-size:12px;
-            border:1px solid ${_afldUnlocked?'#ff8a65':'#4a90d9'};color:${_afldUnlocked?'#ff8a65':'#7ab8f5'};">${_afldUnlocked?'ALL ✓':'ALL'}</div>`;
+const allBtn=`<div class="cdu-btn" data-act="afldToggleAll" style="cursor:pointer;padding:8px 14px;font-weight:bold;font-size:12px;
+            color:${_afldUnlocked?'#ff8a65':'#7ab8f5'};">${_afldUnlocked?'ALL ✓':'ALL'}</div>`;
 container.innerHTML=`<div style="padding:8px 6px;overflow-y:auto;height:100%;">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px;">
               <div style="color:#9fb4c8;font-size:10px;">국내 비행장 주파수 · VOR · ILS · RWY · 표고 (2022.1)${_afldUnlocked?'':' · <span style="color:#ffab91;">AIP 공개 공항만</span>'}</div>
@@ -16686,7 +16685,7 @@ const list=AIRFIELD_INFO;
 const a=list[_afldIdx];
 if(!a||(!_afldUnlocked&&!a.pub)){switchMode('AIRFIELD');return;}
 title.innerText=a.name+(a.code?` (${_afldIcao(a)})`:'');
-const row=(lbl,val,color)=>`<div style="display:grid;grid-template-columns:74px 1fr;gap:8px;padding:7px 4px;border-bottom:1px solid #1a2a38;">
+const row=(lbl,val,color)=>`<div style="display:grid;grid-template-columns:74px 1fr;gap:8px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.05);">
             <span style="color:#7a90a4;font-size:11px;font-weight:bold;">${lbl}</span>
             <span style="color:${color||'#e6eef6'};font-size:12px;line-height:1.45;word-break:break-all;">${val||'-'}</span></div>`;
 
@@ -16695,28 +16694,28 @@ const frow=(lbl,val,color)=>row(lbl,_afldFreqHtml(val),color);
 let msg;
 if(_afldPending){
 const f=_afldPending.freq,isCom=_afldPending.type==='COM';
-const btn=(id,label,col)=>`<span ${act('afldPutNav',f,id)} style="cursor:pointer;padding:6px 14px;border-radius:5px;font-weight:bold;font-size:12px;border:1px solid ${col};color:${col};">${label}</span>`;
-msg=`<div style="background:#0a1626;border:1px solid #2a4a7a;border-radius:6px;padding:8px;margin-bottom:8px;">
+const btn=(id,label,col)=>`<span ${act('afldPutNav',f,id)} class="cdu-btn" style="cursor:pointer;padding:6px 14px;font-weight:bold;font-size:12px;color:${col};">${label}</span>`;
+msg=`<div class="cdu-card on" style="padding:10px 12px;">
                 <div style="color:#cfe0f0;font-size:11px;margin-bottom:7px;"><b style="color:${isCom?'#8fe6c8':'#9fd0ff'};">${f}</b> — 어느 라디오에 넣을까요?</div>
                 <div style="display:flex;gap:8px;align-items:center;">
                     ${btn('nav1','NAV1','#9fd0ff')+btn('nav2','NAV2','#9fd0ff')}
-                    <span data-act="afldCancelPick" style="cursor:pointer;padding:6px 12px;border-radius:5px;font-size:12px;border:1px solid #555;color:#aaa;">취소</span>
+                    <span class="cdu-btn" data-act="afldCancelPick" style="cursor:pointer;padding:6px 12px;font-size:12px;color:#aaa;">취소</span>
                 </div></div>`;
 }else if(_afldMsg){
-msg=`<div style="background:#062a1c;border:1px solid #0a6;border-radius:5px;color:#4ade80;font-size:11px;font-weight:bold;padding:6px 8px;margin-bottom:8px;">✓ ${_afldMsg}${/메모/.test(_afldMsg)?'':' 튜닝됨'}</div>`;
+msg=`<div style="background:#0d3521;border-radius:10px;color:#4ade80;font-size:11px;font-weight:bold;padding:6px 8px;margin-bottom:8px;">✓ ${_afldMsg}${/메모/.test(_afldMsg)?'':' 튜닝됨'}</div>`;
 }else{
 msg=`<div style="color:#7a90a4;font-size:10px;margin-bottom:8px;">파란(NAV) 주파수를 누르면 NAV1/NAV2 로 튜닝 · 초록(COM) 주파수를 누르면 주파수 메모에 남깁니다 (UHF 제외).</div>`;
 }
 container.innerHTML=`<div style="padding:8px 8px;overflow-y:auto;height:100%;">
             ${msg}
-            ${row('표고',a.elev!=null?uAlt(a.elev):'-','#00e5ff')}
+            <div class="cdu-card">${row('표고',a.elev!=null?uAlt(a.elev):'-','#00e5ff')}
             ${row('RWY',a.rwy)}
             ${frow('TWR',a.twr,'#8fe6c8')}
             ${frow('APP',a.app)}
             ${frow('GND',a.gnd)}
             ${frow('VOR/ATIS',a.vor,'#ffd54f')}
             ${frow('ILS(LLZ)',a.ils,'#9fd0ff')}
-            ${a.note?row('비고',a.note,'#c8b0ff'):''}
+            ${a.note?row('비고',a.note,'#c8b0ff'):''}</div>
         </div>`;
 footer.innerHTML=cduFooter("switchMode('AIRFIELD')");
 }
@@ -21922,14 +21921,14 @@ let html=`<div style="padding:0 2px;height:100%;display:flex;flex-direction:colu
 
 
 
-const impBtn=(act,icon,label,hint,color,bg)=>`
-        <div ${importProgress?'':act} title="${hint}" style="background:${importProgress?'#1a1a1a':bg};color:${importProgress?'#444':color};border:1px solid ${importProgress?'#333':color};border-radius:4px;padding:4px 2px;cursor:${importProgress?'default':'pointer'};text-align:center;line-height:1.2;overflow:hidden;">
+const impBtn=(act,icon,label,hint,color)=>`
+        <div class="cdu-btn" ${importProgress?'':act} title="${hint}" style="color:${importProgress?'#56616d':color};padding:7px 2px;cursor:${importProgress?'default':'pointer'};text-align:center;line-height:1.2;overflow:hidden;">
             <div style="font-size:13px;">${importProgress?'⏳':icon}</div>
             <div style="font-size:10px;font-weight:bold;white-space:nowrap;">${label}</div>
             <div style="font-size:10px;opacity:0.65;white-space:nowrap;">${hint}</div>
         </div>`;
 html+=`
-    <div style="background:#1a2a1a;border:1px solid #4caf50;border-radius:5px;padding:5px 6px;margin-bottom:5px;">
+    <div class="cdu-card" style="padding:10px;">
         <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;">
             <div style="flex:1;min-width:0;">
                 <div style="color:#4caf50;font-size:10px;font-weight:bold;letter-spacing:1px;white-space:nowrap;">AIRAC ${airac.id}</div>
@@ -21938,13 +21937,13 @@ html+=`
             <a href="https://aim.koca.go.kr/eaipPub/Package/history-en-GB.html?language=ko_KR" target="_blank" style="color:#4caf50;font-size:10px;text-decoration:none;white-space:nowrap;">패키지 목록 ↗</a>
             <div style="text-align:center;flex-shrink:0;">
                 <div style="color:${daysColor};font-size:17px;font-weight:bold;line-height:1;">${airac.daysLeft}</div>
-                <div style="color:#666;font-size:10px;">일 남음</div>
+                <div style="color:#8a97a5;font-size:10px;">일 남음</div>
             </div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;">
-            ${impBtn('data-act="openAimPackage"','🌐','AIM eAIP','공식 배포처','#4caf50','#0a2a0a')}
-            ${impBtn('data-onclick="triggerZipImport()"','📂','ZIP 가져오기','AIRAC 묶음','#29b6f6','#0a1a2a')}
-            ${impBtn('data-onclick="triggerFolderImport()"','📁','폴더 가져오기','메모리 부족시','#ffb74d','#1a140a')}
+            ${impBtn('data-act="openAimPackage"','🌐','AIM eAIP','공식 배포처','#4caf50')}
+            ${impBtn('data-onclick="triggerZipImport()"','📂','ZIP 가져오기','AIRAC 묶음','#29b6f6')}
+            ${impBtn('data-onclick="triggerFolderImport()"','📁','폴더 가져오기','메모리 부족시','#ffb74d')}
         </div>
         ${typeof chartRelayBtnHtml==='function'?chartRelayBtnHtml():''}
     </div>`;
@@ -21959,7 +21958,7 @@ const label=importProgress.phase==='reading'?'ZIP 읽는 중...'
 :relay?`받는 중 ${importProgress.done}/${importProgress.total} · ${mb(importProgress.bytes||0)} / ${mb(importProgress.totalBytes)} MB`
 :`저장 중 ${importProgress.done}/${importProgress.total} (PDF ${importProgress.found}개 발견)`;
 html+=`
-        <div style="background:#0a1020;border:1px solid #29b6f6;border-radius:4px;padding:5px 8px;margin-bottom:5px;">
+        <div class="cdu-card" style="padding:8px 10px;">
             <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
                 <div style="color:#29b6f6;font-size:10px;font-weight:bold;">${importProgress.title||'📂 ZIP 가져오기'}</div>
                 <div style="color:#29b6f6;font-size:10px;">${label}</div>
@@ -21974,7 +21973,7 @@ html+=`
 
 html+=`<div id="charts-scroll" style="flex:1;overflow-y:auto;">`;
 if(saved.length===0){
-html+=`<div style="text-align:center;color:#444;font-size:10px;margin-top:30px;line-height:2.2;">차트 없음<br><span style="font-size:10px;color:#ffd54f;">🔄 차트 갱신 — 최신 AIRAC 차트를 한 번에 받기</span><br><span style="font-size:10px;color:#4caf50;">🌐 AIM eAIP — AIM Korea 사이트에서 AIRAC ZIP 다운</span><br><span style="font-size:10px;color:#29b6f6;">📂 ZIP 가져오기 — 받은 ZIP 파일 선택 후 자동 분류</span></div>`;
+html+=`<div style="text-align:center;color:#8a97a5;font-size:10px;margin-top:30px;line-height:2.2;">차트 없음<br><span style="font-size:10px;color:#ffd54f;">🔄 차트 갱신 — 최신 AIRAC 차트를 한 번에 받기</span><br><span style="font-size:10px;color:#4caf50;">🌐 AIM eAIP — AIM Korea 사이트에서 AIRAC ZIP 다운</span><br><span style="font-size:10px;color:#29b6f6;">📂 ZIP 가져오기 — 받은 ZIP 파일 선택 후 자동 분류</span></div>`;
 }else{
 
 const icaoKeys=Object.keys(savedByIcao).sort((a,b)=>{
@@ -22000,14 +21999,14 @@ const headTitle=section
 
 const eIcao=escHtml(icao),aIcao=escArg(icao);
 html+=`
-            <div id="chart-grp-${eIcao}" style="margin-bottom:4px;border:1px solid ${section?section.color:'#333'};border-radius:4px;overflow:hidden;">
-                <div id="chart-hdr-${eIcao}" data-onclick="toggleExpand('${aIcao}')" style="display:flex;align-items:center;padding:6px 6px;background:#151515;cursor:pointer;gap:4px;">
+            <div id="chart-grp-${eIcao}" class="cdu-card" style="overflow:hidden;">
+                <div id="chart-hdr-${eIcao}" data-onclick="toggleExpand('${aIcao}')" style="display:flex;align-items:center;padding:7px 8px 7px 12px;cursor:pointer;gap:6px;">
                     <div style="color:#0ff;font-size:11px;font-weight:bold;">${isOpen?'▼':'▶'}</div>
                     <div style="flex:1;min-width:0;">
                         <div style="color:#fff;font-size:11px;font-weight:bold;">${headTitle}</div>
-                        <div style="color:#666;font-size:10px;">${grp.charts.length}개</div>
+                        <div style="color:#8a97a5;font-size:10px;">${grp.charts.length}개</div>
                     </div>
-                    <div class="chart-del-grp" role="button" aria-label="${eIcao} 차트 모두 지우기" data-onclick="event.stopPropagation(); chartDelAirportAsk('${aIcao}')" style="color:#f44336;font-size:12px;font-weight:bold;cursor:pointer;min-width:52px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;margin-left:10px;border:1px solid #f44336;border-radius:6px;white-space:nowrap;">삭제</div>
+                    <div class="chart-del-grp" role="button" aria-label="${eIcao} 차트 모두 지우기" data-onclick="event.stopPropagation(); chartDelAirportAsk('${aIcao}')" style="background:#3a171a;color:#ff9a92;font-size:12px;font-weight:bold;cursor:pointer;min-width:52px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;margin-left:10px;border-radius:10px;white-space:nowrap;">삭제</div>
                 </div>`;
 if(isOpen){
 grp.charts.forEach(c=>{
@@ -22027,21 +22026,20 @@ const titleLine=link?eName:`(${eNum}) ${eName}`;
 const subLine=link
 ?`eAIP 공식 페이지 · 모든 ${cat} 차트 포함`
 :`AIRAC ${escHtml(c.airac||'-')}${isLocal?' · 로컬 저장됨':''}`;
-const bgColor=isLocal?'#040d12':link?'#0d1418':'#0a0a0a';
 const arrowColor=isLocal?'#29b6f6':'#4caf50';
 const onclickAction=link
 ?`uiOpenExternal('${safeUrl}')`
 :`openChart('${aIcao}','${aNum}','${safeUrl}')`;
 html+=`
-                    <div data-onclick="${onclickAction}" style="display:flex;align-items:center;padding:7px 8px;border-top:1px solid #222;gap:5px;background:${bgColor};cursor:pointer;-webkit-tap-highlight-color:rgba(41,182,246,0.15);">
+                    <div data-onclick="${onclickAction}" style="display:flex;align-items:center;padding:7px 8px;border-top:1px solid rgba(255,255,255,.05);gap:5px;cursor:pointer;-webkit-tap-highlight-color:rgba(41,182,246,0.15);">
                         ${leftIcon}
-                        <span style="background:${catColor}22;color:${catColor};border:1px solid ${catColor}55;border-radius:3px;font-size:10px;padding:1px 4px;min-width:30px;text-align:center;font-weight:bold;flex-shrink:0;">${cat}</span>
+                        <span style="background:${catColor}22;color:${catColor};border-radius:5px;font-size:10px;padding:2px 4px;min-width:30px;text-align:center;font-weight:bold;flex-shrink:0;">${cat}</span>
                         <div style="flex:1;min-width:0;">
                             <div style="color:#fff;font-size:10px;font-weight:bold;">${titleLine}</div>
-                            <div style="color:${isLocal?'#1e6a8a':'#555'};font-size:10px;">${subLine}</div>
+                            <div style="color:${isLocal?'#5fa9c8':'#8a97a5'};font-size:10px;">${subLine}</div>
                         </div>
                         <span style="color:${arrowColor};font-size:12px;flex-shrink:0;">${isLocal?'▶':'↗'}</span>
-                        <div class="chart-del-one" role="button" aria-label="이 차트 지우기" data-onclick="event.stopPropagation(); chartDelOneAsk('${aIcao}','${aNum}')" style="color:#f44336;font-size:16px;cursor:pointer;width:44px;min-height:44px;margin:-7px -8px -7px 12px;border-left:1px solid #2a2a2a;display:flex;align-items:center;justify-content:center;line-height:1;flex-shrink:0;">✕</div>
+                        <div class="chart-del-one" role="button" aria-label="이 차트 지우기" data-onclick="event.stopPropagation(); chartDelOneAsk('${aIcao}','${aNum}')" style="color:#f44336;font-size:16px;cursor:pointer;width:44px;min-height:44px;margin:-7px -8px -7px 12px;display:flex;align-items:center;justify-content:center;line-height:1;flex-shrink:0;">✕</div>
                     </div>`;
 });
 }
@@ -22377,25 +22375,25 @@ finally{_chartRelayChecking=false;try{renderCduContent();}catch(e){_swallow(e);}
 function chartRelayBtnHtml$$b(){
 const st=_chartRelayLoad(CHART_RELAY_STATE_KEY);
 const busy=chartRelayBusy||!!importProgress;
-let sub,color='#ffd54f',bg='#1f1a06';
+let sub,color='#ffd54f';
 if(chartRelayBusy)sub='차트 목록 확인 중…';
 else if(importProgress&&importProgress.totalBytes!=null)sub=`받는 중 ${importProgress.done}/${importProgress.total}`;
 else if(_chartRelayRunning(_chartRelaySrv)){
 sub=`서버가 차트를 모으는 중 · ${_chartRelaySrv.state==='fetching'?_chartRelayPct(_chartRelaySrv)+'%':'시작'}`+(_chartRelayEta(_chartRelaySrv)?` · ${_chartRelayEta(_chartRelaySrv)}`:'');
-color='#29b6f6';bg='#0a1a2a';
+color='#29b6f6';
 }
-else if(st.at&&st.pending>0){sub=`새 차트 ${st.pending}개 · AIRAC ${_chartRelayAiracId(st.published)}`;color='#ff9800';bg='#2a1606';}
-else if(st.at){sub=`최신 · AIRAC ${_chartRelayAiracId(st.published)} · ${st.total||0}개`;color='#4caf50';bg='#0a2a0a';}
+else if(st.at&&st.pending>0){sub=`새 차트 ${st.pending}개 · AIRAC ${_chartRelayAiracId(st.published)}`;color='#ff9800';}
+else if(st.at){sub=`최신 · AIRAC ${_chartRelayAiracId(st.published)} · ${st.total||0}개`;color='#4caf50';}
 else sub='최신 AIRAC 차트를 한 번에';
-return`<div id="chart-relay-btn" ${busy?'':'data-act="chartRelayUpdate"'} title="AIM eAIP 차트를 한 번에 받기 — 바뀐 것만 받습니다(Wi-Fi 권장)"
-    style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:4px;padding:5px 4px;border-radius:4px;cursor:${busy?'default':'pointer'};
-    background:${busy?'#1a1a1a':bg};color:${busy?'#555':color};border:1px solid ${busy?'#333':color};">
+return`<div id="chart-relay-btn" class="cdu-btn" ${busy?'':'data-act="chartRelayUpdate"'} title="AIM eAIP 차트를 한 번에 받기 — 바뀐 것만 받습니다(Wi-Fi 권장)"
+    style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:5px;padding:9px 4px;cursor:${busy?'default':'pointer'};
+    color:${busy?'#56616d':color};">
     <span style="font-size:13px;">${chartRelayBusy?'⏳':'🔄'}</span>
     <span style="font-size:10px;font-weight:bold;white-space:nowrap;">차트 갱신</span>
     <span style="font-size:10px;opacity:0.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${sub}</span></div>`+(st.at&&st.optN>0?`
-  <div id="chart-obst-btn" ${busy?'':'data-act="chartObstPick"'} title="장애물 차트(TYPE A · B)는 커서 기본으로 받지 않습니다 — 필요한 비행장만 골라 받기"
-    style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:3px;padding:3px 4px;border-radius:4px;cursor:${busy?'default':'pointer'};
-    background:${busy?'#1a1a1a':'#14121f'};color:${busy?'#555':'#b39ddb'};border:1px dashed ${busy?'#333':'#7e57c2'};font-size:10px;white-space:nowrap;overflow:hidden;">
+  <div id="chart-obst-btn" class="cdu-btn" ${busy?'':'data-act="chartObstPick"'} title="장애물 차트(TYPE A · B)는 커서 기본으로 받지 않습니다 — 필요한 비행장만 골라 받기"
+    style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:5px;padding:6px 4px;cursor:${busy?'default':'pointer'};
+    color:${busy?'#56616d':'#b39ddb'};font-size:10px;white-space:nowrap;overflow:hidden;">
     ⛰ 장애물 차트 고르기 · ${st.optOn||0}/${st.optN}개 받음</div>`:'');
 }
 
