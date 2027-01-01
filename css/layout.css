@@ -101,12 +101,6 @@ body.phone-mode #map-sim-bar .sim-btn { font-size: 11px; }
 [data-branch="left"]::after   { left: -17px; }
 [data-branch="right"]::before { right: -14px; }
 [data-branch="right"]::after  { right: -17px; }
-/* 창이 열려 있는 동안 그 버튼도 함께 켠다 — 다시 누르면 닫힌다는 표시다 */
-#map-top-bar button.branch-open {
-  background: rgba(20,32,44,0.96);
-  border-color: #7ab8f5; color: #cfe6ff;
-  box-shadow: 0 0 8px rgba(122,184,245,0.45);
-}
 
 /* 계기 글자판(#pfd-info)은 내렸다. NAV 소스 이름·방위·거리는 나침반 네
    모서리에 캔버스로 그리고(drawHsiCorners), 소스를 고르는 것도 그 테두리를

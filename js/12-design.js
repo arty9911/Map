@@ -368,6 +368,7 @@ const LBL_PRIO = [['.wp-lbl', 6], ['.tp-lbl', 5], ['.apt-lbl', 4], ['.heli-lbl',
 function mapDeclutter() {
   const mapEl = document.getElementById('map');
   if (!mapEl || !mapEl.offsetWidth) return { shown: 0, hidden: 0 };
+  mapEl.classList.toggle('sym-far', leafMap.getZoom() <= 10);   // 멀리 보면 기호를 작게(css/theme.css)
   const W = document.getElementById('map-wrap').getBoundingClientRect();
   const items = [];
   LBL_PRIO.forEach(([sel, p]) => mapEl.querySelectorAll(sel).forEach(el => {
@@ -379,7 +380,7 @@ function mapDeclutter() {
   items.sort((a, b) => b.p - a.p);
   const kept = [];
   let hidden = 0;
-  const PAD = 2;
+  const PAD = 5;
   items.forEach(it => {
     const r = it.r;
     const hit = kept.some(k => r.left < k.right + PAD && r.right + PAD > k.left && r.top < k.bottom + PAD && r.bottom + PAD > k.top);
@@ -396,7 +397,7 @@ appOn('map:view', mapDeclutterSoon); leafMap.on('layeradd', mapDeclutterSoon);
 // WIND · NOTAM · INFO(픽스 · 항로 · 공역)를 '레이어' 하나로 접어 둔다.
 // 누르면 그 자리에서 펼쳐진다(하위 창은 종전처럼 자기 버튼에서 가지를 뻗는다).
 // 켜 둔 레이어가 있으면 '레이어' 단추에 그 수를 띄운다.
-// 지도 버튼 줄의 레이어 칸(2026-12 다시 짬) — '레이어'(INFO 창: 일곱 묶음) 아래에 자주 쓰는 바람 · NOTAM 을 늘 둔다(장애물 · TAWS 는 css/mapui.css 에서 감춤 — 2026-12 사용자 요청).
+// 지도 버튼 줄의 레이어 칸 — 줄에는 '레이어'(INFO 창: 일곱 묶음)만 두고 바람 · NOTAM 은 '더보기' 서랍에 둔다(2027-01 사용자 요청: 줄을 짧게. 장애물 · TAWS 는 css/mapui.css 에서 감춤).
 // 저고도는 레이어 창의 '기상' 묶음으로 옮겼다(단추는 상태 표시에 쓰여 숨겨 둔다).
 const LYR_IDS = ['wind-btn', 'notam-btn'];
 function _lyrRender() {
@@ -410,7 +411,8 @@ function toggleLayerGroup() { _lyrRender(); }   // 예전 이름(도움말 둘�
   const g = document.createElement('div');
   g.id = 'lyr-group';
   bar.insertBefore(g, awy.nextSibling);
-  LYR_IDS.forEach(id => { const x = document.getElementById(id); if (x) g.appendChild(x); });
+  const more = document.getElementById('map-more');
+  if (more) more.prepend(...LYR_IDS.map(id => document.getElementById(id)).filter(Boolean));
   ['lowwx-btn'].forEach(id => { const x = document.getElementById(id); if (x) { x.hidden = true; x.style.display = 'none'; } });
   _lyrRender();
 })();

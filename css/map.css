@@ -27,9 +27,6 @@
 #map3d.active { display: block; }
 /* When 3D is on, hide the 2D Leaflet map so its panes never paint through */
 #map-wrap.map3d-on #map { visibility: hidden; }
-#layer-btn-3d { background: rgba(0,10,30,0.82); border: 1px solid #333; color: #aaa; }
-#layer-btn-3d.active { background: rgba(0,30,80,0.92); border-color: #4488ff; color: #88ccff; box-shadow: 0 0 8px rgba(68,136,255,0.4); }
-#follow-btn.active { background: rgba(60,30,0,0.92); border-color: #ffab40; color: #ffcc44; box-shadow: 0 0 8px rgba(255,170,0,0.4); }
 #tilt-ctrl {
   position: absolute; bottom: calc(54px + var(--mb, 0px)); right: 46px; z-index: 900;
   display: none; flex-direction: column; gap: 0;
@@ -139,7 +136,7 @@ body.split-mode.split-vert.split-mappfd #left-panel.solo-panel-visible { flex: 0
   --lsk-btn-w: 56px;
   position: absolute; top: 8px; left: 6px; z-index: 1000;
   bottom: calc(var(--tcut-h) + 8px + var(--mb, 0px));   /* --tcut-h 는 TERRAIN CUT 자리 · --mb 는 폰 아래 안전영역 */
-  display: flex; flex-direction: column; gap: 9px;
+  display: flex; flex-direction: column;
   overflow-y: auto; overflow-x: hidden;
   overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
@@ -164,7 +161,7 @@ body.split-mode.split-vert.split-mappfd #left-panel.solo-panel-visible { flex: 0
 }
 #map-lsk-toggle:active { background: rgba(0,44,80,0.96); }
 #map-top-bar, #map-sim-bar {
-  display: flex; flex-direction: column; gap: 3px;
+  display: flex; flex-direction: column; 
   flex: 0 0 auto;
 }
 #map-top-bar button {
@@ -175,26 +172,14 @@ body.split-mode.split-vert.split-mappfd #left-panel.solo-panel-visible { flex: 0
   touch-action: manipulation; text-align: center; white-space: nowrap;
   transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
-#orient-btn.hdg-up {
-  background: rgba(40,20,0,0.92); border-color: #ff8844; color: #ffaa66;
-  box-shadow: 0 0 8px rgba(255,136,68,0.4);
-}
-#layer-btn.sat {
-  background: rgba(0,20,60,0.92); border-color: #4488ff; color: #88ccff;
-  box-shadow: 0 0 8px rgba(68,136,255,0.4);
-}
 /* MAP 상단 FULL/HALF 토글 버튼 — 눈에 띄는 노랑.
    폭은 다른 라인 셀렉터 버튼과 같아야 한다. 혼자 넓으면 그 칸만 4px 밀려
    줄이 어긋나 보인다. */
 /* 거리·방위 측정자(Ruler) */
 #map-ruler-btn { flex: 0 0 auto; min-width: 45px; font-size: 16px; padding: 6px 2px; }
-#map-ruler-btn.ruler-active {
-  background: rgba(60,45,0,0.92); border-color: #ffd54f; color: #ffd54f;
-  box-shadow: 0 0 8px rgba(255,213,79,0.4);
-}
 #ruler-readout {
   display: none;
-  position: absolute; top: 46px; left: 8px; z-index: 1260;
+  position: absolute; top: calc(var(--db-h, 0px) + 40px); left: 82px; z-index: 1260;   /* 버튼 줄 오른쪽 · 상태 칩 아래 */
   background: rgba(8,10,14,0.94); border: 1px solid #ffd54f; border-radius: 6px;
   padding: 7px 9px; min-width: 168px;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -206,10 +191,6 @@ body.split-mode.split-vert.split-mappfd #left-panel.solo-panel-visible { flex: 0
 #ruler-readout .rr-btns button {
   flex: 1; background: rgba(25,25,25,0.9); border: 1px solid #444; border-radius: 4px;
   color: #cfe; font-size: 11px; font-weight: bold; padding: 5px 0; cursor: pointer;
-}
-#notam-btn.active {
-  background: rgba(40,25,0,0.92); border-color: #ff9800; color: #ffb74d;
-  box-shadow: 0 0 8px rgba(255,152,0,0.4);
 }
 /* 받는 중 — 단추가 천천히 깜박인다 */
 #notam-btn.loading { border-color: #ff9800; color: #ffb74d; animation: ntm-blink 0.9s ease-in-out infinite alternate; }
@@ -246,10 +227,6 @@ body.split-mode.split-vert.split-mappfd #left-panel.solo-panel-visible { flex: 0
 .ntm-ph { font-weight: bold; margin-bottom: 4px; }
 .ntm-ph.on { color: #ff8a80; }
 .ntm-ph.up { color: #ffd54f; }
-#awy-btn.active {
-  background: rgba(20,35,0,0.92); border-color: #8bc34a; color: #aed581;
-  box-shadow: 0 0 8px rgba(139,195,74,0.4);
-}
 #awy-panel {
   display: none;
   position: absolute; top: 44px; right: 8px; z-index: 1100;
@@ -341,9 +318,9 @@ body.split-mode.split-vert.split-mappfd #left-panel.solo-panel-visible { flex: 0
 .ly-pre-row b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .aspc-item.lm-kind, #awy-panel .aspc-item.lm-kind { padding-left: 30px; }   /* 랜드마크 종류(24-route) — 위 줄 아래로 들여 쓴다 */
 /* INFO 찾기 — 창을 내려도 위에 붙어 있다 */
-.info-q-wrap { position: sticky; top: -8px; z-index: 1; margin: -8px -8px 4px; padding: 8px 8px 6px; background: rgba(8,14,8,0.98); border-bottom: 1px solid #2a3a20; }
-.info-q { width: 100%; box-sizing: border-box; background: #0a1116; border: 1px solid #3a5a2a; border-radius: 4px; color: #cdd6df; font-size: 12px; padding: 6px 8px; }
-.info-q:focus { outline: none; border-color: #8bc34a; }
+.info-q-wrap { position: sticky; top: -8px; z-index: 1; margin: -8px -8px 4px; padding: 8px 8px 6px; background: #0b121a; border-bottom: 1px solid var(--float-border); }
+.info-q { width: 100%; box-sizing: border-box; background: #0a1116; border: 1px solid var(--float-border); border-radius: 8px; color: #cdd6df; font-size: 12px; padding: 6px 8px; }
+.info-q:focus { outline: none; border-color: var(--c-accent); }
 .info-none { color: #8a97a5; font-size: 11px; padding: 8px 4px; }
 /* INFO 글씨는 휴대폰에서도 읽히게 한 크기로 — 묶음 이름(구분 목록)과 줄 · 개수 · 찾기 칸 모두.
    줄마다 박힌 font-size:11px(10-mapinfo · 12-layers 가 그린다)도 여기서 덮는다. 칸 · 단추도 손가락 크기로. */
@@ -424,20 +401,12 @@ body.split-mode.split-vert.split-mappfd #left-panel.solo-panel-visible { flex: 0
 #gps-status .gs-part, #center-coord .gs-part { white-space: nowrap; }
 /* 버튼 줄을 접으면 왼쪽 띠가 비므로 폭을 다 쓴다 — 접힌 채로는 한 줄에 든다.
    (#map-lsk 는 두 창보다 앞에 있는 형제라 ~ 로 짚는다) */
-#wind-btn.wind-active {
-  background: rgba(0,30,20,0.92); border-color: #44cc88; color: #88ffcc;
-  box-shadow: 0 0 8px rgba(68,204,136,0.4);
-}
 
 /* 지도 아래쪽 버튼은 위 버튼 줄에 이어 붙는다(같은 통 #map-lsk 안이다).
    두 무리 사이만 조금 띄워 어디까지가 한 묶음인지 보인다. */
-/* 심바로 옮긴 지도 버튼들의 활성 스타일이 sim-btn 그라데이션 위에서도 보이게 */
-#map-sim-bar #layer-btn.sat {
-  background: rgba(0,20,60,0.92); border-color: #4488ff; color: #88ccff;
-}
 #map-sim-bar .sim-btn {
   flex: 0 0 auto; width: var(--lsk-btn-w, 61px); height: var(--lsk-btn-h, 38px);
-  padding: 7px 2px; border-radius: 5px; white-space: nowrap;
+  padding: 7px 2px; white-space: nowrap;
 }
 /* ── TERRAIN CUT (전방 20NM 지형 단면, 맵 높이의 1/5) ── */
 #terrain-cut {
@@ -448,9 +417,7 @@ body.split-mode.split-vert.split-mappfd #left-panel.solo-panel-visible { flex: 0
 }
 /* T-CUT 꺼짐: --tcut-h 가 0 이 되어 지도 100% 높이 · 십자 50% · 아래 버튼과 카드가 아래 가장자리로 간다(#map-wrap). */
 #map-wrap.tcut-off #terrain-cut { display: none; }
-#map-tcut-btn.active { color: #00e5ff; border-color: #00e5ff; box-shadow: 0 0 6px rgba(0,229,255,0.35); }
 /* ── HOLD ENTRY (홀딩 진입 판정 레이어) ── */
-#map-hold-btn.active { color: #ffb74d; border-color: #ffb74d; box-shadow: 0 0 6px rgba(255,183,77,0.35); }
 #hold-entry {
   display: none; position: absolute; right: 8px; top: 48px; z-index: 996;
   width: 226px; max-width: 52%;   /* 지도를 덮지 않게 — 창이 아니라 지도 폭 기준 */

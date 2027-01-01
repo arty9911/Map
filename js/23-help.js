@@ -137,7 +137,7 @@ const TOUR_STEPS = [
   { go: () => { navGo('map'); try { mapMoreToggle(true); } catch (e) { _swallow(e); } }, sel: '#flight-start-btn', t: '비행 시작', d: 'GPS · 항적 녹화 · 따라가기를 한 번에. 비행 종료를 누르면 녹화가 저장되고 비행 요약이 뜹니다.' },
   { go: () => { navGo('map'); try { mapMoreToggle(true); } catch (e) { _swallow(e); } }, sel: '#xtra-btn', t: '비행 도우미', d: '주기 점검 알림 · 위치 보고 · 받아 둔 지도 · 3D 미리 날기 · QR 받기를 한 곳에.' },
   { go: () => { navGo('map'); try { mapMoreToggle(false); } catch (e) { _swallow(e); } }, sel: '#awy-btn', t: 'TAWS 지형 색칠', d: '레이어 → 지형 · 장애물 묶음. 내 고도보다 높은 지형은 빨강, 1,000ft 안은 노랑. 지형 높이 색으로도 바꿀 수 있습니다.' },
-  { go: () => { navGo('map'); }, sel: '#awy-btn', t: '레이어', d: '지도 · 기상 · 지형·장애물 · 공역·NOTAM · 비행장 · 항로 · 교통 일곱 묶음. 머리를 눌러 펴고 켭니다. 바람 · NOTAM 은 줄에 바로 있습니다.' },
+  { go: () => { navGo('map'); }, sel: '#awy-btn', t: '레이어', d: '지도 · 기상 · 지형·장애물 · 공역·NOTAM · 비행장 · 항로 · 교통 일곱 묶음. 머리를 눌러 펴고 켭니다. 바람 · NOTAM 은 더보기에도 있습니다.' },
   { go: () => navGo('pfd'), sel: '#pfd-flight-btn', skip: true, t: 'PFD 에서도 비행 시작', d: '계기를 보면서 비행 시작 · 종료(GPS · 항적 녹화 · 따라가기를 한 번에).' },
   { go: () => { navGo('cdu'); switchMode('HOME'); }, sel: '[data-home="emerg"]', t: '위치보고', d: '무전으로 위치를 불러 주기 좋게 — 기준 공항에서의 방위 · 거리, 가까운 착륙 후보.' },
   { go: () => { navGo('cdu'); switchMode('HOME'); }, sel: '[data-home="fpl"]', t: '비행계획', d: 'PLAN 탭 대신 여기서. 경로 단면 · 공유(링크 · GPX · QR) · 트랙 파일 → 비행계획.' },

@@ -88,9 +88,9 @@
       <ul>
         <li><b>위 정보 줄</b>: 비행 단계(지상 · 순항 · 접근)와 GS · ALT · TRK · DIS 등. 칸을 <b>길게 누르면</b> 다른 값(ETA · XTK · 목적지 거리 …)으로 바꾸며, 단계마다 따로 기억합니다.</li>
         <li><b>왼쪽 버튼 줄</b>: <b>접기</b>(줄을 접어 지도를 넓게) · <b>레이어 ▾</b> · <b>NRST</b>(가까운 공항 · 비상) ·
-            <b>D→</b>(계획 지점 · 가까운 공항 · 검색으로 곧장 가기) · <b>N↑ / HDG↑</b>(북쪽 위 / 기수 위) · <b>따라가기</b> · <b>더보기</b>.</li>
+            <b>D→</b>(계획 지점 · 가까운 공항 · 검색으로 곧장 가기) · <b>N↑ / HDG↑</b>(북쪽 위 / 기수 위) · <b>따라가기</b> · <b>더보기</b>(바람 · NOTAM · 3D 는 여기).</li>
         <li><b>레이어 ▾</b>: 바람 · NOTAM · INFO(픽스 · 항로 · NDB · 공역) · Obstacle(안전고도 · 장애물 고압선) · TAWS 지형 색칠 · 랜드마크(IC · 댐 · 저수지 · 다리 · 도시) · 경로 위험 등을 켜고 끕니다.</li>
-        <li><b>더보기</b>: 비행 시작 · 지점 추가(현재 위치 · 십자 위치 · 주소 검색) · 거리 자 · T-CUT(전방 지형 단면) ·
+        <li><b>더보기</b>: 비행 시작 · 지점 추가(현재 위치 · 십자 위치 · 주소 검색) · 바람 · NOTAM · 거리 자 · T-CUT(전방 지형 단면) ·
             HOLD(홀딩 진입 판정) · INHIB(공역 · 지형 경보 잠시 끄기) · <b>지도 종류</b> · 3D · 경보 기록 · 화면(밝기 · 글자) · 도우미.</li>
         <li><b>지도 종류</b>(더보기의 지도 단추 · 설정 → 표시): <b>일반 · 위성 · 항공도 · 해도</b>.
             항공도는 옅은 바탕 위에 국토교통부 공역(비행금지 · 비행제한 · 위험구역 · 관제권 · 초경량비행장치공역, VWorld)을,
@@ -394,7 +394,7 @@
         <button class="sim-btn" id="map-hold-btn" data-act="toggleHoldEntry">⟳ HOLD</button>
         <button class="sim-btn" id="inhib-btn" data-act="toggleInhibMenu">INHIB</button>
         <button class="sim-btn sat" id="layer-btn" data-act="mapKindOpen">위성</button>
-        <button class="sim-btn" id="layer-btn-3d" data-act="toggle3dMap">3D</button>
+        <button class="sim-btn" id="layer-btn-3d" data-act="v3Toggle2d3d" title="2D / 3D 지도 전환 — 3D 에서는 조종석 · 외부 시점">3D</button>
         <button class="sim-btn" data-act="alertLogOpen">경보 기록</button>
       </div>
       <div id="geo-panel">
