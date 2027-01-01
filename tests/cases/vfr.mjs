@@ -160,6 +160,15 @@ export async function run(page, t) {
   t.ok(!ly.off.grp && ly.off.saved === '0', '끄면 걷히고 기기에 남는다');
   t.ok(!ly.far && ly.back, '멀리서(줌 8 미만)는 그리지 않고, 다가가면 다시');
 
+  // ── 화면 밖 기호는 쉰다 ────────────────────────────────────────
+  const cull = await page.evaluate(() => {
+    const p = VFR_POINTS.find(x => x.id === 'RKNY-E'), el = () => { let r = null; _vfrGroup.eachLayer(m => { if (m._vfr && m._vfr.id === p.id) r = m.getElement(); }); return getComputedStyle(r).display; };
+    vfrToggle(true); leafMap.setView([37.5, 126.7], 11, { animate: false }); mapDeclutter();
+    const far = el(); leafMap.panTo([+p.lat, +p.lon], { animate: false });
+    return { far, near: el(), ac: !!acMarker.options.still };
+  });
+  t.ok(cull.far === 'none' && cull.near !== 'none' && !cull.ac, '멀리 있는 보고지점은 그리지 않고, 지도를 옮기면 곧바로 보인다(내 항공기는 늘 그린다)');
+
   // ── 비행장마다 켜고 끄기(INFO 창) ──────────────────────────────────
   const gp = await page.evaluate(() => {
     leafMap.setView([37.5, 126.7], 11, { animate: false });

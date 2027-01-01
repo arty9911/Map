@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[2908,"js/data/airfield-info.js"],[2955,"js/data/enr-vors.js"],[3000,"js/data/loc-stations.js"],[3164,"js/data/enr-routes.js"],[3231,"js/data/airspace.js"],[3588,"js/data/ndbs.js"],[3715,"js/data/runways.js"],[3803,"js/data/vfr-points.js"],[4103,"js/data/aip-obstacles.js"],[5321,"js/00-app.js"],[5630,"js/00-splash.js"],[5705,"js/00-storage.js"],[6122,"js/00-ui.js"],[6474,"js/00-lock.js"],[6557,"js/00-consent.js"],[6642,"js/00-icons.js"],[6875,"js/01-state.js"],[7566,"js/01-events.js"],[7707,"js/02-math.js"],[8366,"js/03-pfd.js"],[9339,"js/04-map.js"],[9799,"js/05-gps.js"],[10620,"js/05-gps-map.js"],[11547,"js/06-nav.js"],[12360,"js/06-nav-wpt.js"],[13207,"js/07-loop.js"],[13752,"js/08-ifrdb.js"],[14413,"js/09-session.js"],[15621,"js/09-cdu.js"],[16839,"js/10-tools.js"],[17446,"js/10-mapinfo.js"],[18074,"js/10-notam.js"],[18827,"js/10-geo.js"],[19234,"js/10-mappanel.js"],[19412,"js/11-charts.js"],[20062,"js/11-chartcal.js"],[20951,"js/11-chartgeo.js"],[21380,"js/11-chartview.js"],[22175,"js/11c-charts-relay.js"],[22563,"js/12-assist.js"],[22894,"js/12-layers.js"],[23226,"js/12-design.js"],[23665,"js/12-flight.js"],[24088,"js/13-logbook.js"],[24830,"js/13-trackpoint.js"],[25870,"js/13-route.js"],[26199,"js/13-data.js"],[26537,"js/13-turn.js"],[26864,"js/13-hazard.js"],[27645,"js/13-ops.js"],[28482,"js/13-vsd.js"],[28670,"js/13-wind.js"],[28759,"js/13-gpsalt.js"],[28864,"js/13-search.js"],[28960,"js/13-dataupd.js"],[29220,"js/13-vfr.js"],[29659,"js/13-tips.js"],[29730,"js/13-polish.js"],[29823,"js/14-navaid.js"],[30191,"js/15-mapui.js"],[30951,"js/16-iconui.js"],[31071,"js/16-navauto.js"],[31184,"js/16-radio.js"],[31311,"js/17-ux.js"],[31643,"js/18-design.js"],[32055,"js/19-ptsym.js"],[32507,"js/20-wx.js"],[32957,"js/20-traffic.js"],[33451,"js/20-ops2.js"],[33790,"js/20-offline.js"],[34022,"js/21-power.js"],[34120,"js/21-share.js"],[34476,"js/22-qr.js"],[34785,"js/23-terrain.js"],[35122,"js/23-logpdf.js"],[35325,"js/23-help.js"],[35515,"js/24-route.js"],[35913,"js/24-sync.js"],[36194,"js/26-rx.js"],[36369,"js/26-dark.js"],[36479,"js/26-credit.js"],[36533,"js/27-tiles.js"],[36727,"js/28-check.js"],[36936,"js/29-fcst.js"],[37087,"js/29-team.js"],[37817,"js/29-team-ui.js"],[38641,"js/29-native.js"],[38749,"js/30-mapkind.js"],[38888,"js/31-view3d.js"],[39490,"js/32-smooth.js"],[39587,"js/33-vflight.js"],[39810,"js/33-feedback.js"],[40224,"js/34-world.js"],[40310,"js/34-army.js"],[40486,"js/35-lowwx.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[2908,"js/data/airfield-info.js"],[2955,"js/data/enr-vors.js"],[3000,"js/data/loc-stations.js"],[3164,"js/data/enr-routes.js"],[3231,"js/data/airspace.js"],[3588,"js/data/ndbs.js"],[3715,"js/data/runways.js"],[3803,"js/data/vfr-points.js"],[4103,"js/data/aip-obstacles.js"],[5321,"js/00-app.js"],[5630,"js/00-splash.js"],[5705,"js/00-storage.js"],[6122,"js/00-ui.js"],[6474,"js/00-lock.js"],[6557,"js/00-consent.js"],[6642,"js/00-icons.js"],[6876,"js/01-state.js"],[7567,"js/01-events.js"],[7708,"js/02-math.js"],[8367,"js/03-pfd.js"],[9340,"js/04-map.js"],[9800,"js/05-gps.js"],[10621,"js/05-gps-map.js"],[11548,"js/06-nav.js"],[12361,"js/06-nav-wpt.js"],[13208,"js/07-loop.js"],[13753,"js/08-ifrdb.js"],[14414,"js/09-session.js"],[15622,"js/09-cdu.js"],[16841,"js/10-tools.js"],[17448,"js/10-mapinfo.js"],[18076,"js/10-notam.js"],[18829,"js/10-geo.js"],[19236,"js/10-mappanel.js"],[19414,"js/11-charts.js"],[20064,"js/11-chartcal.js"],[20953,"js/11-chartgeo.js"],[21382,"js/11-chartview.js"],[22177,"js/11c-charts-relay.js"],[22565,"js/12-assist.js"],[22896,"js/12-layers.js"],[23228,"js/12-design.js"],[23679,"js/12-flight.js"],[24102,"js/13-logbook.js"],[24844,"js/13-trackpoint.js"],[25884,"js/13-route.js"],[26213,"js/13-data.js"],[26551,"js/13-turn.js"],[26878,"js/13-hazard.js"],[27718,"js/13-ops.js"],[28555,"js/13-vsd.js"],[28743,"js/13-wind.js"],[28832,"js/13-gpsalt.js"],[28937,"js/13-search.js"],[29033,"js/13-dataupd.js"],[29293,"js/13-vfr.js"],[29733,"js/13-tips.js"],[29804,"js/13-polish.js"],[29897,"js/14-navaid.js"],[30265,"js/15-mapui.js"],[31025,"js/16-iconui.js"],[31145,"js/16-navauto.js"],[31258,"js/16-radio.js"],[31385,"js/17-ux.js"],[31717,"js/18-design.js"],[32129,"js/19-ptsym.js"],[32581,"js/20-wx.js"],[33031,"js/20-traffic.js"],[33525,"js/20-ops2.js"],[33864,"js/20-offline.js"],[34096,"js/21-power.js"],[34194,"js/21-share.js"],[34550,"js/22-qr.js"],[34859,"js/23-terrain.js"],[35196,"js/23-logpdf.js"],[35399,"js/23-help.js"],[35589,"js/24-route.js"],[35987,"js/24-sync.js"],[36268,"js/26-rx.js"],[36443,"js/26-dark.js"],[36553,"js/26-credit.js"],[36607,"js/27-tiles.js"],[36801,"js/28-check.js"],[37010,"js/29-fcst.js"],[37161,"js/29-team.js"],[37891,"js/29-team-ui.js"],[38715,"js/29-native.js"],[38823,"js/30-mapkind.js"],[38962,"js/31-view3d.js"],[39564,"js/32-smooth.js"],[39661,"js/33-vflight.js"],[39884,"js/33-feedback.js"],[40298,"js/34-world.js"],[40384,"js/34-army.js"],[40560,"js/35-lowwx.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -6743,6 +6743,7 @@ list:'<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1" fill="curre
 phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
 gauge:'<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/><path d="M4 18h16"/>',
 keypad:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h1M11.5 12h1M15 12h1M8 16h1M11.5 16h1M15 16h1"/>',
+level:'<circle cx="12" cy="12" r="3"/><path d="M2 12h7M15 12h7M12 3v6"/>',
 attitude:'<circle cx="12" cy="12" r="9"/><path d="M3 13.5h18M8 10h8M12 3v3"/>',
 split:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M14 4v16"/>',
 moonlock:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
@@ -15850,14 +15851,12 @@ renderContent();
 
 
 
-
-
 const HOME_SECTIONS=[
-{key:'prep',color:'#00e07a',items:[['fpl','비행계획'],['proc','PROC<br>절차'],['sys','포인트·<br>트랙']]},
-{key:'emerg',color:'#ff8a80',items:[['emerg','비상']]},
-{key:'nav',color:'#00e5ff',items:[['map','지도'],['navradio','NAV<br>무선'],['vnav','VNAV'],['afld','공항<br>정보'],['charts','차트'],['nrst','NRST<br>인근공항']]},
-{key:'wx',color:'#ffcc44',items:[['weather','Windy'],['directTo','저고도<br>날씨'],['metar','METAR<br>TAF'],['notam','NOTAM'],['cctv','CCTV']]},
-{key:'tool',color:'#8ac6ff',items:[['util','도구']]},
+{key:'top',items:[['fpl','비행계획','prep'],['emerg','비상','emerg']]},
+{key:'nav',title:'항법',items:[['map','지도','nav'],['nrst','인근공항','nav'],['charts','차트','nav'],['afld','공항정보','nav'],
+['navradio','무선','nav'],['vnav','VNAV','nav'],['proc','절차','prep'],['sys','포인트','prep']]},
+{key:'wx',title:'기상 · 정보',items:[['metar','METAR','wx'],['notam','NOTAM','wx'],['directTo','저고도','wx'],['weather','Windy','wx'],
+['cctv','CCTV','wx'],['util','도구','tool']]},
 ];
 function renderHomeScreen(container,footer,title){
 title.innerText="홈";
@@ -15877,21 +15876,24 @@ metar:`data-act="homeWxOpen" data-arg='["metar"]'`,notam:`data-act="homeWxOpen" 
 };
 const homeIcon=id=>icon(id,'ic-home');
 let keys='';
-HOME_SECTIONS.forEach(sec=>sec.items.forEach(([id,label])=>{
+HOME_SECTIONS.forEach(sec=>{
+if(sec.title)keys+=`<div class="home-sec-h">${sec.title}</div>`;
+sec.items.forEach(([id,label,cat])=>{
 const ext=!!links[id];
 const inner=`<div class="icon-box">${homeIcon(id)}</div><div class="icon-label">${label}</div>`+
 (ext?`<span class="home-ext" title="바깥 사이트로 열립니다">${icon('external')}</span>`:'');
-const attrs=`class="home-icon-wrapper home-key" data-home="${id}" data-grp="${sec.key}" style="--sec:${sec.color};"`;
+const attrs=`class="home-icon-wrapper home-key" data-home="${id}" data-grp="${sec.key}" style="--sec:var(--cat-${cat});"`;
 keys+=ext
 ?`<a href="${links[id]}" target="_blank" rel="noopener noreferrer" ${attrs}>${inner}</a>`
 :`<div ${attrs} ${actions[id]||''}>${inner}</div>`;
-}));
+});
+});
 
 if(typeof teamHomeBar==='function'){try{keys+=teamHomeBar();}catch(e){_swallow(e);}}
 container.innerHTML=`<div class="home-keys" role="group" aria-label="CDU 메뉴">${keys}</div>`;
 
 footer.innerHTML=cduFooter('',`<div class="nav-btn" data-act="openUbikais"><span>🛰</span>UBIKAIS</div>`
-+`<div class="nav-btn" data-act="xtraOpen" aria-label="비행 도우미">${icon('wrench','s')}Help</div>`);
++`<div class="nav-btn" data-act="xtraOpen" aria-label="비행 도우미"><span>${icon('wrench')}</span>Help</div>`);
 }
 
 const UBIKAIS_URL='https://ubikais.fois.go.kr:8030/common/login?systemId=sysUbikais';
@@ -22972,7 +22974,7 @@ if(z<NDB_MIN_Z){_ndbLbl=null;return;}
 _ndbLbl=z>=NDB_LBL_Z;
 _ndbGroup=L.layerGroup();
 NAVAID_NDB.forEach(n=>{
-const mk=L.marker([n.lat,n.lon],{icon:_ndbIcon(n,_ndbLbl),keyboard:false});
+const mk=L.marker([n.lat,n.lon],{icon:_ndbIcon(n,_ndbLbl),keyboard:false,still:true});
 mk.bindTooltip(`${n.name} (${n.id}) NDB<br>${n.freq} kHz`,{sticky:true});
 mk.bindPopup(()=>ndbPopupHtml(n),{maxWidth:280});
 mk._ndb=n;
@@ -23222,7 +23224,7 @@ appOn('layers:rows',()=>`<!--ly:map--><div class="aspc-item" data-act="lyPresetO
 appRegister({lyPresetOpen,lyPresetSave,lyPresetLoad,lyPresetDel});
 } catch (e) { __bundleErr(e); }
 // ── js/12-design.js
-try { __g({ gpsFixState: gpsFixState$$b, gpsState: gpsState$$b, _drAlertTick: _drAlertTick$$b, _stPriority: _stPriority$$b, mapStatusCompact: mapStatusCompact$$b, mapStatusMore: mapStatusMore$$b, _alSeverity: _alSeverity$$b, alertAcked: alertAcked$$b, alertStackTick: alertStackTick$$b, alertTap: alertTap$$b, alertMoreToggle: alertMoreToggle$$b, _stChip: _stChip$$b, mapStatusHtml: mapStatusHtml$$b, _mapStatusTick: _mapStatusTick$$b, alertStackPlace: alertStackPlace$$b, _alertStackWatchSize: _alertStackWatchSize$$b, mapShown: mapShown$$b, mapTick: mapTick$$b, mapScaleBar: mapScaleBar$$b, _mapScaleRender: _mapScaleRender$$b, mapRotationDeg: mapRotationDeg$$b, _popupUpright: _popupUpright$$b, _mapNorthRender: _mapNorthRender$$b, mapDeclutter: mapDeclutter$$b, mapDeclutterSoon: mapDeclutterSoon$$b, _lyrRender: _lyrRender$$b, toggleLayerGroup: toggleLayerGroup$$b });
+try { __g({ gpsFixState: gpsFixState$$b, gpsState: gpsState$$b, _drAlertTick: _drAlertTick$$b, _stPriority: _stPriority$$b, mapStatusCompact: mapStatusCompact$$b, mapStatusMore: mapStatusMore$$b, _alSeverity: _alSeverity$$b, alertAcked: alertAcked$$b, alertStackTick: alertStackTick$$b, alertTap: alertTap$$b, alertMoreToggle: alertMoreToggle$$b, _stChip: _stChip$$b, mapStatusHtml: mapStatusHtml$$b, _mapStatusTick: _mapStatusTick$$b, alertStackPlace: alertStackPlace$$b, _alertStackWatchSize: _alertStackWatchSize$$b, mapShown: mapShown$$b, mapTick: mapTick$$b, mapScaleBar: mapScaleBar$$b, _mapScaleRender: _mapScaleRender$$b, mapRotationDeg: mapRotationDeg$$b, _popupUpright: _popupUpright$$b, _mapNorthRender: _mapNorthRender$$b, mapCull: mapCull$$b, mapDeclutter: mapDeclutter$$b, mapDeclutterSoon: mapDeclutterSoon$$b, _lyrRender: _lyrRender$$b, toggleLayerGroup: toggleLayerGroup$$b });
 
 
 
@@ -23590,9 +23592,21 @@ L.Popup.prototype.options.autoPanPaddingBottomRight=L.point(12,56);
 
 var LBL_PRIO=[['.wp-lbl',6],['.tp-lbl',5],['.apt-lbl',4],['.heli-lbl',4],['.wapt-lbl',4],['.vor-lbl',3],['.vfr-lbl',3],['.army-rp-lbl',3],
 ['.rwy-num',2],['.ndb-lbl',2],['.hz-lbl',2],['.lm-k-town span',2],['.fix-lbl',1],['.lm-ic:not(.lm-k-town) span',1]];
+
+
+var _cullBox=null;
+function mapCull$$b(){
+_cullBox=leafMap.getBounds().pad(1);
+leafMap.eachLayer(m=>{
+const el=m.options&&m.options.still&&m.getElement&&m.getElement();
+if(el)el.classList.toggle('sym-off',!_cullBox.contains(m.getLatLng()));
+});
+}
+leafMap.on('move',()=>{if(_cullBox&&!_cullBox.contains(leafMap.getBounds()))mapCull();});
 function mapDeclutter$$b(){
 const mapEl=document.getElementById('map');
 if(!mapEl||!mapEl.offsetWidth)return{shown:0,hidden:0};
+mapCull();
 mapEl.classList.toggle('sym-far',leafMap.getZoom()<=10);
 const W=document.getElementById('map-wrap').getBoundingClientRect();
 const items=[];
@@ -26860,7 +26874,7 @@ appEvery('trendDraw',1000,trendRedraw,{visual:true});
 appRegister({routeTurnsToggle,trendToggle,wpFlyToggle});
 } catch (e) { __bundleErr(e); }
 // ── js/13-hazard.js
-try { __g({ hzParseHeight: hzParseHeight$$b, hzDefaultHeight: hzDefaultHeight$$b, hzAipObst: hzAipObst$$b, hzTopFt: hzTopFt$$b, _hzBbox: _hzBbox$$b, hzQuery: hzQuery$$b, hzParse: hzParse$$b, _hzOpen: _hzOpen$$b, _hzDbGet: _hzDbGet$$b, _hzIndex: _hzIndex$$b, _hzIndexSave: _hzIndexSave$$b, _hzTouch: _hzTouch$$b, hzStats: hzStats$$b, _hzEvict: _hzEvict$$b, _hzDbPut: _hzDbPut$$b, hzCellKey: hzCellKey$$b, hzWant: hzWant$$b, _hzPump: _hzPump$$b, hzReset: hzReset$$b, overpassFetch: overpassFetch$$b, _hzLoad: _hzLoad$$b, _hzChanged: _hzChanged$$b, _hzCellsAround: _hzCellsAround$$b, hzObstacles: hzObstacles$$b, hzHelis: hzHelis$$b, hzNearestHelis: hzNearestHelis$$b, hzRequestTick: hzRequestTick$$b, _hzMastIcon: _hzMastIcon$$b, _hzAipIcon: _hzAipIcon$$b, hzAipPopupHtml: hzAipPopupHtml$$b, hzPopupHtml: hzPopupHtml$$b, hzDraw: hzDraw$$b, heliPopupHtml: heliPopupHtml$$b, _hzLayerToggle: _hzLayerToggle$$b, obstToggle: obstToggle$$b, heliToggle: heliToggle$$b, kfsToggle: kfsToggle$$b, padToggle: padToggle$$b, _hzOsmOn: _hzOsmOn$$b, msaToggle: msaToggle$$b, obstWarnToggle: obstWarnToggle$$b, _hzXY: _hzXY$$b, obstThreats: obstThreats$$b, obstAlertTick: obstAlertTick$$b, _msaTileKeys: _msaTileKeys$$b, _msaTileMax: _msaTileMax$$b, msaTerrainFt: msaTerrainFt$$b, msaCell: msaCell$$b, msaLabelHtml: msaLabelHtml$$b, msaDraw: msaDraw$$b, msaHere: msaHere$$b });
+try { __g({ hzParseHeight: hzParseHeight$$b, hzDefaultHeight: hzDefaultHeight$$b, hzAipObst: hzAipObst$$b, hzTopFt: hzTopFt$$b, _hzBbox: _hzBbox$$b, hzQuery: hzQuery$$b, hzParse: hzParse$$b, _hzOpen: _hzOpen$$b, _hzDbGet: _hzDbGet$$b, _hzIndex: _hzIndex$$b, _hzIndexSave: _hzIndexSave$$b, _hzTouch: _hzTouch$$b, hzStats: hzStats$$b, _hzEvict: _hzEvict$$b, _hzDbPut: _hzDbPut$$b, hzCellKey: hzCellKey$$b, hzWant: hzWant$$b, _hzPump: _hzPump$$b, hzReset: hzReset$$b, overpassFetch: overpassFetch$$b, _hzLoad: _hzLoad$$b, _hzChanged: _hzChanged$$b, _hzCellsAround: _hzCellsAround$$b, hzObstacles: hzObstacles$$b, hzHelis: hzHelis$$b, hzNearestHelis: hzNearestHelis$$b, hzRequestTick: hzRequestTick$$b, _hzMastIcon: _hzMastIcon$$b, _hzAipIcon: _hzAipIcon$$b, _hzPaint: _hzPaint$$b, _hzCanvas: _hzCanvas$$b, hzSymAt: hzSymAt$$b, hzAipPopupHtml: hzAipPopupHtml$$b, hzPopupHtml: hzPopupHtml$$b, hzDraw: hzDraw$$b, heliPopupHtml: heliPopupHtml$$b, _hzLayerToggle: _hzLayerToggle$$b, obstToggle: obstToggle$$b, heliToggle: heliToggle$$b, kfsToggle: kfsToggle$$b, padToggle: padToggle$$b, _hzOsmOn: _hzOsmOn$$b, msaToggle: msaToggle$$b, obstWarnToggle: obstWarnToggle$$b, _hzXY: _hzXY$$b, obstThreats: obstThreats$$b, obstAlertTick: obstAlertTick$$b, _msaTileKeys: _msaTileKeys$$b, _msaTileMax: _msaTileMax$$b, msaTerrainFt: msaTerrainFt$$b, msaCell: msaCell$$b, msaLabelHtml: msaLabelHtml$$b, msaDraw: msaDraw$$b, msaHere: msaHere$$b });
 
 
 
@@ -27192,7 +27206,8 @@ var _hzGroup=null,_heliGroup=null;
 function _hzMastIcon$$b(o,lbl){
 const ft=Math.round(o.h*FT);
 return L.divIcon({className:'',iconSize:[14,16],iconAnchor:[7,15],
-html:`<div class="hz-sym"><svg width="14" height="16" viewBox="0 0 14 16" style="display:block;filter:drop-shadow(0 0 1px #000)">`+
+html:`<div class="hz-sym"><svg width="14" height="16" viewBox="0 0 14 16" style="display:block">`+
+`<path d="M7 1 L12.5 15 M7 1 L1.5 15 M3.6 9.5 H10.4" stroke="#000" stroke-opacity=".6" stroke-width="3.4" fill="none" stroke-linecap="round"/>`+
 `<path d="M7 1 L12.5 15 M7 1 L1.5 15 M3.6 9.5 H10.4" stroke="#ff7043" stroke-width="1.8" fill="none" stroke-linecap="round"/>`+
 `<circle cx="7" cy="1.8" r="1.6" fill="#ffccbc"/></svg>`+
 (lbl?`<span class="hz-lbl">${ft}′${o.hk?'':'?'}</span>`:'')+`</div>`});
@@ -27202,11 +27217,66 @@ function _hzAipIcon$$b(o,lbl){
 const rays=o.lgt?`<path d="M8 0.6 V2.2 M3.6 2 L4.7 3.2 M12.4 2 L11.3 3.2" stroke="#ffd54f" stroke-width="1.3" stroke-linecap="round"/>`:'';
 const t=o.top!=null?o.top.toLocaleString():'',h=o.hk?`(${Math.round(o.h*FT)})`:'';
 return L.divIcon({className:'',iconSize:[16,18],iconAnchor:[8,17],
-html:`<div class="hz-sym aip"><svg width="16" height="18" viewBox="0 0 16 18" style="display:block;filter:drop-shadow(0 0 1px #000)">`+rays+
+html:`<div class="hz-sym aip"><svg width="16" height="18" viewBox="0 0 16 18" style="display:block">`+rays+
+`<path d="M8 3.5 L13.6 17 M8 3.5 L2.4 17" stroke="#000" stroke-opacity=".6" stroke-width="3.8" fill="none" stroke-linecap="round"/>`+
 `<path d="M8 3.5 L13.6 17 M8 3.5 L2.4 17" stroke="#ff1744" stroke-width="2.2" fill="none" stroke-linecap="round"/>`+
 `<circle cx="8" cy="14.2" r="1.8" fill="#ff1744"/></svg>`+
 (lbl?`<span class="hz-lbl aip">${t}${t&&h?' ':''}${h}</span>`:'')+`</div>`});
 }
+
+
+
+var HZ_TAP_PX=14;
+var HZ_CANVAS_PX=12e6;
+var _hzSyms=[];
+
+function _hzPaint$$b(g,o,x,y,k){
+const ln=(a,col,w)=>{g.beginPath();a.forEach(p=>{g.moveTo(p[0],p[1]);g.lineTo(p[2],p[3]);});g.strokeStyle=col;g.lineWidth=w;g.stroke();};
+const dot=(cy,r,col)=>{g.beginPath();g.arc(0,cy,r,0,7);g.fillStyle=col;g.fill();};
+g.save();g.translate(x,y);g.scale(k,k);g.lineCap='round';
+if(o.aip){
+const legs=[[0,-13.5,5.6,0],[0,-13.5,-5.6,0]];
+if(o.lgt)ln([[0,-16.4,0,-14.8],[-4.4,-15,-3.3,-13.8],[4.4,-15,3.3,-13.8]],'#ffd54f',1.3);
+ln(legs,'rgba(0,0,0,.6)',3.8);ln(legs,'#ff1744',2.2);dot(-2.8,1.8,'#ff1744');
+}else{
+const legs=[[0,-14,5.5,0],[0,-14,-5.5,0],[-3.4,-5.5,3.4,-5.5]];
+ln(legs,'rgba(0,0,0,.6)',3.4);ln(legs,'#ff7043',1.8);dot(-13.2,1.6,'#ffccbc');
+}
+g.restore();
+}
+function _hzCanvas$$b(list,vb,z){
+const nw=leafMap.latLngToLayerPoint(vb.getNorthWest()),sz=leafMap.latLngToLayerPoint(vb.getSouthEast()).subtract(nw);
+const r=Math.min(window.devicePixelRatio||1,2,Math.sqrt(HZ_CANVAS_PX / (sz.x*sz.y)));
+const cv=document.createElement('canvas');
+cv.width=Math.round(sz.x*r);cv.height=Math.round(sz.y*r);
+const g=cv.getContext('2d');g.scale(r,r);
+const k=z<=10?0.72:1;
+list.forEach(o=>{const p=leafMap.latLngToLayerPoint([o.lat,o.lon]).subtract(nw);_hzPaint(g,o,p.x,p.y,k);});
+if(!leafMap.getPane('hzPane')){const p=leafMap.createPane('hzPane');p.style.zIndex=590;p.style.pointerEvents='none';}
+return L.svgOverlay(cv,vb,{pane:'hzPane',interactive:false});
+}
+
+function hzSymAt$$b(clientX,clientY){
+if(!_hzSyms.length)return null;
+const at=leafMap.latLngToLayerPoint(mapClientToLatLng(clientX,clientY));
+let best=null,bd=HZ_TAP_PX;
+_hzSyms.forEach(o=>{const p=leafMap.latLngToLayerPoint([o.lat,o.lon]),d=Math.hypot(p.x-at.x,p.y-7-at.y);if(d<=bd){bd=d;best=o;}});
+return best;
+}
+(function hzTapInit(){
+const el=leafMap.getContainer();
+let sx=0,sy=0;
+el.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;},true);
+
+el.addEventListener('click',e=>{
+if(Math.hypot(e.clientX-sx,e.clientY-sy)>8||_rulerOn)return;
+if(e.target.closest('.leaflet-marker-icon, .leaflet-popup, .leaflet-control, button'))return;
+const o=hzSymAt(e.clientX,e.clientY);
+if(!o)return;
+e.stopImmediatePropagation();
+L.popup({maxWidth:280,offset:[0,-8]}).setLatLng([o.lat,o.lon]).setContent(o.aip?hzAipPopupHtml(o):hzPopupHtml(o,false)).openOn(leafMap);
+},true);
+})();
 function hzAipPopupHtml$$b(o){
 const what=HZ_KIND_KO[o.k]||o.kt||'장애물';
 let top=o.top,est=false;
@@ -27249,6 +27319,7 @@ const sig=[z,obstLayerOn,heliLayerOn,padLayerOn,kfsLayerOn,HZ.cells.size,_hzVer,
 if(!force&&_hzDrawn&&_hzDrawn.sig===sig&&_hzDrawn.b.contains(view))return;
 if(_hzGroup){leafMap.removeLayer(_hzGroup);_hzGroup=null;}
 if(_heliGroup){leafMap.removeLayer(_heliGroup);_heliGroup=null;}
+_hzSyms=[];
 const vb=view.pad(0.5);
 _hzDrawn={sig,b:vb};
 if(obstLayerOn&&z>=Math.min(HZ_OBST_Z,HZ_AIP_Z)){
@@ -27279,12 +27350,14 @@ html:`<div class="pl-tick" style="transform:translate(-50%,-50%) rotate(${Math.r
 obs.forEach(o=>{
 if(!o.aip&&z<HZ_OBST_Z)return;
 if(!vb.contains([o.lat,o.lon]))return;
-const mk=L.marker([o.lat,o.lon],{icon:o.aip?_hzAipIcon(o,z>=HZ_AIP_LBL_Z):_hzMastIcon(o,z>=HZ_OBST_LBL_Z),keyboard:false,
+if(z<(o.aip?HZ_AIP_LBL_Z:HZ_OBST_LBL_Z)){_hzSyms.push(o);return;}
+const mk=L.marker([o.lat,o.lon],{icon:o.aip?_hzAipIcon(o,true):_hzMastIcon(o,true),keyboard:false,
 zIndexOffset:o.aip?200:0});
 mk.bindPopup(()=>o.aip?hzAipPopupHtml(o):hzPopupHtml(o,false),{maxWidth:280});
 mk._hz=o;
 _hzGroup.addLayer(mk);
 });
+if(_hzSyms.length)_hzGroup.addLayer(_hzCanvas(_hzSyms,vb,z));
 _hzGroup.addTo(leafMap);
 }
 if((heliLayerOn||padLayerOn||kfsLayerOn)&&z>=HZ_KFS_Z){
@@ -29280,7 +29353,8 @@ return[...m].map(([k,pts])=>({k,pts}));
 
 function vfrShownSig$$b(){return vfrLayerOn?'1'+[..._vfrHide].sort().join(','):'0';}
 function _vfrIcon$$b(p,withLbl){
-const svg=`<svg width="14" height="14" viewBox="0 0 14 14" style="display:block;filter:drop-shadow(0 0 1.2px #000);">`+
+const svg=`<svg width="14" height="14" viewBox="0 0 14 14" style="display:block;">`+
+`<path d="M7 1.5 L12.5 12 L1.5 12 Z" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="3"/>`+
 `<path d="M7 1.5 L12.5 12 L1.5 12 Z" fill="${VFR_COL}" fill-opacity="${p.approx?'.12':'.35'}" stroke="${VFR_COL}" stroke-width="1.6"${p.approx?' stroke-dasharray="2.2 1.6"':''}/></svg>`;
 const lbl=withLbl
 ?`<div class="vfr-lbl" style="position:absolute;left:15px;top:-1px;color:${VFR_LBL};font-size:10px;font-weight:bold;white-space:nowrap;`+
@@ -29366,7 +29440,7 @@ ln._vfrCor=c;
 _vfrGroup.addLayer(ln);
 });
 _vfrDrawable(true).forEach(p=>{
-const mk=L.marker([+p.lat,+p.lon],{icon:_vfrIcon(p,lbl),keyboard:false});
+const mk=L.marker([+p.lat,+p.lon],{icon:_vfrIcon(p,lbl),keyboard:false,still:true});
 mk.bindTooltip(`${p.approx?'≈':''}${escHtml(p.ident||p.id)} · ${escHtml(p.name)}${p.approx?' (근사)':''}${p.freq?`<br>${escHtml(p.unit||'')} ${escHtml(p.freq)}`:''}`,{sticky:true});
 mk.bindPopup(()=>vfrPopupHtml(p),{maxWidth:290});
 mk._vfr=p;
@@ -30956,12 +31030,11 @@ try { __g({ tabLabel: tabLabel$$b, _ariaText: _ariaText$$b, ariaLabelPass: ariaL
 
 
 
-
-var TAB_ICONS={pfd:'gauge',map:'map',plan:'route',cdu:'keypad'};
+var TAB_ICONS={pfd:'attitude',map:'map',plan:'route',cdu:'keypad'};
 
 function tabLabel$$b(btn,ic,txt){
 if(!btn)return;
-const h=`<span class="tab-t">${txt}</span>`;
+const h=`${icon(ic)}<span class="tab-t">${txt}</span>`;
 if(btn._tabH!==h){btn._tabH=h;btn.innerHTML=h;}
 }
 (function tabsInit(){
@@ -30971,13 +31044,14 @@ if(TAB_ICONS[n])tabLabel(b,TAB_ICONS[n],b.textContent.trim());
 b.setAttribute('aria-label',`${b.textContent.trim()} 화면`);
 });
 const a=document.getElementById('phone-ahrs-btn');
-if(a){tabLabel(a,'attitude','AHRS');a.setAttribute('aria-label','AHRS 자세 시현 켜기/끄기');}
+if(a){tabLabel(a,'level','AHRS');a.setAttribute('aria-label','AHRS 자세 시현 켜기/끄기');}
 const g=document.getElementById('phone-gps-btn');
 if(g){tabLabel(g,'gps','GPS');g.setAttribute('aria-label','GPS 켜기/끄기');}
+tabLabel(document.getElementById('mark-btn'),'pin','MARK');
 const r=document.getElementById('phone-reload-btn');
-if(r){r.innerHTML=icon('refresh');r.setAttribute('aria-label','새로고침(상태 초기화)');}
+if(r){tabLabel(r,'refresh','새로');r.setAttribute('aria-label','새로고침(상태 초기화)');}
 const sp=document.getElementById('phone-split-btn');
-if(sp){sp.innerHTML=icon('split');sp.setAttribute('aria-label','나눠 보기');}
+if(sp){tabLabel(sp,'split','분할');sp.setAttribute('aria-label','나눠 보기');}
 })();
 
 

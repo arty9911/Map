@@ -138,8 +138,8 @@
 
 /* ── NRST · 비상 (12-flight.js) ── */
 .nrst-row { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; align-items: center;
-  padding: 6px 7px; margin-bottom: 4px; border: 1px solid #1e2c3a; border-radius: 5px; background: #0a1116; }
-.nrst-row.first { border-color: #00e5ff88; background: #001e28; }
+  padding: 8px 10px; margin-bottom: 7px; border-radius: 14px; background: #141c26; }
+.nrst-row.first { background: #0d2a33; }
 .nrst-id { color: #e6edf3; font-size: 13px; font-weight: bold; }
 .nrst-id span { color: #9fb0bf; font-size: 11px; font-weight: normal; }
 .nrst-sub { color: #7d8a97; font-size: 10px; line-height: 1.35; margin-top: 1px; overflow: hidden;
@@ -481,7 +481,7 @@ svg.ic { width: 1.15em; height: 1.15em; vertical-align: -0.2em; flex: 0 0 auto; 
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; box-shadow: 0 3px 10px rgba(0,0,0,.45); }
 #map-nextwp.on { display: block; }
 #map-nextwp .nw-row { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: flex-end; column-gap: 9px; row-gap: 0; }
-#map-nextwp .nw-ar { color: #e040fb; font-size: 16px; align-self: center; display: inline-flex; }
+#map-nextwp .nw-ar { font-size: 16px; align-self: center; display: inline-flex; }
 #map-nextwp .nw-id { font-size: 19px; font-weight: 800; color: #fff; letter-spacing: .5px; }
 #map-nextwp .nw-v { font-size: 16px; font-weight: 700; white-space: nowrap; }
 #map-nextwp .nw-next { font-size: 12px; color: #d1b3e6; text-align: right; margin-top: 2px; }

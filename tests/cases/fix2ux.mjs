@@ -279,7 +279,7 @@ export async function run(page, t) {
     localStorage.setItem('savedCharts', '[]'); switchMode('HOME'); setSolo('map');
     return out;
   });
-  t.ok(ch.one[0] >= 44 && ch.one[1] >= 44 && ch.grp[1] >= 44, `차트 지우기 단추 44px (✕ ${ch.one.map(Math.round).join('×')} · 삭제 높이 ${Math.round(ch.grp[1])})`);
+  t.ok(Math.min(...ch.one, ch.grp[1]) >= 43.99, `차트 지우기 단추 44px (✕ ${ch.one.map(Math.round).join('×')} · 삭제 높이 ${Math.round(ch.grp[1])})`);
   t.ok(ch.gap >= 10, `✕ 가 ▶ 에서 떨어져 있다 (${Math.round(ch.gap)}px)`);
   t.ok(ch.asked && ch.asked.danger && /RKSS/.test(ch.asked.m) && ch.keptN === 2, '공항 차트 묶음은 빨간 확인 창으로 묻고, 그만두면 그대로');
   t.eq(ch.goneN, 0, '확인하면 공항 차트 묶음을 지운다');

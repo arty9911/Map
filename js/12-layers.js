@@ -79,7 +79,7 @@ function _ndbDraw() {
   _ndbLbl = z >= NDB_LBL_Z;
   _ndbGroup = L.layerGroup();
   NAVAID_NDB.forEach(n => {
-    const mk = L.marker([n.lat, n.lon], { icon: _ndbIcon(n, _ndbLbl), keyboard: false });
+    const mk = L.marker([n.lat, n.lon], { icon: _ndbIcon(n, _ndbLbl), keyboard: false, still: true });
     mk.bindTooltip(`${n.name} (${n.id}) NDB<br>${n.freq} kHz`, { sticky: true });
     mk.bindPopup(() => ndbPopupHtml(n), { maxWidth: 280 });
     mk._ndb = n;
