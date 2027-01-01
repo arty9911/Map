@@ -15,8 +15,8 @@ svg.ic.cat-wx { color: var(--cat-wx); } svg.ic.cat-tool { color: var(--cat-tool)
 /* 상태 — 켜짐은 속이 옅게 차고, 못 누르면 흐리다(모든 단추 같은 규칙) */
 .active > svg.ic, .on > svg.ic, .branch-open > svg.ic, .hdg-up > svg.ic, .ruler-active > svg.ic, .inhib-active > svg.ic { fill: currentColor; fill-opacity: .22; }
 .off svg.ic, [disabled] svg.ic, .disabled svg.ic, .dim > svg.ic { opacity: .45; }
-/* 아래 단추 줄 — 아이콘 16px 한 칸 */
-.nav-btn span svg.ic, .fp-nav-btn span svg.ic { width: 16px; height: 16px; vertical-align: top; }
+/* 아래 단추 줄 — 아이콘 18px 한 칸 */
+.nav-btn span svg.ic, .fp-nav-btn span svg.ic { width: 18px; height: 18px; vertical-align: top; }
 /* CDU 홈 — 칸 그림은 같은 모음, 바깥 링크는 정식 아이콘 */
 .home-ext { color: #8fa3b5; top: 4px; right: 5px; }
 /* 글 속에 들어간 아이콘 — 글 높이에 맞춘다 */
@@ -35,14 +35,6 @@ svg.ic.cat-wx { color: var(--cat-wx); } svg.ic.cat-tool { color: var(--cat-tool)
 #alert-stack > div[data-lv="1"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1a00' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v6M12 16.5v.5'/%3E%3C/svg%3E") !important; }
 #alert-stack > div[data-lv="2"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23002a30' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v6M12 7.5v.4'/%3E%3C/svg%3E") !important; }
 .al-lv { display: inline-flex; align-items: center; gap: 3px; }
-/* 위쪽 탭 — 창 넷은 아이콘 + 같은 크기 글자, AHRS · GPS 는 켜고 끄는 스위치(점등 표시), ⟳ 는 새로고침 아이콘 */
-#phone-bar button[data-nav] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1; }
-#phone-bar button[data-nav] svg.ic { width: 16px; height: 16px; opacity: .85; }
-#phone-bar button[data-nav] .tab-t { font-size: inherit; }
-#phone-ahrs-btn, #phone-gps-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; line-height: 1; }
-#phone-ahrs-btn svg.ic, #phone-gps-btn svg.ic { width: 16px; height: 16px; }
-#phone-ahrs-btn .tab-t, #phone-gps-btn .tab-t { font-size: 11px; letter-spacing: .5px; display: inline-flex; align-items: center; gap: 4px; }
-#phone-reload-btn svg.ic { width: 18px; height: 18px; }
 /* 지도 기호 한 벌 — 이름표는 같은 글꼴 · 같은 어두운 바탕 · 같은 모서리, 기호는 같은 그림자 */
 #map .wp-lbl, #map .apt-lbl, #map .vor-lbl, #map .ndb-lbl, #map .fix-lbl, #map .tp-lbl, #map .rwy-num, #map .ring-lbl {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important; font-weight: 700 !important; }
@@ -100,10 +92,6 @@ body.gps-dr #map-databar .db-v { color: #ffcc80; }
 #map-databar:not([data-gps=""])[data-gps]::after { content: attr(data-gps); position: absolute; left: 76px; top: 100%;
   margin-top: 4px; padding: 2px 9px; border-radius: 10px; background: #2a1800; border: 1px solid #ffab40; color: #ffcc80;
   font-size: 11px; font-weight: 700; white-space: nowrap; pointer-events: none; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
-/* 2. 위 탭 — 화면 탭과 켜고 끄는 스위치를 갈라 보이게(굵은 칸막이 · 다른 바탕) */
-#phone-bar #phone-ahrs-btn:not(.on), #phone-bar #phone-reload-btn { box-shadow: inset 2px 0 0 #2e3a46; }   /* 폭은 그대로 — 선만 안쪽에 */
-#phone-bar #phone-ahrs-btn:not(.on), #phone-bar #phone-gps-btn:not(.active) { background: #0a0e13; }
-#phone-bar #phone-reload-btn { color: #5a7a99; }
 /* 4. 비행 단계 — 약어 밑에 한글 */
 #map-databar .db-ph { flex-direction: column; line-height: 1.05; cursor: pointer; }
 #map-databar .db-ph b { font-size: inherit; }
@@ -182,7 +170,6 @@ body.sun-mode #pfd { filter: contrast(1.25) saturate(1.2); }
 body.sun-mode #cdu-wrap, body.sun-mode #fp-wrap { filter: contrast(1.3) brightness(1.12); }
 body.sun-mode #map .leaflet-tile-pane { filter: contrast(1.15) brightness(1.05); }
 body.sun-mode .st-chip, body.sun-mode .sim-btn, body.sun-mode #map-lsk button { color: #fff !important; border-color: #9aa7b4 !important; font-weight: 800; }
-body.sun-mode #phone-bar button { color: #cfd8e0; }
 /* 8. 앱 밝기 — 어두운 막 */
 #ds-dim { position: fixed; inset: 0; background: #000; pointer-events: none; z-index: 99990; display: none; }
 /* 화면 시트 */
@@ -222,7 +209,6 @@ body.split-mode #ds-zoom { left: auto; right: 8px; bottom: calc(env(safe-area-in
 /* 18. 탭 줄을 아래로 */
 body.phone-mode.tabs-bottom #phone-bar { top: auto; bottom: 0; padding-top: 0; padding-bottom: env(safe-area-inset-bottom); border-bottom: 0; border-top: 1px solid #2a2a2a; }
 body.phone-mode.tabs-bottom #app, body.phone-mode.tabs-bottom.solo-mode #app { top: env(safe-area-inset-top, 0px); bottom: var(--phone-bar-h, 50px); }
-body.phone-mode.tabs-bottom #phone-bar button.active { box-shadow: inset 0 3px 0 #00e07a; }
 /* 아래에서 올라오는 창(시트 · 기호표)은 아래 탭 줄 위에서 멈춘다 — 탭 줄(z 3200)이 창 아랫부분을 가려 글자가 잘렸다.
    안전영역(홈 막대)은 탭 줄이 이미 비워 두므로 창 아래 여백은 뺀다. */
 body.phone-mode.tabs-bottom #ui-sheet-back, body.phone-mode.tabs-bottom #legend-back { bottom: var(--phone-bar-h, 50px); }
@@ -248,14 +234,6 @@ body.phone-mode.tabs-bottom #ui-sheet { padding-bottom: 0; }
 .ps-cell.on { border-color: #00e5ff; box-shadow: 0 0 0 1px #00e5ff inset; background: #00303c; }
 .ps-cell:active { background: #1e3040; }
 .ps-em { font-size: 22px; line-height: 1; }
-/* ── 위 탭 — 글자만 · 검은 바탕 · 흰 글자로 통일(나눠 보기 · 새로고침은 아이콘 그대로) ── */
-#phone-bar button[data-nav], #phone-bar #phone-ahrs-btn, #phone-bar #phone-gps-btn,
-body.sun-mode #phone-bar button[data-nav], body.sun-mode #phone-bar #phone-ahrs-btn, body.sun-mode #phone-bar #phone-gps-btn {
-  background: #000 !important; color: #fff !important; font-weight: 700; }
-/* 글자가 흰 테두리 상자(::before, 좌우 4px 안쪽) 안에 들어오게 — 칸 폭(화면 폭 ÷ 8)에 맞춰 줄인다.
-   켜짐은 상자 안을 채운 색으로 보이므로 글자 앞 점(•)은 두지 않는다(점이 글자를 상자 밖으로 밀었다). */
-#phone-bar button[data-nav] .tab-t, #phone-ahrs-btn .tab-t, #phone-gps-btn .tab-t { font-size: min(13px, 3.2vw); }
-#phone-bar #phone-ahrs-btn .tab-t, body #phone-bar #mark-btn { letter-spacing: 0; font-size: min(12px, 2.9vw); }   /* 네 글자 — 한 단계 작게 */
 /* ── CDU 도구(Utilities) — 글씨는 흰색 ── */
 #mainContentArea.util-white, #mainContentArea.util-white *:not(svg):not(path) { color: #fff !important; }
 /* ── 시작 화면(VFR Mate) ─────────────────────────────────────── */

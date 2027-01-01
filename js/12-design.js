@@ -365,9 +365,21 @@ try {
 // 기호는 그대로 두고 글자만 숨긴다 — 확대하면 다시 나온다.
 const LBL_PRIO = [['.wp-lbl', 6], ['.tp-lbl', 5], ['.apt-lbl', 4], ['.heli-lbl', 4], ['.wapt-lbl', 4], ['.vor-lbl', 3], ['.vfr-lbl', 3], ['.army-rp-lbl', 3],
   ['.rwy-num', 2], ['.ndb-lbl', 2], ['.hz-lbl', 2], ['.lm-k-town span', 2], ['.fix-lbl', 1], ['.lm-ic:not(.lm-k-town) span', 1]];
+// 화면 밖 기호 쉬게 하기 — 보고지점 · NDB 는 전국 것이 늘 붙어 있어 지도를 끌 때마다 모두 움직였다.
+// 보이는 곳에서 사방 한 화면 너비까지만 두고 그 밖은 그리지 않는다. 움직이는 표식(내 항공기 · 교통 · 일행)은 건드리지 않는다.
+let _cullBox = null;
+function mapCull() {
+  _cullBox = leafMap.getBounds().pad(1);
+  leafMap.eachLayer(m => {
+    const el = m.options && m.options.still && m.getElement && m.getElement();
+    if (el) el.classList.toggle('sym-off', !_cullBox.contains(m.getLatLng()));
+  });
+}
+leafMap.on('move', () => { if (_cullBox && !_cullBox.contains(leafMap.getBounds())) mapCull(); });
 function mapDeclutter() {
   const mapEl = document.getElementById('map');
   if (!mapEl || !mapEl.offsetWidth) return { shown: 0, hidden: 0 };
+  mapCull();
   mapEl.classList.toggle('sym-far', leafMap.getZoom() <= 10);   // 멀리 보면 기호를 작게(css/theme.css)
   const W = document.getElementById('map-wrap').getBoundingClientRect();
   const items = [];

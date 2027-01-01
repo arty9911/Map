@@ -227,17 +227,15 @@ function act(name, ...args) {
 
     // --- Modularized Render Functions ---
     
-    // ── 홈 — CDU 키 모양의 정사각형 버튼 ──────────────────────────────
-    // 비행 시뮬레이터 CDU 의 키처럼 도톰한 사각 키(윗면 밝게 · 아랫단 그림자 · 누르면 내려앉음).
-    // 묶음 제목 글자는 두지 않는다. 순서는 묶음 차례(비행 준비 · 비상 · 항법 · 기상 · 도구) 그대로이고,
-    // 묶음은 아이콘 색(--sec)으로만 갈린다. 칸 그림은 00-icons.js 한 벌(ICON_ALIAS).
-    // 바깥 사이트로 나가는 것은 ↗ 로 표시한다.
+    // ── 홈 — 묶음별 칸 ───────────────────────────────────────────────
+    // 맨 위 넓은 칸 둘(비행계획 · 비상), 그 아래 제목을 단 묶음(항법 · 기상과 정보)이 네 칸씩, 맨 아래 위치 공유 띠.
+    // 자주 누르는 것을 묶음 앞에 둔다. 칸 그림은 00-icons.js 한 벌(ICON_ALIAS), 바깥 사이트로 나가는 것은 ↗ 로 표시한다.
     const HOME_SECTIONS = [
-      { key: 'prep',  color: '#00e07a', items: [['fpl', '비행계획'], ['proc', 'PROC<br>절차'], ['sys', '포인트·<br>트랙']] },
-      { key: 'emerg', color: '#ff8a80', items: [['emerg', '비상']] },
-      { key: 'nav',   color: '#00e5ff', items: [['map', '지도'], ['navradio', 'NAV<br>무선'], ['vnav', 'VNAV'], ['afld', '공항<br>정보'], ['charts', '차트'], ['nrst', 'NRST<br>인근공항']] },
-      { key: 'wx',    color: '#ffcc44', items: [['weather', 'Windy'], ['directTo', '저고도<br>날씨'], ['metar', 'METAR<br>TAF'], ['notam', 'NOTAM'], ['cctv', 'CCTV']] },
-      { key: 'tool',  color: '#8ac6ff', items: [['util', '도구']] },
+      { key: 'top', items: [['fpl', '비행계획', 'prep'], ['emerg', '비상', 'emerg']] },
+      { key: 'nav', title: '항법', items: [['map', '지도', 'nav'], ['nrst', '인근공항', 'nav'], ['charts', '차트', 'nav'], ['afld', '공항정보', 'nav'],
+        ['navradio', '무선', 'nav'], ['vnav', 'VNAV', 'nav'], ['proc', '절차', 'prep'], ['sys', '포인트', 'prep']] },
+      { key: 'wx', title: '기상 · 정보', items: [['metar', 'METAR', 'wx'], ['notam', 'NOTAM', 'wx'], ['directTo', '저고도', 'wx'], ['weather', 'Windy', 'wx'],
+        ['cctv', 'CCTV', 'wx'], ['util', '도구', 'tool']] },
     ];
     function renderHomeScreen(container, footer, title) {
         title.innerText = "홈";
@@ -257,21 +255,24 @@ function act(name, ...args) {
         };
         const homeIcon = id => icon(id, 'ic-home');
         let keys = '';
-        HOME_SECTIONS.forEach(sec => sec.items.forEach(([id, label]) => {
+        HOME_SECTIONS.forEach(sec => {
+          if (sec.title) keys += `<div class="home-sec-h">${sec.title}</div>`;
+          sec.items.forEach(([id, label, cat]) => {
             const ext = !!links[id];
             const inner = `<div class="icon-box">${homeIcon(id)}</div><div class="icon-label">${label}</div>` +
                           (ext ? `<span class="home-ext" title="바깥 사이트로 열립니다">${icon('external')}</span>` : '');
-            const attrs = `class="home-icon-wrapper home-key" data-home="${id}" data-grp="${sec.key}" style="--sec:${sec.color};"`;
+            const attrs = `class="home-icon-wrapper home-key" data-home="${id}" data-grp="${sec.key}" style="--sec:var(--cat-${cat});"`;
             keys += ext
                 ? `<a href="${links[id]}" target="_blank" rel="noopener noreferrer" ${attrs}>${inner}</a>`
                 : `<div ${attrs} ${actions[id] || ''}>${inner}</div>`;
-        }));
-        // 아래 넓은 띠 — 위치 공유(29-team). 4×4 키 판은 그대로 두고 그 밑에 한 줄로.
+          });
+        });
+        // 아래 넓은 띠 — 위치 공유(29-team)
         if (typeof teamHomeBar === 'function') { try { keys += teamHomeBar(); } catch (e) { _swallow(e); } }
         container.innerHTML = `<div class="home-keys" role="group" aria-label="CDU 메뉴">${keys}</div>`;
         // Help(비행 도우미)도 여기서 바로 — 켜자마자 그리는 첫 HOME 은 뒤에 읽히는 파일의 'cdu:screen' 듣기보다 먼저라 빠졌다
         footer.innerHTML = cduFooter('', `<div class="nav-btn" data-act="openUbikais"><span>🛰</span>UBIKAIS</div>`
-            + `<div class="nav-btn" data-act="xtraOpen" aria-label="비행 도우미">${icon('wrench', 's')}Help</div>`);
+            + `<div class="nav-btn" data-act="xtraOpen" aria-label="비행 도우미"><span>${icon('wrench')}</span>Help</div>`);
     }
 
     const UBIKAIS_URL = 'https://ubikais.fois.go.kr:8030/common/login?systemId=sysUbikais';

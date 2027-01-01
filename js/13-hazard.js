@@ -329,7 +329,8 @@ let _hzGroup = null, _heliGroup = null;
 function _hzMastIcon(o, lbl) {
   const ft = Math.round(o.h * FT);
   return L.divIcon({ className: '', iconSize: [14, 16], iconAnchor: [7, 15],
-    html: `<div class="hz-sym"><svg width="14" height="16" viewBox="0 0 14 16" style="display:block;filter:drop-shadow(0 0 1px #000)">` +
+    html: `<div class="hz-sym"><svg width="14" height="16" viewBox="0 0 14 16" style="display:block">` +
+          `<path d="M7 1 L12.5 15 M7 1 L1.5 15 M3.6 9.5 H10.4" stroke="#000" stroke-opacity=".6" stroke-width="3.4" fill="none" stroke-linecap="round"/>` +
           `<path d="M7 1 L12.5 15 M7 1 L1.5 15 M3.6 9.5 H10.4" stroke="#ff7043" stroke-width="1.8" fill="none" stroke-linecap="round"/>` +
           `<circle cx="7" cy="1.8" r="1.6" fill="#ffccbc"/></svg>` +
           (lbl ? `<span class="hz-lbl">${ft}′${o.hk ? '' : '?'}</span>` : '') + `</div>` });
@@ -339,11 +340,66 @@ function _hzAipIcon(o, lbl) {
   const rays = o.lgt ? `<path d="M8 0.6 V2.2 M3.6 2 L4.7 3.2 M12.4 2 L11.3 3.2" stroke="#ffd54f" stroke-width="1.3" stroke-linecap="round"/>` : '';
   const t = o.top != null ? o.top.toLocaleString() : '', h = o.hk ? `(${Math.round(o.h * FT)})` : '';
   return L.divIcon({ className: '', iconSize: [16, 18], iconAnchor: [8, 17],
-    html: `<div class="hz-sym aip"><svg width="16" height="18" viewBox="0 0 16 18" style="display:block;filter:drop-shadow(0 0 1px #000)">` + rays +
+    html: `<div class="hz-sym aip"><svg width="16" height="18" viewBox="0 0 16 18" style="display:block">` + rays +
+          `<path d="M8 3.5 L13.6 17 M8 3.5 L2.4 17" stroke="#000" stroke-opacity=".6" stroke-width="3.8" fill="none" stroke-linecap="round"/>` +
           `<path d="M8 3.5 L13.6 17 M8 3.5 L2.4 17" stroke="#ff1744" stroke-width="2.2" fill="none" stroke-linecap="round"/>` +
           `<circle cx="8" cy="14.2" r="1.8" fill="#ff1744"/></svg>` +
           (lbl ? `<span class="hz-lbl aip">${t}${t && h ? ' ' : ''}${h}</span>` : '') + `</div>` });
 }
+// ── 이름표 없는 장애물 — 그림 한 장에 모아 그린다 ─────────────────
+// 기호마다 DOM 표식을 두면 멀리 본 화면에 수백 개가 쌓여 지도를 끌 때 1초에 25장쯤으로 떨어졌다.
+// 판은 누름을 받지 않고(아래 선 · 공역이 눌리게), 누른 자리 가까운 기호는 hzSymAt 이 찾는다.
+const HZ_TAP_PX = 14;         // 기호 가운데에서 이만큼 안을 누르면 그 장애물
+const HZ_CANVAS_PX = 12e6;    // 판의 화소 한도 — iOS 는 약 16.7M 화소를 넘으면 그리지 않는다
+let _hzSyms = [];             // 지금 판에 그린 장애물
+// 기호 모양은 _hzMastIcon · _hzAipIcon 과 같다. (x, y) = 그 자리(기호 아래 가운데), k = 크기
+function _hzPaint(g, o, x, y, k) {
+  const ln = (a, col, w) => { g.beginPath(); a.forEach(p => { g.moveTo(p[0], p[1]); g.lineTo(p[2], p[3]); }); g.strokeStyle = col; g.lineWidth = w; g.stroke(); };
+  const dot = (cy, r, col) => { g.beginPath(); g.arc(0, cy, r, 0, 7); g.fillStyle = col; g.fill(); };
+  g.save(); g.translate(x, y); g.scale(k, k); g.lineCap = 'round';
+  if (o.aip) {
+    const legs = [[0, -13.5, 5.6, 0], [0, -13.5, -5.6, 0]];
+    if (o.lgt) ln([[0, -16.4, 0, -14.8], [-4.4, -15, -3.3, -13.8], [4.4, -15, 3.3, -13.8]], '#ffd54f', 1.3);
+    ln(legs, 'rgba(0,0,0,.6)', 3.8); ln(legs, '#ff1744', 2.2); dot(-2.8, 1.8, '#ff1744');
+  } else {
+    const legs = [[0, -14, 5.5, 0], [0, -14, -5.5, 0], [-3.4, -5.5, 3.4, -5.5]];
+    ln(legs, 'rgba(0,0,0,.6)', 3.4); ln(legs, '#ff7043', 1.8); dot(-13.2, 1.6, '#ffccbc');
+  }
+  g.restore();
+}
+function _hzCanvas(list, vb, z) {
+  const nw = leafMap.latLngToLayerPoint(vb.getNorthWest()), sz = leafMap.latLngToLayerPoint(vb.getSouthEast()).subtract(nw);
+  const r = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(HZ_CANVAS_PX / (sz.x * sz.y)));
+  const cv = document.createElement('canvas');
+  cv.width = Math.round(sz.x * r); cv.height = Math.round(sz.y * r);
+  const g = cv.getContext('2d'); g.scale(r, r);
+  const k = z <= 10 ? 0.72 : 1;      // 멀리 보면 작게 — #map.sym-far 와 같은 값(css/theme.css)
+  list.forEach(o => { const p = leafMap.latLngToLayerPoint([o.lat, o.lon]).subtract(nw); _hzPaint(g, o, p.x, p.y, k); });
+  if (!leafMap.getPane('hzPane')) { const p = leafMap.createPane('hzPane'); p.style.zIndex = 590; p.style.pointerEvents = 'none'; }
+  return L.svgOverlay(cv, vb, { pane: 'hzPane', interactive: false });   // 확대 · 축소 움직임을 Leaflet 이 맞춰 준다
+}
+// 누른 자리(화면 좌표)에서 가장 가까운 장애물 — 지도가 돌아가 있어도 맞는다
+function hzSymAt(clientX, clientY) {
+  if (!_hzSyms.length) return null;
+  const at = leafMap.latLngToLayerPoint(mapClientToLatLng(clientX, clientY));
+  let best = null, bd = HZ_TAP_PX;
+  _hzSyms.forEach(o => { const p = leafMap.latLngToLayerPoint([o.lat, o.lon]), d = Math.hypot(p.x - at.x, p.y - 7 - at.y); if (d <= bd) { bd = d; best = o; } });
+  return best;
+}
+(function hzTapInit() {
+  const el = leafMap.getContainer();
+  let sx = 0, sy = 0;
+  el.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; }, true);
+  // 공역 · 회랑보다 먼저 본다(장애물이 위에 그려져 있다). 끌고 난 뒤 · 거리 재기 중 · 다른 표식 위는 넘긴다
+  el.addEventListener('click', e => {
+    if (Math.hypot(e.clientX - sx, e.clientY - sy) > 8 || _rulerOn) return;
+    if (e.target.closest('.leaflet-marker-icon, .leaflet-popup, .leaflet-control, button')) return;
+    const o = hzSymAt(e.clientX, e.clientY);
+    if (!o) return;
+    e.stopImmediatePropagation();
+    L.popup({ maxWidth: 280, offset: [0, -8] }).setLatLng([o.lat, o.lon]).setContent(o.aip ? hzAipPopupHtml(o) : hzPopupHtml(o, false)).openOn(leafMap);
+  }, true);
+})();
 function hzAipPopupHtml(o) {
   const what = HZ_KIND_KO[o.k] || o.kt || '장애물';
   let top = o.top, est = false;
@@ -386,6 +442,7 @@ function hzDraw(force) {
   if (!force && _hzDrawn && _hzDrawn.sig === sig && _hzDrawn.b.contains(view)) return;
   if (_hzGroup) { leafMap.removeLayer(_hzGroup); _hzGroup = null; }
   if (_heliGroup) { leafMap.removeLayer(_heliGroup); _heliGroup = null; }
+  _hzSyms = [];
   const vb = view.pad(0.5);
   _hzDrawn = { sig, b: vb };
   if (obstLayerOn && z >= Math.min(HZ_OBST_Z, HZ_AIP_Z)) {
@@ -416,12 +473,14 @@ function hzDraw(force) {
     obs.forEach(o => {
       if (!o.aip && z < HZ_OBST_Z) return;
       if (!vb.contains([o.lat, o.lon])) return;
-      const mk = L.marker([o.lat, o.lon], { icon: o.aip ? _hzAipIcon(o, z >= HZ_AIP_LBL_Z) : _hzMastIcon(o, z >= HZ_OBST_LBL_Z), keyboard: false,
+      if (z < (o.aip ? HZ_AIP_LBL_Z : HZ_OBST_LBL_Z)) { _hzSyms.push(o); return; }
+      const mk = L.marker([o.lat, o.lon], { icon: o.aip ? _hzAipIcon(o, true) : _hzMastIcon(o, true), keyboard: false,
                                             zIndexOffset: o.aip ? 200 : 0 });
       mk.bindPopup(() => o.aip ? hzAipPopupHtml(o) : hzPopupHtml(o, false), { maxWidth: 280 });
       mk._hz = o;
       _hzGroup.addLayer(mk);
     });
+    if (_hzSyms.length) _hzGroup.addLayer(_hzCanvas(_hzSyms, vb, z));
     _hzGroup.addTo(leafMap);
   }
   if ((heliLayerOn || padLayerOn || kfsLayerOn) && z >= HZ_KFS_Z) {

@@ -102,6 +102,7 @@ const ICON_PATHS = {
   phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
   gauge: '<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/><path d="M4 18h16"/>',
   keypad: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h1M11.5 12h1M15 12h1M8 16h1M11.5 16h1M15 16h1"/>',
+  level: '<circle cx="12" cy="12" r="3"/><path d="M2 12h7M15 12h7M12 3v6"/>',
   attitude: '<circle cx="12" cy="12" r="9"/><path d="M3 13.5h18M8 10h8M12 3v3"/>',
   split: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M14 4v16"/>',
   moonlock: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',

@@ -113,22 +113,21 @@ export async function run(page, t) {
       const keys = [...document.querySelectorAll('.home-keys .home-key')].map(e => e.getBoundingClientRect());
       const grid = document.querySelector('.home-keys').getBoundingClientRect();
       const s = (document.getElementById('cdu-scaler').getBoundingClientRect().width / 354) || 1;
-      return { free: (area.height - grid.height) / s, w: keys[0].width / s, h: keys[0].height / s, n: keys.length,
-        same: keys.every(k => Math.abs(k.height - keys[0].height) < 0.5), sc: area.height > area.bottom - area.top - 1 && document.getElementById('mainContentArea').scrollHeight <= document.getElementById('mainContentArea').clientHeight + 1 };
+      return { free: (area.height - grid.height) / s, w: keys[2].width / s, h: keys[2].height / s, n: keys.length,
+        same: keys.slice(2).every(k => Math.abs(k.height - keys[2].height) < 0.5), sc: area.height > area.bottom - area.top - 1 && document.getElementById('mainContentArea').scrollHeight <= document.getElementById('mainContentArea').clientHeight + 1 };
     });
     await ctx.close();
     return r;
   };
-  // 빈 바탕(판 단위 px) — 안쪽 여백 · 그림자 몫 46px 는 늘 남는다. 종전(정사각형 키)은 여기에 키 네 줄이 늘어난 만큼이 더 비었다
+  // 빈 바탕(판 단위 px) — 칸이 남는 높이만큼 커져 화면을 채운다
   for (const [w, h, maxFree] of [[360, 640, 50], [1024, 600, 50], [360, 800, 80], [384, 854, 80], [360, 880, 160]]) {
     const r = await homeLook({ width: w, height: h });
-    const old = r.free + 4 * (r.h - r.w);
-    t.ok(r.h > r.w * 1.2 && r.h <= r.w * 1.8 + 0.5 && r.same && r.n === 16, `${w}×${h} CDU 홈 — 키가 남는 높이만큼 세로로 길어진다(${r.w.toFixed(0)}×${r.h.toFixed(0)}, 폭의 1.8배까지)`);
-    t.ok(r.free <= maxFree && r.sc, `${w}×${h} CDU 홈 — 키 판 아래위 빈 바탕 ${r.free.toFixed(0)}px ≤ ${maxFree}(종전 ${old.toFixed(0)}px) · 넘김 없음`);
+    t.ok(r.h > 56.5 && r.h <= 120.5 && r.same && r.n === 16, `${w}×${h} CDU 홈 — 칸이 남는 높이만큼 커진다(${r.w.toFixed(0)}×${r.h.toFixed(0)})`);
+    t.ok(r.free <= maxFree && r.sc, `${w}×${h} CDU 홈 — 키 판 아래위 빈 바탕 ${r.free.toFixed(0)}px ≤ ${maxFree} · 넘김 없음`);
   }
   {
     const r = await homeLook({ width: 800, height: 360 });
-    t.ok(Math.abs(r.h - r.w) < 0.6 && r.n === 16, `800×360 가로 폰 CDU 홈 — 높이가 모자라면 종전처럼 정사각형 키(${r.w.toFixed(0)}×${r.h.toFixed(0)}) · 위아래로 넘긴다`);
+    t.ok(Math.abs(r.h - 56) < 0.6 && r.n === 16, `800×360 가로 폰 CDU 홈 — 높이가 모자라도 칸은 56px 아래로 줄지 않는다(${r.w.toFixed(0)}×${r.h.toFixed(0)}) · 위아래로 넘긴다`);
   }
 
   // ══ 3. 창 높이 — 큰 값을 쓰고 키보드가 떠 있을 때만 줄인다 ═════════════════
