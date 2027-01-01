@@ -484,7 +484,8 @@ function dtoListHtml(q) {
     const c = coordParse(q);
     const top = c ? _dtoCoordRow(c) : '';
     // 지명 · 주소 — 누를 때만 묻는다(10-geo geoSearch · 인터넷 필요)
-    const geo = c ? '' : `<div class="dto-row dto-geo" ${act('dtoGeoSearch')}><b>🔎 '${escHtml(q)}' 지명 · 주소로 찾기</b><span>산 · 마을 · 건물 · 주소 — 인터넷 필요</span></div>`;
+    // 치는 동안 VWorld 로 저절로 찾은 주소 · 장소는 #dto-geo-auto 에(dtoGeoAuto) — 그 아래 줄은 OpenStreetMap 까지 찾는다
+    const geo = c ? '' : `<div id="dto-geo-auto"></div><div class="dto-row dto-geo" ${act('dtoGeoSearch')}><b>🔎 '${escHtml(q)}' 지명 · 주소로 더 찾기</b><span>산 · 마을 · 건물 · 주소 — 인터넷 필요</span></div>`;
     return top + (r.length ? r.map(x => _dtoRow(x.ident, x.lat, x.lon, [DTO_KIND[x.kind] || x.kind, x.name].filter(Boolean).join(' · '))).join('')
       : (c ? '' : `<div class="sh-note">'${escHtml(q)}' — 항법 자료에서 찾지 못했습니다</div>`)) + geo;
   }
@@ -505,11 +506,11 @@ function dtoListHtml(q) {
 }
 function dtoOpen() {
   const sh = uiSheetOpen('dto', `${icon('direct')} 바로 가기 (D→)`,
-    `<input id="dto-q" type="search" placeholder="공항 · VOR · 픽스 · 지명 · 좌표(${coordSysEg()}) · SEL 270 20" autocomplete="off" autocapitalize="characters" spellcheck="false">` +
+    `<input id="dto-q" type="search" placeholder="주소 · 지명 · 공항 · 헬기장 · 좌표(${coordSysEg()})" title="주소 · 지명 · 공항 · VOR · 픽스 · 헬기장 · 좌표(${coordSysEg()}) · SEL 270 20" autocomplete="off" autocapitalize="characters" spellcheck="false">` +
     `<div id="dto-res">${dtoListHtml('')}</div>` +
     `<div class="sh-note">고르면 내 위치에서 그곳까지 자홍 선을 긋습니다 — 선을 누르거나 끌면 들를 지점이 생깁니다(점을 끌면 옮김)</div>`);
   const inp = sh.querySelector('#dto-q');
-  if (inp) inp.addEventListener('input', () => { const r = document.getElementById('dto-res'); if (r) r.innerHTML = dtoListHtml(inp.value); });
+  if (inp) inp.addEventListener('input', () => { const r = document.getElementById('dto-res'); if (r) r.innerHTML = dtoListHtml(inp.value); dtoGeoAutoSoon(inp.value); });
   // 엔터 — 항법 자료에 없는 말이면 지명 · 주소로 찾는다
   if (inp) inp.addEventListener('keydown', e => {
     if (e.key !== 'Enter' || e.isComposing) return;
@@ -533,6 +534,29 @@ async function dtoGeoSearch() {
     `<div class="dto-row dto-coord" ${act('dtoGeoPick', i)}><b>📍 ${escHtml(r.name)}${r.approx ? ' (대략)' : ''} — D→</b>` +
     `<span>${escHtml(r.detail || '')}</span><i>${_dtoFrom(r.lat, r.lon)}</i></div>`).join('') +
     `<div class="sh-note">지명 검색 결과는 항법 자료가 아닙니다 — 눈으로 확인하며 비행하십시오</div>`;
+}
+// 치는 동안 주소 · 장소 찾기 — 멈추고 0.8초 뒤 VWorld 만(geoSearch vwOnly). 좌표 · 두 글자 미만은 찾지 않는다
+const DTO_AUTO_MS = 800;
+let _dtoAuto = [], _dtoAutoT = null;
+function dtoGeoAutoSoon(q) {
+  clearTimeout(_dtoAutoT);
+  q = String(q || '').trim();
+  if (q.length < 2 || coordParse(q)) return;
+  _dtoAutoT = setTimeout(() => dtoGeoAuto(q), DTO_AUTO_MS);
+}
+async function dtoGeoAuto(q) {
+  let r = [];
+  try { r = await geoSearch(q, { vwOnly: true }); } catch (e) { r = []; }
+  const inp = document.getElementById('dto-q'), el = document.getElementById('dto-geo-auto');
+  if (!el || !inp || inp.value.trim() !== q) return;   // 그사이 글자가 바뀌었거나 창을 닫았다
+  _dtoAuto = (r || []).slice(0, 6);
+  el.innerHTML = _dtoAuto.length ? `<div class="sh-sec">주소 · 장소 (VWorld)</div>` + _dtoAuto.map((x, i) =>
+    `<div class="dto-row dto-coord" ${act('dtoGeoAutoPick', i)}><b>📍 ${escHtml(x.name)} — D→</b>` +
+    `<span>${escHtml(x.detail || '')}</span><i>${_dtoFrom(x.lat, x.lon)}</i></div>`).join('') : '';
+}
+function dtoGeoAutoPick(i) {
+  const r = _dtoAuto[i];
+  if (r) dtoCoordPick(r.lat, r.lon, '', r.name);
 }
 function dtoGeoPick(i) {
   const r = (_dtoGeo || [])[i];
@@ -727,6 +751,6 @@ if (typeof TIPS !== 'undefined') TIPS.push(
 );
 
 appRegister({
-  dbPhaseInfo, databarSet, databarReset, uiSheetClose, mapMoreToggle, dtoOpen, dtoPick, dtoCoordPick, dtoGeoSearch, dtoGeoPick,
+  dbPhaseInfo, databarSet, databarReset, uiSheetClose, mapMoreToggle, dtoOpen, dtoPick, dtoCoordPick, dtoGeoSearch, dtoGeoPick, dtoGeoAutoPick,
   alertLogOpen, alertLogClear, phaseAutoToggle, ringsToggle,
 });
