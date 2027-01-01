@@ -92,16 +92,47 @@ body.phone-mode.tabs-bottom #phone-bar #phone-gps-btn.active { box-shadow: none;
 #map-lsk-toggle, #map-top-bar button {
   background: var(--float); border: 1px solid var(--float-border); border-radius: 12px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, .35); font-family: var(--font-ui); }
-#map-lsk-toggle { color: #9fd0ff; border-color: rgba(68, 136, 255, .55); background: rgba(6, 22, 40, .92); }
 .sim-btn { background: var(--float); border: 1px solid var(--float-border); border-radius: 12px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, .35); font-family: var(--font-ui); }
 .sim-btn:active, #map-top-bar button:active, #map-lsk-toggle:active { background: rgba(20, 34, 48, .95); transform: scale(.96); }
 .sim-btn.on { background: rgba(4, 36, 20, .92); border-color: rgba(0, 224, 122, .7); color: #5cf0a8; }
-#map-sim-bar .sim-btn, #map-more button, #pp-btn { border-radius: 12px; }
-#map-more { gap: 6px; }
-#ds-zoom button { border-radius: 12px; background: var(--float); border-color: var(--float-border); box-shadow: 0 3px 10px rgba(0, 0, 0, .35);
+#map-more button { border-radius: 12px; }
+#map-more { gap: 6px; border-color: var(--float-border); border-radius: var(--r-l); }
+/* 한 벌로 — 평소에는 모두 같은 무채색, 켜진 것만 청록(따라가기의 추적기 · 경보 끄기(INHIB)는 뜻이 달라 제 색을 지킨다) */
+#map-lsk button, #map-more button, #ds-zoom button { color: #dce5ee; border-color: var(--float-border); box-shadow: none; }
+#nrst-btn svg.ic { color: #ffb74d; }   /* 비상 — 그림만 주황으로 눈에 띄게 */
+#map-lsk button:is(.active, .hdg-up, .branch-open):not(.trk), #map-more button:is(.active, .wind-active, .ruler-active) {
+  color: var(--c-accent); background: #08262f; }
+#map-more #notam-btn.loading { animation: ntm-blink .9s ease-in-out infinite alternate; }
+/* 버튼 줄은 두 덩어리로 붙인다 — 찾기(레이어 · NRST · D→) · 지도 조작(방향 · 따라가기 · 더보기) */
+#map-lsk { gap: 0; }
+#map-lsk:not(.collapsed) #map-lsk-toggle { margin-bottom: 8px; }
+#map-top-bar, #map-sim-bar { gap: 0; }
+#map-sim-bar .sim-btn { border-radius: 0; margin-top: -1px; }
+#map-top-bar #awy-btn { border-radius: 12px 12px 0 0; }
+#map-sim-bar #dto-btn { border-radius: 0 0 12px 12px; }
+#map-sim-bar #orient-btn { border-radius: 12px 12px 0 0; margin-top: 8px; }
+#map-sim-bar #more-btn { border-radius: 0 0 12px 12px; }
+@media (orientation: landscape) and (max-height: 600px) {   /* 두 칸 배치(mapui.css) — 낱개 판으로 */
+  #map-lsk:not(.collapsed) #map-lsk-toggle { margin-bottom: 0; }
+  #map-top-bar #awy-btn, #map-lsk #map-sim-bar .sim-btn { border-radius: 10px; margin-top: 0; }
+}
+#ds-zoom button { border-radius: 12px; background: var(--float);
   font-family: var(--font-ui); font-weight: 500; transition: transform .08s var(--ease), background .12s; }
 #ds-zoom button:active { transform: scale(.94); background: rgba(20, 34, 48, .95); }
+/* ＋ − — 한 덩어리로 */
+#ds-zoom { gap: 0; }
+#ds-zoom button:first-child { border-radius: 12px 12px 0 0; }
+#ds-zoom button:last-child { border-radius: 0 0 12px 12px; margin-top: -1px; }
+:is(body.split-mode, body.split-mode.split-vert) #ds-zoom { gap: 6px; }
+body.split-mode #ds-zoom button { border-radius: 12px; margin-top: 0; }
+@media (orientation: landscape) and (max-height: 500px) { #ds-zoom { gap: 6px; } #ds-zoom button:is(:first-child, :last-child) { border-radius: 12px; margin-top: 0; } }
+/* 다음 지점 카드 · 하위 창 — 테두리를 버튼과 같은 무채색으로 */
+#map-nextwp { background: var(--float); border-color: var(--float-border); border-radius: 12px; }
+#awy-panel, #notam-panel { background-color: rgba(11, 18, 26, .98); border-color: var(--float-border); }
+/* 지도 기호 — 멀리 보면(줌 10 이하) 장애물 · 보고지점 기호를 작게(하나도 숨기지 않는다 · 누르는 자리는 그대로) */
+#map.sym-far .hz-sym svg { scale: .72; transform-origin: 50% 100%; }
+#map.sym-far .vfr-sym svg { scale: .8; transform-origin: 50% 60%; }
 #center-coord, #gps-status { border-radius: 10px; font-family: var(--font-ui); }
 
 /* 위 정보 줄 · 상태 칩 */

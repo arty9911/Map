@@ -62,7 +62,7 @@ export async function run(page, t) {
     pushWP({ ident: 'AAA', lat: 37.40, lon: 126.40 }); pushWP({ ident: 'BBB', lat: 37.40, lon: 126.50, vnavAlt: 3500 }); pushWP({ ident: 'CCC', lat: 37.50, lon: 126.50, vnavAlt: 4500 });
     S.awp = 1;
     await appVendor('maplibre');   // 3D 라이브러리는 처음 쓸 때 붙는다 — 여기서는 미리 읽어 둔다(늦게 붙이기는 '최적화 정리'가 본다)
-    document.getElementById('dim-btn').click();
+    document.getElementById('layer-btn-3d').click();
     for (let n = 0; n < 60 && !(_ml3d && _ml3d.getSource('ac-trail')); n++) await w(50);
     v3SetCam('cockpit'); await w(100);
     const vis = id => document.getElementById(id).classList.contains('active');
@@ -204,7 +204,7 @@ export async function run(page, t) {
     const p = _ml3d.transform.getCameraPosition().lngLat;
     const r = { on: VF.on, god: document.getElementById('v3-god').classList.contains('active'), back: distance(p.lat, p.lng, S.lat, S.lon) };
     // 다시 시작해 두고 2D 로 바꾸면 끝난다
-    vfCtl('go'); document.getElementById('dim-btn').click(); await w(80);
+    vfCtl('go'); document.getElementById('layer-btn-3d').click(); await w(80);
     r.off2d = !VF.on && !_view3dOn;
     clearFP();
     return r;
