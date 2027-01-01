@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[2908,"js/data/airfield-info.js"],[2955,"js/data/enr-vors.js"],[3000,"js/data/loc-stations.js"],[3164,"js/data/enr-routes.js"],[3231,"js/data/airspace.js"],[3588,"js/data/ndbs.js"],[3715,"js/data/runways.js"],[3803,"js/data/vfr-points.js"],[4103,"js/data/aip-obstacles.js"],[5321,"js/00-app.js"],[5630,"js/00-splash.js"],[5705,"js/00-storage.js"],[6122,"js/00-ui.js"],[6474,"js/00-lock.js"],[6557,"js/00-consent.js"],[6642,"js/00-icons.js"],[6875,"js/01-state.js"],[7566,"js/01-events.js"],[7707,"js/02-math.js"],[8366,"js/03-pfd.js"],[9339,"js/04-map.js"],[9799,"js/05-gps.js"],[10620,"js/05-gps-map.js"],[11547,"js/06-nav.js"],[12360,"js/06-nav-wpt.js"],[13207,"js/07-loop.js"],[13752,"js/08-ifrdb.js"],[14413,"js/09-session.js"],[15621,"js/09-cdu.js"],[16839,"js/10-tools.js"],[17446,"js/10-mapinfo.js"],[18074,"js/10-notam.js"],[18827,"js/10-geo.js"],[19224,"js/10-mappanel.js"],[19402,"js/11-charts.js"],[20052,"js/11-chartcal.js"],[20941,"js/11-chartgeo.js"],[21370,"js/11-chartview.js"],[22165,"js/11c-charts-relay.js"],[22553,"js/12-assist.js"],[22884,"js/12-layers.js"],[23216,"js/12-design.js"],[23653,"js/12-flight.js"],[24076,"js/13-logbook.js"],[24818,"js/13-trackpoint.js"],[25858,"js/13-route.js"],[26187,"js/13-data.js"],[26525,"js/13-turn.js"],[26852,"js/13-hazard.js"],[27633,"js/13-ops.js"],[28470,"js/13-vsd.js"],[28658,"js/13-wind.js"],[28747,"js/13-gpsalt.js"],[28852,"js/13-search.js"],[28948,"js/13-dataupd.js"],[29208,"js/13-vfr.js"],[29647,"js/13-tips.js"],[29718,"js/13-polish.js"],[29811,"js/14-navaid.js"],[30179,"js/15-mapui.js"],[30914,"js/16-iconui.js"],[31034,"js/16-navauto.js"],[31147,"js/16-radio.js"],[31274,"js/17-ux.js"],[31606,"js/18-design.js"],[32018,"js/19-ptsym.js"],[32470,"js/20-wx.js"],[32920,"js/20-traffic.js"],[33414,"js/20-ops2.js"],[33753,"js/20-offline.js"],[33985,"js/21-power.js"],[34083,"js/21-share.js"],[34439,"js/22-qr.js"],[34748,"js/23-terrain.js"],[35085,"js/23-logpdf.js"],[35288,"js/23-help.js"],[35478,"js/24-route.js"],[35876,"js/24-sync.js"],[36157,"js/26-rx.js"],[36332,"js/26-dark.js"],[36442,"js/26-credit.js"],[36496,"js/27-tiles.js"],[36690,"js/28-check.js"],[36899,"js/29-fcst.js"],[37050,"js/29-team.js"],[37780,"js/29-team-ui.js"],[38604,"js/29-native.js"],[38712,"js/30-mapkind.js"],[38851,"js/31-view3d.js"],[39464,"js/32-smooth.js"],[39561,"js/33-vflight.js"],[39784,"js/33-feedback.js"],[40198,"js/34-world.js"],[40284,"js/34-army.js"],[40460,"js/35-lowwx.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[2908,"js/data/airfield-info.js"],[2955,"js/data/enr-vors.js"],[3000,"js/data/loc-stations.js"],[3164,"js/data/enr-routes.js"],[3231,"js/data/airspace.js"],[3588,"js/data/ndbs.js"],[3715,"js/data/runways.js"],[3803,"js/data/vfr-points.js"],[4103,"js/data/aip-obstacles.js"],[5321,"js/00-app.js"],[5630,"js/00-splash.js"],[5705,"js/00-storage.js"],[6122,"js/00-ui.js"],[6474,"js/00-lock.js"],[6557,"js/00-consent.js"],[6642,"js/00-icons.js"],[6875,"js/01-state.js"],[7566,"js/01-events.js"],[7707,"js/02-math.js"],[8366,"js/03-pfd.js"],[9339,"js/04-map.js"],[9799,"js/05-gps.js"],[10620,"js/05-gps-map.js"],[11547,"js/06-nav.js"],[12360,"js/06-nav-wpt.js"],[13207,"js/07-loop.js"],[13752,"js/08-ifrdb.js"],[14413,"js/09-session.js"],[15621,"js/09-cdu.js"],[16839,"js/10-tools.js"],[17446,"js/10-mapinfo.js"],[18074,"js/10-notam.js"],[18827,"js/10-geo.js"],[19234,"js/10-mappanel.js"],[19412,"js/11-charts.js"],[20062,"js/11-chartcal.js"],[20951,"js/11-chartgeo.js"],[21380,"js/11-chartview.js"],[22175,"js/11c-charts-relay.js"],[22563,"js/12-assist.js"],[22894,"js/12-layers.js"],[23226,"js/12-design.js"],[23663,"js/12-flight.js"],[24086,"js/13-logbook.js"],[24828,"js/13-trackpoint.js"],[25868,"js/13-route.js"],[26197,"js/13-data.js"],[26535,"js/13-turn.js"],[26862,"js/13-hazard.js"],[27643,"js/13-ops.js"],[28480,"js/13-vsd.js"],[28668,"js/13-wind.js"],[28757,"js/13-gpsalt.js"],[28862,"js/13-search.js"],[28958,"js/13-dataupd.js"],[29218,"js/13-vfr.js"],[29657,"js/13-tips.js"],[29728,"js/13-polish.js"],[29821,"js/14-navaid.js"],[30189,"js/15-mapui.js"],[30948,"js/16-iconui.js"],[31068,"js/16-navauto.js"],[31181,"js/16-radio.js"],[31308,"js/17-ux.js"],[31640,"js/18-design.js"],[32052,"js/19-ptsym.js"],[32504,"js/20-wx.js"],[32954,"js/20-traffic.js"],[33448,"js/20-ops2.js"],[33787,"js/20-offline.js"],[34019,"js/21-power.js"],[34117,"js/21-share.js"],[34473,"js/22-qr.js"],[34782,"js/23-terrain.js"],[35119,"js/23-logpdf.js"],[35322,"js/23-help.js"],[35512,"js/24-route.js"],[35910,"js/24-sync.js"],[36191,"js/26-rx.js"],[36366,"js/26-dark.js"],[36476,"js/26-credit.js"],[36530,"js/27-tiles.js"],[36724,"js/28-check.js"],[36933,"js/29-fcst.js"],[37084,"js/29-team.js"],[37814,"js/29-team-ui.js"],[38638,"js/29-native.js"],[38746,"js/30-mapkind.js"],[38885,"js/31-view3d.js"],[39498,"js/32-smooth.js"],[39595,"js/33-vflight.js"],[39818,"js/33-feedback.js"],[40232,"js/34-world.js"],[40318,"js/34-army.js"],[40494,"js/35-lowwx.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -19034,13 +19034,17 @@ return out.slice(0,10);
 
 
 
-async function geoSearch$$b(q){
+
+
+async function geoSearch$$b(q,opts){
 const raw=String(q||'').trim();
 if(!raw)return[];
 const direct=geoParseLatLon(raw);
 if(direct)return[direct];
 const key=vworldKey();
-const ck=(key?'vw:':'osm:')+raw;
+const vwOnly=!!(opts&&opts.vwOnly);
+if(vwOnly&&!key)return[];
+const ck=(vwOnly?'vwo:':key?'vw:':'osm:')+raw;
 if(_geoCache.has(ck))return _geoCache.get(ck);
 
 const pq=geoParseQuery(raw);
@@ -19079,6 +19083,12 @@ else notice='VWorld 에 닿지 못해 OpenStreetMap 으로 찾았습니다.';
 }
 }
 
+if(vwOnly){
+if(vwErr)return[];
+out=_geoDedupe(out);
+_geoCache.set(ck,out);
+return out;
+}
 
 if(!out.length||pq.kind==='text'){
 let osm=[];
@@ -30175,7 +30185,7 @@ TOG('splitmap','나눠 보기 — 지도 + PFD',`켜면 왼쪽에 지도를 두�
 }catch(e){_swallow(e);}
 } catch (e) { __bundleErr(e); }
 // ── js/15-mapui.js
-try { __g({ _muAuto: _muAuto$$b, _muAwp: _muAwp$$b, routeRemainNM: routeRemainNM$$b, fmtEteMin: fmtEteMin$$b, phaseRaw: phaseRaw$$b, phaseAutoOn: phaseAutoOn$$b, phaseTick: phaseTick$$b, phaseAutoToggle: phaseAutoToggle$$b, databarSets: databarSets$$b, databarCount: databarCount$$b, _dbVal: _dbVal$$b, databarHtml: databarHtml$$b, databarRender: databarRender$$b, dbPhaseInfo: dbPhaseInfo$$b, databarPick: databarPick$$b, databarSet: databarSet$$b, databarReset: databarReset$$b, _longPress: _longPress$$b, nextWpHtml: nextWpHtml$$b, nextWpTap: nextWpTap$$b, mapPanned: mapPanned$$b, dockRender: dockRender$$b, uiSheetOpen: uiSheetOpen$$b, uiSheetClose: uiSheetClose$$b, uiSheetIsOpen: uiSheetIsOpen$$b, _sheetDrag: _sheetDrag$$b, mapSheetDock: mapSheetDock$$b, mapSheetUndock: mapSheetUndock$$b, mapMoreToggle: mapMoreToggle$$b, _moreRender: _moreRender$$b, orientBtnRender: orientBtnRender$$b, _dtoFrom: _dtoFrom$$b, _dtoRow: _dtoRow$$b, _dtoCoordRow: _dtoCoordRow$$b, dtoCoordPick: dtoCoordPick$$b, coordAsk: coordAsk$$b, dtoListHtml: dtoListHtml$$b, dtoOpen: dtoOpen$$b, dtoGeoSearch: dtoGeoSearch$$b, dtoGeoPick: dtoGeoPick$$b, dtoPick: dtoPick$$b, alertLogPush: alertLogPush$$b, alertLogHtml: alertLogHtml$$b, alertLogOpen: alertLogOpen$$b, alertLogClear: alertLogClear$$b, uiScaleGet: uiScaleGet$$b, uiScaleApply: uiScaleApply$$b, uiScaleSet: uiScaleSet$$b, uiStateNow: uiStateNow$$b, uiStateSave: uiStateSave$$b, uiStateRestore: uiStateRestore$$b, _tileWatch: _tileWatch$$b, _tileShow: _tileShow$$b, ringsToggle: ringsToggle$$b });
+try { __g({ _muAuto: _muAuto$$b, _muAwp: _muAwp$$b, routeRemainNM: routeRemainNM$$b, fmtEteMin: fmtEteMin$$b, phaseRaw: phaseRaw$$b, phaseAutoOn: phaseAutoOn$$b, phaseTick: phaseTick$$b, phaseAutoToggle: phaseAutoToggle$$b, databarSets: databarSets$$b, databarCount: databarCount$$b, _dbVal: _dbVal$$b, databarHtml: databarHtml$$b, databarRender: databarRender$$b, dbPhaseInfo: dbPhaseInfo$$b, databarPick: databarPick$$b, databarSet: databarSet$$b, databarReset: databarReset$$b, _longPress: _longPress$$b, nextWpHtml: nextWpHtml$$b, nextWpTap: nextWpTap$$b, mapPanned: mapPanned$$b, dockRender: dockRender$$b, uiSheetOpen: uiSheetOpen$$b, uiSheetClose: uiSheetClose$$b, uiSheetIsOpen: uiSheetIsOpen$$b, _sheetDrag: _sheetDrag$$b, mapSheetDock: mapSheetDock$$b, mapSheetUndock: mapSheetUndock$$b, mapMoreToggle: mapMoreToggle$$b, _moreRender: _moreRender$$b, orientBtnRender: orientBtnRender$$b, _dtoFrom: _dtoFrom$$b, _dtoRow: _dtoRow$$b, _dtoCoordRow: _dtoCoordRow$$b, dtoCoordPick: dtoCoordPick$$b, coordAsk: coordAsk$$b, dtoListHtml: dtoListHtml$$b, dtoOpen: dtoOpen$$b, dtoGeoSearch: dtoGeoSearch$$b, dtoGeoAutoSoon: dtoGeoAutoSoon$$b, dtoGeoAuto: dtoGeoAuto$$b, dtoGeoAutoPick: dtoGeoAutoPick$$b, dtoGeoPick: dtoGeoPick$$b, dtoPick: dtoPick$$b, alertLogPush: alertLogPush$$b, alertLogHtml: alertLogHtml$$b, alertLogOpen: alertLogOpen$$b, alertLogClear: alertLogClear$$b, uiScaleGet: uiScaleGet$$b, uiScaleApply: uiScaleApply$$b, uiScaleSet: uiScaleSet$$b, uiStateNow: uiStateNow$$b, uiStateSave: uiStateSave$$b, uiStateRestore: uiStateRestore$$b, _tileWatch: _tileWatch$$b, _tileShow: _tileShow$$b, ringsToggle: ringsToggle$$b });
 
 
 
@@ -30662,7 +30672,8 @@ const r=identSearch(q,14);
 const c=coordParse(q);
 const top=c?_dtoCoordRow(c):'';
 
-const geo=c?'':`<div class="dto-row dto-geo" ${act('dtoGeoSearch')}><b>🔎 '${escHtml(q)}' 지명 · 주소로 찾기</b><span>산 · 마을 · 건물 · 주소 — 인터넷 필요</span></div>`;
+
+const geo=c?'':`<div id="dto-geo-auto"></div><div class="dto-row dto-geo" ${act('dtoGeoSearch')}><b>🔎 '${escHtml(q)}' 지명 · 주소로 더 찾기</b><span>산 · 마을 · 건물 · 주소 — 인터넷 필요</span></div>`;
 return top+(r.length?r.map(x=>_dtoRow(x.ident,x.lat,x.lon,[DTO_KIND[x.kind]||x.kind,x.name].filter(Boolean).join(' · '))).join('')
 :(c?'':`<div class="sh-note">'${escHtml(q)}' — 항법 자료에서 찾지 못했습니다</div>`))+geo;
 }
@@ -30683,11 +30694,11 @@ return h||`<div class="sh-note">비행계획이 비어 있습니다 — 위에�
 }
 function dtoOpen$$b(){
 const sh=uiSheetOpen('dto',`${icon('direct')} 바로 가기 (D→)`,
-`<input id="dto-q" type="search" placeholder="공항 · VOR · 픽스 · 지명 · 좌표(${coordSysEg()}) · SEL 270 20" autocomplete="off" autocapitalize="characters" spellcheck="false">`+
+`<input id="dto-q" type="search" placeholder="주소 · 지명 · 공항 · 헬기장 · 좌표(${coordSysEg()})" title="주소 · 지명 · 공항 · VOR · 픽스 · 헬기장 · 좌표(${coordSysEg()}) · SEL 270 20" autocomplete="off" autocapitalize="characters" spellcheck="false">`+
 `<div id="dto-res">${dtoListHtml('')}</div>`+
 `<div class="sh-note">고르면 내 위치에서 그곳까지 자홍 선을 긋습니다 — 선을 누르거나 끌면 들를 지점이 생깁니다(점을 끌면 옮김)</div>`);
 const inp=sh.querySelector('#dto-q');
-if(inp)inp.addEventListener('input',()=>{const r=document.getElementById('dto-res');if(r)r.innerHTML=dtoListHtml(inp.value);});
+if(inp)inp.addEventListener('input',()=>{const r=document.getElementById('dto-res');if(r)r.innerHTML=dtoListHtml(inp.value);dtoGeoAutoSoon(inp.value);});
 
 if(inp)inp.addEventListener('keydown',e=>{
 if(e.key!=='Enter'||e.isComposing)return;
@@ -30711,6 +30722,29 @@ el.innerHTML=geoNoticeHtml(_dtoGeo)+_dtoGeo.map((r,i)=>
 `<div class="dto-row dto-coord" ${act('dtoGeoPick',i)}><b>📍 ${escHtml(r.name)}${r.approx?' (대략)':''} — D→</b>`+
 `<span>${escHtml(r.detail||'')}</span><i>${_dtoFrom(r.lat,r.lon)}</i></div>`).join('')+
 `<div class="sh-note">지명 검색 결과는 항법 자료가 아닙니다 — 눈으로 확인하며 비행하십시오</div>`;
+}
+
+var DTO_AUTO_MS=800;
+var _dtoAuto=[],_dtoAutoT=null;
+function dtoGeoAutoSoon$$b(q){
+clearTimeout(_dtoAutoT);
+q=String(q||'').trim();
+if(q.length<2||coordParse(q))return;
+_dtoAutoT=setTimeout(()=>dtoGeoAuto(q),DTO_AUTO_MS);
+}
+async function dtoGeoAuto$$b(q){
+let r=[];
+try{r=await geoSearch(q,{vwOnly:true});}catch(e){r=[];}
+const inp=document.getElementById('dto-q'),el=document.getElementById('dto-geo-auto');
+if(!el||!inp||inp.value.trim()!==q)return;
+_dtoAuto=(r||[]).slice(0,6);
+el.innerHTML=_dtoAuto.length?`<div class="sh-sec">주소 · 장소 (VWorld)</div>`+_dtoAuto.map((x,i)=>
+`<div class="dto-row dto-coord" ${act('dtoGeoAutoPick',i)}><b>📍 ${escHtml(x.name)} — D→</b>`+
+`<span>${escHtml(x.detail||'')}</span><i>${_dtoFrom(x.lat,x.lon)}</i></div>`).join(''):'';
+}
+function dtoGeoAutoPick$$b(i){
+const r=_dtoAuto[i];
+if(r)dtoCoordPick(r.lat,r.lon,'',r.name);
 }
 function dtoGeoPick$$b(i){
 const r=(_dtoGeo||[])[i];
@@ -30905,7 +30939,7 @@ if(typeof TIPS!=='undefined')TIPS.push(
 );
 
 appRegister({
-dbPhaseInfo,databarSet,databarReset,uiSheetClose,mapMoreToggle,dtoOpen,dtoPick,dtoCoordPick,dtoGeoSearch,dtoGeoPick,
+dbPhaseInfo,databarSet,databarReset,uiSheetClose,mapMoreToggle,dtoOpen,dtoPick,dtoCoordPick,dtoGeoSearch,dtoGeoPick,dtoGeoAutoPick,
 alertLogOpen,alertLogClear,phaseAutoToggle,ringsToggle,
 });
 } catch (e) { __bundleErr(e); }

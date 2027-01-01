@@ -208,13 +208,17 @@ function _geoDedupe(list) {
 
 // 검색 한 번. 결과는 [{name, detail, lat, lon, src, approx?}] 로 다듬어 돌려준다.
 // 배열에 notice(안내 한 줄)를 붙여 줄 때가 있다 — 키 오류, 대략 위치 등.
-async function geoSearch(q) {
+// opts.vwOnly — VWorld 만(치는 동안 저절로 찾기 · 15-mapui D→). OpenStreetMap(Nominatim)은 이용 규칙이
+// 입력하는 대로 찾기(자동 완성)를 막으므로 사람이 눌렀을 때만 부른다. 키가 없거나 오류면 빈 목록.
+async function geoSearch(q, opts) {
   const raw = String(q || '').trim();
   if (!raw) return [];
   const direct = geoParseLatLon(raw);
   if (direct) return [direct];
   const key = vworldKey();
-  const ck = (key ? 'vw:' : 'osm:') + raw;
+  const vwOnly = !!(opts && opts.vwOnly);
+  if (vwOnly && !key) return [];
+  const ck = (vwOnly ? 'vwo:' : key ? 'vw:' : 'osm:') + raw;
   if (_geoCache.has(ck)) return _geoCache.get(ck);
 
   const pq = geoParseQuery(raw);
@@ -253,6 +257,12 @@ async function geoSearch(q) {
     }
   }
 
+  if (vwOnly) {
+    if (vwErr) return [];
+    out = _geoDedupe(out);
+    _geoCache.set(ck, out);
+    return out;
+  }
   // ② OpenStreetMap — 키가 없거나 VWorld 가 못 찾았을 때, 그리고 지명 검색은 함께
   if (!out.length || pq.kind === 'text') {
     let osm = [];

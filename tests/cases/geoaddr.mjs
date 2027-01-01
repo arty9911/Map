@@ -198,6 +198,32 @@ export async function run(page, t) {
   t.ok(empty.eff === '' && /꺼짐/.test(empty.label), `기본 키가 비어 있으면 꺼짐으로 보인다 (${empty.label})`);
   await page.evaluate(v => { VW_DEFAULT_KEY = v; }, realDefault);
 
+  // ── ⑧ D→ 검색창 — 치는 동안 VWorld 로 저절로(OpenStreetMap 은 부르지 않는다 · 2026-12) ──
+  await page.evaluate(() => localStorage.setItem('vworldKey', 'TESTKEY'));
+  await page.evaluate(m => eval(m), MOCK({
+    vwSearch: { response: { status: 'OK', result: { items: [
+      { title: '춘천시청', address: { road: '강원특별자치도 춘천시 시청길 11', parcel: '' }, point: { x: '127.7298', y: '37.8813' } } ] } } },
+    nom: { '*': [{ display_name: '가짜', lat: '1', lon: '1' }] },
+  }));
+  await page.evaluate(() => { S.wps = []; S.awp = -1; S.fwp = -1; S.dtoLive = false; dtoOpen(); });
+  await page.fill('#dto-q', '춘천시청');
+  await page.waitForTimeout(1300);
+  const au = await page.evaluate(() => ({
+    rows: [...document.querySelectorAll('#dto-geo-auto .dto-row')].map(r => r.textContent),
+    nom: window.__seen.some(u => u.includes('nominatim')), vw: window.__seen.filter(u => u.includes('api.vworld.kr')).length,
+    ph: document.getElementById('dto-q').placeholder, more: !!document.querySelector('#dto-res .dto-geo') }));
+  t.ok(au.rows.length >= 1 && /춘천시청/.test(au.rows[0]), `치고 멈추면 주소 · 장소를 저절로 찾아 보인다 (${au.rows.length}곳)`);
+  t.ok(!au.nom && au.vw >= 1, '저절로 찾을 때는 VWorld 만 — OpenStreetMap(자동 완성 금지)은 부르지 않는다');
+  t.ok(au.more && /주소/.test(au.ph), `'더 찾기' 줄은 그대로 · 안내 글에 '주소' (${au.ph})`);
+  await page.click('#dto-geo-auto .dto-row');
+  await page.waitForTimeout(200);
+  t.ok(await page.evaluate(() => S.dtoLive && S.awp >= 0 && Math.abs(S.wps[S.awp].lat - 37.8813) < 1e-3), '고르면 그 자리로 D→');
+  // 빠르게 고쳐 치면 앞 글자 결과는 버린다 · 키가 꺼져 있으면 부르지 않는다
+  const off = await page.evaluate(async () => { localStorage.setItem('vworldKey', 'off'); window.__seen = []; _geoCache.clear();
+    const r = await geoSearch('아무 곳', { vwOnly: true }); return { n: r.length, calls: window.__seen.length }; });
+  t.ok(off.n === 0 && off.calls === 0, 'VWorld 가 꺼져 있으면 저절로 찾기는 아무 데도 묻지 않는다');
+  await page.evaluate(() => { try { uiSheetClose(); } catch (e) {} S.wps = []; S.awp = -1; S.dtoLive = false; updateWpMarkers(); });
+
   // 뒷정리
   await page.evaluate(() => { localStorage.removeItem('vworldKey'); delete window.fetch; _geoCache.clear(); closeGeoSearch(); });
 }
