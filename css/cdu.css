@@ -287,29 +287,27 @@
         #mainContentArea { flex: 1; display: flex; flex-direction: column; padding: 7px; overflow-y: auto; }
 
         /* Common Buttons with enhanced active states for touch feedback */
-        .item-btn { height: 35px; background: var(--btn-grad); border: var(--border-3d);
-            color: white; font-size: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; border-radius: 4px; position: relative; text-align: center;
+        .item-btn { height: 35px; background: #1b2633;
+            color: white; font-size: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; border-radius: 10px; position: relative; text-align: center;
             transition: transform 0.05s, background 0.1s;
         }
-        .item-btn { border-top-color: #5a5a5a; border-bottom-color: #222; box-shadow: 0 2px 3px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.1); }
         .item-btn:active {
-            background: linear-gradient(to bottom, #555, #222, #111);
-            transform: scale(0.96); border-color: #2fe0e0;
+            background: #2a3a4c;
+            transform: scale(0.96);
         }
 
         /* Numpad with optimized touch targets */
         .input-row { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 10px 0 20px 0; }
-        .freq-box-main { width: 120px; height: 40px; background: #000; border: 1.5px solid #555; border-radius: 4px; color: var(--text-green); font-size: 22px; display: flex; align-items: center; justify-content: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+        .freq-box-main { width: 120px; height: 45px; background: #05080c; border-radius: 10px; color: var(--text-green); font-size: 22px; display: flex; align-items: center; justify-content: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
         .numpad-grid { display: grid; grid-template-columns: repeat(3, 65px); gap: 12px; justify-content: center; }
 
         .num-circle {
             width: 55px; height: 55px; /* Increased touch target */
-            background: radial-gradient(circle at 30% 30%, #444, #111); border: 0.7px solid #555; border-radius: 50%; color: white; font-size: 18px; font-weight: bold; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 3px 5px rgba(0,0,0,0.6);
+            background: #1b2633; border-radius: 50%; color: white; font-size: 18px; font-weight: bold; display: flex; align-items: center; justify-content: center; cursor: pointer;
             transition: transform 0.05s, background 0.1s;
         }
         .num-circle:active {
-            background: radial-gradient(circle at 30% 30%, #666, #222);
-            box-shadow: inset 0 3px 6px rgba(0,0,0,0.8);
+            background: #2a3a4c;
             transform: scale(0.95);
         }
 

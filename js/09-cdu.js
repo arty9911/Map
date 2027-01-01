@@ -441,7 +441,7 @@ function act(name, ...args) {
       try { t = _sunTimes(_UV.sunLat, _UV.sunLon, new Date()); } catch(e) { _swallow(e); }
       if (!t) return `<div style="color:#e8a;font-size:11px;padding:8px 4px;">계산할 수 없습니다.</div>`;
       const hm = d => d ? String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') : '--:--';
-      const R = (l, v, c) => `<div style="display:flex;justify-content:space-between;padding:4px 6px;border-bottom:1px solid #12212c;">` +
+      const R = (l, v, c) => `<div style="display:flex;justify-content:space-between;padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.05);">` +
         `<span style="color:#6a8494;font-size:10px;">${l}</span>` +
         `<span style="color:${c||'#dfeaf2'};font-size:13px;font-weight:bold;">${v}</span></div>`;
       let dayTxt = '--';
@@ -451,7 +451,7 @@ function act(name, ...args) {
       }
       const today = new Date();
       const dstr = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
-      return `<div style="border:1px solid #223a4a;border-radius:6px;background:#08131c;padding:2px 6px;">` +
+      return `<div class="cdu-card" style="padding:2px 6px;">` +
         R('날짜 (현지)', dstr, '#00e5ff') +
         R('시민박명 시작', hm(t.dawn), '#ffd54f') +
         R('일출', hm(t.rise), '#ffb74d') +
@@ -466,12 +466,12 @@ function act(name, ...args) {
     // MGRS · UTM 을 넣어 가려면 D→ · 주소 찾기 칸에 그대로 넣는다.
     function _coordHereHtml() {
       if (!Number.isFinite(S.lat) || !Number.isFinite(S.lon)) return '';
-      const R = (l, v, on) => `<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 6px;border-bottom:1px solid #12212c;${on ? 'background:#00303c;' : ''}">` +
+      const R = (l, v, on) => `<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.05);${on ? 'background:#00303c;' : ''}">` +
         `<span style="color:${on ? '#00e5ff' : '#6a8494'};font-size:10px;white-space:nowrap;">${on ? '● ' : ''}${l}</span><span class="cdu-here-${l}" style="color:${on ? '#00e5ff' : '#dfeaf2'};font-size:12px;font-weight:bold;text-align:right;">${v || '—'}</span></div>`;
-      const chip = k => `<span class="cdu-csys${coordSys === k ? ' on' : ''}" data-act="setUnitSet" data-arg='["coord","${k}"]' style="cursor:pointer;padding:3px 9px;border-radius:4px;font-size:11px;font-weight:bold;` +
-        `border:1px solid ${coordSys === k ? '#00e5ff' : '#3a4653'};background:${coordSys === k ? '#00303c' : '#161c23'};color:${coordSys === k ? '#00e5ff' : '#8a97a5'};">${COORD_SYS[k]}</span>`;
+      const chip = k => `<span class="cdu-csys${coordSys === k ? ' on' : ''}" data-act="setUnitSet" data-arg='["coord","${k}"]' style="cursor:pointer;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:bold;` +
+        `background:${coordSys === k ? '#0c3a46' : '#1b2633'};color:${coordSys === k ? '#00e5ff' : '#a9b6c3'};">${COORD_SYS[k]}</span>`;
       return `<div class="cdu-rule">── 지금 자리 ─────────────</div>` +
-        `<div style="border:1px solid #223a4a;border-radius:6px;background:#08131c;padding:2px 6px;">` +
+        `<div class="cdu-card" style="padding:2px 6px;">` +
         R('DD', coordFmt(S.lat, S.lon, 'dd'), coordSys === 'dd') + R('DM', coordFmt(S.lat, S.lon, 'ddm'), coordSys === 'ddm') +
         R('DMS', coordFmt(S.lat, S.lon, 'dms'), coordSys === 'dms') + R('MGRS', coordFmtMgrs(S.lat, S.lon), coordSys === 'mgrs') +
         R('UTM', coordFmtUtm(S.lat, S.lon), false) + `</div>` +
@@ -492,7 +492,7 @@ function act(name, ...args) {
       } catch (e) { _swallow(e); return ''; }
       const lvC = { bright: '#9ccc65', mid: '#ffd54f', dark: '#ff8a65', twilight: '#90a4ae' };
       return `<div class="cdu-sec">MOON (오늘)</div>` +
-        `<div style="border:1px solid #223a4a;border-radius:6px;background:#08131c;padding:2px 6px;">` +
+        `<div class="cdu-card" style="padding:2px 6px;">` +
         R('월출', mt.up ? '종일 떠 있음' : mt.down ? '뜨지 않음' : hm(mt.rise), '#e0e0e0') +
         R('월몰', mt.up || mt.down ? '—' : hm(mt.set), '#b0bec5') +
         R('월령 · 모양', `${I.age.toFixed(1)}일 · ${moonPhaseName(I)}`, '#fff59d') +
@@ -656,12 +656,12 @@ function act(name, ...args) {
       if (utilTab === 'MENU') {
         title.innerText = '도구';
         container.innerHTML =
-          `<div style="color:#556;font-size:10px;letter-spacing:1px;margin:2px 0 6px;">기능을 선택하세요</div>` +
+          `<div style="color:#93a1b0;font-size:11px;margin:2px 0 6px;">기능을 선택하세요</div>` +
           _UMENU.map(it =>
-            `<div data-act="utilOpen" data-arg='["${it.id}"]' style="display:flex;align-items:center;justify-content:space-between;` +
-              `padding:10px 10px;margin-bottom:5px;border:1px solid #1e3a4a;border-radius:5px;background:#0a1620;cursor:pointer;">` +
+            `<div class="cdu-card" data-act="utilOpen" data-arg='["${it.id}"]' style="display:flex;align-items:center;justify-content:space-between;` +
+              `padding:10px 12px;cursor:pointer;">` +
               `<div><div style="color:#00e5ff;font-size:12px;font-weight:bold;">${it.name}</div>` +
-              `<div style="color:#567;font-size:10px;margin-top:1px;">${it.sub}</div></div>` +
+              `<div style="color:#8a97a5;font-size:10px;margin-top:1px;">${it.sub}</div></div>` +
               `<div style="color:#0090b0;font-size:14px;">›</div></div>`
           ).join('');
         footer.innerHTML = cduFooter("switchMode('HOME')");
@@ -672,21 +672,21 @@ function act(name, ...args) {
       title.innerText = '도구 — ' + page.title;
 
       // 목록으로 돌아가기 버튼
-      const backToMenu = `<div data-act="utilOpen" data-arg='["MENU"]' style="display:inline-flex;align-items:center;gap:4px;` +
-        `padding:5px 10px;margin-bottom:7px;border:1px solid #2a4a5a;border-radius:4px;background:#0a1620;color:#00e5ff;` +
-        `font-size:10px;font-weight:bold;cursor:pointer;">☰ 목록</div>`;
+      const backToMenu = `<div class="cdu-btn" data-act="utilOpen" data-arg='["MENU"]' style="display:inline-flex;align-items:center;gap:4px;` +
+        `padding:6px 12px;margin-bottom:7px;color:#00e5ff;` +
+        `font-size:11px;font-weight:bold;cursor:pointer;">☰ 목록</div>`;
 
       // Tappable field row
       const ROW = (fld, answer) => {
         const c = _UF[fld], isAct = !answer && utilActive === fld;
         const val = (isAct && utilInput) ? utilInput : _UV[fld].toFixed(c.dec);
-        const bg = answer ? '#0d2230' : (isAct ? '#001e28' : 'transparent');
-        const bd = answer ? '#00e5ff' : (isAct ? '#00e5ff' : '#1a1a1a');
+        const bg = answer || isAct ? '#0d2a33' : '#141c26';
+        const bd = isAct ? '#00e5ff' : 'transparent';   // 지금 넣는 칸만 테두리
         const vc = answer ? '#00e5ff' : (isAct ? '#00e5ff' : '#aaa');
         const click = answer ? '' : `data-act="utilFocus" data-arg='["${fld}"]'`;
-        return `<div ${click} style="` +
+        return `<div class="ut-row" ${click} style="` +
           `display:flex;align-items:center;justify-content:space-between;` +
-          `padding:7px 8px;border-radius:4px;cursor:${answer?'default':'pointer'};margin-bottom:3px;` +
+          `padding:7px 10px;border-radius:10px;cursor:${answer?'default':'pointer'};margin-bottom:3px;` +
           `background:${bg};border:1px solid ${bd};">` +
           `<span style="color:${answer?'#8fb8bf':'#8a97a5'};font-size:10px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;letter-spacing:0.5px;">${c.label}</span>` +
           `<span style="color:${vc};font-size:14px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;font-weight:bold;letter-spacing:1px;">` +
@@ -718,18 +718,18 @@ function act(name, ...args) {
           `<div id="vnav-readout">${_vnavReadoutHtml()}</div>`;
       } else if (page.sun) {
         fieldsHtml =
-          `<div data-act="utilSunHere" style="display:inline-flex;align-items:center;gap:4px;` +
-            `padding:5px 10px;margin-bottom:7px;border:1px solid #2a4a5a;border-radius:4px;background:#0a1620;` +
-            `color:#00e5ff;font-size:10px;font-weight:bold;cursor:pointer;">📍 현재 위치 사용</div>` +
+          `<div class="cdu-btn" data-act="utilSunHere" style="display:inline-flex;align-items:center;gap:4px;` +
+            `padding:6px 12px;margin-bottom:7px;` +
+            `color:#00e5ff;font-size:11px;font-weight:bold;cursor:pointer;">📍 현재 위치 사용</div>` +
           `<div class="cdu-sec first">POSITION (값 입력 후 ENT)</div>` +
           ROW('sunLat') + ROW('sunLon') +
           `<div class="cdu-sec">SUN (오늘)</div>` +
           _sunReadoutHtml();
       } else if (page.tas) {
         fieldsHtml =
-          `<div data-act="utilTasHere" style="display:inline-flex;align-items:center;gap:4px;` +
-            `padding:5px 10px;margin-bottom:7px;border:1px solid #2a4a5a;border-radius:4px;background:#0a1620;` +
-            `color:#00e5ff;font-size:10px;font-weight:bold;cursor:pointer;">✈ 현재 비행상태 사용</div>` +
+          `<div class="cdu-btn" data-act="utilTasHere" style="display:inline-flex;align-items:center;gap:4px;` +
+            `padding:6px 12px;margin-bottom:7px;` +
+            `color:#00e5ff;font-size:11px;font-weight:bold;cursor:pointer;">✈ 현재 비행상태 사용</div>` +
           `<div class="cdu-sec first">CONDITION (값 입력 후 ENT)</div>` +
           ROW('tasPA') + ROW('tasOAT') +
           `<div class="cdu-sec">SPEED (어느 쪽이든 넣으면 나머지가 나온다)</div>` +
@@ -744,8 +744,8 @@ function act(name, ...args) {
           page.answers.map(f => ROW(f, true)).join('');
       } else if (page.fuel) {
         fieldsHtml =
-          `<div data-act="utilFuelDensity" style="display:flex;align-items:center;justify-content:space-between;` +
-            `padding:6px 8px;margin-bottom:6px;border:1px solid #2a4a6a;border-radius:4px;background:#0a1420;cursor:pointer;">` +
+          `<div class="cdu-card" data-act="utilFuelDensity" style="display:flex;align-items:center;justify-content:space-between;` +
+            `padding:8px 10px;cursor:pointer;">` +
             `<span style="color:#88aacc;font-size:10px;">Fuel Type</span>` +
             `<span style="color:#8ac6ff;font-size:12px;font-weight:bold;">${_FUELS[fuelTypeIdx].name} · ${fuelLbGal.toFixed(1)} lb/gal ⟳</span></div>` +
           page.fields.map(f => ROW(f)).join('');
@@ -758,30 +758,29 @@ function act(name, ...args) {
       const dispVal = utilInput || (cfg ? _UV[utilActive].toFixed(cfg.dec) : '0');
       // 주파수 입력창과 동일한 둥근(원형) 버튼 스타일 — 절반 크기(36px)로 축소
       const CB = `display:flex;align-items:center;justify-content:center;width:36px;height:36px;` +
-        `background:radial-gradient(circle at 30% 30%, #444, #111);border:0.7px solid #555;border-radius:50%;` +
-        `box-shadow:0 2px 4px rgba(0,0,0,0.55);cursor:pointer;user-select:none;` +
+        `background:#1b2633;border-radius:50%;cursor:pointer;user-select:none;` +
         `font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;font-weight:bold;color:#00e5ff;font-size:14px;`;
       // CLR/ENT는 키패드 우측에 세로 배치 → 높이 축소(한 화면에 들어오도록)
       const PBc = `display:flex;align-items:center;justify-content:center;flex:1;border-radius:12px;cursor:pointer;user-select:none;` +
         `font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;font-weight:bold;font-size:13px;`;
       const numpadHtml =
-        `<div style="background:#050f14;border:1px solid #1a1a1a;border-radius:9px;padding:7px;margin-top:6px;">` +
-          `<div id="unp-disp" style="background:#000;border:1.5px solid #333;border-radius:7px;` +
+        `<div style="padding:7px 0;margin-top:6px;">` +
+          `<div id="unp-disp" style="background:#05080c;border-radius:10px;` +
             `color:#00e5ff;font-size:17px;text-align:right;padding:4px 10px;margin-bottom:6px;` +
             `font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;min-height:26px;display:flex;align-items:center;justify-content:flex-end;` +
             `letter-spacing:1px;">${dispVal}</div>` +
           `<div style="display:flex;gap:6px;justify-content:center;align-items:stretch;">` +
             `<div style="display:grid;grid-template-columns:repeat(3,36px);gap:6px;">` +
               ['7','8','9','4','5','6','1','2','3'].map(n =>
-                `<div style="${CB}" data-act="utilNumKey" data-arg='["${n}"]'>${n}</div>`
+                `<div class="ut-key" style="${CB}" data-act="utilNumKey" data-arg='["${n}"]'>${n}</div>`
               ).join('') +
-              `<div style="${CB}color:#aaa;" data-act="utilNumKey" data-arg='["±"]'>±</div>` +
-              `<div style="${CB}" data-act="utilNumKey" data-arg='["0"]'>0</div>` +
-              `<div style="${CB}color:#aaa;" data-act="utilNumKey" data-arg='["."]'>.</div>` +
+              `<div class="ut-key" style="${CB}color:#aaa;" data-act="utilNumKey" data-arg='["±"]'>±</div>` +
+              `<div class="ut-key" style="${CB}" data-act="utilNumKey" data-arg='["0"]'>0</div>` +
+              `<div class="ut-key" style="${CB}color:#aaa;" data-act="utilNumKey" data-arg='["."]'>.</div>` +
             `</div>` +
             `<div style="display:flex;flex-direction:column;gap:6px;width:54px;">` +
-              `<div style="${PBc}background:#2a0e0e;color:#ff6666;border:1px solid #663333;" data-act="utilNumKey" data-arg='["CLR"]'>CLR</div>` +
-              `<div style="${PBc}background:#00252e;color:#00e5ff;border:1px solid #00e5ff;" data-act="utilNumKey" data-arg='["ENT"]'>ENT</div>` +
+              `<div class="ut-key" style="${PBc}background:#3a171a;color:#ff9a92;" data-act="utilNumKey" data-arg='["CLR"]'>CLR</div>` +
+              `<div class="ut-key" style="${PBc}background:#0c3a46;color:#7df0ff;" data-act="utilNumKey" data-arg='["ENT"]'>ENT</div>` +
             `</div>` +
           `</div>` +
         `</div>`;
@@ -924,9 +923,9 @@ function act(name, ...args) {
         const _r = navRadios[_navSelTarget === 'nav2' ? 'NAV2' : 'NAV1'] || {}, cur = { id: _r.id, act: _r.freq };
         // 한 줄 = 한 표지소. VOR 은 하늘색, 로컬라이저는 분홍(지도 심볼과 같은 색).
         const row = (id, name, freq, col) => {
-            const sel = (id === cur.id) ? 'border-color:#00e5ff;background:#03202a;' : '';
-            return `<div data-act="pickNavVor" data-arg='["${id}"]' style="display:grid;grid-template-columns:56px 1fr 64px;align-items:center;gap:8px;
-                padding:9px 10px;margin-bottom:6px;border:1px solid #234;border-radius:6px;cursor:pointer;${sel}">
+            const sel = (id === cur.id) ? ' on' : '';
+            return `<div class="cdu-card${sel}" data-act="pickNavVor" data-arg='["${id}"]' style="display:grid;grid-template-columns:56px 1fr 64px;align-items:center;gap:8px;
+                padding:10px 12px;cursor:pointer;">
                 <span style="color:#fff;font-weight:bold;font-size:13px;">${id}</span>
                 <span style="color:#9fb4c8;font-size:11px;">${name}</span>
                 <span style="color:${col};font-weight:bold;font-size:12px;text-align:right;">${freq}</span>
@@ -949,8 +948,8 @@ function act(name, ...args) {
                 &nbsp;·&nbsp;명칭을 선택하거나 아래 버튼으로 주파수를 직접 입력하세요.
                 <br><span style="color:#6a8494;">로컬라이저는 여러 공항이 같은 주파수를 씁니다 —
                 주파수만 넣으면 <b>가장 가까운 국</b>이 잡힙니다.</span></div>
-            <div data-act="switchMode" data-arg='["NAV_INPUT","${_navSelTarget}"]' style="text-align:center;padding:9px;margin-bottom:10px;
-                border:1px solid #b8860b;border-radius:6px;color:#facc15;font-weight:bold;font-size:12px;cursor:pointer;">⌨ 직접 주파수 입력</div>
+            <div class="cdu-btn" data-act="switchMode" data-arg='["NAV_INPUT","${_navSelTarget}"]' style="text-align:center;padding:10px;margin-bottom:10px;
+                color:#facc15;font-weight:bold;font-size:12px;cursor:pointer;">⌨ 직접 주파수 입력</div>
             ${rows}
         </div>`;
         footer.innerHTML = cduFooter("switchMode('NAVRADIO')");
@@ -1019,12 +1018,12 @@ function act(name, ...args) {
     function renderCctvScreen(container, footer, title) {
         title.innerText = 'CCTV';
         const item = (label, url, desc) => `<a href="${url}" target="_blank" style="text-decoration:none;display:block;">` +
-            `<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 12px;margin-bottom:9px;border:1px solid #1e3a4a;border-radius:6px;background:#0a1620;">` +
+            `<div class="cdu-card" style="display:flex;align-items:center;justify-content:space-between;padding:14px 12px;">` +
             `<div><div style="color:#00e5ff;font-size:14px;font-weight:bold;">${label}</div>` +
-            `<div style="color:#567;font-size:10px;margin-top:2px;">${desc}</div></div>` +
+            `<div style="color:#8a97a5;font-size:10px;margin-top:2px;">${desc}</div></div>` +
             `<div style="color:#0090b0;font-size:16px;">↗</div></div></a>`;
         container.innerHTML = `<div style="padding:10px 6px;">` +
-            `<div style="color:#556;font-size:10px;letter-spacing:1px;margin-bottom:8px;">CCTV를 선택하세요 (외부 사이트)</div>` +
+            `<div style="color:#93a1b0;font-size:11px;margin-bottom:8px;">CCTV를 선택하세요 (외부 사이트)</div>` +
             item('바다 CCTV', 'https://www.badatime.com/cctv', '연안·해상 CCTV (바다타임)') +
             item('국립공원 CCTV', 'https://m.knps.or.kr/main/menuctrl.do?menuNo=10', '국립공원 탐방로 실시간 CCTV') +
             item('독도/울릉도', 'https://www.ulleung.go.kr/live/index.do', '울릉군 실시간 CCTV') +
@@ -1043,15 +1042,15 @@ function act(name, ...args) {
           .map(({ a, i }) => {
             const mil = a.pub ? '' : ` <span style="color:#ff8a65;font-size:10px;">군</span>`;
             return `
-            <div data-act="openAirfield" data-arg='[${i}]' style="display:grid;grid-template-columns:1fr 52px 64px;align-items:center;gap:6px;
-                padding:9px 10px;margin-bottom:5px;border:1px solid #234;border-radius:6px;cursor:pointer;">
+            <div class="cdu-card" data-act="openAirfield" data-arg='[${i}]' style="display:grid;grid-template-columns:1fr 52px 64px;align-items:center;gap:6px;
+                padding:10px 12px;cursor:pointer;">
               <span style="color:#fff;font-weight:bold;font-size:13px;">${a.name}${a.code ? ` <span style="color:#7fe0c0;font-size:10px;">(${_afldIcao(a)})</span>` : ''}${mil}</span>
               <span style="color:#00e5ff;font-size:11px;text-align:right;">${a.elev != null ? uAlt(a.elev) : '-'}</span>
               <span style="color:#9fb4c8;font-size:10px;text-align:right;">${(a.rwy || '').split(' ')[0]}</span>
             </div>`;
         }).join('');
-        const allBtn = `<div data-act="afldToggleAll" style="cursor:pointer;padding:6px 14px;border-radius:6px;font-weight:bold;font-size:12px;
-            border:1px solid ${_afldUnlocked ? '#ff8a65' : '#4a90d9'};color:${_afldUnlocked ? '#ff8a65' : '#7ab8f5'};">${_afldUnlocked ? 'ALL ✓' : 'ALL'}</div>`;
+        const allBtn = `<div class="cdu-btn" data-act="afldToggleAll" style="cursor:pointer;padding:8px 14px;font-weight:bold;font-size:12px;
+            color:${_afldUnlocked ? '#ff8a65' : '#7ab8f5'};">${_afldUnlocked ? 'ALL ✓' : 'ALL'}</div>`;
         container.innerHTML = `<div style="padding:8px 6px;overflow-y:auto;height:100%;">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px;">
               <div style="color:#9fb4c8;font-size:10px;">국내 비행장 주파수 · VOR · ILS · RWY · 표고 (2022.1)${_afldUnlocked ? '' : ' · <span style="color:#ffab91;">AIP 공개 공항만</span>'}</div>
@@ -1065,7 +1064,7 @@ function act(name, ...args) {
         const a = list[_afldIdx];
         if (!a || (!_afldUnlocked && !a.pub)) { switchMode('AIRFIELD'); return; }
         title.innerText = a.name + (a.code ? ` (${_afldIcao(a)})` : '');
-        const row = (lbl, val, color) => `<div style="display:grid;grid-template-columns:74px 1fr;gap:8px;padding:7px 4px;border-bottom:1px solid #1a2a38;">
+        const row = (lbl, val, color) => `<div style="display:grid;grid-template-columns:74px 1fr;gap:8px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.05);">
             <span style="color:#7a90a4;font-size:11px;font-weight:bold;">${lbl}</span>
             <span style="color:${color || '#e6eef6'};font-size:12px;line-height:1.45;word-break:break-all;">${val || '-'}</span></div>`;
         // 주파수 필드는 탭 튜닝 링크로 변환
@@ -1074,28 +1073,28 @@ function act(name, ...args) {
         let msg;
         if (_afldPending) {
             const f = _afldPending.freq, isCom = _afldPending.type === 'COM';
-            const btn = (id, label, col) => `<span ${act('afldPutNav', f, id)} style="cursor:pointer;padding:6px 14px;border-radius:5px;font-weight:bold;font-size:12px;border:1px solid ${col};color:${col};">${label}</span>`;
-            msg = `<div style="background:#0a1626;border:1px solid #2a4a7a;border-radius:6px;padding:8px;margin-bottom:8px;">
+            const btn = (id, label, col) => `<span ${act('afldPutNav', f, id)} class="cdu-btn" style="cursor:pointer;padding:6px 14px;font-weight:bold;font-size:12px;color:${col};">${label}</span>`;
+            msg = `<div class="cdu-card on" style="padding:10px 12px;">
                 <div style="color:#cfe0f0;font-size:11px;margin-bottom:7px;"><b style="color:${isCom ? '#8fe6c8' : '#9fd0ff'};">${f}</b> — 어느 라디오에 넣을까요?</div>
                 <div style="display:flex;gap:8px;align-items:center;">
                     ${btn('nav1','NAV1','#9fd0ff') + btn('nav2','NAV2','#9fd0ff')}
-                    <span data-act="afldCancelPick" style="cursor:pointer;padding:6px 12px;border-radius:5px;font-size:12px;border:1px solid #555;color:#aaa;">취소</span>
+                    <span class="cdu-btn" data-act="afldCancelPick" style="cursor:pointer;padding:6px 12px;font-size:12px;color:#aaa;">취소</span>
                 </div></div>`;
         } else if (_afldMsg) {
-            msg = `<div style="background:#062a1c;border:1px solid #0a6;border-radius:5px;color:#4ade80;font-size:11px;font-weight:bold;padding:6px 8px;margin-bottom:8px;">✓ ${_afldMsg}${/메모/.test(_afldMsg) ? '' : ' 튜닝됨'}</div>`;
+            msg = `<div style="background:#0d3521;border-radius:10px;color:#4ade80;font-size:11px;font-weight:bold;padding:6px 8px;margin-bottom:8px;">✓ ${_afldMsg}${/메모/.test(_afldMsg) ? '' : ' 튜닝됨'}</div>`;
         } else {
             msg = `<div style="color:#7a90a4;font-size:10px;margin-bottom:8px;">파란(NAV) 주파수를 누르면 NAV1/NAV2 로 튜닝 · 초록(COM) 주파수를 누르면 주파수 메모에 남깁니다 (UHF 제외).</div>`;
         }
         container.innerHTML = `<div style="padding:8px 8px;overflow-y:auto;height:100%;">
             ${msg}
-            ${row('표고', a.elev != null ? uAlt(a.elev) : '-', '#00e5ff')}
+            <div class="cdu-card">${row('표고', a.elev != null ? uAlt(a.elev) : '-', '#00e5ff')}
             ${row('RWY', a.rwy)}
             ${frow('TWR', a.twr, '#8fe6c8')}
             ${frow('APP', a.app)}
             ${frow('GND', a.gnd)}
             ${frow('VOR/ATIS', a.vor, '#ffd54f')}
             ${frow('ILS(LLZ)', a.ils, '#9fd0ff')}
-            ${a.note ? row('비고', a.note, '#c8b0ff') : ''}
+            ${a.note ? row('비고', a.note, '#c8b0ff') : ''}</div>
         </div>`;
         footer.innerHTML = cduFooter("switchMode('AIRFIELD')");
     }

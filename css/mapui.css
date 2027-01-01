@@ -303,33 +303,30 @@ details.br-sec.lv-bad { border-color: #5a2a2a; } details.br-sec.lv-warn { border
 .br-grp { margin: 2px 0; } .br-grp > summary { cursor: pointer; color: #cdd6df; font-size: 11px; padding: 2px 0; }
 .br-grp > summary b { color: #8ac6ff; margin-left: 3px; } .br-grp .br-li { padding-left: 10px; }
 .set-grp { margin-bottom: 6px; }
-.set-gh { display: flex; align-items: center; gap: 6px; padding: 7px 8px; margin-bottom: 5px; cursor: pointer; border-radius: 5px;
-  background: linear-gradient(to bottom, #14202b, #0b131b); border: 1px solid #22303d; }
-.set-gh span { flex: 1; color: #8ac6ff; font-size: 12px; font-weight: 800; letter-spacing: .5px; }
-.set-gh i { font-style: normal; color: #6b7a88; font-size: 10px; border: 1px solid #2a3a4a; border-radius: 8px; padding: 0 6px; }
+.set-gh { display: flex; align-items: center; gap: 6px; padding: 9px 4px 7px; cursor: pointer; }
+.set-gh span { flex: 1; color: #f2f6fa; font-size: 14px; font-weight: 650; }
+.set-gh i { font-style: normal; color: #93a1b0; font-size: 10px; background: #1b2633; border-radius: 8px; padding: 1px 7px; }
 .set-gh b { color: #6b7a88; font-size: 11px; }
 .set-grp.shut .set-gb { display: none; }
-.set-sub { color: #556; font-size: 10px; letter-spacing: 1px; margin: 2px 0 5px; }
+.set-sub { color: #93a1b0; font-size: 11px; font-weight: 600; margin: 2px 0 5px; }
 /* 설정 줄(09-cdu renderSettingsScreen) — 켜고 끄기(.on) · 누르기(.act) · 단위 고르기(.uni) */
-.st-back { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; margin-bottom: 8px; border: 1px solid #2a4a5a; border-radius: 4px; background: #0a1620; color: #00e5ff; font-size: 10px; font-weight: bold; cursor: pointer; }
-.st-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 10px; margin-bottom: 5px; border: 1px solid #1e2630; border-radius: 5px; background: #0a1116; cursor: pointer; }
-.st-row.on { border-color: #00e5ff66; }
-.st-row.act { border-color: #2a3a4a; background: #0a1420; }
-.st-row.uni { padding: 8px 10px; cursor: default; }
+.st-back { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; margin-bottom: 8px; border-radius: 10px; background: #1b2633; color: #00e5ff; font-size: 11px; font-weight: bold; cursor: pointer; }
+.st-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; margin-bottom: 7px; border-radius: 14px; background: #141c26; cursor: pointer; }
+.st-row.uni { cursor: default; }
 .st-l { color: #cdd6df; font-size: 12px; font-weight: bold; }
 .st-row.act .st-l { color: #8ac6ff; }
-.st-s { color: #567; font-size: 10px; margin-top: 1px; }
-.st-sw { flex: 0 0 auto; width: 46px; height: 22px; border-radius: 11px; background: #20262e; border: 1px solid #3a4653; position: relative; }
-.st-sw::after { content: ''; position: absolute; top: 1px; left: 1px; width: 18px; height: 18px; border-radius: 50%; background: #6b7683; }
-.st-row.on .st-sw { background: #00485a; border-color: #00e5ff; }
+.st-s { color: #8a97a5; font-size: 10px; margin-top: 1px; }
+.st-sw { flex: 0 0 auto; width: 46px; height: 22px; border-radius: 11px; background: #2a3644; border: 1px solid transparent; position: relative; }
+.st-sw::after { content: ''; position: absolute; top: 1px; left: 1px; width: 18px; height: 18px; border-radius: 50%; background: #93a1b0; }
+.st-row.on .st-sw { background: #00596b; }
 .st-row.on .st-sw::after { left: auto; right: 1px; background: #00e5ff; }
 .st-go { color: #4a7aaa; font-size: 14px; }
 .st-warn { color: #ffab40; }
 .st-opts { display: flex; gap: 4px; }
-.st-opt { cursor: pointer; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: bold; border: 1px solid #3a4653; background: #161c23; color: #8a97a5; }
-.st-opts.many .st-opt { padding: 4px 8px; }
-.st-opt.on { border-color: #00e5ff; background: #00303c; color: #00e5ff; }
-.set-hchip { display: inline-block; margin: 4px 6px 0 0; padding: 3px 9px; border: 1px solid #2a4a5a; border-radius: 10px; color: #8ac6ff; font-size: 10px; cursor: pointer; }
+.st-opt { cursor: pointer; padding: 5px 12px; border-radius: 8px; font-size: 11px; font-weight: bold; background: #1f2b39; color: #a9b6c3; }
+.st-opts.many .st-opt { padding: 5px 8px; }
+.st-opt.on { background: #0c3a46; color: #00e5ff; }
+.set-hchip { display: inline-block; margin: 4px 6px 0 0; padding: 4px 10px; background: #1b2633; border-radius: 10px; color: #8ac6ff; font-size: 10px; cursor: pointer; }
 /* ── 선회 방식 · 고도 보정 (13-turn · 13-gpsalt) ── */
 .wpt-fly { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 .wpt-fly > span { color: #6a8494; font-size: 10px; letter-spacing: .5px; flex: 0 0 100%; }
