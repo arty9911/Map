@@ -39898,7 +39898,7 @@ var FB_T='skycompass-93089f9b/feedback/v1';
 var FB_KEYS={
 pub:'BLXF03kKst41hNyLiJKxv4ki+LBeij6dYj/mClVDTuhgMLpNP5RhCYcPryj54YiboRdlRR6fDxzTFDvvZc3KgK8=',
 sig:'BPWLwGViKcQjxPQGuYbM5H7tBlC7/ikGucfwI72nu2sOOl78qfMRp9T5t71dsys1bxWs1TGz4r1XzOw5+TFou58=',
-lock:{s:'LW7Ot/CMbT1Pey9eOohh+Q==',i:'AuJ9/+KF+Bq/rEO4',n:310000,c:'inl2Q/dLdF8X0ij5ihEOd6IeZxwM2vYEzQ7kcnrI8UlFaLyyB2XwJYNKhujPT5JOF42Usbjw6/2LI1IBUu9d2qfTKM7xGA/BN78BMmRsjVYd5rsMVgIF5Ik730iDz5O/mIQR1BG4blpwNQY/VBNLM3PLb5wxDPuENDOUWyGgH98Ilnuhtp0aPEv+dWjKCkWpK0C5uxiPT8NrLV1xVfYqNVDaMix8WIOWQuSlahsLuogpUZl5In5MVPerQa49+jKMpqkhdI2pL0AyYxYrT7IFg8SAtg40U6buasb+gmoTauTRVjB8IjVQftLycrqBj7KxH6bjxNhMeNuIJPkqbrIqrvKlqLSR87JUzrRyoHVEqek4Ev5qe3bFZmgQB+F2DvfDABJQfxH10+JX6VqNx+KZMsm2JUMphojtHYus3mWRJSL4jsVoRT7MVKEb0aUZKlZYQQ854+xbvm5denXjWuMOpfrCoBlqO1j7QTtt79Ig/240nwQAjiyT5ivZYQKmUZs5uQdszQICvDV5tuYVP4hC'},
+lock:{s:'54NpwuuuHh/tEm/D550/Gg==',i:'8lNFV6+3s4dfOSnl',n:310000,c:'VEWlY1YW90+GlcOTMcxfjdwTCcl4F3MElj5DrkabWs+c0kZC6V8Mef2oRuUZGCUD0fKd+IZjCoMDtwXStEWe/vPFRl8vBKwc/9V5lUtRItBgoPMiW+IUL9gNwURTw1qeyCQxav5xLzCU1rkNm3OPFAZ/HGMNOoRPHlCu1teXHlV2WzduhkWGw6Bneam4NeROt4TZCw+u0vvA23Ayn1Bdj0EmCHMf4LRo3G6SEsn+oEd6RnkXkXEIPZen7X+TLWiO1cCQB+bkP7ANwGsycaEb0IKzl2ygp3NrlFpjd0FSt+FbrPCnDfEaXNIMJF3XYCGOhirZFslh3Kv+nXcwngvjrgCtMB+bF13ThbQ4OM/I/dGK/Luu0F08FuiRNZqXSUALe3iSGARnrcStvETAtzb3tDMCBBvzYY+96oYbx2oBVqQUiE1/Xkd8LK10BoJP3JRs0KJuqtgdPj4CRdNUl/5IV9XJGFPku2xqxyAO9SpifFGNhihbeMbn68J73VXIAvwcGPnf86AfbNS++fHdSYvB'},
 };
 var FB_RELAYS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081'];
 var FB_CATS=['기능 제안','불편 · 개선','오류 · 고장','기타'];
