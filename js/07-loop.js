@@ -193,7 +193,7 @@ function frameStep(ts){
     // 자가치유: PFD가 보이는데 캔버스 크기가 표시영역과 어긋나면 재조정.
     // (풀스크린→분할 복귀 시 레이아웃이 늦게 잡혀 캔버스가 0크기로 남아
     //  PFD가 검게 되는 경우를 감지해 자동 복구)
-    if (_pw && (cvs.width !== _pw.clientWidth || cvs.height !== _pw.clientHeight)) resizePFD();
+    if (_pw && (pfdW !== _pw.clientWidth || pfdH !== _pw.clientHeight)) resizePFD();
     const sig = _pfdSigNow();
     if (pfdLive() || sig !== _pfdSig || now - _pfdPaintLast >= PFD_SAME_MAX_MS - 8) {
       _pfdSig = sig; _pfdPaintLast = now;

@@ -430,8 +430,8 @@ function init(){
   // 요소들도 이제 없다.
   async function onPfdTap(clientX, clientY) {
     const rect = cvs.getBoundingClientRect();
-    const scX  = cvs.width  / rect.width;
-    const scY  = cvs.height / rect.height;
+    const scX  = pfdW / rect.width;    // 판정 상자는 CSS 픽셀(03-pfd resizePFD)
+    const scY  = pfdH / rect.height;
     const px   = (clientX - rect.left) * scX;
     const py   = (clientY - rect.top)  * scY;
 
