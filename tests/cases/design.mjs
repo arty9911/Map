@@ -553,5 +553,25 @@ export async function run(page, t) {
   const tiny = await page.evaluate(() => ({ split: document.body.classList.contains('split-mode'), btn: getComputedStyle(document.getElementById('phone-split-btn')).display }));
   t.ok(!tiny.split && tiny.btn === 'none', '아주 작은 창(긴 변 560px 미만)은 한 창 · 단추도 숨는다');
   await page.evaluate(() => { toggleSplitView(false); navGo('map'); });
+  // 가로 폰 한 창 — 지도를 가장 넓게(정보 줄 · 탭 줄 얇게 · 지도 그림은 양옆 안전영역까지 · 2026-12)
+  await page.setViewportSize({ width: 932, height: 430 });
+  await page.waitForTimeout(400);
+  const wide = await page.evaluate(async () => {
+    const solo = !document.body.classList.contains('split-mode');
+    const r = { solo, db: Math.round(document.getElementById('map-databar').getBoundingClientRect().height),
+      tab: Math.round(document.querySelector('#phone-bar button[data-nav]').getBoundingClientRect().height) };
+    // 노치 흉내(양옆 59px) — 지도 그림만 화면 끝까지, 버튼 줄은 안쪽 그대로, 항공기는 가운데
+    const a = document.getElementById('app'), B = document.body.style;
+    B.setProperty('--sal', '59px'); B.setProperty('--sar', '59px'); a.style.left = a.style.right = '59px';
+    fitAppViewport(); leafMap.setView([S.lat, S.lon], 9, { animate: false }); await new Promise(r => setTimeout(r, 300));
+    const m = document.getElementById('map').getBoundingClientRect(), c = leafMap.latLngToContainerPoint([S.lat, S.lon]);
+    r.mapL = Math.round(m.left); r.mapR = Math.round(innerWidth - m.right); r.acX = Math.round(m.left + c.x);
+    r.lsk = Math.round(document.getElementById('map-lsk').getBoundingClientRect().left);
+    B.removeProperty('--sal'); B.removeProperty('--sar'); a.style.left = a.style.right = ''; fitAppViewport();
+    return r;
+  });
+  t.ok(wide.solo && wide.db === 32 && wide.tab === 34, `가로 폰 — 정보 줄 32px · 탭 단추 34px (${wide.db} · ${wide.tab})`);
+  t.ok(wide.mapL === 0 && wide.mapR === 0 && Math.abs(wide.acX - 466) <= 1 && wide.lsk >= 59,
+    `지도 그림은 양옆 안전영역까지 · 항공기는 가운데 · 버튼 줄은 안쪽 (지도 ${wide.mapL}~${wide.mapR} · 항공기 x${wide.acX} · 줄 ${wide.lsk})`);
   await page.setViewportSize({ width: 1400, height: 900 });
 }
