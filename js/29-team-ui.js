@@ -247,9 +247,9 @@ const _tmField = (id, label, attrs) => `<label class="tm-f"><span>${label}</span
 function teamCreateOpen() {
   _tmView = 'create';
   uiSheetOpen('team', '그룹 만들기', `<div class="sh-sub">그룹 번호(8자리)가 만들어집니다. 함께 할 사람에게 번호(또는 QR)를 알려 주세요.</div>` +
-    _tmField('tm-gname', '그룹 이름', `maxlength="24" placeholder="예: 제주 1편대" autocomplete="off"`) +
+    _tmField('tm-gname', '그룹 이름', `maxlength="24" placeholder="예: 의성산불현장" autocomplete="off"`) +
     _tmField('tm-gpw', '비밀번호 (선택)', `type="password" maxlength="40" placeholder="비워 두면 번호만 알면 들어옵니다" autocomplete="new-password"`) +
-    _tmField('tm-me', '내 호출부호', `maxlength="16" placeholder="예: HL9631" autocomplete="off" value="${escHtml(TEAM.name)}"`) +
+    _tmField('tm-me', '내 호출부호', `maxlength="16" placeholder="예: FPA 001" autocomplete="off" value="${escHtml(TEAM.name)}"`) +
     `<div class="ui-btns mt8"><div class="ui-btn block primary" ${act('teamCreateGo')}>만들기</div><div class="ui-btn block" ${act('teamOpen')}>뒤로</div></div>` +
     `<div class="rm-note">비밀번호를 걸면 번호와 비밀번호를 둘 다 아는 사람만 위치 · 메시지를 봅니다. 비밀번호는 이 기기에 저장하지 않고 열쇠만 남깁니다.</div>`);
 }
@@ -266,7 +266,7 @@ function teamJoinOpen(code) {
   uiSheetOpen('team', '그룹 들어가기', `<div class="sh-sub">그룹을 만든 사람에게 받은 번호(와 비밀번호)를 넣으세요.</div>` +
     _tmField('tm-code', '그룹 번호', `maxlength="9" placeholder="K7QM-2XPA" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escHtml(teamCodeFmt(typeof code === 'string' ? teamCodeNorm(code) : ''))}"`) +
     _tmField('tm-jpw', '비밀번호 (있으면)', `type="password" maxlength="40" autocomplete="off"`) +
-    _tmField('tm-me', '내 호출부호', `maxlength="16" placeholder="예: HL9631" autocomplete="off" value="${escHtml(TEAM.name)}"`) +
+    _tmField('tm-me', '내 호출부호', `maxlength="16" placeholder="예: FPA 001" autocomplete="off" value="${escHtml(TEAM.name)}"`) +
     `<div class="ui-btns mt8"><div class="ui-btn block primary" ${act('teamJoinGo')}>들어가기</div><div class="ui-btn block" ${act('teamOpen')}>뒤로</div></div>`);
 }
 async function teamJoinGo() {
