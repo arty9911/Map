@@ -567,7 +567,7 @@ export async function run(page, t) {
     '줄 끝까지 굴려도 그 힘이 지도로 넘어가지 않는다');
 
   // 세로가 모자란 화면에서 실제로 굴러가는가 — 버튼을 감추거나 낮추지 않는다
-  await phone.setViewportSize({ width: 412, height: 250 });
+  await phone.setViewportSize({ width: 412, height: 220 });   // 가로 폰은 정보 줄 · 탭 줄이 얇아(ui.css 19) 250 에서는 줄이 다 들어간다
   await phone.waitForTimeout(500);
   const roll = await phone.evaluate(() => {
     const rail = document.getElementById('map-lsk');

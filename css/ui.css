@@ -207,7 +207,7 @@ body.split-mode #ds-zoom { left: auto; right: 8px; bottom: calc(env(safe-area-in
 .ds-sort.on { color: var(--c-accent); background: #0c3a46; }
 .ds-afld-d { color: #8a97a5; font-size: 10px; font-weight: 600; }
 /* 18. 탭 줄을 아래로 */
-body.phone-mode.tabs-bottom #phone-bar { top: auto; bottom: 0; padding-top: 0; padding-bottom: env(safe-area-inset-bottom); border-bottom: 0; border-top: 1px solid #2a2a2a; }
+body.phone-mode.tabs-bottom #phone-bar { top: auto; bottom: 0; padding-top: 0; padding-bottom: max(calc(env(safe-area-inset-bottom, 0px) - 16px), 0px) /* 홈 표시줄 띠를 다 비우지 않는다(19) */; border-bottom: 0; border-top: 1px solid #2a2a2a; }
 body.phone-mode.tabs-bottom #app, body.phone-mode.tabs-bottom.solo-mode #app { top: env(safe-area-inset-top, 0px); bottom: var(--phone-bar-h, 50px); }
 /* 아래에서 올라오는 창(시트 · 기호표)은 아래 탭 줄 위에서 멈춘다 — 탭 줄(z 3200)이 창 아랫부분을 가려 글자가 잘렸다.
    안전영역(홈 막대)은 탭 줄이 이미 비워 두므로 창 아래 여백은 뺀다. */
@@ -319,3 +319,23 @@ html.splash-on, html.splash-on body { height: 100%; overscroll-behavior: none; }
 #fb-wrap .fb-text { white-space: pre-wrap; word-break: break-word; margin: 4px 0; color: #f0f5fa; }
 #fb-wrap .fb-st.st-new { color: #ffd23a; } #fb-wrap .fb-st.st-read { color: #8fd3ff; } #fb-wrap .fb-st.st-done { color: #7dff9a; } #fb-wrap .fb-st.st-del { color: #c0a0a0; }
 #fb-wrap .fb-none { color: #8fa6b6; font-size: 12px; padding: 6px 0; }
+/* 19. 가로 폰 · 아래 탭 줄 — 지도를 가장 넓게(2026-12 사용자 요청)
+   · 아래 탭 줄: 홈 표시줄 띠를 다 비우지 않는다(띠 34px · 가로 21px 중 16px 를 단추 자리로) — 세로에도
+   · 가로: 정보 줄 44→32px · 탭 단추 50→34px(아이콘과 글자를 한 줄로)
+   · 가로: 지도 그림(2D · 3D)과 정보 줄 바탕만 양옆 안전영역(노치 · 둥근 모서리)까지 — 단추 · 창은 제자리.
+     iOS 는 가로에서 양옆 안전영역을 같게 준다 → 지도 가운데가 그대로다(HDG↑ 정사각형도 margin 만큼 같이 옮겨진다) */
+body { --sal: env(safe-area-inset-left, 0px); --sar: env(safe-area-inset-right, 0px); }
+@media (orientation: landscape) and (max-height: 500px) {
+  body.phone-mode #map-wrap { --db-h: 32px; }
+  body.phone-mode #map-databar .db-l { font-size: 9px; line-height: 1; }
+  body.phone-mode #map-databar .db-v { font-size: 15px; line-height: 1.1; }
+  body.phone-mode #phone-bar button { height: 34px; }
+  body.phone-mode #phone-bar button { flex-direction: row; gap: 5px; }
+  body.phone-mode:not(.split-mode) #map-wrap { overflow: visible; clip-path: inset(0 calc(-1 * var(--sar)) 0 calc(-1 * var(--sal))); }
+  body.phone-mode:not(.split-mode) #map { margin-left: calc(-1 * var(--sal)); }
+  body.phone-mode:not(.split-mode) #map:not(.hdg-rot) { width: calc(100% + var(--sal) + var(--sar)); }
+  body.phone-mode:not(.split-mode) #map3d { left: calc(-1 * var(--sal)); right: calc(-1 * var(--sar)); }
+  body.phone-mode:not(.split-mode) #map-databar { left: calc(-1 * var(--sal)); right: calc(-1 * var(--sar)); padding: 0 var(--sar) 0 var(--sal); }
+  body.phone-mode:not(.split-mode) #map-wrap .leaflet-bottom.leaflet-left { margin-left: calc(66px + var(--sal)); }
+  body.phone-mode:not(.split-mode) #map-wrap .leaflet-bottom.leaflet-right { margin-right: calc(66px + var(--sar)); }
+}
