@@ -542,6 +542,17 @@ export async function run(page, t) {
   const tiny = await page.evaluate(() => ({ split: document.body.classList.contains('split-mode'), btn: getComputedStyle(document.getElementById('phone-split-btn')).display }));
   t.ok(!tiny.split && tiny.btn === 'none', '아주 작은 창(긴 변 560px 미만)은 한 창 · 단추도 숨는다');
   await page.evaluate(() => { toggleSplitView(false); navGo('map'); });
+  // PFD 그림판은 화면 배율만큼 촘촘히(아이폰 3배에서 계기가 흐렸다 · 2026-12) · 누른 자리 판정은 CSS 픽셀 그대로
+  const dpr = await page.evaluate(async () => {
+    navGo('pfd'); await new Promise(r => setTimeout(r, 200));
+    Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: () => 3 });
+    resizePFD(); drawPFD();
+    const r = { cw: cvs.width, w: pfdW, css: Math.round(cvs.getBoundingClientRect().width), L: pfdLastLayout && pfdLastLayout.mode };
+    delete window.devicePixelRatio; resizePFD(); drawPFD(); r.back = cvs.width === pfdW;
+    navGo('map');
+    return r;
+  });
+  t.ok(dpr.cw === dpr.w * 3 && dpr.css === dpr.w && dpr.back, `PFD 그림판 — 배율 3 이면 3배로 그리고 화면 크기는 그대로 (${dpr.cw}/${dpr.w}px · ${dpr.L})`);
   // 가로 폰 한 창 — 지도를 가장 넓게(정보 줄 · 탭 줄 얇게 · 지도 그림은 양옆 안전영역까지 · 2026-12)
   await page.setViewportSize({ width: 932, height: 430 });
   await page.waitForTimeout(400);

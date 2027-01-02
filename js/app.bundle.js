@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[2908,"js/data/airfield-info.js"],[2955,"js/data/enr-vors.js"],[3000,"js/data/loc-stations.js"],[3164,"js/data/enr-routes.js"],[3231,"js/data/airspace.js"],[3588,"js/data/ndbs.js"],[3715,"js/data/runways.js"],[3803,"js/data/vfr-points.js"],[4103,"js/data/aip-obstacles.js"],[5321,"js/00-app.js"],[5630,"js/00-splash.js"],[5705,"js/00-storage.js"],[6122,"js/00-ui.js"],[6474,"js/00-lock.js"],[6557,"js/00-consent.js"],[6642,"js/00-icons.js"],[6876,"js/01-state.js"],[7567,"js/01-events.js"],[7708,"js/02-math.js"],[8367,"js/03-pfd.js"],[9340,"js/04-map.js"],[9800,"js/05-gps.js"],[10621,"js/05-gps-map.js"],[11548,"js/06-nav.js"],[12361,"js/06-nav-wpt.js"],[13208,"js/07-loop.js"],[13753,"js/08-ifrdb.js"],[14414,"js/09-session.js"],[15622,"js/09-cdu.js"],[16840,"js/10-tools.js"],[17447,"js/10-mapinfo.js"],[18075,"js/10-notam.js"],[18828,"js/10-geo.js"],[19235,"js/10-mappanel.js"],[19413,"js/11-charts.js"],[20063,"js/11-chartcal.js"],[20952,"js/11-chartgeo.js"],[21381,"js/11-chartview.js"],[22175,"js/11c-charts-relay.js"],[22563,"js/12-assist.js"],[22894,"js/12-layers.js"],[23226,"js/12-design.js"],[23677,"js/12-flight.js"],[24100,"js/13-logbook.js"],[24842,"js/13-trackpoint.js"],[25882,"js/13-route.js"],[26211,"js/13-data.js"],[26549,"js/13-turn.js"],[26876,"js/13-hazard.js"],[27716,"js/13-ops.js"],[28553,"js/13-vsd.js"],[28741,"js/13-wind.js"],[28830,"js/13-gpsalt.js"],[28935,"js/13-search.js"],[29031,"js/13-dataupd.js"],[29291,"js/13-vfr.js"],[29731,"js/13-tips.js"],[29802,"js/13-polish.js"],[29895,"js/14-navaid.js"],[30263,"js/15-mapui.js"],[31023,"js/16-iconui.js"],[31143,"js/16-navauto.js"],[31256,"js/16-radio.js"],[31383,"js/17-ux.js"],[31715,"js/18-design.js"],[32127,"js/19-ptsym.js"],[32579,"js/20-wx.js"],[33029,"js/20-traffic.js"],[33523,"js/20-ops2.js"],[33862,"js/20-offline.js"],[34094,"js/21-power.js"],[34192,"js/21-share.js"],[34548,"js/22-qr.js"],[34857,"js/23-terrain.js"],[35194,"js/23-logpdf.js"],[35397,"js/23-help.js"],[35587,"js/24-route.js"],[35985,"js/24-sync.js"],[36266,"js/26-rx.js"],[36441,"js/26-dark.js"],[36551,"js/26-credit.js"],[36605,"js/27-tiles.js"],[36799,"js/28-check.js"],[37008,"js/29-fcst.js"],[37159,"js/29-team.js"],[37889,"js/29-team-ui.js"],[38713,"js/29-native.js"],[38821,"js/30-mapkind.js"],[38960,"js/31-view3d.js"],[39562,"js/32-smooth.js"],[39659,"js/33-vflight.js"],[39882,"js/33-feedback.js"],[40296,"js/34-world.js"],[40382,"js/34-army.js"],[40558,"js/35-lowwx.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[106,"js/data/ifr-procedures.js"],[2908,"js/data/airfield-info.js"],[2955,"js/data/enr-vors.js"],[3000,"js/data/loc-stations.js"],[3164,"js/data/enr-routes.js"],[3231,"js/data/airspace.js"],[3588,"js/data/ndbs.js"],[3715,"js/data/runways.js"],[3803,"js/data/vfr-points.js"],[4103,"js/data/aip-obstacles.js"],[5321,"js/00-app.js"],[5630,"js/00-splash.js"],[5705,"js/00-storage.js"],[6122,"js/00-ui.js"],[6474,"js/00-lock.js"],[6557,"js/00-consent.js"],[6642,"js/00-icons.js"],[6876,"js/01-state.js"],[7567,"js/01-events.js"],[7708,"js/02-math.js"],[8367,"js/03-pfd.js"],[9353,"js/04-map.js"],[9813,"js/05-gps.js"],[10634,"js/05-gps-map.js"],[11561,"js/06-nav.js"],[12374,"js/06-nav-wpt.js"],[13221,"js/07-loop.js"],[13766,"js/08-ifrdb.js"],[14427,"js/09-session.js"],[15635,"js/09-cdu.js"],[16853,"js/10-tools.js"],[17460,"js/10-mapinfo.js"],[18088,"js/10-notam.js"],[18841,"js/10-geo.js"],[19248,"js/10-mappanel.js"],[19426,"js/11-charts.js"],[20076,"js/11-chartcal.js"],[20965,"js/11-chartgeo.js"],[21394,"js/11-chartview.js"],[22188,"js/11c-charts-relay.js"],[22576,"js/12-assist.js"],[22907,"js/12-layers.js"],[23239,"js/12-design.js"],[23690,"js/12-flight.js"],[24113,"js/13-logbook.js"],[24855,"js/13-trackpoint.js"],[25895,"js/13-route.js"],[26224,"js/13-data.js"],[26562,"js/13-turn.js"],[26889,"js/13-hazard.js"],[27729,"js/13-ops.js"],[28566,"js/13-vsd.js"],[28754,"js/13-wind.js"],[28843,"js/13-gpsalt.js"],[28948,"js/13-search.js"],[29044,"js/13-dataupd.js"],[29304,"js/13-vfr.js"],[29744,"js/13-tips.js"],[29815,"js/13-polish.js"],[29908,"js/14-navaid.js"],[30276,"js/15-mapui.js"],[31036,"js/16-iconui.js"],[31156,"js/16-navauto.js"],[31269,"js/16-radio.js"],[31396,"js/17-ux.js"],[31728,"js/18-design.js"],[32140,"js/19-ptsym.js"],[32592,"js/20-wx.js"],[33042,"js/20-traffic.js"],[33536,"js/20-ops2.js"],[33875,"js/20-offline.js"],[34107,"js/21-power.js"],[34205,"js/21-share.js"],[34561,"js/22-qr.js"],[34870,"js/23-terrain.js"],[35207,"js/23-logpdf.js"],[35410,"js/23-help.js"],[35600,"js/24-route.js"],[35998,"js/24-sync.js"],[36279,"js/26-rx.js"],[36454,"js/26-dark.js"],[36564,"js/26-credit.js"],[36618,"js/27-tiles.js"],[36812,"js/28-check.js"],[37021,"js/29-fcst.js"],[37172,"js/29-team.js"],[37902,"js/29-team-ui.js"],[38726,"js/29-native.js"],[38834,"js/30-mapkind.js"],[38973,"js/31-view3d.js"],[39575,"js/32-smooth.js"],[39672,"js/33-vflight.js"],[39895,"js/33-feedback.js"],[40309,"js/34-world.js"],[40395,"js/34-army.js"],[40571,"js/35-lowwx.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -8363,7 +8363,7 @@ return ok(sg(parts[0])*la,sg(parts[1])*lo);
 }
 } catch (e) { __bundleErr(e); }
 // ── js/03-pfd.js
-try { __g({ setPfdFontScale: setPfdFontScale$$b, resizePFD: resizePFD$$b, drawPFD: drawPFD$$b, hsiFitCompass: hsiFitCompass$$b, pfdSideBySide: pfdSideBySide$$b, pfdNoAttitude: pfdNoAttitude$$b, drawNoAttitude: drawNoAttitude$$b, hsiBandH: hsiBandH$$b, navCornerBoxSize: navCornerBoxSize$$b, oatCornerBoxSize: oatCornerBoxSize$$b, hsiRadius: hsiRadius$$b, fmaStripH: fmaStripH$$b, drawTopReadout: drawTopReadout$$b, drawAI: drawAI$$b, drawGlidePath: drawGlidePath$$b, drawHSI: drawHSI$$b, airInfo: airInfo$$b, posRptDme: posRptDme$$b, posRptLines: posRptLines$$b, updatePosRptBtn: updatePosRptBtn$$b, togglePosRpt: togglePosRpt$$b, navInfoRows: navInfoRows$$b, drawHsiCorners: drawHsiCorners$$b });
+try { __g({ setPfdFontScale: setPfdFontScale$$b, pfdDprFor: pfdDprFor$$b, resizePFD: resizePFD$$b, drawPFD: drawPFD$$b, hsiFitCompass: hsiFitCompass$$b, pfdSideBySide: pfdSideBySide$$b, pfdNoAttitude: pfdNoAttitude$$b, drawNoAttitude: drawNoAttitude$$b, hsiBandH: hsiBandH$$b, navCornerBoxSize: navCornerBoxSize$$b, oatCornerBoxSize: oatCornerBoxSize$$b, hsiRadius: hsiRadius$$b, fmaStripH: fmaStripH$$b, drawTopReadout: drawTopReadout$$b, drawAI: drawAI$$b, drawGlidePath: drawGlidePath$$b, drawHSI: drawHSI$$b, airInfo: airInfo$$b, posRptDme: posRptDme$$b, posRptLines: posRptLines$$b, updatePosRptBtn: updatePosRptBtn$$b, togglePosRpt: togglePosRpt$$b, navInfoRows: navInfoRows$$b, drawHsiCorners: drawHsiCorners$$b });
 
 
 
@@ -8407,11 +8407,23 @@ try{drawPFD();}catch(e){_swallow(e);}
 
 
 
+
+
+
+var pfdW=0,pfdH=0,pfdDpr=1;
+var PFD_MAX_PX=4.5e6;
+function pfdDprFor$$b(w,h){
+const d=Math.min(3,window.devicePixelRatio||1);
+return Math.max(1,Math.min(d,Math.sqrt(PFD_MAX_PX / Math.max(1,w*h))));
+}
 function resizePFD$$b(){
 const el=document.getElementById('pfd-wrap');
-const w=el.clientWidth,h=el.clientHeight;
-if(cvs.width===w&&cvs.height===h)return false;
-cvs.width=w;cvs.height=h;
+const w=el.clientWidth,h=el.clientHeight,d=pfdDprFor(w,h);
+if(pfdW===w&&pfdH===h&&pfdDpr===d)return false;
+pfdW=w;pfdH=h;pfdDpr=d;
+cvs.width=Math.round(w*d);cvs.height=Math.round(h*d);
+cvs.style.width=w+'px';cvs.style.height=h+'px';
+ctx.setTransform(cvs.width / Math.max(1,w),0,0,cvs.height / Math.max(1,h),0,0);
 return true;
 }
 
@@ -8419,7 +8431,7 @@ function drawPFD$$b(){
 pfdDrawN++;
 
 if(typeof appDark==='function'&&appDark())return;
-const W=cvs.width,H=cvs.height;
+const W=pfdW,H=pfdH;
 
 
 
@@ -8502,7 +8514,8 @@ var pfdLastLayout=null;
 var PFD_SIDE_MIN_AI=120;
 function pfdSideBySide$$b(W,usableH,aiH,hsiH){
 
-const k=document.body.classList.contains('split-mode')&&!document.body.classList.contains('split-vert')?1.2:1.3;
+
+const k=document.body.classList.contains('split-mode')&&!document.body.classList.contains('split-vert')?1.0:1.3;
 if(!(W>=usableH*k))return false;
 const aiContent=aiH-(FMA_MARGIN+fmaStripH());
 const navNeed=2*(navCornerBoxSize().h+HSI_BOX_PAD*2+HSI_PAD)+6;
@@ -13400,7 +13413,7 @@ _pfdDrawLast=now;
 
 
 
-if(_pw&&(cvs.width!==_pw.clientWidth||cvs.height!==_pw.clientHeight))resizePFD();
+if(_pw&&(pfdW!==_pw.clientWidth||pfdH!==_pw.clientHeight))resizePFD();
 const sig=_pfdSigNow();
 if(pfdLive()||sig!==_pfdSig||now-_pfdPaintLast>=PFD_SAME_MAX_MS-8){
 _pfdSig=sig;_pfdPaintLast=now;
@@ -14843,8 +14856,8 @@ if(!_frameLoopRunning){_frameLoopRunning=true;_frameSchedule(false);}
 
 async function onPfdTap(clientX,clientY){
 const rect=cvs.getBoundingClientRect();
-const scX=cvs.width / rect.width;
-const scY=cvs.height / rect.height;
+const scX=pfdW / rect.width;
+const scY=pfdH / rect.height;
 const px=(clientX-rect.left)*scX;
 const py=(clientY-rect.top)*scY;
 

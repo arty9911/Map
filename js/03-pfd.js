@@ -41,11 +41,23 @@ function setPfdFontScale(s) {
 
 // 그림판 크기를 상자에 맞춘다 — 같은 값을 다시 넣어도 그림판을 비우고 새로 잡으므로 바뀐 때만 넣는다.
 // 바꿨으면 true(그때만 다시 그리면 된다)
+// 그림판은 화면 배율(devicePixelRatio)만큼 촘촘히 — 1배로 그려 늘리면 아이폰(3배)에서 계기가 흐렸다(2026-12).
+// 그리는 쪽은 종전처럼 CSS 픽셀(pfdW × pfdH)로 셈하고, 배율은 ctx 변환이 맡는다.
+// 아주 큰 칸(태블릿 전체)은 픽셀 수를 묶는다(매 장면 다시 그리므로).
+let pfdW = 0, pfdH = 0, pfdDpr = 1;
+const PFD_MAX_PX = 4.5e6;
+function pfdDprFor(w, h) {
+  const d = Math.min(3, window.devicePixelRatio || 1);
+  return Math.max(1, Math.min(d, Math.sqrt(PFD_MAX_PX / Math.max(1, w * h))));
+}
 function resizePFD() {
   const el = document.getElementById('pfd-wrap');
-  const w = el.clientWidth, h = el.clientHeight;
-  if (cvs.width === w && cvs.height === h) return false;
-  cvs.width = w; cvs.height = h;
+  const w = el.clientWidth, h = el.clientHeight, d = pfdDprFor(w, h);
+  if (pfdW === w && pfdH === h && pfdDpr === d) return false;
+  pfdW = w; pfdH = h; pfdDpr = d;
+  cvs.width = Math.round(w * d); cvs.height = Math.round(h * d);
+  cvs.style.width = w + 'px'; cvs.style.height = h + 'px';
+  ctx.setTransform(cvs.width / Math.max(1, w), 0, 0, cvs.height / Math.max(1, h), 0, 0);
   return true;
 }
 
@@ -53,7 +65,7 @@ function drawPFD() {
   pfdDrawN++;
   // 화면 끄기(26-dark) 중에는 어느 길로 불려도 그리지 않는다 — 켜질 때 frameWake 가 다시 그린다
   if (typeof appDark === 'function' && appDark()) return;
-  const W = cvs.width, H = cvs.height;
+  const W = pfdW, H = pfdH;
   // 패널이 접혀 있거나(전체화면 MAP·분할 전환 직후) 아직 레이아웃 전이면 W·H 가
   // 0 이 되고, usableH = H - 조작부높이 가 음수가 되어 계기 반지름까지 음수로
   // 내려간다. 그러면 ctx.arc 가 예외를 던지며 그 프레임의 계기 그리기가 통째로
@@ -135,8 +147,9 @@ let pfdLastLayout = null;
 // 자세계 그림이 120px 아래로 눌리거나 나침반 칸에 NAV 상자 둘이 위아래로 안 들어갈 때.
 const PFD_SIDE_MIN_AI = 120;
 function pfdSideBySide(W, usableH, aiH, hsiH) {
-  // 가로 나눠 보기의 PFD 칸(약 390×300)은 1.3 에 조금 못 미쳐 위아래로 쌓였다 — 자세계가 납작해져 옆으로 둔다
-  const k = document.body.classList.contains('split-mode') && !document.body.classList.contains('split-vert') ? 1.2 : 1.3;
+  // 가로 나눠 보기의 PFD 칸(약 390×300)은 1.3 에 조금 못 미쳐 위아래로 쌓였다 — 자세계가 납작해져 옆으로 둔다.
+  // 조작부를 얇게 한 뒤(2026-12) 칸이 390×330 으로 거의 정사각형이 되어 1.2 로도 쌓였다 — 폭이 높이 이상이면 옆으로
+  const k = document.body.classList.contains('split-mode') && !document.body.classList.contains('split-vert') ? 1.0 : 1.3;
   if (!(W >= usableH * k)) return false;
   const aiContent = aiH - (FMA_MARGIN + fmaStripH());
   const navNeed = 2 * (navCornerBoxSize().h + HSI_BOX_PAD * 2 + HSI_PAD) + 6;
