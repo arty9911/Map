@@ -148,7 +148,7 @@ function toggle3dMap() {
       _applyFollow();
     }, 50);
   }
-  if (typeof v3UiSync === 'function') v3UiSync();   // 맵창의 2D/3D 단추 · 시점 단추(31-view3d.js)
+  if (typeof v3UiSync === 'function') v3UiSync();   // '더보기'의 3D 단추 · 시점 단추(31-view3d.js)
 }
 
 function _init3dMap() {

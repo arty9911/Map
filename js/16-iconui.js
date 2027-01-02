@@ -1,17 +1,16 @@
 // ══════════════════════════════════════════════════════════════════
 //  16-iconui — 아이콘 마무리: 위쪽 탭 · 이름표 · 홈 화면 바로가기
 // ══════════════════════════════════════════════════════════════════
-//   · 위쪽 탭 — 창(PFD · MAP · CDU)과 AHRS · GPS 는 글자만(검은 바탕 · 흰 글자, 켜진 것은 밑줄 ·
-//     AHRS · GPS 는 점등 점), 나눠 보기 · ⟳ 는 아이콘
+//   · 탭 줄 — 모두 그림 + 글자(색은 css/theme.css '탭 줄')
 //   · 아이콘만 있는 단추에 이름(aria-label) — 길게 누르면 그 이름을 잠깐 띄운다
 //   · 홈 화면 바로가기(지도 · NRST · PLAN) — manifest shortcuts 의 ?go= 를 받는다
 
 // ── 위쪽 탭 ─────────────────────────────────────────────────────────
-const TAB_ICONS = { pfd: 'gauge', map: 'map', plan: 'route', cdu: 'keypad' };
-// 그림은 뺐다 — 글자만(검은 바탕 · 흰 글자). 나눠 보기 · 새로고침만 아이콘으로 둔다
+const TAB_ICONS = { pfd: 'attitude', map: 'map', plan: 'route', cdu: 'keypad' };
+// 그림 위 · 글자 아래
 function tabLabel(btn, ic, txt) {
   if (!btn) return;
-  const h = `<span class="tab-t">${txt}</span>`;
+  const h = `${icon(ic)}<span class="tab-t">${txt}</span>`;
   if (btn._tabH !== h) { btn._tabH = h; btn.innerHTML = h; }
 }
 (function tabsInit() {
@@ -21,13 +20,14 @@ function tabLabel(btn, ic, txt) {
     b.setAttribute('aria-label', `${b.textContent.trim()} 화면`);
   });
   const a = document.getElementById('phone-ahrs-btn');
-  if (a) { tabLabel(a, 'attitude', 'AHRS'); a.setAttribute('aria-label', 'AHRS 자세 시현 켜기/끄기'); }
+  if (a) { tabLabel(a, 'level', 'AHRS'); a.setAttribute('aria-label', 'AHRS 자세 시현 켜기/끄기'); }
   const g = document.getElementById('phone-gps-btn');
   if (g) { tabLabel(g, 'gps', 'GPS'); g.setAttribute('aria-label', 'GPS 켜기/끄기'); }
+  tabLabel(document.getElementById('mark-btn'), 'pin', 'MARK');
   const r = document.getElementById('phone-reload-btn');
-  if (r) { r.innerHTML = icon('refresh'); r.setAttribute('aria-label', '새로고침(상태 초기화)'); }
+  if (r) { tabLabel(r, 'refresh', '새로'); r.setAttribute('aria-label', '새로고침(상태 초기화)'); }
   const sp = document.getElementById('phone-split-btn');
-  if (sp) { sp.innerHTML = icon('split'); sp.setAttribute('aria-label', '나눠 보기'); }
+  if (sp) { tabLabel(sp, 'split', '분할'); sp.setAttribute('aria-label', '나눠 보기'); }
 })();
 // (AHRS 단추의 'active' 점등은 05-gps updateAhrsBtn 이 'on' 과 함께 단다)
 

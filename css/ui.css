@@ -15,8 +15,8 @@ svg.ic.cat-wx { color: var(--cat-wx); } svg.ic.cat-tool { color: var(--cat-tool)
 /* 상태 — 켜짐은 속이 옅게 차고, 못 누르면 흐리다(모든 단추 같은 규칙) */
 .active > svg.ic, .on > svg.ic, .branch-open > svg.ic, .hdg-up > svg.ic, .ruler-active > svg.ic, .inhib-active > svg.ic { fill: currentColor; fill-opacity: .22; }
 .off svg.ic, [disabled] svg.ic, .disabled svg.ic, .dim > svg.ic { opacity: .45; }
-/* 아래 단추 줄 — 아이콘 16px 한 칸 */
-.nav-btn span svg.ic, .fp-nav-btn span svg.ic { width: 16px; height: 16px; vertical-align: top; }
+/* 아래 단추 줄 — 아이콘 18px 한 칸 */
+.nav-btn span svg.ic, .fp-nav-btn span svg.ic { width: 18px; height: 18px; vertical-align: top; }
 /* CDU 홈 — 칸 그림은 같은 모음, 바깥 링크는 정식 아이콘 */
 .home-ext { color: #8fa3b5; top: 4px; right: 5px; }
 /* 글 속에 들어간 아이콘 — 글 높이에 맞춘다 */
@@ -35,14 +35,6 @@ svg.ic.cat-wx { color: var(--cat-wx); } svg.ic.cat-tool { color: var(--cat-tool)
 #alert-stack > div[data-lv="1"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1a00' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v6M12 16.5v.5'/%3E%3C/svg%3E") !important; }
 #alert-stack > div[data-lv="2"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23002a30' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v6M12 7.5v.4'/%3E%3C/svg%3E") !important; }
 .al-lv { display: inline-flex; align-items: center; gap: 3px; }
-/* 위쪽 탭 — 창 넷은 아이콘 + 같은 크기 글자, AHRS · GPS 는 켜고 끄는 스위치(점등 표시), ⟳ 는 새로고침 아이콘 */
-#phone-bar button[data-nav] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1; }
-#phone-bar button[data-nav] svg.ic { width: 16px; height: 16px; opacity: .85; }
-#phone-bar button[data-nav] .tab-t { font-size: inherit; }
-#phone-ahrs-btn, #phone-gps-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; line-height: 1; }
-#phone-ahrs-btn svg.ic, #phone-gps-btn svg.ic { width: 16px; height: 16px; }
-#phone-ahrs-btn .tab-t, #phone-gps-btn .tab-t { font-size: 11px; letter-spacing: .5px; display: inline-flex; align-items: center; gap: 4px; }
-#phone-reload-btn svg.ic { width: 18px; height: 18px; }
 /* 지도 기호 한 벌 — 이름표는 같은 글꼴 · 같은 어두운 바탕 · 같은 모서리, 기호는 같은 그림자 */
 #map .wp-lbl, #map .apt-lbl, #map .vor-lbl, #map .ndb-lbl, #map .fix-lbl, #map .tp-lbl, #map .rwy-num, #map .ring-lbl {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important; font-weight: 700 !important; }
@@ -63,16 +55,16 @@ body.night-mode #map-databar .db-v, body.night-mode #map-nextwp { filter: bright
 /* ══ NAV 무선 · 주파수 메모 (16-radio.js) ══════════════════════════════ */
 .rd-wrap { padding: 8px 8px 14px; overflow-y: auto; height: 100%; box-sizing: border-box; }
 .rd-auto { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; margin-bottom: 8px; cursor: pointer;
-  border: 1px solid #333; border-radius: 7px; background: #111; }
+  border-radius: 14px; background: #141c26; }
 .rd-auto b { display: block; color: #9fb0bf; font-size: 13px; letter-spacing: .5px; }
 .rd-auto span { color: #6b7a88; font-size: 10px; }
-.rd-auto em { font-style: normal; font-weight: 900; font-size: 13px; color: #666; border: 1px solid #444; border-radius: 4px; padding: 3px 8px; }
-.rd-auto.on { border-color: #00cc44; background: #001a00; }
-.rd-auto.on b, .rd-auto.on em { color: #00ee66; border-color: #00cc44; }
+.rd-auto em { font-style: normal; font-weight: 900; font-size: 13px; color: #a9b6c3; background: #1f2b39; border-radius: 8px; padding: 4px 9px; }
+.rd-auto.on b { color: #00ee66; }
+.rd-auto.on em { background: #0d3521; color: #00ee66; }
 .rd-auto.on span { color: #7fd99a; }
 .rd-nav { display: grid; grid-template-columns: 44px 1fr auto; grid-template-rows: auto auto; column-gap: 8px; align-items: baseline;
-  padding: 8px 10px; margin-bottom: 6px; border: 1px solid #234; border-radius: 7px; background: #0a1620; cursor: pointer; }
-.rd-nav:active { background: #102536; }
+  padding: 10px 12px; margin-bottom: 7px; border-radius: 14px; background: #141c26; cursor: pointer; }
+.rd-nav:active { background: #1f2b39; }
 .rd-k { grid-row: 1 / span 2; color: #00e5ff; font-weight: 900; font-size: 12px; align-self: center; }
 .rd-id { color: #fff; font-weight: 800; font-size: 18px; letter-spacing: .5px; min-width: 0; }
 .rd-id small { display: block; color: #8fa3b5; font-size: 10px; font-weight: 600; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -80,14 +72,14 @@ body.night-mode #map-databar .db-v, body.night-mode #map-nextwp { filter: bright
 .rd-bd { grid-column: 3; color: #8ac6ff; font-size: 11px; font-weight: 700; text-align: right; }
 .rd-hint { color: #6b7a88; font-size: 10px; margin: 2px 2px 10px; line-height: 1.4; }
 .rd-h { display: flex; justify-content: space-between; align-items: center; color: #7f93a5; font-size: 11px; font-weight: 800; letter-spacing: .5px; margin: 6px 2px 5px; }
-.rd-h span { color: #00e5ff; cursor: pointer; padding: 3px 6px; border: 1px solid #1e4a5a; border-radius: 4px; }
+.rd-h span { color: #00e5ff; cursor: pointer; padding: 5px 10px; background: #1b2633; border-radius: 8px; }
 .rd-memo { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 7px 10px; margin-bottom: 5px;
-  border: 1px solid #1e3a2a; border-radius: 6px; background: #06140c; }
+  border-radius: 14px; background: #141c26; }
 .rd-memo b { color: #8fe6c8; font-size: 20px; font-weight: 800; letter-spacing: .5px; }
 .rd-memo span { color: #cfe0d6; font-size: 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rd-memo i { font-style: normal; color: #8a6a6a; cursor: pointer; padding: 4px 6px; }
 .rd-none { color: #6b7a88; font-size: 11px; padding: 8px 4px 10px; line-height: 1.45; }
-.rd-sq { display: flex; align-items: baseline; gap: 10px; padding: 8px 10px; border: 1px solid #3a3a1a; border-radius: 6px; background: #14140a; cursor: pointer; }
+.rd-sq { display: flex; align-items: baseline; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #141c26; cursor: pointer; }
 .rd-sq b { color: #ffd54f; font-size: 22px; font-weight: 900; letter-spacing: 2px; }
 .rd-sq span { color: #a89f6a; font-size: 11px; }
 .em-sq { margin: 4px 0 2px; font-size: 12px; color: #ffcdd2; }
@@ -100,10 +92,6 @@ body.gps-dr #map-databar .db-v { color: #ffcc80; }
 #map-databar:not([data-gps=""])[data-gps]::after { content: attr(data-gps); position: absolute; left: 76px; top: 100%;
   margin-top: 4px; padding: 2px 9px; border-radius: 10px; background: #2a1800; border: 1px solid #ffab40; color: #ffcc80;
   font-size: 11px; font-weight: 700; white-space: nowrap; pointer-events: none; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
-/* 2. 위 탭 — 화면 탭과 켜고 끄는 스위치를 갈라 보이게(굵은 칸막이 · 다른 바탕) */
-#phone-bar #phone-ahrs-btn:not(.on), #phone-bar #phone-reload-btn { box-shadow: inset 2px 0 0 #2e3a46; }   /* 폭은 그대로 — 선만 안쪽에 */
-#phone-bar #phone-ahrs-btn:not(.on), #phone-bar #phone-gps-btn:not(.active) { background: #0a0e13; }
-#phone-bar #phone-reload-btn { color: #5a7a99; }
 /* 4. 비행 단계 — 약어 밑에 한글 */
 #map-databar .db-ph { flex-direction: column; line-height: 1.05; cursor: pointer; }
 #map-databar .db-ph b { font-size: inherit; }
@@ -112,7 +100,7 @@ body.gps-dr #map-databar .db-v { color: #ffcc80; }
 #center-coord[data-act] { cursor: pointer; }
 /* 5. 더 보기 단추 — 항적 녹화 중이면 빨간 점 */
 #more-btn { position: relative; }
-#more-btn.rec-on::after { content: ''; position: absolute; top: 4px; right: 5px; width: 8px; height: 8px; border-radius: 50%; background: #ff3b30; box-shadow: 0 0 4px #ff3b30; }
+#more-btn.rec-on::after { content: ''; position: absolute; top: 5px; left: 5px; width: 8px; height: 8px; border-radius: 50%; background: #ff3b30; box-shadow: 0 0 4px #ff3b30; }
 /* 9. RNP 한 버튼 */
 .rnp-btn#rnp-btn { min-width: 58px; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
 .rnp-btn#rnp-btn .rnp-k { font-size: .78em; color: #8fbf8f; }
@@ -134,19 +122,19 @@ body.phone-mode .ctrl-bar .rnp-btn#rnp-btn { min-width: 58px; }
 .flight-start-btn.on, #flight-start-btn.on { color: #ffcc80; border-color: #ffab40; }
 .flight-start-btn svg.ic { width: 14px; height: 14px; vertical-align: -2px; margin-right: 3px; }
 /* 18. 가까운 관제 주파수 */
-.rd-h .rd-hs { color: #7f93a5; border: 0; cursor: default; font-weight: 600; }
-.rd-atc { padding: 6px 10px; margin-bottom: 5px; border: 1px solid #1e2c3a; border-radius: 6px; background: #0a1116; }
+.rd-h .rd-hs { color: #7f93a5; background: none; cursor: default; font-weight: 600; }
+.rd-atc { padding: 10px 12px; margin-bottom: 7px; border-radius: 14px; background: #141c26; }
 .rd-atc > b { color: #fff; font-size: 14px; margin-right: 6px; } .rd-atc > span { color: #8a97a5; font-size: 11px; }
 .rd-atc-f { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
-.rd-atc-f i { font-style: normal; cursor: pointer; padding: 4px 8px; border: 1px solid #2a5a4a; border-radius: 4px; color: #8fa3b5; font-size: 11px; background: #06140f; }
+.rd-atc-f i { font-style: normal; cursor: pointer; padding: 5px 9px; border-radius: 8px; color: #a9b6c3; font-size: 11px; background: #1f2b39; }
 .rd-atc-f i b { color: #8fe6c8; font-size: 14px; }
 /* 19. Setting — 찾기 · 자주 쓰는 것 */
 .set-top { margin: 0 0 8px; }
-.set-top input { width: 100%; box-sizing: border-box; height: 34px; padding: 0 10px; border: 1px solid #2a4a5a; border-radius: 5px; background: #071018; color: #e6edf3; font-size: 12px; outline: 0; }
+.set-top input { width: 100%; box-sizing: border-box; height: 34px; padding: 0 10px; border: 1px solid transparent; background: #141c26; color: #e6edf3; font-size: 12px; outline: 0; }
 .set-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 6px; }
 .set-qh { color: #7f93a5; font-size: 10px; font-weight: 700; margin-right: 2px; }
-.set-qk { cursor: pointer; padding: 5px 9px; border: 1px solid #3a4653; border-radius: 14px; color: #a9b6c3; font-size: 11px; font-weight: 700; background: #10161c; }
-.set-qk.on { border-color: #00e5ff; color: #00e5ff; background: #00303c; }
+.set-qk { cursor: pointer; padding: 6px 10px; border-radius: 14px; color: #a9b6c3; font-size: 11px; font-weight: 700; background: #1b2633; }
+.set-qk.on { color: #00e5ff; background: #0c3a46; }
 .set-grp.set-hit .set-gb { display: block !important; }
 
 /* ── 18-design — 디자인 다듬기 ─────────────────────────────────── */
@@ -157,7 +145,6 @@ body.phone-mode .ctrl-bar .rnp-btn#rnp-btn { min-width: 58px; }
 /* 3. 레이어 단추 — 아이콘 · 켜지면 색 */
 #map-top-bar button.ds-lyr { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
 #map-top-bar button.ds-lyr svg.ic { width: 15px; height: 15px; }
-#map-top-bar button.ds-lyr.active, #map-top-bar button.ds-lyr.branch-open { color: var(--c-accent); border-color: var(--c-accent); box-shadow: inset 0 0 0 1px var(--c-accent); }
 /* 11. 레이어 묶음 */
 /* Obstacle — 누르면 아래로 '안전고도 · 장애물' 이 펼쳐진다 */
 #ds-obst { display: flex; flex-direction: column; gap: 3px; }
@@ -183,7 +170,6 @@ body.sun-mode #pfd { filter: contrast(1.25) saturate(1.2); }
 body.sun-mode #cdu-wrap, body.sun-mode #fp-wrap { filter: contrast(1.3) brightness(1.12); }
 body.sun-mode #map .leaflet-tile-pane { filter: contrast(1.15) brightness(1.05); }
 body.sun-mode .st-chip, body.sun-mode .sim-btn, body.sun-mode #map-lsk button { color: #fff !important; border-color: #9aa7b4 !important; font-weight: 800; }
-body.sun-mode #phone-bar button { color: #cfd8e0; }
 /* 8. 앱 밝기 — 어두운 막 */
 #ds-dim { position: fixed; inset: 0; background: #000; pointer-events: none; z-index: 99990; display: none; }
 /* 화면 시트 */
@@ -196,9 +182,9 @@ body.sun-mode #phone-bar button { color: #cfd8e0; }
 #ds-dim-r { width: 100%; height: 36px; accent-color: var(--c-accent); }
 .ds-line { padding: 9px 10px; border: 1px solid #2a3a4a; border-radius: 6px; background: #0a1420; color: #cdd6df; cursor: pointer; display: flex; justify-content: space-between; }
 .ds-line b { color: var(--c-accent); }
-.ds-set-ac { display: flex; align-items: center; gap: 6px; padding: 8px 10px; margin-bottom: 5px; border: 1px solid #1e2630; border-radius: 5px; background: #0a1116; color: #cdd6df; font-size: 12px; font-weight: bold; }
+.ds-set-ac { display: flex; align-items: center; gap: 6px; padding: 10px 12px; margin-bottom: 7px; border-radius: 14px; background: #141c26; color: #cdd6df; font-size: 12px; font-weight: bold; }
 /* 10. ＋/− 확대 단추 — 오른쪽 가운데(장갑 · 흔들림에도) */
-#ds-zoom { position: absolute; left: 8px; bottom: calc(var(--mb, 0px) + 6px);   /* 왼쪽 아래 구석 — 축척 · 출처 줄 왼쪽 · 2026-12 사용자 요청. 아래 탭 줄이면 탭 줄이 홈 표시줄 띠를 이미 덮어 --mb 는 0(env 를 더하면 아이폰에서 34px 떴다) */ z-index: 1250; display: flex; flex-direction: column; gap: 6px; }
+#ds-zoom { position: absolute; left: 8px; bottom: calc(var(--mb, 0px) + 6px);   /* 왼쪽 아래 구석 — 축척 · 출처 줄 왼쪽 · 2026-12 사용자 요청. 아래 탭 줄이면 탭 줄이 홈 표시줄 띠를 이미 덮어 --mb 는 0(env 를 더하면 아이폰에서 34px 떴다) */ z-index: 1250; display: flex; flex-direction: column; }
 #ds-zoom button { width: 44px; height: 44px; border: 1px solid #3a4653; color: #e6edf3; font-size: 22px; cursor: pointer; touch-action: manipulation; }
 /* 낮은 가로 화면 — 왼쪽 단추 줄과 겹치지 않게 ＋ − 를 옆으로 눕힌다 */
 @media (orientation: landscape) and (max-height: 500px) { #ds-zoom { flex-direction: row; left: auto; right: 8px; bottom: calc(env(safe-area-inset-bottom,0px) + 70px); } }   /* 줄이 두 칸으로 길어져(자주 쓰는 레이어 셋) 왼쪽 아래는 더보기와 겹친다 — 나눠 보기처럼 오른쪽 아래 */
@@ -217,13 +203,12 @@ body.split-mode #ds-zoom { left: auto; right: 8px; bottom: calc(env(safe-area-in
 /* 14. 비행장 정보 찾기 */
 .ds-afld-top { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
 .ds-afld-top input { flex: 1; min-width: 0; height: 36px; padding: 0 10px; border: 1px solid #2a4a5a; border-radius: 5px; background: #071018; color: #e6edf3; font-size: 13px; outline: 0; }
-.ds-sort { cursor: pointer; padding: 7px 9px; border: 1px solid #3a4653; border-radius: 14px; color: #a9b6c3; font-size: 11px; font-weight: 700; white-space: nowrap; }
-.ds-sort.on { border-color: var(--c-accent); color: var(--c-accent); background: #00303c; }
+.ds-sort { cursor: pointer; padding: 8px 10px; background: #1b2633; border-radius: 14px; color: #a9b6c3; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.ds-sort.on { color: var(--c-accent); background: #0c3a46; }
 .ds-afld-d { color: #8a97a5; font-size: 10px; font-weight: 600; }
 /* 18. 탭 줄을 아래로 */
 body.phone-mode.tabs-bottom #phone-bar { top: auto; bottom: 0; padding-top: 0; padding-bottom: max(calc(env(safe-area-inset-bottom, 0px) - 16px), 0px) /* 홈 표시줄 띠를 다 비우지 않는다(19) */; border-bottom: 0; border-top: 1px solid #2a2a2a; }
 body.phone-mode.tabs-bottom #app, body.phone-mode.tabs-bottom.solo-mode #app { top: env(safe-area-inset-top, 0px); bottom: var(--phone-bar-h, 50px); }
-body.phone-mode.tabs-bottom #phone-bar button.active { box-shadow: inset 0 3px 0 #00e07a; }
 /* 아래에서 올라오는 창(시트 · 기호표)은 아래 탭 줄 위에서 멈춘다 — 탭 줄(z 3200)이 창 아랫부분을 가려 글자가 잘렸다.
    안전영역(홈 막대)은 탭 줄이 이미 비워 두므로 창 아래 여백은 뺀다. */
 body.phone-mode.tabs-bottom #ui-sheet-back, body.phone-mode.tabs-bottom #legend-back { bottom: var(--phone-bar-h, 50px); }
@@ -249,14 +234,6 @@ body.phone-mode.tabs-bottom #ui-sheet { padding-bottom: 0; }
 .ps-cell.on { border-color: #00e5ff; box-shadow: 0 0 0 1px #00e5ff inset; background: #00303c; }
 .ps-cell:active { background: #1e3040; }
 .ps-em { font-size: 22px; line-height: 1; }
-/* ── 위 탭 — 글자만 · 검은 바탕 · 흰 글자로 통일(나눠 보기 · 새로고침은 아이콘 그대로) ── */
-#phone-bar button[data-nav], #phone-bar #phone-ahrs-btn, #phone-bar #phone-gps-btn,
-body.sun-mode #phone-bar button[data-nav], body.sun-mode #phone-bar #phone-ahrs-btn, body.sun-mode #phone-bar #phone-gps-btn {
-  background: #000 !important; color: #fff !important; font-weight: 700; }
-/* 글자가 흰 테두리 상자(::before, 좌우 4px 안쪽) 안에 들어오게 — 칸 폭(화면 폭 ÷ 8)에 맞춰 줄인다.
-   켜짐은 상자 안을 채운 색으로 보이므로 글자 앞 점(•)은 두지 않는다(점이 글자를 상자 밖으로 밀었다). */
-#phone-bar button[data-nav] .tab-t, #phone-ahrs-btn .tab-t, #phone-gps-btn .tab-t { font-size: min(13px, 3.2vw); }
-#phone-bar #phone-ahrs-btn .tab-t, body #phone-bar #mark-btn { letter-spacing: 0; font-size: min(12px, 2.9vw); }   /* 네 글자 — 한 단계 작게 */
 /* ── CDU 도구(Utilities) — 글씨는 흰색 ── */
 #mainContentArea.util-white, #mainContentArea.util-white *:not(svg):not(path) { color: #fff !important; }
 /* ── 시작 화면(VFR Mate) ─────────────────────────────────────── */
@@ -353,7 +330,7 @@ body { --sal: env(safe-area-inset-left, 0px); --sar: env(safe-area-inset-right, 
   body.phone-mode #map-databar .db-l { font-size: 9px; line-height: 1; }
   body.phone-mode #map-databar .db-v { font-size: 15px; line-height: 1.1; }
   body.phone-mode #phone-bar button { height: 34px; }
-  body.phone-mode #phone-bar button[data-nav] { flex-direction: row; gap: 5px; }
+  body.phone-mode #phone-bar button { flex-direction: row; gap: 5px; }
   body.phone-mode:not(.split-mode) #map-wrap { overflow: visible; clip-path: inset(0 calc(-1 * var(--sar)) 0 calc(-1 * var(--sal))); }
   body.phone-mode:not(.split-mode) #map { margin-left: calc(-1 * var(--sal)); }
   body.phone-mode:not(.split-mode) #map:not(.hdg-rot) { width: calc(100% + var(--sal) + var(--sar)); }

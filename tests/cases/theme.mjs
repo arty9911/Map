@@ -12,16 +12,15 @@ export async function run(page, t) {
     const cs = e => getComputedStyle(e);
     const tab = document.querySelector('#phone-bar button[data-nav].active');
     const r = { tileR: cs(tile).borderRadius, homeBg: cs(home).backgroundImage, frame: cs(document.querySelector('.cdu-frame')).borderRadius,
-      tabAfter: getComputedStyle(tab, '::after').content, tabFill: getComputedStyle(tab, '::before').backgroundColor, tabColor: cs(tab).color, tabBg: cs(tab).backgroundColor,
-      offLine: getComputedStyle(document.querySelector('#phone-bar button[data-nav]:not(.active)'), '::before').borderTopColor };
+      tabBox: getComputedStyle(tab, '::before').content, tabColor: cs(tab).color, offColor: cs(document.querySelector('#phone-bar button[data-nav]:not(.active)')).color };
     navGo('plan'); fpGo('LIST');
     const btn = document.querySelector('#fp-content-area .ui-btn');
     r.btnR = cs(btn).borderRadius; r.btnH = btn.getBoundingClientRect().height;
     return r;
   });
-  t.ok(st.tileR === '8px' && st.frame === '18px' && !/117, 120, 123/.test(st.homeBg) && /15, 26, 38/.test(st.homeBg), `CDU — 짙은 남색 판 위에 CDU 키(모서리 ${st.tileR})`);
-  t.ok(st.tabAfter === 'none' && st.tabFill === 'rgb(255, 213, 79)' && st.tabColor === 'rgb(0, 0, 0)' && st.offLine === 'rgb(255, 255, 255)',
-    `위 탭 — 흰 테두리, 지금 창(PFD·MAP·CDU)은 테두리 안이 노랑(글자 검정) (${st.tabAfter} · ${st.tabFill} · ${st.tabColor} · ${st.offLine})`);
+  t.ok(st.tileR === '14px' && st.frame === '0px' && st.homeBg === 'none', `CDU — 틀 없는 한 바탕 위에 평평한 칸(모서리 ${st.tileR})`);
+  t.ok(st.tabBox === 'none' && st.tabColor === 'rgb(0, 229, 255)' && st.offColor !== st.tabColor,
+    `탭 줄 — 테두리 상자 없이, 지금 창만 강조색 (${st.tabColor} · ${st.offColor})`);
   t.ok(st.btnR === '10px' && st.btnH >= 34, `단추 — 둥근 모서리 · 손가락 크기(${st.btnH}px)`);
 
   // 비행계획 지점 목록이 한 줄로 눌리지 않는다

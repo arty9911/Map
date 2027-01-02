@@ -365,9 +365,22 @@ try {
 // 기호는 그대로 두고 글자만 숨긴다 — 확대하면 다시 나온다.
 const LBL_PRIO = [['.wp-lbl', 6], ['.tp-lbl', 5], ['.apt-lbl', 4], ['.heli-lbl', 4], ['.wapt-lbl', 4], ['.vor-lbl', 3], ['.vfr-lbl', 3], ['.army-rp-lbl', 3],
   ['.rwy-num', 2], ['.ndb-lbl', 2], ['.hz-lbl', 2], ['.lm-k-town span', 2], ['.fix-lbl', 1], ['.lm-ic:not(.lm-k-town) span', 1]];
+// 화면 밖 기호 쉬게 하기 — 보고지점 · NDB 는 전국 것이 늘 붙어 있어 지도를 끌 때마다 모두 움직였다.
+// 보이는 곳에서 사방 한 화면 너비까지만 두고 그 밖은 그리지 않는다. 움직이는 표식(내 항공기 · 교통 · 일행)은 건드리지 않는다.
+let _cullBox = null;
+function mapCull() {
+  _cullBox = leafMap.getBounds().pad(1);
+  leafMap.eachLayer(m => {
+    const el = m.options && m.options.still && m.getElement && m.getElement();
+    if (el) el.classList.toggle('sym-off', !_cullBox.contains(m.getLatLng()));
+  });
+}
+leafMap.on('move', () => { if (_cullBox && !_cullBox.contains(leafMap.getBounds())) mapCull(); });
 function mapDeclutter() {
   const mapEl = document.getElementById('map');
   if (!mapEl || !mapEl.offsetWidth) return { shown: 0, hidden: 0 };
+  mapCull();
+  mapEl.classList.toggle('sym-far', leafMap.getZoom() <= 10);   // 멀리 보면 기호를 작게(css/theme.css)
   const W = document.getElementById('map-wrap').getBoundingClientRect();
   const items = [];
   LBL_PRIO.forEach(([sel, p]) => mapEl.querySelectorAll(sel).forEach(el => {
@@ -379,7 +392,7 @@ function mapDeclutter() {
   items.sort((a, b) => b.p - a.p);
   const kept = [];
   let hidden = 0;
-  const PAD = 2;
+  const PAD = 5;
   items.forEach(it => {
     const r = it.r;
     const hit = kept.some(k => r.left < k.right + PAD && r.right + PAD > k.left && r.top < k.bottom + PAD && r.bottom + PAD > k.top);
@@ -396,7 +409,7 @@ appOn('map:view', mapDeclutterSoon); leafMap.on('layeradd', mapDeclutterSoon);
 // WIND · NOTAM · INFO(픽스 · 항로 · 공역)를 '레이어' 하나로 접어 둔다.
 // 누르면 그 자리에서 펼쳐진다(하위 창은 종전처럼 자기 버튼에서 가지를 뻗는다).
 // 켜 둔 레이어가 있으면 '레이어' 단추에 그 수를 띄운다.
-// 지도 버튼 줄의 레이어 칸(2026-12 다시 짬) — '레이어'(INFO 창: 일곱 묶음) 아래에 자주 쓰는 바람 · NOTAM 을 늘 둔다(장애물 · TAWS 는 css/mapui.css 에서 감춤 — 2026-12 사용자 요청).
+// 지도 버튼 줄의 레이어 칸 — 줄에는 '레이어'(INFO 창: 일곱 묶음)만 두고 바람 · NOTAM 은 '더보기' 서랍에 둔다(2027-01 사용자 요청: 줄을 짧게. 장애물 · TAWS 는 css/mapui.css 에서 감춤).
 // 저고도는 레이어 창의 '기상' 묶음으로 옮겼다(단추는 상태 표시에 쓰여 숨겨 둔다).
 const LYR_IDS = ['wind-btn', 'notam-btn'];
 function _lyrRender() {
@@ -410,7 +423,8 @@ function toggleLayerGroup() { _lyrRender(); }   // 예전 이름(도움말 둘�
   const g = document.createElement('div');
   g.id = 'lyr-group';
   bar.insertBefore(g, awy.nextSibling);
-  LYR_IDS.forEach(id => { const x = document.getElementById(id); if (x) g.appendChild(x); });
+  const more = document.getElementById('map-more');
+  if (more) more.prepend(...LYR_IDS.map(id => document.getElementById(id)).filter(Boolean));
   ['lowwx-btn'].forEach(id => { const x = document.getElementById(id); if (x) { x.hidden = true; x.style.display = 'none'; } });
   _lyrRender();
 })();

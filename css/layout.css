@@ -17,32 +17,12 @@
 body.phone-mode #phone-bar { display: flex; }
 #phone-bar button {
   flex: 1; min-width: 0;
-  background: transparent; border: none; border-right: 1px solid #1c1c1c;
-  color: #667;
-  /* 창을 고르는 네 글자(PLAN)가 가장 좁은 폰(320px)의 칸(45px) 안에서
-     한 줄로 안 넘치는 최대 크기다 — 16px 부터는 3px 넘친다. 넷을 같은
-     크기로 둔다(하나만 커지면 줄이 들쭉날쭉해 보인다). */
-  font-size: 15px; font-weight: bold; letter-spacing: 1px;
   /* 손가락으로 누르는 자리다 — 48px 아래로는 내리지 않는다 */
   height: 50px; cursor: pointer; touch-action: manipulation;
 }
-#phone-bar button:last-child { border-right: none; }
-#phone-bar button.active { color: #00e07a; background: #06140c; box-shadow: inset 0 -3px 0 #00e07a; }
-/* 일곱 칸을 똑같이 나눈다(위 #phone-bar button 의 flex:1). 폭이 제각각이면
+/* 여덟 칸을 똑같이 나눈다(위 #phone-bar button 의 flex:1). 폭이 제각각이면
    눌러야 할 자리를 눈으로 찾게 되는데, 손가락은 자리를 외워서 간다. */
-#phone-bar #phone-reload-btn { font-size: 17px; }
 #phone-bar #phone-reload-btn:active { transform: rotate(180deg); }
-/* 창을 고르는 탭이 아니라 켜고 끄는 스위치다 — 폭은 같게 두되 색을 달리 둔다.
-   켜지면 각자의 색으로 불이 들어온다. */
-#phone-bar #phone-ahrs-btn,
-#phone-bar #phone-gps-btn { color: #8a97a8; font-size: 12px; }
-#phone-bar #mark-btn { color: #ff8a80; font-size: 12px; font-weight: 700; letter-spacing: .4px; }   /* MARK — 빨강 글자(MOB) */
-#phone-bar #phone-ahrs-btn.on {
-  color: #4dffa0; background: #06140c; box-shadow: inset 0 -3px 0 #00cc44;
-}
-#phone-bar #phone-gps-btn.active {
-  color: #ffd54f; background: #171200; box-shadow: inset 0 -3px 0 #ffb300;
-}
 /* 탭바가 차지한 만큼 본문을 내린다.
    --phone-bar-h 는 fitAppViewport() 가 실제로 재서 넣는다(14-navaid.js).
    px 로 못 박아 두면 글꼴·안전영역이 달라지는 기기마다 어긋나, 아래가 잘리거나
@@ -101,12 +81,6 @@ body.phone-mode #map-sim-bar .sim-btn { font-size: 11px; }
 [data-branch="left"]::after   { left: -17px; }
 [data-branch="right"]::before { right: -14px; }
 [data-branch="right"]::after  { right: -17px; }
-/* 창이 열려 있는 동안 그 버튼도 함께 켠다 — 다시 누르면 닫힌다는 표시다 */
-#map-top-bar button.branch-open {
-  background: rgba(20,32,44,0.96);
-  border-color: #7ab8f5; color: #cfe6ff;
-  box-shadow: 0 0 8px rgba(122,184,245,0.45);
-}
 
 /* 계기 글자판(#pfd-info)은 내렸다. NAV 소스 이름·방위·거리는 나침반 네
    모서리에 캔버스로 그리고(drawHsiCorners), 소스를 고르는 것도 그 테두리를

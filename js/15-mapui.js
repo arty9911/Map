@@ -233,16 +233,17 @@ function dockRender() {
   if (wrap) wrap.classList.toggle('ac-centered', !panned);
   dock.classList.toggle('gs-vis', gsVis);
   dock.classList.toggle('gs-ok', gsOk);
-  // 축척 막대가 좌표·카드 밑에 깔리면 그 위로 올린다
+  // 축척 막대가 좌표·카드 · 출처 글과 겹치면 그 위로 올린다
   try {
     const sc = document.getElementById('map-scale');
     if (sc) {
       sc.style.bottom = '';
-      const a = sc.getBoundingClientRect(), b = dock.getBoundingClientRect();
-      if (b.height && a.width && a.right > b.left && a.bottom > b.top && a.top < b.bottom) {
-        const W = document.getElementById('map-wrap').getBoundingClientRect();
-        sc.style.bottom = Math.round(W.bottom - b.top + 6) + 'px';
-      }
+      const W = document.getElementById('map-wrap').getBoundingClientRect();
+      [dock, document.querySelector('#map .leaflet-control-attribution')].forEach(el => {
+        if (!el) return;
+        const a = sc.getBoundingClientRect(), b = el.getBoundingClientRect();
+        if (b.height && a.width && a.right > b.left && a.bottom > b.top && a.top < b.bottom) sc.style.bottom = Math.round(W.bottom - b.top + 6) + 'px';
+      });
     }
   } catch (e) { _swallow(e); }
 }
@@ -342,8 +343,8 @@ function mapSheetUndock(panel) {
 // ══════════════════════════════════════════════════════════════════
 //  버튼 줄 — 자주 쓰는 것만, 나머지는 '⋯ 더 보기' 서랍
 // ══════════════════════════════════════════════════════════════════
-const MORE_IDS = ['map-ruler-btn', 'map-tcut-btn', 'map-hold-btn', 'inhib-btn', 'layer-btn', 'layer-btn-3d'];
-const MORE_ON = { 'map-ruler-btn': 'ruler-active', 'map-tcut-btn': 'active', 'map-hold-btn': 'active', 'inhib-btn': 'inhib-active', 'layer-btn': 'sat', 'layer-btn-3d': 'active' };
+const MORE_IDS = ['wind-btn', 'notam-btn', 'map-ruler-btn', 'map-tcut-btn', 'map-hold-btn', 'inhib-btn', 'layer-btn', 'layer-btn-3d'];
+const MORE_ON = { 'wind-btn': 'wind-active', 'notam-btn': 'active', 'map-ruler-btn': 'ruler-active', 'map-tcut-btn': 'active', 'map-hold-btn': 'active', 'inhib-btn': 'inhib-active', 'layer-btn': 'sat', 'layer-btn-3d': 'active' };
 let mapMoreOpen = false;
 function mapMoreToggle(force) {
   mapMoreOpen = typeof force === 'boolean' ? force : !mapMoreOpen;

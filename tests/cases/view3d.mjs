@@ -12,12 +12,11 @@ const normAS = a => { a = ((a % 360) + 360) % 360; return a > 180 ? a - 360 : a;
 export async function run(page, t) {
   // ── ① 버튼 ─────────────────────────────────────────────────────────
   const ui = await page.evaluate(() => {
-    const b = document.getElementById('dim-btn');
+    const b = document.getElementById('layer-btn-3d');
     const bar = document.getElementById('v3-bar');
-    const inline = [...document.querySelectorAll('#dim-btn, #v3-bar button')].some(x => x.hasAttribute('onclick'));
+    const inline = [...document.querySelectorAll('#layer-btn-3d, #v3-bar button')].some(x => x.hasAttribute('onclick'));
     return {
-      inRail: !!(b && b.closest('#map-sim-bar')), label: b && b.textContent,
-      beforeMore: !!(b && b.nextElementSibling && b.nextElementSibling.id === 'more-btn'),
+      inMore: !!(b && b.closest('#map-more')), label: b && b.textContent,
       inMap3d: !!(bar && bar.closest('#map3d')),
       cams: bar ? [...bar.querySelectorAll('[data-cam]')].map(x => x.textContent + ':' + x.dataset.cam) : [],
       acts: bar ? [...bar.querySelectorAll('button')].map(x => x.dataset.act) : [],
@@ -27,8 +26,8 @@ export async function run(page, t) {
       vis: [...document.querySelectorAll('#map-lsk button')].filter(x => x.getBoundingClientRect().width).length,
     };
   });
-  t.ok(ui.inRail && ui.beforeMore && ui.label === '2D', `맵창 버튼 줄에 2D/3D 단추 (${ui.label})`);
-  t.ok(ui.vis <= 11, `버튼 줄은 11개 이하를 지킨다 (${ui.vis}개)`);   // 2026-12 자주 쓰는 레이어 셋을 줄에 바로
+  t.ok(ui.inMore && ui.label === '3D', `더보기 서랍에 3D 단추 (${ui.label})`);
+  t.ok(ui.vis <= 7, `버튼 줄은 7개 이하를 지킨다 (${ui.vis}개)`);
   t.ok(ui.inMap3d && ui.cams.join(',') === '조종석:cockpit,외부:chase', `3D 화면에 시점 단추는 조종석 · 외부 둘 (${ui.cams.join(',')})`);
   t.ok(!/자유|입체|참고용/.test(ui.text) && ui.objsFn === 'undefined' && ui.objsKey === null,
     `자유 · 입체 단추와 '지형·입체 참고용' 글은 없다 (${ui.text})`);
@@ -106,15 +105,15 @@ export async function run(page, t) {
     S.lat = lat; S.lon = lon; S.hdg = 90; S.alt = 3000;
     if (followMode) toggleFollow();
     await appVendor('maplibre');   // 3D 라이브러리는 처음 쓸 때 붙는다 — 미리 읽어 둔다
-    document.getElementById('dim-btn').click();
+    document.getElementById('layer-btn-3d').click();
     for (let n = 0; n < 40 && !_ml3dReady; n++) await wait(50);
     for (let n = 0; n < 60 && !(_ml3d && _ml3d.getSource('ac-trail')); n++) await wait(50);   // 스타일이 읽힐 때까지(타일은 기다리지 않는다)
     v3Tick();
     const built = !!_ml3d.getLayer('v3-ribbon') && !!_ml3d.getLayer('v3-walls') && _ml3d.getTerrain().exaggeration === 1;
-    return { built, on: _view3dOn, label: document.getElementById('dim-btn').textContent, bar: document.getElementById('v3-bar').classList.contains('active') };
+    return { built, on: _view3dOn, pressed: document.getElementById('layer-btn-3d').getAttribute('aria-pressed'), bar: document.getElementById('v3-bar').classList.contains('active') };
   }, [LAT, LON]);
   t.ok(on.built, '타일을 못 받아도(통신 끊김) 입체 층을 올리고 지형은 실제 높이(과장 1배)로');
-  t.ok(on.on && on.label === '3D' && on.bar, `2D/3D 단추로 3D 가 켜지고 시점 단추가 보인다 (${on.label})`);
+  t.ok(on.on && on.pressed === 'true' && on.bar, `2D/3D 단추로 3D 가 켜지고 시점 단추가 보인다 (${on.pressed})`);
 
   // 카메라 자리(경위도 · 높이 m)
   const camAt = () => page.evaluate(() => {
@@ -270,12 +269,12 @@ export async function run(page, t) {
 
   // 2D 로 돌아가기
   const fin = await page.evaluate(async () => {
-    document.getElementById('dim-btn').click();
+    document.getElementById('layer-btn-3d').click();
     await new Promise(r => setTimeout(r, 80));
-    return { off: !_view3dOn, label: document.getElementById('dim-btn').textContent,
+    return { off: !_view3dOn, pressed: document.getElementById('layer-btn-3d').getAttribute('aria-pressed'),
              bar: document.getElementById('v3-bar').classList.contains('active') };
   });
-  t.ok(fin.off && fin.label === '2D' && !fin.bar, '다시 누르면 2D 로');
+  t.ok(fin.off && fin.pressed === 'false' && !fin.bar, '다시 누르면 2D 로');
 
   // ── 매끄럽게 계산만 따로(시각을 정해 넣는다 — 화면 그리기 속도와 무관) ─────
   const ds = await page.evaluate(() => {

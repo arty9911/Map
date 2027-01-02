@@ -61,7 +61,8 @@ function vfrGroups() {
 // 3D 지도가 다시 그릴 때를 안다(켜짐 · 끈 묶음)
 function vfrShownSig() { return vfrLayerOn ? '1' + [..._vfrHide].sort().join(',') : '0'; }
 function _vfrIcon(p, withLbl) {
-  const svg = `<svg width="14" height="14" viewBox="0 0 14 14" style="display:block;filter:drop-shadow(0 0 1.2px #000);">` +
+  const svg = `<svg width="14" height="14" viewBox="0 0 14 14" style="display:block;">` +
+    `<path d="M7 1.5 L12.5 12 L1.5 12 Z" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="3"/>` +
     `<path d="M7 1.5 L12.5 12 L1.5 12 Z" fill="${VFR_COL}" fill-opacity="${p.approx ? '.12' : '.35'}" stroke="${VFR_COL}" stroke-width="1.6"${p.approx ? ' stroke-dasharray="2.2 1.6"' : ''}/></svg>`;
   const lbl = withLbl
     ? `<div class="vfr-lbl" style="position:absolute;left:15px;top:-1px;color:${VFR_LBL};font-size:10px;font-weight:bold;white-space:nowrap;` +
@@ -147,7 +148,7 @@ function _vfrDraw() {
     _vfrGroup.addLayer(ln);
   });
   _vfrDrawable(true).forEach(p => {
-    const mk = L.marker([+p.lat, +p.lon], { icon: _vfrIcon(p, lbl), keyboard: false });
+    const mk = L.marker([+p.lat, +p.lon], { icon: _vfrIcon(p, lbl), keyboard: false, still: true });
     mk.bindTooltip(`${p.approx ? '≈' : ''}${escHtml(p.ident || p.id)} · ${escHtml(p.name)}${p.approx ? ' (근사)' : ''}${p.freq ? `<br>${escHtml(p.unit || '')} ${escHtml(p.freq)}` : ''}`, { sticky: true });
     mk.bindPopup(() => vfrPopupHtml(p), { maxWidth: 290 });
     mk._vfr = p;

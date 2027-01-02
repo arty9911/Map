@@ -252,6 +252,7 @@ export async function run(page, t) {
     const vis = id => { const x = document.getElementById(id); return !!(x && x.getBoundingClientRect().width); };
     const rail = { awy: vis('awy-btn'), wind: vis('wind-btn'), obst: vis('ds-obst-btn'), taws: vis('taws-btn'),
                    lowwx: vis('lowwx-btn'), notam: vis('notam-btn'), lyrBtn: !!document.getElementById('lyr-btn'),
+                   inMore: ['wind-btn', 'notam-btn'].every(id => document.getElementById(id).closest('#map-more')),
                    label: document.getElementById('awy-btn').textContent.trim() };
     const keep = Object.assign({}, _lySecOpen);
     LY_SECS.forEach(([k]) => { _lySecOpen[k] = false; });
@@ -272,10 +273,10 @@ export async function run(page, t) {
     Object.keys(_lySecOpen).forEach(k => delete _lySecOpen[k]); Object.assign(_lySecOpen, keep);
     return { rail, h0, items0, navOpen, n0, n1 };
   });
-  t.ok(ly.rail.awy && ly.rail.wind && /레이어/.test(ly.rail.label),
-    `줄에 '레이어'와 자주 쓰는 바람 · NOTAM 이 늘 보인다 (${JSON.stringify(ly.rail)})`);
+  t.ok(ly.rail.awy && !ly.rail.wind && !ly.rail.notam && ly.rail.inMore && /레이어/.test(ly.rail.label),
+    `줄에는 '레이어'만 보이고 바람 · NOTAM 은 더보기 서랍에 있다 (${JSON.stringify(ly.rail)})`);
   t.ok(!ly.rail.obst && !ly.rail.taws, '장애물 · TAWS 는 줄에서 빼고 레이어 창 지형 묶음에서 켠다');
-  t.ok(!ly.rail.lowwx && ly.rail.notam && !ly.rail.lyrBtn, '저고도는 레이어 창으로 옮겨 줄에서 빼고, NOTAM 은 줄에 둔다');
+  t.ok(!ly.rail.lowwx && !ly.rail.lyrBtn, '저고도는 레이어 창으로 옮겨 줄에서 뺀다');
   t.eq(ly.h0.map(h => h.replace(/^[▶▼]\s*/, '')).join(' / '), '지도 / 기상 / 지형 · 장애물 / 공역 · NOTAM / 비행장 · 착륙장 / 항로 · 무선시설 / 교통 · 참고',
     '레이어 창은 일곱 묶음');
   t.eq(ly.items0, 0, '처음에는 묶음이 접혀 머리만 보인다');
@@ -292,40 +293,30 @@ export async function run(page, t) {
     return { secs, labels, ids, n: icons.length, line: icons.every(s => s.getAttribute('stroke') === 'currentColor'),
              ext, a: document.querySelectorAll('#mainContentArea a.home-icon-wrapper').length };
   });
-  t.eq(home.secs, 0, '묶음 제목 글자는 없다(아이콘 색으로 묶음을 가른다)');
-  t.eq(home.ids.join(','), 'fpl,proc,sys,emerg,map,navradio,vnav,afld,charts,nrst,weather,directTo,metar,notam,cctv,util,team',
-    '순서는 비행 준비 · 비상 · 항법 · 기상 · 도구 그대로 · 맨 아래 넓은 띠는 위치 공유');
+  t.eq(home.secs, 2, '묶음 제목 둘(항법 · 기상과 정보)');
+  t.eq(home.ids.join(','), 'fpl,emerg,map,nrst,charts,afld,navradio,vnav,proc,sys,metar,notam,directTo,weather,cctv,util,team',
+    '비행계획 · 비상이 맨 위, 그 아래 항법 · 기상과 정보 · 맨 아래 넓은 띠는 위치 공유');
   t.ok(!['skyvector', 'tide', 'eravail', 'wildfire', 'serv'].some(id => home.ids.includes(id)), '도구 묶음은 도구 하나만 — 바깥 링크 바로가기(SkyVector · 조석 · 응급실 · 산불 · 서비스)는 뺐다');
   t.eq(home.n, 16, '키 16개');
   t.ok(home.line, '아이콘은 모두 같은 선 그림(묶음 색 하나)');
-  t.ok(['비행계획', 'NAV무선', '지도', '차트', '도구'].every(l => home.labels.includes(l)) && !home.labels.includes('성능') &&
+  t.ok(['비행계획', '무선', '지도', '차트', '도구'].every(l => home.labels.includes(l)) && !home.labels.includes('성능') &&
        !home.labels.some(l => /Flight|Tide|Wildfire|Checklist|Utilities/.test(l)), '이름은 한국어(항공 약어만 영어)');
   t.ok(home.ext === home.a && home.a === 2, '바깥 사이트로 나가는 2개(Windy · 저고도 날씨)는 ↗ 로 표시 — METAR · NOTAM 은 앱 안 브리핑을 먼저 연다');
-  // CDU 키 — 폭은 같고 세로는 남는 높이만큼(정사각형~폭의 1.8배) · 도톰한 입체(윗면 그러데이션 · 아랫단 그림자) · 한 줄 네 칸 · 이름이 넘치지 않는다
+  // 칸 — 맨 위 둘은 넓게, 나머지는 같은 크기로 한 줄에 네 칸 · 이름이 넘치지 않는다
   const card = await page.evaluate(() => {
     const ws = [...document.querySelectorAll('#mainContentArea .home-icon-wrapper')];
-    const cs = getComputedStyle(ws[0]);
     const tops = new Map(); ws.forEach(w => { const k = Math.round(w.getBoundingClientRect().top); tops.set(k, (tops.get(k) || 0) + 1); });
     const over = ws.filter(w => { const r = w.getBoundingClientRect(), l = w.querySelector('.icon-label').getBoundingClientRect();
       return w.scrollHeight > w.clientHeight + 1 || w.scrollWidth > w.clientWidth + 1 || l.left < r.left - 0.5 || l.right > r.right + 0.5; }).map(w => w.dataset.home);
     const inside = ws.every(w => { const r = w.getBoundingClientRect(), l = w.querySelector('.icon-label').getBoundingClientRect();
       return l.top >= r.top && l.bottom <= r.bottom + 0.5; });
-    const w0 = ws[0].getBoundingClientRect().width;
-    const square = ws.every(w => { const r = w.getBoundingClientRect(); return Math.abs(r.width - w0) < 1 && r.height >= r.width - 1 && r.height <= r.width * 1.8 + 1; });
-    return { bw: parseFloat(cs.borderTopWidth), rows: [...tops.values()], over, inside, square,
-             grad: /linear-gradient/.test(cs.backgroundImage), shadow: (cs.boxShadow.match(/inset/g) || []).length >= 2 && /\b4px 0px/.test(cs.boxShadow) };
+    const rest = ws.slice(2).map(w => w.getBoundingClientRect());
+    const same = rest.every(r => Math.abs(r.width - rest[0].width) < 1 && Math.abs(r.height - rest[0].height) < 1);
+    return { rows: [...tops.values()], over, inside, same };
   });
-  t.ok(card.bw >= 1 && card.inside, '키 안에 아이콘과 이름이 함께 있다');
-  // 키 이름 글씨 = 아래 띠 '위치 공유' 글씨(크기 · 굵기 · 글꼴)
-  const lblFont = await page.evaluate(() => {
-    const f = el => { const c = getComputedStyle(el); return { size: c.fontSize, weight: c.fontWeight, family: c.fontFamily }; };
-    const labels = [...document.querySelectorAll('#mainContentArea .icon-label')].map(f), hw = document.querySelector('#mainContentArea .home-wide .hw-t');
-    return { labels, hw: hw ? f(hw) : null };
-  });
-  t.ok(lblFont.hw && lblFont.labels.every(l => l.size === lblFont.hw.size && l.weight === lblFont.hw.weight && l.family === lblFont.hw.family),
-    `키 이름 글씨가 '위치 공유'와 같다 (${lblFont.labels[0] && lblFont.labels[0].size} · ${lblFont.hw && lblFont.hw.size})`);
+  t.ok(card.inside, '키 안에 아이콘과 이름이 함께 있다');
   t.eq(card.over.join(','), '', '키 이름이 키 밖으로 넘치지 않는다');
-  // 아래 줄(홈 · 설정 · UBIKAIS · Help) 글씨도 키 이름과 같고, 가장 좁은 화면에서도 단추 안에 든다
+  // 아래 줄(홈 · 설정 · UBIKAIS · Help) — 가장 좁은 화면에서도 글씨가 단추 안에 든다
   const foot = [];
   const vpF = page.viewportSize();
   for (const [w, h] of [[320, 640], [360, 740], [1400, 900]]) {
@@ -333,10 +324,9 @@ export async function run(page, t) {
     await page.waitForTimeout(150);
     foot.push(await page.evaluate(() => {
       switchMode('HOME');
-      const lab = getComputedStyle(document.querySelector('#mainContentArea .icon-label'));
       const bs = [...document.querySelectorAll('#footerNav .nav-btn')];
       const names = bs.map(b => [...b.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim());
-      const same = bs.every(b => { const c = getComputedStyle(b); return c.fontSize === lab.fontSize && c.fontWeight === lab.fontWeight && c.fontFamily === lab.fontFamily; });
+      const same = new Set(bs.map(b => { const c = getComputedStyle(b); return c.fontSize + c.fontWeight + c.fontFamily; })).size === 1;
       const over = bs.filter(b => { const tn = [...b.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
         const rg = document.createRange(); rg.selectNodeContents(tn); const t = rg.getBoundingClientRect(), r = b.getBoundingClientRect();
         return t.left < r.left || t.right > r.right || t.bottom > r.bottom + 0.5; }).map(b => b.textContent.trim());
@@ -345,11 +335,10 @@ export async function run(page, t) {
   }
   await page.setViewportSize(vpF);
   t.eq(foot[0].names.join(','), '홈,설정,UBIKAIS,Help', `아래 줄은 홈 · 설정 · UBIKAIS · Help (${foot[0].names.join(',')})`);
-  t.ok(foot.every(f => f.same), '아래 줄 글씨가 키 이름과 같다(크기 · 굵기 · 글꼴)');
+  t.ok(foot.every(f => f.same), '아래 줄 글씨는 모두 같다(크기 · 굵기 · 글꼴)');
   t.eq(foot.map(f => f.over.join('/')).join(''), '', '아래 줄 글씨가 단추 밖으로 넘치지 않는다(320 · 360 · 1400px)');
-  t.ok(card.square, '키는 폭이 같고, 세로는 정사각형부터 남는 높이만큼 폭의 1.8배까지(화면 끝까지)');
-  t.ok(card.grad && card.shadow, '입체감 — 윗면 그러데이션 · 윗모서리 빛 · 아랫단 그림자');
-  t.eq(card.rows.join(','), '4,4,4,4', '네 칸 × 네 줄');
+  t.ok(card.same, '아래 묶음의 칸은 모두 같은 크기');
+  t.eq(card.rows.join(','), '2,4,4,4,2', '넓은 칸 둘 · 네 칸씩');
   // 스크롤 없이 한 화면에 — 폰 · 작은 폰 · 태블릿 세로/가로 · PC
   const fit = [];
   const vp0 = page.viewportSize();
@@ -361,10 +350,10 @@ export async function run(page, t) {
       const m = document.getElementById('mainContentArea'), mr = m.getBoundingClientRect();
       const ws = [...m.querySelectorAll('.home-icon-wrapper')];
       const bar = m.querySelector('.home-wide[data-home="team"]'), br = bar && bar.getBoundingClientRect(), last = ws[ws.length - 1].getBoundingClientRect();
-      const barOk = !!bar && br.top >= last.bottom - 0.5 && Math.abs(br.left - ws[0].getBoundingClientRect().left) < 1 && Math.abs(br.right - ws[3].getBoundingClientRect().right) < 1;
+      const barOk = !!bar && br.top >= last.bottom - 0.5 && Math.abs(br.left - ws[0].getBoundingClientRect().left) < 1 && Math.abs(br.right - ws[1].getBoundingClientRect().right) < 1;
       const out = [...ws, bar].filter(b => { const r = b.getBoundingClientRect(); return r.bottom > mr.bottom + 0.5 || r.top < mr.top - 0.5 || r.left < mr.left - 0.5 || r.right > mr.right + 0.5; }).length;
       const emerg = m.querySelector('[data-home="emerg"]').getBoundingClientRect(), fpl = m.querySelector('[data-home="fpl"]').getBoundingClientRect();
-      const s = cduFrameRect('cdu-wrap').scale, bw = ws[0].getBoundingClientRect().width / s, bh = ws[0].getBoundingClientRect().height / s;
+      const s = cduFrameRect('cdu-wrap').scale, bw = ws[2].getBoundingClientRect().width / s, bh = ws[2].getBoundingClientRect().height / s;
       return { vp: `${w}x${h}`, scroll: m.scrollHeight > m.clientHeight + 1, out, bw: Math.round(bw), bh: Math.round(bh), barOk, barH: Math.round(br.height / s),
                emergTop: Math.abs(emerg.top - fpl.top) < 1 };
     }, [w, h]));
@@ -372,7 +361,7 @@ export async function run(page, t) {
   await page.setViewportSize(vp0);
   await page.waitForTimeout(150);
   t.ok(fit.every(f => !f.scroll && !f.out), `CDU 홈은 스크롤 없이 한 화면에 다 보인다 (${fit.map(f => f.vp + (f.scroll || f.out ? '✗' : '')).join(' · ')})`);
-  t.ok(fit.every(f => f.bw >= 56 && f.bw <= 120 && f.bh >= f.bw - 1 && f.bh <= f.bw * 1.8 + 1), `키 폭은 화면에 맞춰 56~120 · 세로는 폭~1.8배 (${fit.map(f => f.bw + '×' + f.bh).join(' · ')})`);
+  t.ok(fit.every(f => f.bw >= 56 && f.bw <= 120 && f.bh >= 56 && f.bh <= 120), `칸은 폭 · 높이 모두 56~120 (${fit.map(f => f.bw + '×' + f.bh).join(' · ')})`);
   t.ok(fit.every(f => f.emergTop), '비상 위치보고는 비행 준비 옆 첫 줄에');
   t.ok(fit.every(f => f.barOk && f.barH >= 44), `위치 공유 띠는 키 판 바로 아래 한 줄 전체(높이 ${fit.map(f => f.barH).join(' · ')})`);
   t.eq(card.over.length, 0, `이름이 키 밖으로 넘치지 않는다 (${card.over.join(',')})`);

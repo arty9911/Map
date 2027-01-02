@@ -76,10 +76,10 @@
 
       <h3>2. 화면과 탭</h3>
       <ul>
-        <li>맨 아래 탭: <b>PFD · MAP · CDU</b>(화면 고르기) · <b>AHRS</b>(지금 기기 자세를 수평으로 잡고 피치 · 롤 표시) · <b>GPS</b>(켜기/끄기) · <b>⟳</b>(새로 시작 — 물어본 뒤에).
+        <li>맨 아래 탭: <b>CDU · 지도 · PFD</b>(화면 고르기) · <b>AHRS</b>(지금 기기 자세를 수평으로 잡고 피치 · 롤 표시) · <b>GPS</b>(켜기/끄기) · <b>⟳</b>(새로 시작 — 물어본 뒤에).
             지금 화면은 초록 막대, 켜진 스위치는 초록 밑줄로 표시됩니다.</li>
         <li>마지막으로 보던 화면 · 지도 자리 · 축척을 기억했다가 다음에 그대로 엽니다.</li>
-        <li><b>비행계획 · CDU 화면에서 옆으로 밀면</b> PFD ↔ MAP ↔ CDU 로 넘어갑니다(설정에서 끌 수 있습니다).</li>
+        <li><b>비행계획 · CDU 화면에서 옆으로 밀면</b> PFD ↔ 지도 ↔ CDU 로 넘어갑니다(설정에서 끌 수 있습니다).</li>
         <li>가로로 놓은 태블릿에서는 탭 줄의 <b>나눠 보기</b>로 지도 · PFD 와 비행계획 · CDU 를 나란히 둘 수 있습니다.
             큰 폰은 설정에서 <b>탭 줄을 아래로</b> 옮기면 엄지가 닿습니다.</li>
       </ul>
@@ -88,9 +88,9 @@
       <ul>
         <li><b>위 정보 줄</b>: 비행 단계(지상 · 순항 · 접근)와 GS · ALT · TRK · DIS 등. 칸을 <b>길게 누르면</b> 다른 값(ETA · XTK · 목적지 거리 …)으로 바꾸며, 단계마다 따로 기억합니다.</li>
         <li><b>왼쪽 버튼 줄</b>: <b>접기</b>(줄을 접어 지도를 넓게) · <b>레이어 ▾</b> · <b>NRST</b>(가까운 공항 · 비상) ·
-            <b>D→</b>(계획 지점 · 가까운 공항 · 검색으로 곧장 가기) · <b>N↑ / HDG↑</b>(북쪽 위 / 기수 위) · <b>따라가기</b> · <b>더보기</b>.</li>
+            <b>D→</b>(계획 지점 · 가까운 공항 · 검색으로 곧장 가기) · <b>N↑ / HDG↑</b>(북쪽 위 / 기수 위) · <b>따라가기</b> · <b>더보기</b>(바람 · NOTAM · 3D 는 여기).</li>
         <li><b>레이어 ▾</b>: 바람 · NOTAM · INFO(픽스 · 항로 · NDB · 공역) · Obstacle(안전고도 · 장애물 고압선) · TAWS 지형 색칠 · 랜드마크(IC · 댐 · 저수지 · 다리 · 도시) · 경로 위험 등을 켜고 끕니다.</li>
-        <li><b>더보기</b>: 비행 시작 · 지점 추가(현재 위치 · 십자 위치 · 주소 검색) · 거리 자 · T-CUT(전방 지형 단면) ·
+        <li><b>더보기</b>: 비행 시작 · 지점 추가(현재 위치 · 십자 위치 · 주소 검색) · 바람 · NOTAM · 거리 자 · T-CUT(전방 지형 단면) ·
             HOLD(홀딩 진입 판정) · INHIB(공역 · 지형 경보 잠시 끄기) · <b>지도 종류</b> · 3D · 경보 기록 · 화면(밝기 · 글자) · 도우미.</li>
         <li><b>지도 종류</b>(더보기의 지도 단추 · 설정 → 표시): <b>일반 · 위성 · 항공도 · 해도</b>.
             항공도는 옅은 바탕 위에 국토교통부 공역(비행금지 · 비행제한 · 위험구역 · 관제권 · 초경량비행장치공역, VWorld)을,
@@ -118,10 +118,9 @@
 
       <h3>5. CDU 홈</h3>
       <ul>
-        <li>CDU 키 모양의 정사각형 버튼 16개 — 아이콘 색이 묶음입니다.</li>
-        <li><span style="color:#00e07a">비행 준비</span>: 비행계획 · PROC(절차) · 포인트 · 트랙 &nbsp; <span style="color:#ff8a80">비상</span>: 위치보고</li>
-        <li><span style="color:#00e5ff">항법</span>: 지도 · NAV 무선 · VNAV · 공항 정보 · 차트 · NRST(인근 공항)</li>
-        <li><span style="color:#ffcc44">기상 · NOTAM</span>: Windy · 저고도 날씨 · METAR/TAF · NOTAM · CCTV &nbsp; <span style="color:#8ac6ff">도구</span>: 단위 환산 · TAS/IAS · 연료 · 바람 성분 · 일출/일몰 · 좌표 변환 …</li>
+        <li>맨 위 넓은 칸: <span style="color:#00e07a">비행계획</span> · <span style="color:#ff8a80">비상</span>(위치보고)</li>
+        <li><span style="color:#00e5ff">항법</span>: 지도 · 인근공항(NRST) · 차트 · 공항정보 · 무선(NAV) · VNAV · 절차(PROC) · 포인트(포인트 · 트랙)</li>
+        <li><span style="color:#ffcc44">기상 · 정보</span>: METAR/TAF · NOTAM · 저고도(날씨) · Windy · CCTV &nbsp; <span style="color:#8ac6ff">도구</span>: 단위 환산 · TAS/IAS · 연료 · 바람 성분 · 일출/일몰 · 좌표 변환 …</li>
         <li>아래: <b>홈 · 설정 · UBIKAIS · Help</b>(비행 도우미 — 주기 점검 알림 · 위치 보고 · 기상 · 교통 · 받아 둔 지도 · 3D 미리 날기). ↗ 표시는 바깥 사이트로 나갑니다.</li>
       </ul>
 
@@ -218,7 +217,7 @@
 <!-- 창 고르는 탭 — 한 화면씩 갈아 끼운다. 처음에는 화면 맨 아래(설정 → 표시 '탭 줄을 아래로'를 끄면 맨 위). -->
 <div id="phone-bar">
   <button data-nav="cdu"  data-act="navGo" data-arg='["cdu"]'>CDU</button>
-  <button data-nav="map"  data-act="navGo" data-arg='["map"]'>MAP</button>
+  <button data-nav="map"  data-act="navGo" data-arg='["map"]'>지도</button>
   <button data-nav="pfd"  data-act="navGo" data-arg='["pfd"]'>PFD</button>
   <!-- 창을 고르는 탭 오른쪽에 늘 손이 닿아야 하는 스위치 둘.
        AHRS 는 조작부 구석에 있었는데, 계기를 보다가 자세를 잡으려면 창을
@@ -394,7 +393,7 @@
         <button class="sim-btn" id="map-hold-btn" data-act="toggleHoldEntry">⟳ HOLD</button>
         <button class="sim-btn" id="inhib-btn" data-act="toggleInhibMenu">INHIB</button>
         <button class="sim-btn sat" id="layer-btn" data-act="mapKindOpen">위성</button>
-        <button class="sim-btn" id="layer-btn-3d" data-act="toggle3dMap">3D</button>
+        <button class="sim-btn" id="layer-btn-3d" data-act="v3Toggle2d3d" title="2D / 3D 지도 전환 — 3D 에서는 조종석 · 외부 시점">3D</button>
         <button class="sim-btn" data-act="alertLogOpen">경보 기록</button>
       </div>
       <div id="geo-panel">

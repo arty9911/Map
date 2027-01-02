@@ -201,25 +201,25 @@ async function chartRelayAutoCheck(force) {
 function chartRelayBtnHtml() {
   const st = _chartRelayLoad(CHART_RELAY_STATE_KEY);
   const busy = chartRelayBusy || !!importProgress;
-  let sub, color = '#ffd54f', bg = '#1f1a06';
+  let sub, color = '#ffd54f';
   if (chartRelayBusy) sub = '차트 목록 확인 중…';
   else if (importProgress && importProgress.totalBytes != null) sub = `받는 중 ${importProgress.done}/${importProgress.total}`;
   else if (_chartRelayRunning(_chartRelaySrv)) {
     sub = `서버가 차트를 모으는 중 · ${_chartRelaySrv.state === 'fetching' ? _chartRelayPct(_chartRelaySrv) + '%' : '시작'}` + (_chartRelayEta(_chartRelaySrv) ? ` · ${_chartRelayEta(_chartRelaySrv)}` : '');
-    color = '#29b6f6'; bg = '#0a1a2a';
+    color = '#29b6f6';
   }
-  else if (st.at && st.pending > 0) { sub = `새 차트 ${st.pending}개 · AIRAC ${_chartRelayAiracId(st.published)}`; color = '#ff9800'; bg = '#2a1606'; }
-  else if (st.at) { sub = `최신 · AIRAC ${_chartRelayAiracId(st.published)} · ${st.total || 0}개`; color = '#4caf50'; bg = '#0a2a0a'; }
+  else if (st.at && st.pending > 0) { sub = `새 차트 ${st.pending}개 · AIRAC ${_chartRelayAiracId(st.published)}`; color = '#ff9800'; }
+  else if (st.at) { sub = `최신 · AIRAC ${_chartRelayAiracId(st.published)} · ${st.total || 0}개`; color = '#4caf50'; }
   else sub = '최신 AIRAC 차트를 한 번에';
-  return `<div id="chart-relay-btn" ${busy ? '' : 'data-act="chartRelayUpdate"'} title="AIM eAIP 차트를 한 번에 받기 — 바뀐 것만 받습니다(Wi-Fi 권장)"
-    style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:4px;padding:5px 4px;border-radius:4px;cursor:${busy ? 'default' : 'pointer'};
-    background:${busy ? '#1a1a1a' : bg};color:${busy ? '#555' : color};border:1px solid ${busy ? '#333' : color};">
+  return `<div id="chart-relay-btn" class="cdu-btn" ${busy ? '' : 'data-act="chartRelayUpdate"'} title="AIM eAIP 차트를 한 번에 받기 — 바뀐 것만 받습니다(Wi-Fi 권장)"
+    style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:5px;padding:9px 4px;cursor:${busy ? 'default' : 'pointer'};
+    color:${busy ? '#56616d' : color};">
     <span style="font-size:13px;">${chartRelayBusy ? '⏳' : '🔄'}</span>
     <span style="font-size:10px;font-weight:bold;white-space:nowrap;">차트 갱신</span>
     <span style="font-size:10px;opacity:0.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${sub}</span></div>` + (st.at && st.optN > 0 ? `
-  <div id="chart-obst-btn" ${busy ? '' : 'data-act="chartObstPick"'} title="장애물 차트(TYPE A · B)는 커서 기본으로 받지 않습니다 — 필요한 비행장만 골라 받기"
-    style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:3px;padding:3px 4px;border-radius:4px;cursor:${busy ? 'default' : 'pointer'};
-    background:${busy ? '#1a1a1a' : '#14121f'};color:${busy ? '#555' : '#b39ddb'};border:1px dashed ${busy ? '#333' : '#7e57c2'};font-size:10px;white-space:nowrap;overflow:hidden;">
+  <div id="chart-obst-btn" class="cdu-btn" ${busy ? '' : 'data-act="chartObstPick"'} title="장애물 차트(TYPE A · B)는 커서 기본으로 받지 않습니다 — 필요한 비행장만 골라 받기"
+    style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:5px;padding:6px 4px;cursor:${busy ? 'default' : 'pointer'};
+    color:${busy ? '#56616d' : '#b39ddb'};font-size:10px;white-space:nowrap;overflow:hidden;">
     ⛰ 장애물 차트 고르기 · ${st.optOn || 0}/${st.optN}개 받음</div>` : '');
 }
 

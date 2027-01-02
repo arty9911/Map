@@ -567,7 +567,7 @@ export async function run(page, t) {
     '줄 끝까지 굴려도 그 힘이 지도로 넘어가지 않는다');
 
   // 세로가 모자란 화면에서 실제로 굴러가는가 — 버튼을 감추거나 낮추지 않는다
-  await phone.setViewportSize({ width: 412, height: 250 });
+  await phone.setViewportSize({ width: 412, height: 220 });   // 가로 폰은 정보 줄 · 탭 줄이 얇아(ui.css 19) 250 에서는 줄이 다 들어간다
   await phone.waitForTimeout(500);
   const roll = await phone.evaluate(() => {
     const rail = document.getElementById('map-lsk');
@@ -785,18 +785,16 @@ export async function run(page, t) {
   // 손가락은 자리를 외워서 간다. 폭이 제각각이면 눌러야 할 자리를 눈으로
   // 찾게 되고, 흔들리는 기내에서 그 한 번이 길다.
   const bar7 = await phone.evaluate(() => {
-    // 나눠 보기 단추(◫)는 폰에도 나온다(긴 변 560px 이상) — 폭이 따로(56px)라 나머지 일곱 칸의 폭만 맞춘다
     const all = [...document.querySelectorAll('#phone-bar button')].filter(b => getComputedStyle(b).display !== 'none');
-    const split = all.some(b => b.id === 'phone-split-btn'), bs = all.filter(b => b.id !== 'phone-split-btn');
-    // ⟳ 는 이제 새로고침 아이콘(16-iconui.js) — 글 대신 그 아이콘을 읽는다
-    return { txt: bs.map(b => b.textContent.trim() || (b.querySelector('svg[data-ic="refresh"]') ? '⟳' : '')),
+    const split = all.some(b => b.id === 'phone-split-btn'), bs = all;
+    return { txt: bs.map(b => b.textContent.trim()),
              widths: bs.map(b => Math.round(b.getBoundingClientRect().width)), split };
   });
   t.ok(bar7.split, '폰에도 나눠 보기 단추(◫)가 있다');
-  t.eq(bar7.txt.join(' '), 'CDU MAP PFD AHRS GPS MARK ⟳',
-    `CDU · MAP · PFD · AHRS · GPS · MARK · ⟳ 순이다(PLAN 은 CDU 의 비행계획 단추로 · MARK 는 어느 창에서나) (${bar7.txt.join(' ')})`);
+  t.eq(bar7.txt.join(' '), 'CDU 지도 PFD AHRS GPS MARK 분할 새로',
+    `CDU · 지도 · PFD · AHRS · GPS · MARK · 분할 · 새로 순이다(PLAN 은 CDU 의 비행계획 단추로 · MARK 는 어느 창에서나) (${bar7.txt.join(' ')})`);
   const spreadW = Math.max(...bar7.widths) - Math.min(...bar7.widths);
-  t.ok(spreadW <= 1, `일곱 칸의 폭이 같다 (편차 ${spreadW}px · ${bar7.widths.join('/')})`);
+  t.ok(spreadW <= 1, `여덟 칸의 폭이 같다 (편차 ${spreadW}px · ${bar7.widths.join('/')})`);
 
   // ── 창을 고르는 네 버튼(PFD·MAP·PLAN·CDU)의 글씨 크기 ────────
   // 가장 좁은 폰(320px)에서도 칸을 벗어나지 않는 한 최대로 키운다.
@@ -814,7 +812,7 @@ export async function run(page, t) {
   t.eq(navFs.overflow, false, '320px 폭에서도 글씨가 칸을 벗어나지 않는다');
   t.ok(navFs.sizes.every(v => v === navFs.sizes[0]),
     `네 버튼의 글씨 크기가 같다 (${navFs.sizes.join(',')}px)`);
-  t.ok(navFs.sizes[0] >= 15, `종전(11px)보다 뚜렷이 커졌다 (${navFs.sizes[0]}px)`);
+  t.ok(navFs.sizes[0] >= 11, `그림 아래 글자는 11px 아래로 줄지 않는다 (${navFs.sizes[0]}px)`);
   // PLAN 탭은 없앴다 — 비행계획은 CDU 의 '비행계획' 단추로 연다. 그동안 CDU 탭이 켜진다
   const noPlan = await phone.evaluate(() => {
     const none = !document.querySelector('#phone-bar [data-nav="plan"]');

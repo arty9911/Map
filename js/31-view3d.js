@@ -395,8 +395,8 @@ function v3Toggle2d3d() {
   v3UiSync();
 }
 function v3UiSync() {
-  const b = document.getElementById('dim-btn');
-  if (b) { b.textContent = _view3dOn ? '3D' : '2D'; b.classList.toggle('active', !!_view3dOn); b.setAttribute('aria-pressed', _view3dOn ? 'true' : 'false'); }
+  const b = document.getElementById('layer-btn-3d');   // '더보기' 서랍의 3D 단추(켜짐 색은 toggle3dMap)
+  if (b) b.setAttribute('aria-pressed', _view3dOn ? 'true' : 'false');
   // 시점은 따라가기가 켜져 있을 때만 잡는다 — 손으로 지도를 옮기는 동안은 어느 단추도 켜지 않는다
   const live = !!_view3dOn && !!followMode;
   V3.live = live;
@@ -549,16 +549,6 @@ function v3Hold(box, key, fn, once) {
   }
   window.addEventListener('resize', () => { try { _v3Layout(); } catch (e) { _swallow(e); } });
   if (host) host.addEventListener('click', ev => { if (ev.target.closest('.maplibregl-ctrl-attrib-button')) V3.attrUser = true; }, true);
-  // 맵창 버튼 줄에 2D / 3D 전환 — '⋯ 더 보기' 를 열지 않고 바로
-  const rail = document.getElementById('map-sim-bar'), more = document.getElementById('more-btn');
-  if (rail && !document.getElementById('dim-btn')) {
-    const b = document.createElement('button');
-    b.className = 'sim-btn'; b.id = 'dim-btn';
-    b.setAttribute('data-act', 'v3Toggle2d3d');
-    b.title = '2D / 3D 지도 전환 — 3D 에서는 조종석 · 외부 시점';
-    b.textContent = '2D';
-    rail.insertBefore(b, more || null);
-  }
   const st = document.createElement('style');
   st.textContent = `
 #v3-bar { position:absolute; left:90px; top:56px; z-index:5; display:none; align-items:center; gap:0; border-radius:10px; overflow:hidden;
@@ -589,7 +579,6 @@ function v3Hold(box, key, fn, once) {
 .v3-padbox.compact .v3-pad-read { display:none; }
 .v3-padbox .v3-pad-read { font:600 10px/1 -apple-system, Segoe UI, Roboto, sans-serif; color:#8fa6bd; white-space:nowrap; }
 #v3-bar button.on { background:rgba(68,136,255,.35); color:#fff; }
-#dim-btn.active { background:rgba(0,30,80,.92); border-color:#4488ff; color:#88ccff; }
 .v3-lbl { font:700 11px/1 -apple-system, Segoe UI, Roboto, sans-serif; color:#fff; padding:3px 5px; border-radius:4px;
   background:rgba(0,0,0,.55); border:1px solid rgba(255,255,255,.35); white-space:nowrap; pointer-events:none; transform:translateY(-4px); }
 .v3-lbl.v3-act { color:#ff9df6; border-color:#ff3df0; } .v3-lbl.v3-vfr { color:#ffd54f; border-color:rgba(255,213,79,.6); font-weight:600; }`;

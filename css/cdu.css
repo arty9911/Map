@@ -24,8 +24,7 @@
   padding: 6px; overflow-y: auto; gap: 5px; min-height: 0;
 }
 .fp-panel-border {
-  border: 1.5px solid #8ac6ff; border-radius: 5px;
-  padding: 6px; background: #000;
+  border-radius: 14px; padding: 6px; background: #141c26;
   display: flex; flex-direction: column; overflow-y: auto; gap: 3px;
 }
 .fp-footer-nav {
@@ -58,11 +57,12 @@
   display: grid;
   grid-template-columns: 14px 18px 1fr 34px 38px 30px;   /* 지우기(✕)는 지점 카드 안으로 — 비행 중 잘못 누르지 않게 */
   align-items: center; gap: 2px;
-  padding: 5px 4px; border-bottom: 1px solid #0e0e0e;
+  padding: 5px 4px; border-bottom: 1px solid rgba(255, 255, 255, .05);
   cursor: pointer; touch-action: manipulation;
 }
-.fp-wp-row:active { background: #0a1510; }
-.fp-wp-row.active-wp { background: #081a08; border-left: 3px solid #00ff88; }
+.fp-wp-row:active { background: #1f2b39; }
+.fp-wp-row.active-wp { background: #0d2a33; border-left: 3px solid var(--c-accent); }
+.fp-wp-row.active-wp :is(.fp-wp-hdg, .fp-wp-dist) { color: var(--c-accent); }
 .fp-wp-seq { color: #6b7a88; font-size: 10px; }
 /* 둘째 줄 — 구간 코스·거리·시간 · 도착 예정 */
 .fp-wp-sub { grid-column: 3 / -1; display: flex; justify-content: space-between; gap: 6px; margin-top: -1px;
@@ -71,11 +71,11 @@
 .fp-wp-sub .fp-eta.dim { color: #6b7a88; font-weight: normal; }
 .fp-wp-row.passed-wp .fp-wp-ident, .fp-wp-row.passed-wp .fp-wp-hdg, .fp-wp-row.passed-wp .fp-wp-dist { opacity: .55; }
 /* 요약 줄 */
-.fp-sum { display: flex; gap: 2px; margin-top: 5px; padding: 5px 2px; border: 1px solid #1e2c3a; border-radius: 5px; background: #0a1116; }
+.fp-sum { display: flex; gap: 2px; margin-top: 5px; padding: 7px 2px; border-radius: 14px; background: #141c26; }
 .fp-sum-c { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; }
 .fp-sum-c b { color: #e6edf3; font-size: 12px; white-space: nowrap; }
 .fp-sum-c span { color: #6b7a88; font-size: 10px; white-space: nowrap; }
-.fp-sum-kt { cursor: pointer; border-left: 1px solid #1e2c3a; }
+.fp-sum-kt { cursor: pointer; border-left: 1px solid rgba(255, 255, 255, .07); }
 .fp-sum-kt b { color: #00e5ff; }
 /* 순서 바꾸기 손잡이 — 여기만 끌면 목록이 스크롤되지 않고 행이 따라온다 */
 .fp-wp-grip {
@@ -88,10 +88,10 @@
   box-shadow: 0 2px 8px rgba(0,0,0,0.6); border-bottom-color: #8ac6ff;
 }
 .fp-wp-ident { color: #fff; font-weight: bold; font-size: 12px; }
-.fp-wp-hdg { color: #c8ff00; font-size: 10px; font-weight: bold; text-align: right; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
-.fp-wp-dist { color: #00e5ff; font-size: 10px; text-align: right; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+.fp-wp-hdg { color: #dfe7ef; font-size: 10px; font-weight: bold; text-align: right; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+.fp-wp-dist { color: #dfe7ef; font-size: 10px; text-align: right; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
 .fp-wp-hold {
-  background: transparent; border: 1px solid #3a4653; color: #9fb0bf;
+  background: transparent; border: 1px solid transparent; color: #9fb0bf;
   width: 28px; height: 22px; font-size: 10px; font-weight: bold;
   cursor: pointer; border-radius: 2px;
   display: flex; align-items: center; justify-content: center; touch-action: manipulation;
@@ -110,9 +110,8 @@
 
 .fp-section-hdr {
   display: flex; align-items: center; gap: 5px;
-  padding: 4px 4px; background: #0c1520;
-  border-bottom: 1px solid #1a2a3a;
-  color: #8ac6ff; font-size: 10px; font-weight: bold; letter-spacing: 0.5px;
+  padding: 4px 4px;
+  color: #93a1b0; font-size: 10px; font-weight: bold; letter-spacing: 0.5px;
 }
 .fp-empty-state {
   display: flex; flex-direction: column;
@@ -288,29 +287,27 @@
         #mainContentArea { flex: 1; display: flex; flex-direction: column; padding: 7px; overflow-y: auto; }
 
         /* Common Buttons with enhanced active states for touch feedback */
-        .item-btn { height: 35px; background: var(--btn-grad); border: var(--border-3d);
-            color: white; font-size: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; border-radius: 4px; position: relative; text-align: center;
+        .item-btn { height: 35px; background: #1b2633;
+            color: white; font-size: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; border-radius: 10px; position: relative; text-align: center;
             transition: transform 0.05s, background 0.1s;
         }
-        .item-btn { border-top-color: #5a5a5a; border-bottom-color: #222; box-shadow: 0 2px 3px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.1); }
         .item-btn:active {
-            background: linear-gradient(to bottom, #555, #222, #111);
-            transform: scale(0.96); border-color: #2fe0e0;
+            background: #2a3a4c;
+            transform: scale(0.96);
         }
 
         /* Numpad with optimized touch targets */
         .input-row { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 10px 0 20px 0; }
-        .freq-box-main { width: 120px; height: 40px; background: #000; border: 1.5px solid #555; border-radius: 4px; color: var(--text-green); font-size: 22px; display: flex; align-items: center; justify-content: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+        .freq-box-main { width: 120px; height: 45px; background: #05080c; border-radius: 10px; color: var(--text-green); font-size: 22px; display: flex; align-items: center; justify-content: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
         .numpad-grid { display: grid; grid-template-columns: repeat(3, 65px); gap: 12px; justify-content: center; }
 
         .num-circle {
             width: 55px; height: 55px; /* Increased touch target */
-            background: radial-gradient(circle at 30% 30%, #444, #111); border: 0.7px solid #555; border-radius: 50%; color: white; font-size: 18px; font-weight: bold; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 3px 5px rgba(0,0,0,0.6);
+            background: #1b2633; border-radius: 50%; color: white; font-size: 18px; font-weight: bold; display: flex; align-items: center; justify-content: center; cursor: pointer;
             transition: transform 0.05s, background 0.1s;
         }
         .num-circle:active {
-            background: radial-gradient(circle at 30% 30%, #666, #222);
-            box-shadow: inset 0 3px 6px rgba(0,0,0,0.8);
+            background: #2a3a4c;
             transform: scale(0.95);
         }
 
@@ -333,55 +330,31 @@
         .enter-btn-blue { background: linear-gradient(to bottom, #2c4d78 0%, #15294a 55%, #0b1830 100%); border: 1px solid var(--active-blue); }
         .enter-btn-blue:active { background: linear-gradient(to bottom, #3a64a0, #1e3a66, #10203f); border-color: #c4e2ff; }
 
-        /* Home — CDU 키(정사각형 · 도톰한 입체) 네 칸 × 네 줄
-           키 한 변은 CDU 화면의 폭 · 높이(컨테이너 단위) 중 좁은 쪽에 맞춘다 — 폰 세로에서도 태블릿 가로에서도
-           스크롤 없이 한 화면에 정사각형으로. 너무 커지지 않게 120px 에서 멈춘다 */
-        /* 칸이 낮으면(가로로 눕힌 폰) 키를 64px 아래로 줄이지 않고 위아래로 넘긴다 — 장갑 낀 손가락 몫 */
-        #mainContentArea:has(> .home-keys) { container-type: size; overflow-x: hidden; overflow-y: auto; display: flex; align-items: safe center; justify-content: safe center; padding: 10px; }
-        .home-keys { --gap: clamp(8px, 2.6cqmin, 14px);
-            --sq: max(64px, min(120px, calc((100cqw - 20px - 3 * var(--gap)) / 4), calc((100cqh - 20px - 4 * var(--gap) - 6px - var(--hw)) / 4)));
-            --hw: 46px;   /* 아래 넓은 띠(위치 공유) 높이 */
-            /* 키 높이 — 세로로 긴 폰(20:9 · 21:9)에서는 폭에 맞춘 정사각형 키 판 아래위로 빈 바탕이
-               크게 남았다. 남는 높이만큼 키를 세로로 늘려(폭의 1.8배까지) 화면을 채운다.
-               높이가 모자라는 화면(가로 · 태블릿)은 종전처럼 정사각형이다. */
-            --kh: max(var(--sq), min(calc(var(--sq) * 1.8), calc((100cqh - 20px - 4 * var(--gap) - 6px - var(--hw)) / 4)));
-            display: grid; grid-template-columns: repeat(4, var(--sq)); grid-template-rows: repeat(4, var(--kh)); grid-auto-rows: auto; gap: var(--gap); }
-        /* 키 판 아래 넓은 띠 — 위치 공유(29-team). 키와 같은 도톰한 면, 한 줄 전체 */
-        .home-wide { grid-column: 1 / -1; height: var(--hw); box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 14px;
-            background: linear-gradient(180deg, #454c54 0%, #30353b 42%, #23272c 100%); border: 1px solid #0b0d10; border-radius: 8px;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -2px 0 rgba(0,0,0,0.35), 0 4px 0 #0d0f12, 0 6px 9px rgba(0,0,0,0.6);
-            cursor: pointer; color: #f2f5f8; -webkit-tap-highlight-color: transparent; transition: transform 0.05s, box-shadow 0.05s, filter 0.1s; min-width: 0; }
-        .home-wide:active { transform: translateY(3px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 1px 0 #0d0f12, 0 2px 3px rgba(0,0,0,0.55); filter: brightness(1.12); }
-        .home-wide.on { border-color: color-mix(in srgb, var(--sec) 70%, #000); box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), inset 0 0 0 1px color-mix(in srgb, var(--sec) 45%, transparent), 0 4px 0 #0d0f12, 0 6px 9px rgba(0,0,0,0.6); }
-        .home-wide .hw-ic { color: var(--sec); height: 24px; width: 24px; flex: none; display: flex; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--sec) 40%, transparent)); pointer-events: none; }
+        /* 홈 — 묶음별 네 칸. 칸 높이는 남는 만큼(56~120px). 낮은 화면(가로로 눕힌 폰)에서는 56px 아래로 줄이지 않고 위아래로 넘긴다 */
+        #mainContentArea:has(> .home-keys) { container-type: size; overflow-x: hidden; overflow-y: auto; padding: 2px 12px 10px; }
+        .home-keys { --hw: 46px; --kh: clamp(56px, calc((100cqh - 12px - 60px - var(--hw) - 2 * 22px - 7 * 8px) / 4), 120px);
+            display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+        .home-sec-h { grid-column: 1 / -1; height: 22px; box-sizing: border-box; padding: 6px 4px 0; color: #93a1b0; font-size: 12px; font-weight: 600; line-height: 16px; }
+        .home-icon-wrapper, .home-wide { box-sizing: border-box; min-width: 0; background: #141c26; border-radius: 14px; color: #dfe7ef; cursor: pointer;
+            text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform .08s, background .12s; }
+        .home-icon-wrapper:active, .home-wide:active { transform: scale(.97); background: #1f2b39; }
+        .home-icon-wrapper { position: relative; height: var(--kh); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; }
+        .home-icon-wrapper[data-grp="top"] { grid-column: span 2; height: 60px; flex-direction: row; gap: 10px; }
+        .home-icon-wrapper[data-home="emerg"] { background: #3a171a; }
+        /* 맨 아래 띠 — 위치 공유(29-team) */
+        .home-wide { grid-column: 1 / -1; height: var(--hw); display: flex; align-items: center; gap: 10px; padding: 0 14px; }
+        .home-wide.on { background: color-mix(in srgb, var(--sec) 18%, #141c26); }
+        .home-wide .hw-ic { color: var(--sec); flex: none; display: flex; pointer-events: none; }
         .home-wide .hw-ic svg { width: 24px; height: 24px; }
-        .home-wide .hw-t { font: 700 15px/1 'Helvetica Neue', Arial, sans-serif; flex: none; white-space: nowrap; text-shadow: 0 1px 1px rgba(0,0,0,0.85); pointer-events: none; }
+        .home-wide .hw-t { font-size: 15px; font-weight: 600; line-height: 1; flex: none; white-space: nowrap; pointer-events: none; }
         .home-wide .hw-s { flex: 1 1 auto; min-width: 0; font-size: 12.5px; color: #aab6c2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; pointer-events: none; }
         .home-wide.on .hw-s { color: #f3c6ff; }
         .home-wide .hw-n { flex: none; min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: var(--sec); color: #fff; font: 800 12px/20px Arial, sans-serif; text-align: center; pointer-events: none; }
-        .home-icon-wrapper { position: relative; min-width: 0; width: var(--sq, 72px); height: var(--kh, var(--sq, 72px)); box-sizing: border-box;
-            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6%; padding: 6% 3% 9%;
-            /* 키 윗면 — 위가 밝고 아래로 어두워지는 면 · 윗 모서리 하이라이트 · 아랫단(키 옆면)과 바닥 그림자 */
-            background: linear-gradient(180deg, #454c54 0%, #30353b 42%, #23272c 100%);
-            border: 1px solid #0b0d10; border-radius: 8px;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -2px 0 rgba(0,0,0,0.35),
-                        inset 1px 0 0 rgba(255,255,255,0.07), inset -1px 0 0 rgba(0,0,0,0.25),
-                        0 4px 0 #0d0f12, 0 6px 9px rgba(0,0,0,0.6);
-            cursor: pointer; text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent;
-            transition: transform 0.05s, box-shadow 0.05s, filter 0.1s; }
-        .home-icon-wrapper:active { transform: translateY(3px);
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -1px 0 rgba(0,0,0,0.35), 0 1px 0 #0d0f12, 0 2px 3px rgba(0,0,0,0.55);
-            filter: brightness(1.12); }
-        .home-icon-wrapper[data-home="emerg"] { background: linear-gradient(180deg, #6a2a2c 0%, #4a1c1e 42%, #351315 100%); border-color: #1a0708;
-            box-shadow: inset 0 1px 0 rgba(255,190,185,0.35), inset 0 -2px 0 rgba(0,0,0,0.35), 0 4px 0 #1c0809, 0 6px 9px rgba(0,0,0,0.6); }
         .home-ext { position: absolute; line-height: 1; pointer-events: none; }
-        .icon-box { color: var(--sec, #00e5ff); width: 100%; height: 34%; flex: none; display: flex; align-items: center; justify-content: center;
-                    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--sec, #00e5ff) 40%, transparent)); }
-        .icon-box svg { width: auto; height: 100%; max-width: 80%; }
-        /* 키 이름 — 아래 넓은 띠의 '위치 공유'(.hw-t 15px)와 같은 크기(가장 작은 키 64px 에도 네 글자가 들어간다 — tests/cases/design.mjs) */
-        .icon-label { font-size: 15px; color: #f2f5f8; text-align: center; font-weight: 700; line-height: 1.1;
-                      pointer-events: none; letter-spacing: -0.2px; white-space: nowrap; text-shadow: 0 1px 1px rgba(0,0,0,0.85);
-                      font-family: 'Helvetica Neue', Arial, sans-serif; }
+        .icon-box { color: var(--sec); flex: none; display: flex; }
+        .icon-box svg { width: 24px; height: 24px; }
+        .icon-label { font-size: 13px; font-weight: 600; line-height: 1.1; text-align: center; white-space: nowrap; pointer-events: none; }
+        .home-icon-wrapper[data-grp="top"] .icon-label { font-size: 15px; }
 
         /* Error/Warning Animation */
         @keyframes blink { 50% { opacity: 0.4; } }
